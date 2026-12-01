@@ -77,7 +77,7 @@ export default async function CurriculumPage(props: Readonly<CurriculumPageProps
 		"featured-image": featuredImage,
 		"estimated-effort": estimatedEffort,
 		"publication-date": publicationDate,
-		resources,
+		sections: _sections,
 		sources,
 		tags,
 		title,
@@ -114,6 +114,69 @@ export default async function CurriculumPage(props: Readonly<CurriculumPageProps
 		}),
 	);
 
+	async function getResource(type: (typeof _sections)[number]["resources"][number]["discriminant"], id: string) {
+		/**
+		 * Resolving `type` inline instead of calling `client.collections.resources.get(id)` so this works with the github
+		 * reader in preview mode.
+		 */
+		switch (type) {
+			case "resources-events": {
+				return client.collections.resourcesEvents.get(id);
+			}
+			case "resources-external": {
+				return client.collections.resourcesExternal.get(id);
+			}
+			case "resources-hosted": {
+				return client.collections.resourcesHosted.get(id);
+			}
+			case "resources-pathfinders": {
+				return client.collections.resourcesPathfinders.get(id);
+			}
+		}
+	}
+
+	const sections = await Promise.all(
+		_sections.map(async (section, sectionIndex) => {
+			const SectionContent = section.content;
+
+			/** Resource anchors are numbered continuously across sections. */
+			const offset = _sections.slice(0, sectionIndex).reduce((count, section) => count + section.resources.length, 0);
+
+			const resources = await Promise.all(
+				section.resources.map(async ({ value: id, discriminant: type }, index) => {
+					const resource = await getResource(type, id);
+					assert(resource, `Missing resource "${id}".`);
+					return {
+						anchor: `resource-${String(offset + index + 1)}`,
+						authors: await Promise.all(
+							resource.metadata.authors.map(async (id) => {
+								const person = await client.collections.people.get(id);
+								assert(person, `Missing person "${id}".`);
+								const { image, name } = person.metadata;
+								return { id, image, name };
+							}),
+						),
+						kind: type,
+						contentType: resource.metadata["content-type"],
+						id: resource.id,
+						href: resource.href,
+						locale: resource.metadata.locale,
+						summary: resource.metadata.summary,
+						title: resource.metadata.title,
+						draft: resource.metadata.draft === true,
+					};
+				}),
+			);
+
+			return {
+				id: section.id,
+				title: section.title,
+				content: <SectionContent />,
+				resources,
+			};
+		}),
+	);
+
 	return (
 		<div>
 			<div className="mx-auto grid max-w-screen-lg gap-y-10 px-4 py-8 inline-full xs:px-8 xs:py-16 xl:grid-cols-(--content-layout) xl:gap-x-(--content-layout-gap) xl:gap-y-0 xl:max-inline-none">
@@ -147,38 +210,16 @@ export default async function CurriculumPage(props: Readonly<CurriculumPageProps
 					<TranslationOf label={t("is-translation-of")} resource={isTranslationOf} />
 					<CurriculumResourcesList
 						label={t("overview")}
-						resources={await Promise.all(
-							resources.map(async ({ value: id, discriminant: type }) => {
-								/**
-								 * Resolving `type` inline instead of calling `client.collections.resources.get(id)` so this works with
-								 * the github reader in preview mode.
-								 */
-								function getResource() {
-									switch (type) {
-										case "resources-events": {
-											return client.collections.resourcesEvents.get(id);
-										}
-										case "resources-external": {
-											return client.collections.resourcesExternal.get(id);
-										}
-										case "resources-hosted": {
-											return client.collections.resourcesHosted.get(id);
-										}
-										case "resources-pathfinders": {
-											return client.collections.resourcesPathfinders.get(id);
-										}
-									}
-								}
-
-								const resource = await getResource();
-								assert(resource, `Missing resource "${id}".`);
-								return {
-									id,
-									summary: resource.metadata.summary,
-									title: resource.metadata.title,
-								};
-							}),
-						)}
+						sections={sections.map((section) => {
+							return {
+								id: section.id,
+								title: section.title,
+								resources: section.resources.map((resource) => {
+									const { anchor, id, summary, title } = resource;
+									return { anchor, id, title: summary.title || title };
+								}),
+							};
+						})}
 					/>
 					<dl className="flex flex-col gap-y-5">
 						{isNonEmptyString(estimatedEffort) ? <EstimatedEffort estimatedEffort={estimatedEffort} /> : null}
@@ -222,51 +263,7 @@ export default async function CurriculumPage(props: Readonly<CurriculumPageProps
 						)}
 						featuredImage={featuredImage}
 						isTranslationOf={isTranslationOf}
-						resources={await Promise.all(
-							resources.map(async ({ value: id, discriminant: type }) => {
-								/**
-								 * Resolving `type` inline instead of calling `client.collections.resources.get(id)` so this works with
-								 * the github reader in preview mode.
-								 */
-								function getResource() {
-									switch (type) {
-										case "resources-events": {
-											return client.collections.resourcesEvents.get(id);
-										}
-										case "resources-external": {
-											return client.collections.resourcesExternal.get(id);
-										}
-										case "resources-hosted": {
-											return client.collections.resourcesHosted.get(id);
-										}
-										case "resources-pathfinders": {
-											return client.collections.resourcesPathfinders.get(id);
-										}
-									}
-								}
-
-								const resource = await getResource();
-								assert(resource, `Missing resource "${id}".`);
-								return {
-									authors: await Promise.all(
-										resource.metadata.authors.map(async (id) => {
-											const person = await client.collections.people.get(id);
-											assert(person, `Missing person "${id}".`);
-											const { image, name } = person.metadata;
-											return { id, image, name };
-										}),
-									),
-									kind: type,
-									contentType: resource.metadata["content-type"],
-									id: resource.id,
-									href: resource.href,
-									locale: resource.metadata.locale,
-									summary: resource.metadata.summary,
-									title: resource.metadata.title,
-									draft: resource.metadata.draft,
-								};
-							}),
-						)}
+						sections={sections}
 						sources={curriculumSources}
 						tags={await Promise.all(
 							tags.map(async (id) => {

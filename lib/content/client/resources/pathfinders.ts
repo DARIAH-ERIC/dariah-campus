@@ -8,7 +8,7 @@ import hosted from "#content/resources-hosted";
 import collection from "#content/resources-pathfinders";
 
 const curriculaByResourceId = groupByToMap(Array.from(curricula.values()), (entry) =>
-	entry.document.metadata.resources.map((resource) => resource.value),
+	entry.document.metadata.sections.flatMap((section) => section.resources.map((resource) => resource.value)),
 );
 
 const resourcesByTagId = groupByToMap(

@@ -35,6 +35,7 @@ import {
 } from "#/lib/content/mdx/remark-plugins.ts";
 import { createRemarkRehypeOptions } from "#/lib/content/mdx/remark-rehype-options.ts";
 import type { Client } from "#/lib/content/types.ts";
+import { resolveSectionIds } from "#/lib/content/utils/resolve-section-ids.ts";
 import { defaultLocale, getIntlLanguage } from "#/lib/i18n/locales.ts";
 
 const locale = defaultLocale;
@@ -209,6 +210,17 @@ export const createGitHubClient = cache(function createGitHubClient({
 			const { default: supplementary } = await evaluate(metadata["supplementary-information"], evaluateOptions);
 			const featuredImage = metadata["featured-image"] != null ? createGitHubUrl(metadata["featured-image"]) : null;
 
+			const sectionIds = resolveSectionIds(metadata.sections);
+
+			const sections = [];
+
+			// TODO: p-limit for concurrency
+			for (const [index, section] of metadata.sections.entries()) {
+				const { default: component } = await evaluate(section.content, evaluateOptions);
+
+				sections.push({ ...section, id: sectionIds.ids[index]!, content: component });
+			}
+
 			// TODO: read from prebuilt client?
 			const related = new Set<string>();
 
@@ -220,6 +232,7 @@ export const createGitHubClient = cache(function createGitHubClient({
 					...metadata,
 					"content-type": "curriculum" as const,
 					"featured-image": featuredImage,
+					sections,
 					"supplementary-information": { content: supplementary },
 				},
 				related,
