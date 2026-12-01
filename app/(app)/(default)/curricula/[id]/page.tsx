@@ -18,6 +18,7 @@ import { TranslationsList } from "#/components/translations-list.tsx";
 import { env } from "#/configs/env.config.ts";
 import { client } from "#/lib/content/client/index.ts";
 import { createClient } from "#/lib/content/create-client.ts";
+import { createCurriculumResourceAnchor } from "#/lib/content/utils/resolve-section-ids.ts";
 import { createFullUrl } from "#/lib/navigation/create-full-url.ts";
 import { pickRandom } from "#/lib/utils/pick-random.ts";
 
@@ -147,7 +148,7 @@ export default async function CurriculumPage(props: Readonly<CurriculumPageProps
 					const resource = await getResource(type, id);
 					assert(resource, `Missing resource "${id}".`);
 					return {
-						anchor: `resource-${String(offset + index + 1)}`,
+						anchor: createCurriculumResourceAnchor(offset + index),
 						authors: await Promise.all(
 							resource.metadata.authors.map(async (id) => {
 								const person = await client.collections.people.get(id);

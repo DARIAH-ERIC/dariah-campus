@@ -1,6 +1,7 @@
 import "server-only";
 
 import { assert, createUrl } from "@acdh-oeaw/lib";
+import type { TableOfContents } from "@acdh-oeaw/mdx-lib";
 import { createGitHubReader } from "@keystatic/core/reader/github";
 import { cache } from "react";
 
@@ -35,7 +36,7 @@ import {
 } from "#/lib/content/mdx/remark-plugins.ts";
 import { createRemarkRehypeOptions } from "#/lib/content/mdx/remark-rehype-options.ts";
 import type { Client } from "#/lib/content/types.ts";
-import { resolveSectionIds } from "#/lib/content/utils/resolve-section-ids.ts";
+import { resolveCurriculumSectionIds } from "#/lib/content/utils/resolve-section-ids.ts";
 import { defaultLocale, getIntlLanguage } from "#/lib/i18n/locales.ts";
 
 const locale = defaultLocale;
@@ -206,20 +207,33 @@ export const createGitHubClient = cache(function createGitHubClient({
 			const { content, ...metadata } = data;
 
 			const href = `/curricula/${id}`;
-			const { default: component, tableOfContents } = await evaluate(content, evaluateOptions);
-			const { default: supplementary } = await evaluate(metadata["supplementary-information"], evaluateOptions);
+			const { default: component, tableOfContents } = await evaluate<{ tableOfContents: TableOfContents }>(
+				content,
+				evaluateOptions,
+			);
+			const { default: supplementary, tableOfContents: supplementaryTableOfContents } = await evaluate<{
+				tableOfContents: TableOfContents;
+			}>(metadata["supplementary-information"], evaluateOptions);
 			const featuredImage = metadata["featured-image"] != null ? createGitHubUrl(metadata["featured-image"]) : null;
 
-			const sectionIds = resolveSectionIds(metadata.sections);
-
+			const contentTablesOfContents = [tableOfContents, supplementaryTableOfContents];
 			const sections = [];
 
 			// TODO: p-limit for concurrency
-			for (const [index, section] of metadata.sections.entries()) {
-				const { default: component } = await evaluate(section.content, evaluateOptions);
+			for (const section of metadata.sections) {
+				const { default: component, tableOfContents } = await evaluate<{ tableOfContents: TableOfContents }>(
+					section.content,
+					evaluateOptions,
+				);
 
-				sections.push({ ...section, id: sectionIds.ids[index]!, content: component });
+				contentTablesOfContents.push(tableOfContents);
+				sections.push({ ...section, content: component });
 			}
+
+			const sectionIds = resolveCurriculumSectionIds(sections, contentTablesOfContents);
+			sections.forEach((section, index) => {
+				section.id = sectionIds.ids[index]!;
+			});
 
 			// TODO: read from prebuilt client?
 			const related = new Set<string>();

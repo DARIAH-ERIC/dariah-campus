@@ -24,7 +24,7 @@ import {
 } from "#/lib/content/mdx/remark-plugins.ts";
 import { createRemarkRehypeOptions } from "#/lib/content/mdx/remark-rehype-options.ts";
 import { getImageDimensions } from "#/lib/content/utils/get-image-dimensions.ts";
-import { resolveSectionIds } from "#/lib/content/utils/resolve-section-ids.ts";
+import { resolveCurriculumSectionIds } from "#/lib/content/utils/resolve-section-ids.ts";
 import { defaultLocale, getIntlLanguage } from "#/lib/i18n/locales.ts";
 
 const locale = defaultLocale;
@@ -78,24 +78,30 @@ export const curricula = createCollection({
 		const supplementaryOutput = await compile(supplementaryInput, compileOptions);
 		const supplementaryModule = context.createJavaScriptImport<MDXContent>(String(supplementaryOutput));
 
-		const sectionIds = resolveSectionIds(metadata.sections);
-
-		sectionIds.duplicates.forEach(({ id, resolved }) => {
-			log.warn(`${item.absoluteFilePath}: Duplicate section identifier "${id}", using "${resolved}" instead.`);
-		});
-
+		const tableOfContents = output.data.tableOfContents;
+		const contentTablesOfContents = [tableOfContents, supplementaryOutput.data.tableOfContents];
 		const sections = [];
 
 		// TODO: p-limit for concurrency
-		for (const [index, section] of metadata.sections.entries()) {
+		for (const section of metadata.sections) {
 			const input = new VFile({ path: item.absoluteFilePath, value: section.content });
 			const output = await compile(input, compileOptions);
 			const module = context.createJavaScriptImport<MDXContent>(String(output));
 
-			sections.push({ ...section, id: sectionIds.ids[index]!, content: module });
+			contentTablesOfContents.push(output.data.tableOfContents);
+			sections.push({ ...section, content: module });
 		}
 
-		const tableOfContents = output.data.tableOfContents;
+		const sectionIds = resolveCurriculumSectionIds(sections, contentTablesOfContents);
+		sections.forEach((section, index) => {
+			section.id = sectionIds.ids[index]!;
+		});
+		sectionIds.conflicts.forEach(({ id, resolved }) => {
+			log.warn(
+				`${item.absoluteFilePath}: Section identifier "${id}" conflicts with another page anchor, using "${resolved}" instead.`,
+			);
+		});
+
 		const featuredImage =
 			metadata["featured-image"] != null ? await getImageDimensions(metadata["featured-image"]) : null;
 
