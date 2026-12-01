@@ -33,12 +33,16 @@ export function CardContent(props: Readonly<CardContentProps>): ReactNode {
 
 interface CardTitleProps {
 	children: ReactNode;
+	/** Heading level, which should follow the document outline the card is placed in. Defaults to `2`. */
+	level?: 2 | 3 | 4;
 }
 
 export function CardTitle(props: Readonly<CardTitleProps>): ReactNode {
-	const { children } = props;
+	const { children, level = 2 } = props;
 
-	return <h2 className="text-2xl font-bold">{children}</h2>;
+	const Heading = `h${String(level)}` as "h2" | "h3" | "h4";
+
+	return <Heading className="text-2xl font-bold">{children}</Heading>;
 }
 
 interface CardFooterProps {
@@ -49,7 +53,7 @@ export function CardFooter(props: Readonly<CardFooterProps>): ReactNode {
 	const { children } = props;
 
 	return (
-		<footer className="flex h-20 items-center justify-between border-t border-neutral-200 bg-neutral-100 px-10 py-5">
+		<footer className="flex items-center justify-between border-bs border-neutral-200 bg-neutral-100 px-10 py-5 block-20">
 			{children}
 		</footer>
 	);
