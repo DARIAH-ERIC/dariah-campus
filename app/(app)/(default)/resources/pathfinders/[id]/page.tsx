@@ -6,7 +6,7 @@ import { Fragment, type ReactNode } from "react";
 
 import { Citation } from "#/components/citation.tsx";
 import { ContentSectionNavigation } from "#/components/content-section-navigation.tsx";
-import { createContentSection } from "#/components/content/content-section.tsx";
+import { createContentSectionComponents } from "#/components/content/content-section.tsx";
 import { CurriculaList } from "#/components/curricula-list.tsx";
 import { FloatingTableOfContents } from "#/components/floating-table-of-contents.tsx";
 import { PeopleList } from "#/components/people-list.tsx";
@@ -318,7 +318,9 @@ export default async function PathfinderResourcePage(props: Readonly<PathfinderR
 						<div className="prose">
 							<Content
 								components={
-									currentSection != null ? { ContentSection: createContentSection(currentSection.id) } : undefined
+									currentSection != null && headingSections != null
+										? createContentSectionComponents(currentSection.id, headingSections)
+										: undefined
 								}
 							/>
 						</div>
