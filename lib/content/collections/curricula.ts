@@ -1,4 +1,5 @@
 import { createCollection } from "@acdh-oeaw/content-lib";
+import { log } from "@acdh-oeaw/lib";
 import type { MDXContent } from "mdx/types";
 import { VFile } from "vfile";
 
@@ -80,7 +81,7 @@ export const curricula = createCollection({
 		const sectionIds = resolveSectionIds(metadata.sections);
 
 		sectionIds.duplicates.forEach(({ id, resolved }) => {
-			console.warn(`⚠️  ${item.absoluteFilePath}: Duplicate section identifier "${id}", using "${resolved}" instead.`);
+			log.warn(`${item.absoluteFilePath}: Duplicate section identifier "${id}", using "${resolved}" instead.`);
 		});
 
 		const sections = [];
