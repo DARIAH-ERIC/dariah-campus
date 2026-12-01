@@ -129,6 +129,7 @@ export default async function HostedResourcePage(props: Readonly<HostedResourceP
 		"featured-image": featuredImage,
 		license,
 		locale: contentLocale,
+		"estimated-effort": estimatedEffort,
 		"publication-date": publicationDate,
 		sources,
 		tags,
@@ -239,6 +240,7 @@ export default async function HostedResourcePage(props: Readonly<HostedResourceP
 							label={t("contained-in-curricula", { count: resource.curricula.length })}
 						/>
 						<ResourceDetails
+							estimatedEffort={estimatedEffort}
 							license={contentLicense ?? { label: "Unknown" }}
 							locale={contentLocale}
 							publicationDate={new Date(publicationDate)}
@@ -328,6 +330,7 @@ export default async function HostedResourcePage(props: Readonly<HostedResourceP
 					</Resource>
 					<div className="mx-auto mbs-12 flex flex-col gap-y-12 border-bs border-neutral-200 pbs-12 text-sm text-neutral-500 inline-full max-inline-(--size-content) xl:hidden">
 						<ResourceDetails
+							estimatedEffort={estimatedEffort}
 							license={contentLicense ?? { label: "Unknown" }}
 							locale={contentLocale}
 							publicationDate={new Date(publicationDate)}

@@ -1,4 +1,4 @@
-import { assert } from "@acdh-oeaw/lib";
+import { assert, isNonEmptyString } from "@acdh-oeaw/lib";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
@@ -7,6 +7,7 @@ import type { ReactNode } from "react";
 import { Citation } from "#/components/citation.tsx";
 import { CurriculumResourcesList } from "#/components/curriculum-resources-list.tsx";
 import { Curriculum } from "#/components/curriculum.tsx";
+import { EstimatedEffort } from "#/components/estimated-effort.tsx";
 import { PeopleList } from "#/components/people-list.tsx";
 import { ReUseConditions } from "#/components/re-use-conditions.tsx";
 import { RelatedCurriculaList } from "#/components/related-curricula-list.tsx";
@@ -74,6 +75,7 @@ export default async function CurriculumPage(props: Readonly<CurriculumPageProps
 		doi,
 		editors,
 		"featured-image": featuredImage,
+		"estimated-effort": estimatedEffort,
 		"publication-date": publicationDate,
 		resources,
 		sources,
@@ -179,6 +181,7 @@ export default async function CurriculumPage(props: Readonly<CurriculumPageProps
 						)}
 					/>
 					<dl className="flex flex-col gap-y-5">
+						{isNonEmptyString(estimatedEffort) ? <EstimatedEffort estimatedEffort={estimatedEffort} /> : null}
 						<Sources sources={curriculumSources} />
 					</dl>
 					<Citation
