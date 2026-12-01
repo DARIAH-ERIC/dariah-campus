@@ -69,6 +69,11 @@ export const createResourcesEvents = createCollection("/resources/events/", (pat
 				label: "Version",
 				defaultValue: "1.0.0",
 			}),
+			"estimated-effort": fields.text({
+				label: "Estimated effort",
+				description: 'Approximate effort to complete, e.g. "45 min" or "6 ECTS".',
+				validation: { isRequired: false },
+			}),
 			authors: fields.multiRelationship({
 				label: "Authors",
 				validation: { length: { min: 1 } },
