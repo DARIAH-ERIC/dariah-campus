@@ -1,4 +1,5 @@
 import { createCollection } from "@acdh-oeaw/content-lib";
+import { log } from "@acdh-oeaw/lib";
 import type { MDXContent } from "mdx/types";
 import { VFile } from "vfile";
 
@@ -23,6 +24,7 @@ import {
 } from "#/lib/content/mdx/remark-plugins.ts";
 import { createRemarkRehypeOptions } from "#/lib/content/mdx/remark-rehype-options.ts";
 import { getImageDimensions } from "#/lib/content/utils/get-image-dimensions.ts";
+import { resolveCurriculumSectionIds } from "#/lib/content/utils/resolve-section-ids.ts";
 import { defaultLocale, getIntlLanguage } from "#/lib/i18n/locales.ts";
 
 const locale = defaultLocale;
@@ -77,6 +79,29 @@ export const curricula = createCollection({
 		const supplementaryModule = context.createJavaScriptImport<MDXContent>(String(supplementaryOutput));
 
 		const tableOfContents = output.data.tableOfContents;
+		const contentTablesOfContents = [tableOfContents, supplementaryOutput.data.tableOfContents];
+		const sections = [];
+
+		// TODO: p-limit for concurrency
+		for (const section of metadata.sections) {
+			const input = new VFile({ path: item.absoluteFilePath, value: section.content });
+			const output = await compile(input, compileOptions);
+			const module = context.createJavaScriptImport<MDXContent>(String(output));
+
+			contentTablesOfContents.push(output.data.tableOfContents);
+			sections.push({ ...section, content: module });
+		}
+
+		const sectionIds = resolveCurriculumSectionIds(sections, contentTablesOfContents);
+		sections.forEach((section, index) => {
+			section.id = sectionIds.ids[index]!;
+		});
+		sectionIds.conflicts.forEach(({ id, resolved }) => {
+			log.warn(
+				`${item.absoluteFilePath}: Section identifier "${id}" conflicts with another page anchor, using "${resolved}" instead.`,
+			);
+		});
+
 		const featuredImage =
 			metadata["featured-image"] != null ? await getImageDimensions(metadata["featured-image"]) : null;
 
@@ -87,6 +112,7 @@ export const curricula = createCollection({
 				...metadata,
 				"content-type": "curriculum" as const,
 				"featured-image": featuredImage,
+				sections,
 				"supplementary-information": { content: supplementaryModule },
 			},
 			tableOfContents,
