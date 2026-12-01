@@ -1,6 +1,6 @@
 import { groupByToMap, keyByToMap } from "@acdh-oeaw/lib";
 
-import type { CollectionClient } from "#/lib/content/types";
+import type { CollectionClient } from "#/lib/content/types.ts";
 import curricula from "#content/curricula";
 import collection from "#content/resources-events";
 import external from "#content/resources-external";
@@ -8,7 +8,7 @@ import hosted from "#content/resources-hosted";
 import pathfinders from "#content/resources-pathfinders";
 
 const curriculaByResourceId = groupByToMap(Array.from(curricula.values()), (entry) =>
-	entry.document.metadata.resources.map((resource) => resource.value),
+	entry.document.metadata.sections.flatMap((section) => section.resources.map((resource) => resource.value)),
 );
 
 const resourcesByTagId = groupByToMap(

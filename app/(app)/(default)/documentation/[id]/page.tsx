@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { Fragment, type ReactNode } from "react";
 
 import { ContentSectionNavigation } from "#/components/content-section-navigation.tsx";
-import { createContentSection } from "#/components/content/content-section.tsx";
+import { createContentSectionComponents } from "#/components/content/content-section.tsx";
 import { FloatingTableOfContents } from "#/components/floating-table-of-contents.tsx";
 import { Link } from "#/components/link.tsx";
 import { PageLead } from "#/components/page-lead.tsx";
@@ -147,7 +147,9 @@ export default async function DocumentationPage(props: Readonly<DocumentationPag
 							<article>
 								<Content
 									components={
-										currentSection != null ? { ContentSection: createContentSection(currentSection.id) } : undefined
+										currentSection != null && headingSections != null
+											? createContentSectionComponents(currentSection.id, headingSections)
+											: undefined
 									}
 								/>
 							</article>
