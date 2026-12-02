@@ -7,23 +7,24 @@ import { Button, Dialog, DialogTrigger, Modal, ModalOverlay } from "react-aria-c
 interface LightBoxProps {
 	caption?: string;
 	children: ReactNode;
+	label?: string;
 }
 
 export function LightBox(props: Readonly<LightBoxProps>): ReactNode {
-	const { caption, children } = props;
+	const { caption, children, label = "Media lightbox" } = props;
 
-	const dialogLabel = "Media lightbox";
 	const closeLabel = "Close";
 
 	return (
 		<ModalOverlay>
-			<Modal className="fixed inset-0 bg-neutral-800 p-4 text-white">
+			<Modal className="fixed inset-0 z-50 bg-neutral-800 p-4 text-white">
 				<Dialog
-					aria-label={dialogLabel}
-					className="grid grid-rows-[auto_1fr_auto] gap-y-4 outline-none block-full inline-full"
+					aria-label={label}
+					className="grid grid-rows-[auto_minmax(0,1fr)_auto] gap-y-4 outline-none block-full inline-full"
 				>
 					<header className="flex justify-end">
 						<Button
+							autoFocus={true}
 							className="rounded-full transition hover:bg-neutral-700 focus:outline-none focus-visible:ring focus-visible:ring-white"
 							slot="close"
 						>
@@ -32,7 +33,7 @@ export function LightBox(props: Readonly<LightBoxProps>): ReactNode {
 						</Button>
 					</header>
 					<div className="relative overflow-hidden block-full inline-full">{children}</div>
-					<footer>{caption}</footer>
+					{caption != null ? <footer>{caption}</footer> : null}
 				</Dialog>
 			</Modal>
 		</ModalOverlay>

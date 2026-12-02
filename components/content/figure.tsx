@@ -1,6 +1,8 @@
 import cn from "clsx/lite";
+import { MaximizeIcon } from "lucide-react";
 import type { ReactNode } from "react";
 
+import { LightBox, LightBoxOverlay, LightboxTrigger } from "#/components/content/lightbox.tsx";
 import { Image } from "#/components/image.tsx";
 import type { FigureAlignment } from "#/lib/content/options.ts";
 
@@ -36,7 +38,24 @@ export function Figure(props: Readonly<FigureProps>): ReactNode {
 		<figure
 			className={cn("flex flex-col", alignment === "center" ? "justify-center" : undefined, figureStyles[alignment])}
 		>
-			<Image alt={alt} height={height} src={src} width={width} />
+			<LightBoxOverlay>
+				<LightboxTrigger className="relative block cursor-zoom-in text-start focus-visible:ring focus-visible:ring-brand-700">
+					<span className="sr-only">Enlarge image</span>
+					<Image alt={alt} height={height} src={src} width={width} />
+					<span className="absolute inset-e-2 inset-be-2 rounded-full bg-neutral-950/75 p-2 text-white">
+						<MaximizeIcon aria-hidden={true} className="block-4 inline-4" />
+					</span>
+				</LightboxTrigger>
+				<LightBox label="Enlarged image">
+					<Image
+						alt={alt}
+						className="absolute inset-0 object-contain block-full inline-full"
+						fill={true}
+						sizes="100vw"
+						src={src}
+					/>
+				</LightBox>
+			</LightBoxOverlay>
 			<figcaption className={isFloating ? "sm:contain-inline-size" : undefined}>{children}</figcaption>
 		</figure>
 	);
