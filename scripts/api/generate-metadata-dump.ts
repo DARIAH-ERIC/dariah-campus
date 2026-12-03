@@ -116,9 +116,11 @@ export async function createMetadata(): Promise<{
 				tags: await Promise.all(item.metadata.tags.map(createTag)),
 				editors: "editors" in item.metadata ? await Promise.all(item.metadata.editors.map(createPerson)) : [],
 				sources: "sources" in item.metadata ? await Promise.all(item.metadata.sources.map(createSource)) : [],
-				resources: item.metadata.resources.map((resource) => {
-					return { id: resource.value, collection: resource.discriminant };
-				}),
+				resources: item.metadata.sections.flatMap((section) =>
+					section.resources.map((resource) => {
+						return { id: resource.value, collection: resource.discriminant };
+					}),
+				),
 				"dariah-national-consortia": item.metadata["dariah-national-consortia"].map(createNationalConsortium),
 				"dariah-working-groups": item.metadata["dariah-working-groups"].map(createWorkingGroup),
 				domain: sharedMetadata.domain,

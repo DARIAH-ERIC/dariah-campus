@@ -9,43 +9,72 @@ import { createHref } from "#/lib/navigation/create-href.ts";
 
 interface CurriculumResourcesListProps {
 	label: ReactNode;
-	resources: Array<{ id: string; summary: { title: string }; title: string }>;
+	sections: Array<{
+		id: string;
+		title: string;
+		resources: Array<{ anchor: string; id: string; title: string }>;
+	}>;
 }
 
 export function CurriculumResourcesList(props: Readonly<CurriculumResourcesListProps>): ReactNode {
-	const { label, resources } = props;
+	const { label, sections } = props;
 
 	const highlightId = useTableOfContentsHighlight();
 
-	if (resources.length === 0) {
+	if (sections.every((section) => section.resources.length === 0)) {
 		return null;
 	}
 
 	const id = "curriculum-list";
 
+	function renderResources(resources: CurriculumResourcesListProps["sections"][number]["resources"]) {
+		return resources.map((resource) => {
+			const { anchor, id, title } = resource;
+
+			const isCurrent = highlightId === anchor;
+
+			return (
+				<li key={id}>
+					<Link
+						className={cn(
+							"relative flex items-center gap-x-1.5 rounded-sm text-sm transition hover:text-brand-700 focus:outline-none focus-visible:ring focus-visible:ring-brand-700",
+							isCurrent && "font-bold",
+						)}
+						href={createHref({ hash: anchor })}
+					>
+						{title}
+					</Link>
+				</li>
+			);
+		});
+	}
+
 	return (
-		<nav aria-labelledby="curriculum-list" className="space-y-2 inline-full">
+		<nav aria-labelledby={id} className="space-y-2 inline-full">
 			<h2 className="text-xs font-bold tracking-wide text-neutral-600 uppercase" id={id}>
 				{label}
 			</h2>
 			<ol className="space-y-2">
-				{resources.map((resource, index) => {
-					const { id, summary, title } = resource;
+				{sections.map((section) => {
+					/** Resources in untitled sections are listed without a group label. */
+					if (!section.title) {
+						return renderResources(section.resources);
+					}
 
-					const hash = `resource-${String(index + 1)}`;
-					const isCurrent = highlightId === hash;
+					const isCurrent = highlightId === section.id;
 
 					return (
-						<li key={id}>
+						<li key={section.id} className="space-y-2">
 							<Link
 								className={cn(
-									"relative flex items-center gap-x-1.5 rounded-sm text-sm transition hover:text-brand-700 focus:outline-none focus-visible:ring focus-visible:ring-brand-700",
+									"relative flex items-center gap-x-1.5 rounded-sm text-sm font-medium text-neutral-700 transition hover:text-brand-700 focus:outline-none focus-visible:ring focus-visible:ring-brand-700",
 									isCurrent && "font-bold",
 								)}
-								href={createHref({ hash })}
+								href={createHref({ hash: section.id })}
 							>
-								{summary.title || title}
+								{section.title}
 							</Link>
+							<ol className="space-y-2 border-s border-neutral-200 ps-3">{renderResources(section.resources)}</ol>
 						</li>
 					);
 				})}

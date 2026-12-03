@@ -26,19 +26,26 @@ interface CurriculumProps {
 	featuredImage?: StaticImageData | string | null;
 	isTranslationOf: { id: string; href: string; title: string; locale: string } | null;
 	// lastUpdatedAt: Date;
-	resources: Array<{
-		authors: Array<{
-			id: string;
-			image: StaticImageData | string;
-			name: string;
-		}>;
-		kind: string;
-		contentType: ContentType | "curriculum" | "event" | "pathfinder";
+	sections: Array<{
 		id: string;
-		href: string;
-		locale: string;
-		summary: { title: string; content: string };
 		title: string;
+		content: ReactNode;
+		resources: Array<{
+			anchor: string;
+			authors: Array<{
+				id: string;
+				image: StaticImageData | string;
+				name: string;
+			}>;
+			kind: string;
+			contentType: ContentType | "curriculum" | "event" | "pathfinder";
+			draft?: boolean;
+			id: string;
+			href: string;
+			locale: string;
+			summary: { title: string; content: string };
+			title: string;
+		}>;
 	}>;
 	sources: Array<{ id: string; name: string }>;
 	tags: Array<{ id: string; name: string }>;
@@ -47,7 +54,7 @@ interface CurriculumProps {
 }
 
 export function Curriculum(props: Readonly<CurriculumProps>): ReactNode {
-	const { children, editors, featuredImage, isTranslationOf, resources, sources, tags, title, translations } = props;
+	const { children, editors, featuredImage, isTranslationOf, sections, sources, tags, title, translations } = props;
 
 	const t = useTranslations("Curriculum");
 	const _format = useFormatter();
@@ -78,47 +85,61 @@ export function Curriculum(props: Readonly<CurriculumProps>): ReactNode {
 				) : null}
 				{children}
 			</div>
-			<div className="flex flex-col gap-y-4">
+			<div className="flex flex-col gap-y-8">
 				<h2 className="text-2xl font-bold">{t("resources")}</h2>
-				<ol className="grid content-start gap-6">
-					{resources.map((resource, index) => {
-						const { authors, contentType, id, locale, summary, title } = resource;
+				{sections.map((section) => (
+					<section
+						key={section.id}
+						aria-labelledby={section.title ? section.id : undefined}
+						className="flex flex-col gap-y-4"
+					>
+						{section.title ? (
+							<h3 className="text-xl font-bold" id={section.id}>
+								{section.title}
+							</h3>
+						) : null}
+						<div className="prose empty:hidden">{section.content}</div>
+						<ol className="grid content-start gap-6">
+							{section.resources.map((resource) => {
+								const { anchor, authors, contentType, draft, id, locale, summary, title } = resource;
 
-						const isDraft = "draft" in resource && resource.draft === true;
+								const isDraft = draft === true;
 
-						const href = isDraft ? null : resource.href;
+								const href = isDraft ? null : resource.href;
 
-						return (
-							<li key={id} id={`resource-${String(index + 1)}`}>
-								<Card isDisabled={href == null}>
-									<CardContent>
-										<CardTitle>
-											<Link
-												className="rounded-sm transition after:absolute after:inset-0 hover:text-brand-700 focus:outline-none focus-visible:ring focus-visible:ring-brand-700"
-												href={href ?? undefined}
-											>
-												<span className="me-2 inline-flex text-brand-700">
-													<ContentTypeIcon className="shrink-0 block-5 inline-5" kind={contentType} />
-												</span>
-												<span>{summary.title || title}</span>
-											</Link>
-										</CardTitle>
-										<div className="flex">
-											<div className="rounded-sm bg-brand-700 px-2 py-1 text-xs font-medium text-white">
-												{locale.toUpperCase()}
-											</div>
-										</div>
-										<div className="leading-7 text-neutral-500">{summary.content}</div>
-									</CardContent>
-									<CardFooter>
-										<AvatarsList avatars={authors} label={t("authors")} />
-										{href == null ? <span className="text-sm text-neutral-500">{t("coming-soon")}</span> : null}
-									</CardFooter>
-								</Card>
-							</li>
-						);
-					})}
-				</ol>
+								return (
+									<li key={id} id={anchor}>
+										<Card isDisabled={href == null}>
+											<CardContent>
+												<CardTitle level={section.title ? 4 : 3}>
+													<Link
+														className="rounded-sm transition after:absolute after:inset-0 hover:text-brand-700 focus:outline-none focus-visible:ring focus-visible:ring-brand-700"
+														href={href ?? undefined}
+													>
+														<span className="me-2 inline-flex text-brand-700">
+															<ContentTypeIcon className="shrink-0 block-5 inline-5" kind={contentType} />
+														</span>
+														<span>{summary.title || title}</span>
+													</Link>
+												</CardTitle>
+												<div className="flex">
+													<div className="rounded-sm bg-brand-700 px-2 py-1 text-xs font-medium text-white">
+														{locale.toUpperCase()}
+													</div>
+												</div>
+												<div className="leading-7 text-neutral-500">{summary.content}</div>
+											</CardContent>
+											<CardFooter>
+												<AvatarsList avatars={authors} label={t("authors")} />
+												{href == null ? <span className="text-sm text-neutral-500">{t("coming-soon")}</span> : null}
+											</CardFooter>
+										</Card>
+									</li>
+								);
+							})}
+						</ol>
+					</section>
+				))}
 			</div>
 			<footer className="pbs-2"></footer>
 		</article>
