@@ -5,8 +5,10 @@ import type { MdxJsxFlowElementHast } from "mdast-util-mdx-jsx";
 import type { Plugin } from "unified";
 import { visit } from "unist-util-visit";
 
+import { createUniqueId } from "#/lib/content/utils/create-unique-id.ts";
+
 export interface ContentSection {
-	/** Identifier used as `?section=` search parameter value. */
+	/** Identifier used as path segment in the section url, e.g. `/resources/hosted/[id]/[section]`. */
 	id: string;
 	/** Text content of the first heading in the section, used to label navigation controls. */
 	label: string | null;
@@ -43,21 +45,6 @@ function getAttributeValue(node: MdxJsxFlowElementHast, name: string): string | 
 	);
 
 	return typeof attribute?.value === "string" && attribute.value.length > 0 ? attribute.value : null;
-}
-
-/** Appends a numeric suffix until the identifier is unique. */
-function createUniqueId(id: string, usedIds: Set<string>): string {
-	if (!usedIds.has(id)) {
-		return id;
-	}
-
-	let suffix = 2;
-
-	while (usedIds.has(`${id}-${String(suffix)}`)) {
-		suffix++;
-	}
-
-	return `${id}-${String(suffix)}`;
 }
 
 function getLabelAndHeadingIds(children: Array<RootContent>): Pick<ContentSection, "headingIds" | "label"> {
