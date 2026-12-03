@@ -209,13 +209,43 @@ You might have a collection or thematic group of images that relate to a point y
 
 Use the Image Layers widget to layer a collection of images to build a larger image.  This works best if you use transparent pngs that can be layered over each other showing the layer beneath.
 
-<ImageLayers label="bedrock and sea">
-  <ImageLayer src="/assets/content/assets/en/resources/hosted/creating-a-new-hosted-resource/1.-bedrock.png" label="bedrock" alt="brown bedrock" />
+<Tabs>
+  <Tab title="Digital Restoration">
+    The following is an example from the ARTEMIS 'Digital Restoration as a Digital Twin Process'\
+    \
 
-  <ImageLayer src="/assets/content/assets/en/resources/hosted/creating-a-new-hosted-resource/2.-sea.png" label="sea" alt="blue sea" />
 
-  <ImageLayer src="/assets/content/assets/en/resources/hosted/creating-a-new-hosted-resource/3.-boat.png" label="boat" alt="wooden boat with red sails" />
-</ImageLayers>
+    <ImageLayers label="Symmetry-based shape prediction and geometric reconstruction. The sequence illustrates the transformation from a damaged architectural fragment to a complete geometric model. Missing structures are inferred from the surviving geometry by exploiting symmetry and self-registration, enabling the recovery of the object's overall shape and ornamental pattern.">
+      <ImageLayer src="/assets/content/assets/en/resources/hosted/creating-a-new-hosted-resource/piece-1.png" label="Original fragment" alt="A damaged stone tracery fragment with missing sections and irregular edges, serving as the input for geometric reconstruction." />
+
+      <ImageLayer src="/assets/content/assets/en/resources/hosted/creating-a-new-hosted-resource/piece-2.png" label="Initial shape reconstruction" alt="The fragment is reconstructed by restoring the outer frame and inferring missing geometric elements from the remaining structure." />
+
+      <ImageLayer src="/assets/content/assets/en/resources/hosted/creating-a-new-hosted-resource/piece-3.png" label="Symmetry-based refinement" alt="The reconstructed geometry is refined by exploiting the symmetry of the ornamental pattern and aligning corresponding structural elements." />
+
+      <ImageLayer src="/assets/content/assets/en/resources/hosted/creating-a-new-hosted-resource/piece-4.png" label="Final reconstructed shape" alt="The completed geometric model presents a coherent, symmetrical tracery pattern with restored contours and structural continuity." />
+    </ImageLayers>
+  </Tab>
+
+  <Tab title="Building Images to Create a Whole">
+    The following is a rudimentary example of how you might build and image using layers.  This might be useful for archaeological or geospatial imaging.\
+    \
+    This example also features in the <Link link={{"discriminant":"documentation","value":{"id":"introduction-to-the-dariah-campus-content-management-system","hash":"#section-4#image-layers"}}}>documentation</Link>.\
+    \
+
+
+    <ImageLayers label="bedrock and sea">
+      <ImageLayer src="/assets/content/assets/en/resources/hosted/creating-a-new-hosted-resource/1.-bedrock.png" label="bedrock" alt="brown bedrock" />
+
+      <ImageLayer src="/assets/content/assets/en/resources/hosted/creating-a-new-hosted-resource/2.-sea.png" label="sea" alt="blue sea" />
+
+      <ImageLayer src="/assets/content/assets/en/resources/hosted/creating-a-new-hosted-resource/3.-boat.png" label="boat" alt="wooden boat with red sails" />
+    </ImageLayers>
+  </Tab>
+</Tabs>
+
+
+
+
 
 #### Image Comparison Slider
 
@@ -351,26 +381,30 @@ Similar to the 'Drag the Words' quiz, learners can test their knowledge by filli
 
 Use the 'Image Dropzone Quiz' to allow learners to drag word-tiles into a 'dropzone' to test their learning.
 
+
+
+The following example is taken from the ARTEMIS '<Link link={{"discriminant":"resources-hosted","value":{"id":"digital-restoration-as-a-digital-twin-process"}}}>Digital Restoration as a Digital Twin Process</Link>' module:
+
 <Quiz>
-  <QuizImageDropZones src="/assets/content/assets/en/resources/hosted/creating-a-new-hosted-resource/gardening-twister-base-image.jpg" alt="Four circles in different colours: top left is yellow; top right is red; bottom left is green; bottom right is blue.  In the middle is the text &#x22;Gardening Twister, match the flower with the flowerpot&#x22;." distractors={[{"label":"chrysanthemum"},{"label":"lilac"},{"label":"lobelia"}]} instantFeedback>
+  <QuizImageDropZones src="/assets/content/assets/en/resources/hosted/creating-a-new-hosted-resource/restoration-pipeline.png" alt="Matching task showing four stages of architectural fragment reconstruction: physical stone fragments, computer-based 3D scanning, and segmentation, collaborative human-computer reconstruction, and the final 3D-printed model." distractors={[]} instantFeedback>
     <QuizQuestion>
-      Match the flowers with their flowerpots!  Some of them don't even belong in the garden!
+      The diagram shows the steps in a digital restoration pipeline. Match each image with the correct term.
     </QuizQuestion>
 
-    <QuizImageDropZone label="Yellow" shape="rectangle" items={[{"label":"daffodil"}]} x={9.6} y={26} width={19} height={15.2}>
-      Correct!  The daffodil is in the yellow flowerpot!
+    <QuizImageDropZone label="Step 1" shape="rectangle" items={[{"label":"3D digitization"}]} x={4.4} y={11.4} width={16.7} height={9.2}>
+
     </QuizImageDropZone>
 
-    <QuizImageDropZone label="Red" shape="rectangle" items={[{"label":"rose"}]} x={65.2} y={25.4} width={21.2} height={14.2}>
-      Absolutely, a red rose for a red flowerpot!
+    <QuizImageDropZone label="Step 2" shape="rectangle" items={[{"label":"Geometry processing"}]} x={28.3} y={11.4} width={16.7} height={9.5}>
+
     </QuizImageDropZone>
 
-    <QuizImageDropZone label="Green" shape="rectangle" items={[{"label":"heather"}]} x={9.5} y={75} width={19.5} height={13.3}>
-      That's right!  Heather is planted in the green flowerpot/
+    <QuizImageDropZone label="Step 3" shape="rectangle" items={[{"label":"Multi-part assembly"}]} x={52.9} y={11.6} width={16.4} height={9.3}>
+
     </QuizImageDropZone>
 
-    <QuizImageDropZone label="Blue" shape="rectangle" items={[{"label":"cornflower"}]} x={66.2} y={75.7} width={19.6} height={12.8}>
-      Correct!  The blue cornflower is in the blue flowerpot.
+    <QuizImageDropZone label="Step 4" shape="rectangle" items={[{"label":"Object completion"}]} x={76.7} y={11.4} width={16.7} height={8.3}>
+
     </QuizImageDropZone>
   </QuizImageDropZones>
 </Quiz>
