@@ -32,6 +32,12 @@ dariah-national-consortia: []
 dariah-working-groups:
   - bibliographical-data-bibliodata
 ---
+*![](/assets/content/assets/en/resources/hosted/repeatable-workflow-for-refining-bibliographic-metadata/bdwg-logo.png)*
+
+
+
+*This training material was completed by the DARIAH-ERIC Bibliographical Data Working Group within the BIBTRAIN – Bibliographical Data Training Materials project supported by DARIAH through DARIAH WG Call 2025-2027.*
+
 ## Introduction
 
 Bibliographic metadata supports the description, discovery and interpretation of published material. Using it for research purposes—such as analysing publishing patterns, connecting collections or preparing reusable datasets—requires understanding how records were created and how their information can be transformed. This material presents a repeatable workflow for assessing, refining, validating and publishing bibliographic metadata while preserving its source evidence and uncertainty.
@@ -136,13 +142,13 @@ In rare cases, data does not conform to expectations: In the examples below, the
 <Disclosure title="Example A: Publication year output">
   Looking at the year table output, we see that it keeps the original transcription and adds parsed values:
 
-  | estc\_id | original       | publication\_year\_from | publication\_year\_till | publication\_year | uncertain | circa | range |
-  | -------- | -------------- | ----------------------- | ----------------------- | ----------------- | --------- | ----- | ----- |
-  | N72335   | \[1787?]       | 1787                    | NA                      | 1787              | TRUE      | FALSE | FALSE |
-  | T146309  | 1711.          | 1711                    | NA                      | 1711              | FALSE     | FALSE | FALSE |
-  | N62219   | ca. 1785-1800] | 1785                    | 1800                    | 1785              | FALSE     | TRUE  | TRUE  |
+  | estc_id | original       | publication_year_from | publication_year_till | publication_year | uncertain | circa | range |
+  | ------- | -------------- | --------------------- | --------------------- | ---------------- | --------- | ----- | ----- |
+  | N72335  | \[1787?]       | 1787                  | NA                    | 1787             | TRUE      | FALSE | FALSE |
+  | T146309 | 1711.          | 1711                  | NA                    | 1711             | FALSE     | FALSE | FALSE |
+  | N62219  | ca. 1785-1800] | 1785                  | 1800                  | 1785             | FALSE     | TRUE  | TRUE  |
 
-  The question mark in \[1787?] sets the uncertain -flag, while the single year is kept. ca. 1785-1800] gives both endpoints and sets circa and range; publication\_year takes the first endpoint. Keeping the table at one row per identifier ensures that it can be joined to the record core without multiplying rows.
+  The question mark in \[1787?] sets the uncertain -flag, while the single year is kept. ca. 1785-1800] gives both endpoints and sets circa and range; publication_year takes the first endpoint. Keeping the table at one row per identifier ensures that it can be joined to the record core without multiplying rows.
 </Disclosure>
 
 ---
@@ -150,10 +156,10 @@ In rare cases, data does not conform to expectations: In the examples below, the
 <Disclosure title="Example B: Publication place output">
   The place link table excerpt below has one row for each record–place association. As mentioned, record T146309 has two links in the file:
 
-  | estc\_id | geo\_id                                                                                                      |
-  | -------- | ------------------------------------------------------------------------------------------------------------ |
-  | T146309  | \<[http://vocab.getty.edu/tgn/7011781](http://vocab.getty.edu/tgn/7011781)> (London, England, Great Britain) |
-  | T146309  | \<[http://vocab.getty.edu/tgn/7008038](http://vocab.getty.edu/tgn/7008038)> (Paris, France)                  |
+  | estc_id | geo_id                                                                                                       |
+  | ------- | ------------------------------------------------------------------------------------------------------------ |
+  | T146309 | \<[http://vocab.getty.edu/tgn/7011781](http://vocab.getty.edu/tgn/7011781)> (London, England, Great Britain) |
+  | T146309 | \<[http://vocab.getty.edu/tgn/7008038](http://vocab.getty.edu/tgn/7008038)> (Paris, France)                  |
 </Disclosure>
 
 <Callout kind="tip" title="Planning exercise">
