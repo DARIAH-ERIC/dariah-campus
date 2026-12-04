@@ -350,50 +350,82 @@ The 10 questions in the quiz relate to these learning outcomes:
 
   <QuizChoice variant="single">
     <QuizChoiceQuestion>
-      #### Question 2 *(Learning outcome 1)*
+      #### Question 2 *(Learning outcome 2)*
 
-      While mapping the source, you notice that some contributing institutions catalogued imprint places differently from others. What should you do first?\
-
-
-      * c) Exclude records from those institutions
-      * d) Leave the values as they are and skip refinement for that field
-
-      **Hint:** The ESTC was built by many institutions over decades. An inconsistency could have more than one cause.
-
-      **Explanation:** The ESTC combines records made by many institutions over a long period. An apparent inconsistency can have several causes, so you should look into the reasons before choosing how to handle it.
+      Record T146309 is linked to both London and Paris. If you join the place-link table to the record table, what happens, and what follows from it?
     </QuizChoiceQuestion>
 
     <QuizChoiceAnswer kind="incorrect">
       <QuizChoiceAnswerLabel>
-        Treat the minority form as an error and overwrite it
+        The join fails because identifiers must be unique
       </QuizChoiceAnswerLabel>
     </QuizChoiceAnswer>
 
     <QuizChoiceAnswer kind="correct">
       <QuizChoiceAnswerLabel>
-        Work out whether it reflects historical variation, a cataloguing decision or an error before deciding what to do
+        The record appears twice; whether that's right depends on what you're counting, so document the choice
       </QuizChoiceAnswerLabel>
     </QuizChoiceAnswer>
 
     <QuizChoiceAnswer kind="incorrect">
       <QuizChoiceAnswerLabel>
-        Exclude records from those institutions
+        Paris is dropped automatically as the secondary place
       </QuizChoiceAnswerLabel>
     </QuizChoiceAnswer>
 
     <QuizChoiceAnswer kind="incorrect">
       <QuizChoiceAnswerLabel>
-        Leave the values as they are and skip refinement for that field
+        The record appears once, with places joined into one string
       </QuizChoiceAnswerLabel>
     </QuizChoiceAnswer>
 
     <QuizErrorMessage>
-      **Hint:** The ESTC was built by many institutions over decades. An inconsistency could have more than one cause.
+      **Hint:** Count how many rows this record has in each table. Does your analysis count records or record–place pairs?
     </QuizErrorMessage>
 
     <QuizSuccessMessage>
-      **Correct:** The ESTC combines records made by many institutions over a long period. An apparent inconsistency can have several causes, so you should look into the reasons before choosing how to handle it.
+      **Correct:** The record appears once in the master table and twice in the link table, so the join gives two rows. You need to decide whether your analysis counts records or record–place associations, and write that decision down.
     </QuizSuccessMessage>
+  </QuizChoice>
+
+  <QuizChoice variant="multiple">
+    <QuizChoiceQuestion>
+      #### Question 3 *(Learning outcome 3)*
+
+      In the ESTC workflow, actor identification uses harmonised titles, places and years. A colleague then fixes an error in the place data. What does this mean for the workflow?
+    </QuizChoiceQuestion>
+
+    <QuizChoiceAnswer kind="incorrect">
+      <QuizChoiceAnswerLabel>
+        A surviving physical copy
+      </QuizChoiceAnswerLabel>
+    </QuizChoiceAnswer>
+
+    <QuizChoiceAnswer kind="incorrect">
+      <QuizChoiceAnswerLabel>
+        A work, grouping all its editions
+      </QuizChoiceAnswerLabel>
+    </QuizChoiceAnswer>
+
+    <QuizChoiceAnswer kind="incorrect">
+      <QuizChoiceAnswerLabel>
+
+      </QuizChoiceAnswerLabel>
+    </QuizChoiceAnswer>
+
+    <QuizChoiceAnswer kind="incorrect">
+      <QuizChoiceAnswerLabel>
+
+      </QuizChoiceAnswerLabel>
+    </QuizChoiceAnswer>
+
+    <QuizSuccessMessage>
+
+    </QuizSuccessMessage>
+
+    <QuizErrorMessage>
+
+    </QuizErrorMessage>
   </QuizChoice>
 </Quiz>
 
