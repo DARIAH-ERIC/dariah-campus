@@ -388,7 +388,7 @@ The 10 questions in the quiz relate to these learning outcomes:
     </QuizSuccessMessage>
   </QuizChoice>
 
-  <QuizChoice variant="multiple">
+  <QuizChoice variant="single">
     <QuizChoiceQuestion>
       #### Question 3 *(Learning outcome 3)*
 
@@ -425,6 +425,126 @@ The 10 questions in the quiz relate to these learning outcomes:
 
     <QuizErrorMessage>
       **Hint:** Think about which later steps take place data as their input.
+    </QuizErrorMessage>
+  </QuizChoice>
+
+  <QuizChoice variant="single">
+    <QuizChoiceQuestion>
+      #### Question 4 *(Learning outcome 4)*
+
+      How should the 260 $c value "ca. 1785-1800]" be represented in the year output?
+    </QuizChoiceQuestion>
+
+    <QuizChoiceAnswer kind="incorrect">
+      <QuizChoiceAnswerLabel>
+        publication_year 1792 (the midpoint), with no flags
+      </QuizChoiceAnswerLabel>
+    </QuizChoiceAnswer>
+
+    <QuizChoiceAnswer kind="correct">
+      <QuizChoiceAnswerLabel>
+        From 1785 to 1800; circa and range both TRUE; publication_year 1785; original string kept
+      </QuizChoiceAnswerLabel>
+    </QuizChoiceAnswer>
+
+    <QuizChoiceAnswer kind="incorrect">
+      <QuizChoiceAnswerLabel>
+        From 1785 to 1800; uncertain TRUE; original string discarded after parsing
+      </QuizChoiceAnswerLabel>
+    </QuizChoiceAnswer>
+
+    <QuizChoiceAnswer kind="incorrect">
+      <QuizChoiceAnswerLabel>
+        NA, because approximate ranges can't be parsed
+      </QuizChoiceAnswerLabel>
+    </QuizChoiceAnswer>
+
+    <QuizSuccessMessage>
+      **Correct:** Both endpoints are kept, the circa and range flags are set, and publication_year takes the first endpoint. The original transcription is stored unchanged so the parsed values can be checked against it. Remember that choosing one endpoint affects how the distribution over time looks.
+    </QuizSuccessMessage>
+
+    <QuizErrorMessage>
+      **Hint:** Keep the evidence and the qualifiers, not just a single number.
+    </QuizErrorMessage>
+  </QuizChoice>
+
+  <QuizChoice variant="single">
+    <QuizChoiceQuestion>
+      #### Question 5 *(Learning outcome 5)*
+
+      Which of these is a structural validation check rather than an evaluation of interpretation?
+    </QuizChoiceQuestion>
+
+    <QuizChoiceAnswer kind="incorrect">
+      <QuizChoiceAnswerLabel>
+        A reviewer confirming that a parsed place is supported by the imprint statement
+      </QuizChoiceAnswerLabel>
+    </QuizChoiceAnswer>
+
+    <QuizChoiceAnswer kind="correct">
+      <QuizChoiceAnswerLabel>
+        Checking that row counts before and after a join are as expected
+      </QuizChoiceAnswerLabel>
+    </QuizChoiceAnswer>
+
+    <QuizChoiceAnswer kind="incorrect">
+      <QuizChoiceAnswerLabel>
+        Classifying parsed years as correct, partly correct or incorrect
+      </QuizChoiceAnswerLabel>
+    </QuizChoiceAnswer>
+
+    <QuizChoiceAnswer kind="incorrect">
+      <QuizChoiceAnswerLabel>
+        Judging whether a TGN link points to the right historical place
+      </QuizChoiceAnswerLabel>
+    </QuizChoiceAnswer>
+
+    <QuizSuccessMessage>
+      **Correct:** Structural checks cover required fields, data types, unique identifiers, valid links, row counts around joins, shifts in distributions, and traceability. Whether derived values are supported by the source evidence is evaluation of interpretation. You need both.
+    </QuizSuccessMessage>
+
+    <QuizErrorMessage>
+      **Hint:** Structural validation asks whether the pipeline follows its intended logic.
+    </QuizErrorMessage>
+  </QuizChoice>
+
+  <QuizChoice variant="single">
+    <QuizChoiceQuestion>
+      #### Question 6 *(Learning outcome 6)*
+
+      According to the module, when should you plan for publishing the dataset?
+    </QuizChoiceQuestion>
+
+    <QuizChoiceAnswer kind="incorrect">
+      <QuizChoiceAnswerLabel>
+        Once all components, including actor identification, are finished
+      </QuizChoiceAnswerLabel>
+    </QuizChoiceAnswer>
+
+    <QuizChoiceAnswer kind="incorrect">
+      <QuizChoiceAnswerLabel>
+        After the research article using the data is accepted
+      </QuizChoiceAnswerLabel>
+    </QuizChoiceAnswer>
+
+    <QuizChoiceAnswer kind="correct">
+      <QuizChoiceAnswerLabel>
+        From the start, even if rights and channels aren't settled yet
+      </QuizChoiceAnswerLabel>
+    </QuizChoiceAnswer>
+
+    <QuizChoiceAnswer kind="incorrect">
+      <QuizChoiceAnswerLabel>
+        Only if a funder requires it
+      </QuizChoiceAnswerLabel>
+    </QuizChoiceAnswer>
+
+    <QuizSuccessMessage>
+      **Correct:** Planning for a data publication from the beginning keeps documentation and traceability strong all the way through. Releases can come in stages, each with a persistent identifier, a stated scope and documented limitations, and later versions can extend earlier ones.
+    </QuizSuccessMessage>
+
+    <QuizErrorMessage>
+      **Hint:** The module calls this its most important planning principle.
     </QuizErrorMessage>
   </QuizChoice>
 </Quiz>
