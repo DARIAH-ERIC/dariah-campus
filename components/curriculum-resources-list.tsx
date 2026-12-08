@@ -19,6 +19,7 @@ interface CurriculumResourcesListProps {
 export function CurriculumResourcesList(props: Readonly<CurriculumResourcesListProps>): ReactNode {
 	const { label, sections } = props;
 
+	/** Only section titles are highlighted: resource cards are too short to track while scrolling. */
 	const highlightId = useTableOfContentsHighlight();
 
 	if (sections.every((section) => section.resources.length === 0)) {
@@ -31,15 +32,10 @@ export function CurriculumResourcesList(props: Readonly<CurriculumResourcesListP
 		return resources.map((resource) => {
 			const { anchor, id, title } = resource;
 
-			const isCurrent = highlightId === anchor;
-
 			return (
 				<li key={id}>
 					<Link
-						className={cn(
-							"relative flex items-center gap-x-1.5 rounded-sm text-sm transition hover:text-brand-700 focus:outline-none focus-visible:ring focus-visible:ring-brand-700",
-							isCurrent && "font-bold",
-						)}
+						className="relative flex items-center gap-x-1.5 rounded-sm text-sm transition hover:text-brand-700 focus:outline-none focus-visible:ring focus-visible:ring-brand-700"
 						href={createHref({ hash: anchor })}
 					>
 						{title}
