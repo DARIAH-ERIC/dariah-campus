@@ -8,7 +8,8 @@ import { SearchFilterBar } from "#/app/(app)/(default)/search/_components/search
 import { SearchProvider } from "#/app/(app)/(default)/search/_components/search-provider.tsx";
 import { SearchResults } from "#/app/(app)/(default)/search/_components/search-results.tsx";
 import { SearchStats } from "#/app/(app)/(default)/search/_components/search-stats.tsx";
-import { createSearchState } from "#/app/(app)/(default)/search/_lib/search.ts";
+import { SearchTracker } from "#/app/(app)/(default)/search/_components/search-tracker.tsx";
+import { type FacetAttribute, createSearchState } from "#/app/(app)/(default)/search/_lib/search.ts";
 import { PageTitle } from "#/components/page-title.tsx";
 import { client } from "#/lib/content/client/index.ts";
 
@@ -64,8 +65,17 @@ export default async function SearchPage(props: Readonly<SearchPageProps>): Prom
 		}),
 		(tag) => tag.id,
 	);
+	const knownValues = {
+		locale: Array.from(contentLanguagesById.keys()),
+		tags: Array.from(tagsById.keys()),
+		"content-type": Array.from(contentTypesById.keys()),
+		people: Array.from(peopleById.keys()),
+		sources: Array.from(sourcesById.keys()),
+	} satisfies Record<FacetAttribute, Array<string>>;
+
 	return (
 		<SearchProvider initialState={createSearchState(searchParams)}>
+			<SearchTracker knownValues={knownValues} />
 			<div className="mx-auto grid content-start gap-y-12 px-4 py-8 inline-full max-inline-7xl min-block-[calc(100dvh-100px)] xs:px-8 xs:py-16 md:py-24">
 				<div className="grid gap-y-4">
 					<PageTitle>{t("title")}</PageTitle>
