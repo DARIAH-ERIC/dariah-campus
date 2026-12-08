@@ -1,10 +1,6 @@
-"use client";
-
-import cn from "clsx/lite";
 import type { ReactNode } from "react";
 
 import { Link } from "#/components/link.tsx";
-import { useTableOfContentsHighlight } from "#/lib/hooks/use-table-of-contents-highlight.ts";
 import { createHref } from "#/lib/navigation/create-href.ts";
 
 interface CurriculumResourcesListProps {
@@ -19,8 +15,6 @@ interface CurriculumResourcesListProps {
 export function CurriculumResourcesList(props: Readonly<CurriculumResourcesListProps>): ReactNode {
 	const { label, sections } = props;
 
-	const highlightId = useTableOfContentsHighlight();
-
 	if (sections.every((section) => section.resources.length === 0)) {
 		return null;
 	}
@@ -31,15 +25,10 @@ export function CurriculumResourcesList(props: Readonly<CurriculumResourcesListP
 		return resources.map((resource) => {
 			const { anchor, id, title } = resource;
 
-			const isCurrent = highlightId === anchor;
-
 			return (
 				<li key={id}>
 					<Link
-						className={cn(
-							"relative flex items-center gap-x-1.5 rounded-sm text-sm transition hover:text-brand-700 focus:outline-none focus-visible:ring focus-visible:ring-brand-700",
-							isCurrent && "font-bold",
-						)}
+						className="relative flex items-center gap-x-1.5 rounded-sm text-sm transition hover:text-brand-700 focus:outline-none focus-visible:ring focus-visible:ring-brand-700"
 						href={createHref({ hash: anchor })}
 					>
 						{title}
@@ -61,15 +50,10 @@ export function CurriculumResourcesList(props: Readonly<CurriculumResourcesListP
 						return renderResources(section.resources);
 					}
 
-					const isCurrent = highlightId === section.id;
-
 					return (
 						<li key={section.id} className="space-y-2">
 							<Link
-								className={cn(
-									"relative flex items-center gap-x-1.5 rounded-sm text-sm font-medium text-neutral-700 transition hover:text-brand-700 focus:outline-none focus-visible:ring focus-visible:ring-brand-700",
-									isCurrent && "font-bold",
-								)}
+								className="relative flex items-center gap-x-1.5 rounded-sm text-sm font-medium text-neutral-700 transition hover:text-brand-700 focus:outline-none focus-visible:ring focus-visible:ring-brand-700"
 								href={createHref({ hash: section.id })}
 							>
 								{section.title}
