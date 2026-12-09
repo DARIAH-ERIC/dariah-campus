@@ -52,12 +52,12 @@ Publication years and places in the <Link link={{"discriminant":"external","valu
 * Define a research or data-reuse objective, identify relevant source fields and specify what each output item represents.
 * Organise refinement into clearly documented tasks with distinct responsibilities and dependencies.
 * Understand the workflow through the example cases of: Refining dates and places while retaining source statements, uncertainty, and unresolved cases.
-* Distinguish, and be able to plan structural validation, and evaluation of the of the results.
+* Distinguish, and be able to plan structural validation, and evaluation of the results.
 * Prepare a versioned dataset with sufficient documentation for others to assess and reuse.
 
 ## Workflow structure
 
-When starting to work on a new dataset, one should keep in mind an **eventual end goal of a data publication**- this approach will help with keeping the work documented and rigorous through the process. That being said, the steps and guidelinews described in this lesson describe an ideal situation- in practice some can be left for later, or skipped altogether. As long as the idea of a data publication is kept more or less constantly in mind during the process, sufficient attention to documentation and traceability should follow.
+When starting to work on a new dataset, one should keep in mind an **eventual end goal of a data publication**- this approach will help with keeping the work documented and rigorous through the process. That being said, the steps and guidelines described in this lesson describe an ideal situation- in practice some can be left for later, or skipped altogether. As long as the idea of a data publication is kept more or less constantly in mind during the process, sufficient attention to documentation and traceability should follow.
 
 Refining a large dataset is an **iterative process**. For example, work on publication years may reveal a need to distinguish date ranges; place processing may expose uncertainty in imprints or differences in cataloguing practice. These findings may lead to changes in the output structure, processing rules or research question. Preserving and tracking successive version of the **data, code and documentation** makes those changes traceable. The following steps describe a sensible approach to managing a refinement project. These steps are often repeatedly iterated over, even after an interim data publication.
 
@@ -81,7 +81,7 @@ Also consider what the catalogue covers. The absence of a record does not establ
 
 ### Choose the unit of analysis - standardising the research outputs
 
-Reserch, especially quantitative approaches, needs data units that represents similar items. With biblographic data this might not be the case with the original data source: Decide whether each output row represents a catalogue record, an edition, a work or a surviving copy. In these ESTC examples, a decision was made to equate an ESTC MARC record with an edition of a work, even though this is not always the case in the source catalogue (ESTC records can represent either editions, copies, or occasinally a multivolume group of copies of a single edition), but explicitly stating such choices will help with resolving ambiguity present in the source data. Consequently, the year table presented in the below examples has one row per record identifier. Place data, on the other hand, uses a separate link for each record–place association, akin to a relational database structure.
+Research, especially quantitative approaches, needs data units that represents similar items. With bibliographic data this might not be the case with the original data source: Decide whether each output row represents a catalogue record, an edition, a work or a surviving copy. In these ESTC examples, a decision was made to equate an ESTC MARC record with an edition of a work, even though this is not always the case in the source catalogue (ESTC records can represent either editions, copies, or occasionally a multivolume group of copies of a single edition), but explicitly stating such choices will help with resolving ambiguity present in the source data. Consequently, the year table presented in the below examples has one row per record identifier. Place data, on the other hand, uses a separate link for each record–place association, akin to a relational database structure.
 
 ### Build a map - how the source becomes the output
 
@@ -109,7 +109,7 @@ Below we will look at two examples from the ESTC workflow: Unifying the values i
 ---
 
 <Disclosure title="Example B: Publication place input">
-  The below table illustrates the input values of the place name processing code. Note how, even if the source data is more structured, there still is considerable variation in its form and content. The number of fields queried from the input data is considerably larger here than is the case with **Example A**, but in both cases, the the inputs are unified into a single uniform output item.
+  The below table illustrates the input values of the place name processing code. Note how, even if the source data is more structured, there still is considerable variation in its form and content. The number of fields queried from the input data is considerably larger here than is the case with **Example A**, but in both cases, the inputs are unified into a single uniform output item.
 
   | Field                      | Example value                                                      |
   | -------------------------- | ------------------------------------------------------------------ |
@@ -228,7 +228,7 @@ The examples below describe choices in an ESTC implementation. They demonstrate 
 
 ### Make decisions inspectable
 
-For derived values, retain or link to the source statement, transformation rule, supporting resource and unresolved alternatives. Record external-resource versions where available, or the retrieval date and query details where the resource changes over time. Document the workflow logic somehow- ideally in a separate text file in the same repositoryas the code.&#x20;
+For derived values, retain or link to the source statement, transformation rule, supporting resource and unresolved alternatives. Record external-resource versions where available, or the retrieval date and query details where the resource changes over time. Document the workflow logic somehow- ideally in a separate text file in the same repository as the code.&#x20;
 
 Explicit parsing rules suit regular, well-understood patterns. **Machine-learning or generative-AI** systems can propose interpretations of ambiguous statements, but their outputs require evaluation.
 
@@ -284,7 +284,7 @@ In an ideal world, a published evaluation should identify the tested data and co
   * Access conditions, reuse conditions and licensing information for data and code.
 </Callout>
 
-Choose a data repository according to preservation needs, access conditions and institutional or funder requirements. Options include general-purpose repositories such as <Link link={{"discriminant":"external","value":"https://zenodo.org/"}}>**Zenodo**</Link>, national repositories, such as the Finnish <Link link={{"discriminant":"external","value":"https://www.fairdata.fi/en/ida/"}}>**CSC IDA**</Link>, and institutional services offered by most universities. Library and research-data support colleagues can help assess the appropriate route. Use a code repository (most likely <Link link={{"discriminant":"external","value":"https://github.com/"}}>**Github**</Link>) for active development and connect it to the archived release where appropriate.
+Choose a data repository according to preservation needs, access conditions and institutional or funder requirements. Options include general-purpose repositories such as <Link link={{"discriminant":"external","value":"https://zenodo.org/"}}>**Zenodo**</Link>, national repositories, such as the Finnish <Link link={{"discriminant":"external","value":"https://www.fairdata.fi/en/ida/"}}>**CSC IDA**</Link>, and institutional services offered by most universities. Library and research-data support colleagues can help assess the appropriate route. Use a code repository (most likely <Link link={{"discriminant":"external","value":"https://github.com/"}}>**GitHub**</Link>) for active development and connect it to the archived release where appropriate.
 
 **A persistent identifier** (see e.g. <Link link={{"discriminant":"external","value":"https://help.zenodo.org/docs/deposit/describe-records/reserve-doi/"}}>Zenodo guide for getting a DOI</Link>) helps users locate and cite a release, and is necessary for making the data properly citable. Clearly identify the files and versions used in an analysis, and explain changes between releases. Check source terms and third-party material before selecting reuse conditions.
 
