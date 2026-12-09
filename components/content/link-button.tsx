@@ -8,6 +8,7 @@ interface LinkButtonProps {
 	children: ReactNode;
 	className?: string;
 	link: LinkSchema;
+	resolveHref?: (href: string) => string;
 }
 
 export function LinkButton(props: Readonly<LinkButtonProps>): ReactNode {

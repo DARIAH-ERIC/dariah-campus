@@ -27,6 +27,7 @@ import { createVideoCard } from "#/lib/content/keystatic/components/video-card/i
 import { createVideo } from "#/lib/content/keystatic/components/video/index.tsx";
 import { createWorksheet } from "#/lib/content/keystatic/components/worksheet/index.tsx";
 import { createPreviewUrl } from "#/lib/content/keystatic/utils/create-preview-url.ts";
+import * as validation from "#/lib/content/keystatic/validation.ts";
 import { contentLanguages, contentLicenses } from "#/lib/content/options.ts";
 
 export const createCurricula = createCollection("/curricula/", (paths, locale) =>
@@ -58,6 +59,11 @@ export const createCurricula = createCollection("/curricula/", (paths, locale) =
 			version: fields.text({
 				label: "Version",
 				defaultValue: "1.0.0",
+			}),
+			"estimated-effort": fields.text({
+				label: "Estimated effort",
+				description: 'Approximate effort to complete, e.g. "45 min" or "6 ECTS".',
+				validation: { isRequired: false },
 			}),
 			editors: fields.multiRelationship({
 				label: "Editors",
@@ -100,45 +106,88 @@ export const createCurricula = createCollection("/curricula/", (paths, locale) =
 					label: "Summary",
 				},
 			),
-			resources: fields.array(
-				fields.conditional(
-					fields.select({
-						label: "Collection",
-						options: [
-							{ label: "Hosted resources", value: "resources-hosted" },
-							{ label: "Captured events", value: "resources-events" },
-							{ label: "Pathfinder resources", value: "resources-pathfinders" },
-							{ label: "External resources", value: "resources-external" },
-						],
-						defaultValue: "resources-hosted",
-					}),
+			sections: fields.array(
+				fields.object(
 					{
-						"resources-events": fields.relationship({
-							label: "Event",
-							validation: { isRequired: true },
-							collection: withI18nPrefix("resources-events", locale),
+						title: fields.text({
+							label: "Title",
+							description: "Leave empty to list resources without a section heading.",
+							validation: { isRequired: false },
 						}),
-						"resources-external": fields.relationship({
-							label: "External resource",
-							validation: { isRequired: true },
-							collection: withI18nPrefix("resources-external", locale),
+						id: fields.text({
+							label: "ID",
+							description:
+								'Identifies the section in the page url, e.g. "#getting-started". Generated when left empty, but then changes whenever a section is inserted before it.',
+							validation: { isRequired: false, pattern: validation.urlSlugOptional },
 						}),
-						"resources-hosted": fields.relationship({
-							label: "Hosted resource",
-							validation: { isRequired: true },
-							collection: withI18nPrefix("resources-hosted", locale),
+						content: fields.mdx({
+							label: "Introduction",
+							options: {
+								...createContentFieldOptions(paths),
+							},
+							components: {
+								...createCallout(paths, locale),
+								...createDisclosure(paths, locale),
+								...createEmbed(paths, locale),
+								...createFigure(paths, locale),
+								...createFootnote(paths, locale),
+								...createLink(paths, locale),
+								...createLinkButton(paths, locale),
+								...createVideo(paths, locale),
+							},
 						}),
-						"resources-pathfinders": fields.relationship({
-							label: "Pathfinder",
-							validation: { isRequired: true },
-							collection: withI18nPrefix("resources-pathfinders", locale),
-						}),
+						resources: fields.array(
+							fields.conditional(
+								fields.select({
+									label: "Collection",
+									options: [
+										{ label: "Hosted resources", value: "resources-hosted" },
+										{ label: "Captured events", value: "resources-events" },
+										{ label: "Pathfinder resources", value: "resources-pathfinders" },
+										{ label: "External resources", value: "resources-external" },
+									],
+									defaultValue: "resources-hosted",
+								}),
+								{
+									"resources-events": fields.relationship({
+										label: "Event",
+										validation: { isRequired: true },
+										collection: withI18nPrefix("resources-events", locale),
+									}),
+									"resources-external": fields.relationship({
+										label: "External resource",
+										validation: { isRequired: true },
+										collection: withI18nPrefix("resources-external", locale),
+									}),
+									"resources-hosted": fields.relationship({
+										label: "Hosted resource",
+										validation: { isRequired: true },
+										collection: withI18nPrefix("resources-hosted", locale),
+									}),
+									"resources-pathfinders": fields.relationship({
+										label: "Pathfinder",
+										validation: { isRequired: true },
+										collection: withI18nPrefix("resources-pathfinders", locale),
+									}),
+								},
+							),
+							{
+								label: "Resources",
+								itemLabel(props) {
+									return `${props.value.value ?? ""} (${props.discriminant})`;
+								},
+								validation: { length: { min: 1 } },
+							},
+						),
+					},
+					{
+						label: "Section",
 					},
 				),
 				{
-					label: "Resources",
+					label: "Sections",
 					itemLabel(props) {
-						return `${props.value.value ?? ""} (${props.discriminant})`;
+						return props.fields.title.value || "(Untitled section)";
 					},
 					validation: { length: { min: 1 } },
 				},

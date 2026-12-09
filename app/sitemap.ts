@@ -10,6 +10,8 @@ import { createFullUrl } from "#/lib/navigation/create-full-url.ts";
 
 const baseUrl = env.NEXT_PUBLIC_APP_PRODUCTION_BASE_URL;
 
+const excludedRoutes = new Set(["/analytics"]);
+
 /**
  * Google supports up to 50.000 entries per sitemap file. Apps which need more than that can use `generateSitemaps` to
  * generate multiple sitemap files.
@@ -41,7 +43,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 			segments.push(segment);
 		}
 
-		routes.push(`/${segments.join("/")}`);
+		const pathname = `/${segments.join("/")}`;
+
+		/** Not meant to be found, see the analytics page. */
+		if (excludedRoutes.has(pathname)) {
+			continue;
+		}
+
+		routes.push(pathname);
 	}
 
 	(await client.collections.resources.all()).map((resource) => {

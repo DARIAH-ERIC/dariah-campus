@@ -60,3 +60,34 @@ export function getHeadingSections(href: string, sections: Array<ContentSection>
 
 	return headingSections;
 }
+
+/**
+ * Resolves an in-page link (`#heading-id`) to a heading in another section, so authors can link to any heading in the
+ * document without having to know which section it ends up in. Any other link is returned unchanged.
+ */
+export function resolveContentSectionHref(
+	href: string,
+	headingSections: Record<string, ContentSectionLink>,
+	currentSectionId: string,
+): string {
+	if (!href.startsWith("#") || href.length === 1) {
+		return href;
+	}
+
+	const hash = href.slice(1);
+	const section = headingSections[safeDecodeURIComponent(hash)];
+
+	if (section == null || section.id === currentSectionId) {
+		return href;
+	}
+
+	return `${section.href}#${hash}`;
+}
+
+function safeDecodeURIComponent(value: string): string {
+	try {
+		return decodeURIComponent(value);
+	} catch {
+		return value;
+	}
+}
