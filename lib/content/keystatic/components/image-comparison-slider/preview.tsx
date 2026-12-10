@@ -6,6 +6,8 @@ import cn from "clsx/lite";
 import { GripVerticalIcon } from "lucide-react";
 import { type ReactNode, useCallback, useState } from "react";
 
+import { getImageComparisonSliderStyle, useImageSize } from "#/components/content/get-image-comparison-slider-style.ts";
+
 interface ImageComparisonSliderPreviewProps {
 	children?: ReactNode;
 	left: UseObjectUrlParams | null;
@@ -25,14 +27,36 @@ export function ImageComparisonSliderPreview(props: Readonly<ImageComparisonSlid
 	const [isDragging, setIsDragging] = useState(false);
 	const [position, setPosition] = useState(0);
 
+	/** Images in the cms are measured once loaded, so the editor can see how the slider will be laid out. */
+	const { ref: imageRef, size: imageSize } = useImageSize(undefined, undefined);
+
 	const init = useCallback(
 		(element: HTMLElement | null) => {
 			if (element == null) {
 				return;
 			}
-			const dimensions = element.getBoundingClientRect();
-			const position = orientation === "vertical" ? dimensions.height * 0.5 : dimensions.width * 0.5;
-			setPosition(position);
+
+			function getSize(element: HTMLElement) {
+				const dimensions = element.getBoundingClientRect();
+				return orientation === "vertical" ? dimensions.height : dimensions.width;
+			}
+
+			let size = getSize(element);
+			setPosition(size * 0.5);
+
+			/** The slider changes size when the image has loaded, or with the viewport. */
+			const observer = new ResizeObserver(() => {
+				const previousSize = size;
+				const nextSize = getSize(element);
+				size = nextSize;
+				setPosition((position) => (previousSize === 0 ? nextSize * 0.5 : (position / previousSize) * nextSize));
+			});
+
+			observer.observe(element);
+
+			return () => {
+				observer.disconnect();
+			};
 		},
 		[orientation],
 	);
@@ -42,7 +66,7 @@ export function ImageComparisonSliderPreview(props: Readonly<ImageComparisonSlid
 			<NotEditable
 				ref={init}
 				className={cn(
-					"group not-prose relative grid touch-none rounded-sm border border-neutral-200 min-block-12",
+					"group not-prose relative touch-none self-center rounded-sm ring-1 ring-neutral-200",
 					isDragging ? (orientation === "vertical" ? "cursor-row-resize" : "cursor-col-resize") : "cursor-pointer",
 				)}
 				data-dragging={isDragging}
@@ -72,13 +96,14 @@ export function ImageComparisonSliderPreview(props: Readonly<ImageComparisonSlid
 					setIsDragging(false);
 					event.currentTarget.releasePointerCapture(event.pointerId);
 				}}
-				style={{ "--position": `${String(position)}px` }}
+				style={{ ...getImageComparisonSliderStyle(imageSize), "--position": `${String(position)}px` }}
 			>
 				{/* oxlint-disable-next-line @next/next/no-img-element */}
 				<img
+					ref={imageRef}
 					alt={leftAlt}
 					className={cn(
-						"object-cover select-none [grid-area:1/-1] block-full! inline-full! max-block-[min(60vh,32rem)]",
+						"absolute inset-0 object-contain select-none block-full! inline-full!",
 						orientation === "vertical" ? "rounded-t" : "rounded-s",
 					)}
 					draggable={false}
@@ -86,15 +111,15 @@ export function ImageComparisonSliderPreview(props: Readonly<ImageComparisonSlid
 					style={{
 						clipPath:
 							orientation === "vertical"
-								? "inset(0 0 calc(100%-var(--position)) 0)"
-								: "inset(0 calc(100%-var(--position)) 0 0)",
+								? "inset(0 0 calc(100% - var(--position)) 0)"
+								: "inset(0 calc(100% - var(--position)) 0 0)",
 					}}
 				/>
 				{/* oxlint-disable-next-line @next/next/no-img-element */}
 				<img
 					alt={rightAlt}
 					className={cn(
-						"object-cover select-none [grid-area:1/-1] block-full! inline-full! max-block-[min(60vh,32rem)]",
+						"absolute inset-0 object-contain select-none block-full! inline-full!",
 						orientation === "vertical" ? "rounded-b" : "rounded-e",
 					)}
 					draggable={false}
@@ -106,7 +131,7 @@ export function ImageComparisonSliderPreview(props: Readonly<ImageComparisonSlid
 				<div
 					aria-label="Use arrow keys to move separator"
 					className={cn(
-						"absolute grid place-items-center",
+						"absolute inset-s-0 inset-bs-0 grid place-items-center",
 						orientation === "vertical"
 							? "translate-y-[calc(var(--position)-50%)] cursor-row-resize inline-full"
 							: "translate-x-[calc(var(--position)-50%)] cursor-col-resize block-full",

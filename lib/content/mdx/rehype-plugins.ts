@@ -17,6 +17,7 @@ import withHeadingIds from "rehype-slug";
 import type { Pluggable } from "unified";
 
 import { withContentSections } from "#/lib/content/mdx/with-content-sections.ts";
+import { withImageComparisonSliderSizes } from "#/lib/content/mdx/with-image-comparison-slider-sizes.ts";
 import { withMermaidDiagrams } from "#/lib/content/mdx/with-mermaid-diagrams.ts";
 import { withRemoteImageUrls } from "#/lib/content/mdx/with-remote-image-urls.ts";
 
@@ -55,6 +56,10 @@ export function createIframeTitlesPlugin(components?: Array<string>) {
 
 export function createImageSizesPlugin(components?: Array<string>) {
 	return [withImageSizes, { components }] satisfies Pluggable;
+}
+
+export function createImageComparisonSliderSizesPlugin() {
+	return [withImageComparisonSliderSizes] satisfies Pluggable;
 }
 
 export function createRemoteImageUrlsPlugin(baseUrl: string, components?: Array<string>) {

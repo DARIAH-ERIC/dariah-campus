@@ -9,6 +9,7 @@ import {
 	createCustomHeadingIdsPlugin,
 	createHeadingIdsPlugin,
 	createIframeTitlesPlugin,
+	createImageComparisonSliderSizesPlugin,
 	createImageSizesPlugin,
 	createMermaidDiagramsPlugin,
 	createSyntaxHighlighterPlugin,
@@ -41,6 +42,7 @@ const compileOptions: CompileOptions = {
 		createCustomHeadingIdsPlugin(),
 		createHeadingIdsPlugin(),
 		createIframeTitlesPlugin(["Embed", "Video"]),
+		createImageComparisonSliderSizesPlugin(),
 		createImageSizesPlugin([
 			"CarouselItem",
 			"Figure",
