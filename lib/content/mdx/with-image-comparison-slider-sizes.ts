@@ -1,10 +1,9 @@
-import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
 import { assert } from "@acdh-oeaw/lib";
 import type { Root } from "hast";
-import { imageSize } from "image-size";
-import type { MdxJsxAttribute } from "mdast-util-mdx-jsx";
+import { imageSizeFromFile } from "image-size/fromFile";
+import type { MdxJsxAttribute, MdxJsxFlowElementHast } from "mdast-util-mdx-jsx";
 import type { Plugin } from "unified";
 import { visit } from "unist-util-visit";
 
@@ -41,12 +40,16 @@ function createNumberAttribute(name: string, value: number): MdxJsxAttribute {
  * laid out at the image's aspect ratio before the image has loaded.
  *
  * `withImageSizes` from `@acdh-oeaw/mdx-lib` only reads a `src` attribute, but the slider has `left` and `right`.
+ *
+ * Only use this in content collection configs, which run at build time. Do not add it to `rehype-plugins.ts`: that
+ * module is part of the app bundle, and output file tracing would then add the whole public folder to every server
+ * function.
  */
 export const withImageComparisonSliderSizes: Plugin<[WithImageComparisonSliderSizesOptions?], Root> =
 	function withImageComparisonSliderSizes(options = {}) {
 		const { publicPath = join(process.cwd(), "public") } = options;
 
-		return function transformer(tree, vfile) {
+		return async function transformer(tree, vfile) {
 			function getImagePath(src: unknown): string | null {
 				if (typeof src !== "string") {
 					return null;
@@ -65,6 +68,8 @@ export const withImageComparisonSliderSizes: Plugin<[WithImageComparisonSliderSi
 
 				return null;
 			}
+
+			const sliders: Array<{ node: MdxJsxFlowElementHast; path: string }> = [];
 
 			visit(tree, (node) => {
 				if (node.type !== "mdxJsxFlowElement" || node.name !== "ImageComparisonSlider") {
@@ -90,9 +95,15 @@ export const withImageComparisonSliderSizes: Plugin<[WithImageComparisonSliderSi
 					return;
 				}
 
-				const { height, width } = imageSize(readFileSync(path));
-
-				node.attributes.push(createNumberAttribute("width", width), createNumberAttribute("height", height));
+				sliders.push({ node, path });
 			});
+
+			await Promise.all(
+				sliders.map(async ({ node, path }) => {
+					const { height, width } = await imageSizeFromFile(path);
+
+					node.attributes.push(createNumberAttribute("width", width), createNumberAttribute("height", height));
+				}),
+			);
 		};
 	};
