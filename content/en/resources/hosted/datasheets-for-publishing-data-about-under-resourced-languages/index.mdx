@@ -32,45 +32,64 @@ dariah-working-groups:
   - multilingual-dh
   - research-data-management
 ---
-A high amount of digital objects and collections are produced by (digital) humanists as well as by GLAM (Galleries, Libraries, Archives and Museums) professionals. Initiatives such as [Collections as data](https://collectionsasdata.github.io/) promote publishing and sharing of digital collections, and support computational reuse according to [FAIR](https://www.gofair.foundation/fair-principles) (Findable, Accessible, Interoperable and Reusable) and [CARE](https://www.gida-global.org/careprinciples) (Collective Benefit, Authority to Control, Responsibility, and Ethics) principles.
+A high amount of digital objects are produced by (digital) humanists as well as by GLAM (Galleries, Libraries, Archives and Museums) professionals. Yet, metadata on these digital objects is often hard to be found and reused.
 
-Since 2018, [datasheets for cultural heritage datasets](https://doi.org/10.5334/johd.124) have emerged as a powerful, technology-agnostic tool to provide robust and well-curated documentation about digital collections. Moreover, *datasheets* provide clear provenance data and are aligned with recent undertakings in the European research infrastructure in Europe, such as the [European data space for cultural heritage](https://www.dataspace-culturalheritage.eu/en).
+Since 2018, [datasheets for cultural heritage datasets](https://doi.org/10.5334/johd.124) have been adopted as a powerful, technology-agnostic tool to provide robust and well-curated documentation about digital collections. Moreover, datasheets provide clear provenance data and are aligned with recent undertakings in the European research infrastructure in Europe, such as the [European data space for cultural heritage](https://www.dataspace-culturalheritage.eu/en).
 
-This Open Educational Resource (OER) will focus on using *datasheets* in order to share data about under-resourced languages. 
+This Open Educational Resource (OER) will explain how to use datasheets in order to share data about under-resourced languages. 
 
 ## Learning Outcomes
 
 After completing this training resource, learners should be able to:
 
-* understand what *datasheets* are and what they enable us to do;
+* understand what datasheets are and what they enable us to do;
 * identify which metadata fields are relevant for language data;
 
-- create a *datasheet* about an under-resourced language dataset;
-- generate a *datasheet* in a variety of file-formats.
+- create a datasheet about an under-resourced language dataset;
+- generate a datasheet in a variety of file-formats.
 
 ## Prerequisites
 
 Previous knowledge is recommended on:
 
-* the importance of multilingualism in digital humanities;
-* language diversity in the digital cultural heritage sector;
-* the initiative “Collections as Data” available on [DARIAH Campus](https://hdl.handle.net/21.11159/019595c5-1bc8-751c-8201-bcdb34955a96).
+* the role played by metadata and metadata standards in the digital humanities;
+* the functioning of research data repositories like Zenodo.
+
+## Collections as Data
+
+[Collections as Data](https://collectionsasdata.github.io/) is an initiative from and for the cultural heritage sector. It wants to make library, archive, and museum materials online available in forms that enable computational discovery, processing and reuse. It encourages cultural heritage institutions to share their digital collections  according to [FAIR](https://www.gofair.foundation/fair-principles) (Findable, Accessible, Interoperable and Reusable) and [CARE](https://www.gida-global.org/careprinciples) (Collective Benefit, Authority to Control, Responsibility, and Ethics) principles.
+
+This initiative has been already embraced by several big institutions, including many national libraries, which have provided datasets on their digital collections, either on dedicated webpages, on through APIs.
+
+
+
+<Callout kind="note" title="Excercise n°1: Collections as Data in Practice">
+  In this <Link link={{"discriminant":"external","value":"https://dnblabdatensetfilter.streamlit.app/"}}>portal</Link> you can find all the datasets that the German National Library makes available for computational reuse;
+
+  in this other <Link link={{"discriminant":"external","value":"https://www.archives-nationales.culture.gouv.fr/ouverture-des-donnees-des-archives-nationales"}}>portal</Link> the French National Archives do the same.
+
+  Find a dataset which may be of intest for you and observe by which metadata standard(s) it is described.
+
+
+</Callout>
+
+You can find an extensitve introduction to Collections as Data in <Link link={{"discriminant":"resources-hosted","value":{"id":"introduction-to-collections-as-data"}}}>this open educational resource</Link> hosted by DARIAH Campus and in this <Link link={{"discriminant":"external","value":"https://dstopicguides.eu/collectionsasdata.html"}}>other resource</Link> provided by LIBER Europe.
 
 ## **Datasheets for Cultural Heritage**
 
-According to the [Europeana Working Group on Datasheets for Digital Cultural Heritage](https://pro.europeana.eu/project/datasheets-for-digital-cultural-heritage-working-group),
+Datasheets have emerged from the the initiative Collections as Data from the According to the [Europeana Working Group on Datasheets for Digital Cultural Heritage](https://pro.europeana.eu/project/datasheets-for-digital-cultural-heritage-working-group),
 
 >  ‘a datasheet is a standardised publication format for documenting a dataset, providing the context needed for reusing the data’. 
 
-*Datasheets* facilitate better communication between dataset creators and dataset consumers. For potential users of a dataset, such as researchers and practitioners, a *datasheet* provides clear information for making informed decisions about reuse. This is particularly helpful for mitigating societal biases for instance when deploying the data for machine learning or Large Language Models (LLMs).
+Datasheets facilitate better communication between dataset creators and dataset consumers. For potential users of a dataset, such as researchers and practitioners, a datasheet provides clear information for making informed decisions about reuse. This is particularly helpful for mitigating societal biases for instance when deploying the data for machine learning or Large Language Models (LLMs).
 
-A *datasheet* includes a selection of metadata categories to describe a dataset’s provenance. These categories include traditional fields such as title, date of publication and authors, but also more advanced metadata information such as biases, missing information or known examples of use. Refer to the [documentation](https://doi.org/10.5281/zenodo.15828222) for a detailed description of the categories included. 
+A datasheet includes a selection of metadata categories to describe a dataset’s provenance. These categories include traditional fields such as title, date of publication and authors, but also more advanced metadata information such as biases, missing information or known examples of use. Refer to the [documentation](https://doi.org/10.5281/zenodo.15828222) for a detailed description of the categories included. 
 
 ## **Datasheets for Under-resourced Languages**
 
-Because most data repositories for language data are English-enhanced (e.g. [Zenodo](https://zenodo.org/), [Dataverse](https://dataverse.org/) and [DSpace](https://marketplace.sshopencloud.eu/tool-or-service/UAGfsc)), it is worth paying attention to the alignment between metadata specifications in different languages. In this sense, *datasheets* provide an agreed-upon framework for describing the content and technical details of a dataset, particularly for under-represented languages and corpora. In addition, *datasheets* provide ethical and legal information that is often omitted in other leading frameworks, but which is essential for responsible reuse. Therefore, *datasheets* represent an excellent solution for achieving transparency, improving accessibility and enhancing visibility. 
+Because most data repositories for language data are English-enhanced (e.g. [Zenodo](https://zenodo.org/), [Dataverse](https://dataverse.org/) and [DSpace](https://marketplace.sshopencloud.eu/tool-or-service/UAGfsc)), it is worth paying attention to the alignment between metadata specifications in different languages. In this sense, datasheets provide an agreed-upon framework for describing the content and technical details of a dataset, particularly for under-represented languages and corpora. In addition, datasheets provide ethical and legal information that is often omitted in other leading frameworks, but which is essential for responsible reuse. Therefore, datasheets represent an excellent solution for achieving transparency, improving accessibility and enhancing visibility. 
 
-Most of the *datasheets* metadata fields are relevant for under-resourced language datasets. Particularly important for minoritised languages is explicitly documenting ethical considerations and the collaborations that surfaced the data (particularly the role of native speaker collaborators).
+Most of the datasheets metadata fields are relevant for under-resourced language datasets. Particularly important for minoritised languages is explicitly documenting ethical considerations and the collaborations that surfaced the data (particularly the role of native speaker collaborators).
 
 ## **Sidedoc**
 
@@ -79,8 +98,6 @@ As a recent and useful resource created by the working group, [Sidedoc](https://
 <Callout kind="note" title="Exercise n°1: find the most relevant fields">
   Read the Datasheets metadata fields here: [https://doi.org/10.5281/zenodo.8375033](https://doi.org/10.5281/zenodo.8375033). Which ones do you think are the most relevant for minoritised languages?
 </Callout>
-
-
 
 <Callout kind="none" title="Exercise n°2: find the metadatum">
   As an example, you can find here a dataset on the Nganasan language (Siberia), hosted by the University of Hamburg: [https://doi.org/10.25592/uhhfdm.11121](https://doi.org/10.25592/uhhfdm.11121)**.** Have a look at the documentation and try to find the following metadata:
@@ -95,8 +112,6 @@ As a recent and useful resource created by the working group, [Sidedoc](https://
 
 The Annotated Reference Corpus of Scottish Gaelic ([ARCOSG](https://datashare.ed.ac.uk/items/3ee1fdc7-ca14-4dca-9b31-489428410d74)) is an 80k-word, part-of-speech tagged dataset hosted within the University of Edinburgh’s institutional repository for research data. [Scottish Gaelic](https://en.wikipedia.org/wiki/Scottish_Gaelic) is an endangered minority language currently spoken by about 70k people in Scotland. Released in 2016, ARCOSG is the first publicly-available tagged corpus of Gaelic. It has since been used for linguistic research and language technology development (e.g. part-of-speech taggers).&#x20;
 
-
-
 <Callout kind="none" title="Exercise n°3: create your own Datasheet!">
   Using Sidedoc (beta version: [https://sidedoc.app/beta/2/](https://sidedoc.app/beta/2/); released version: [https://sidedoc.app/](https://sidedoc.app/)), try to to create a datasheet about these two under-resourced linguistic corpora:
 
@@ -106,8 +121,6 @@ The Annotated Reference Corpus of Scottish Gaelic ([ARCOSG](https://datashare.ed
   Please compare your results with [https://doi.org/10.5281/zenodo.22305682](https://doi.org/10.5281/zenodo.22305682).
 </Callout>
 
-
-
 ## **Concluding Remarks**
 
 Datasheets provide a standardized way to document datasets clearly and transparently — especially their provenance, ethical and legal context, and limitations. This is particularly important for under-resourced and minoritised language corpora, where such information supports responsible reuse and helps prevent bias or misuse. Tools like Sidedoc make creating these datasheets easier and enable sharing in both human- and machine-readable formats.
@@ -115,10 +128,6 @@ Datasheets provide a standardized way to document datasets clearly and transpare
 ## **Acknowledgements** 
 
 The present resource was created during the workshop "Research Data Management Tools and Strategies for Language Diversity”. The workshop was run by the DARIAH Working Groups Multilingual DH and Research Data Management, financed by the DARIAH-EU Funding Scheme for Working Group Activities 2026-27, and hosted by the University of Edinburgh on 3rd and 4th September 2026. Principal investigator was Alíz Horváth; the related grant was administered by the Central European University. Further financial support was provided by the Society of Spanish Researchers in the United Kingdom (SRUK/CERU), the King’s College London, the Etxepare Euskal Institutua, the Fundación Española para la Ciencia y la Tecnología (FECYT) and the University of Edinburgh. 
-
-## **Further Learning Options**
-
-other 3 Edinburgh OERs. 
 
 ## **Organisations Involved**
 
