@@ -1,9 +1,12 @@
-/** Images are capped at this block size, so a tall image does not push the surrounding ui out of view. */
-const maxBlockSize = "min(60vh, 32rem)";
+/**
+ * Images are capped at this block size, so a tall image fits into the part of the viewport which is not covered by the
+ * sticky page header, with some whitespace around it.
+ */
+export const maxImageBlockSize = "calc(100dvh - var(--page-header-height, 0px) - 2rem)";
 
 /**
  * Returns a `max-inline-size` which constrains an image to the available inline size, as well as to
- * {@link maxBlockSize}.
+ * {@link maxImageBlockSize}.
  *
  * Note that the block size constraint is intentionally expressed as an inline size, derived from the image's aspect
  * ratio. Combining `max-block-size` with `inline-size: auto` would make the intrinsic size of the image decide its
@@ -18,5 +21,5 @@ export function getImageMaxInlineSize(width: number | undefined, height: number 
 		return "100%";
 	}
 
-	return `min(100%, ${maxBlockSize} * ${String(width / height)})`;
+	return `min(100%, ${maxImageBlockSize} * ${String(width / height)})`;
 }

@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/explicit-module-boundary-types */
 
 import {
+	type WithImageSizesOptions,
 	withCustomHeadingIds,
 	withIframeTitles,
 	withImageSizes,
@@ -53,7 +54,7 @@ export function createIframeTitlesPlugin(components?: Array<string>) {
 	return [withIframeTitles, { components }] satisfies Pluggable;
 }
 
-export function createImageSizesPlugin(components?: Array<string>) {
+export function createImageSizesPlugin(components?: WithImageSizesOptions["components"]) {
 	return [withImageSizes, { components }] satisfies Pluggable;
 }
 

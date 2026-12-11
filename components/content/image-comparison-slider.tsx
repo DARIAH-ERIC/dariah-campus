@@ -5,6 +5,8 @@ import { GripVerticalIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { type ReactNode, useCallback, useState } from "react";
 
+import { getImageComparisonSliderStyles } from "#/components/content/get-image-comparison-slider-styles.ts";
+
 type Orientation = "horizontal" | "vertical";
 
 /** The size of the axis the separator moves along. */
@@ -27,16 +29,20 @@ const step = 10;
 
 interface ImageComparisonSliderProps {
 	children?: ReactNode;
+	/** Intrinsic height of the left image, added by the mdx pipeline. */
+	height?: number;
 	left: string;
 	leftAlt?: string;
 	/** @default "horizontal" */
 	orientation?: Orientation;
 	right: string;
 	rightAlt?: string;
+	/** Intrinsic width of the left image, added by the mdx pipeline. */
+	width?: number;
 }
 
 export function ImageComparisonSlider(props: Readonly<ImageComparisonSliderProps>): ReactNode {
-	const { children, left, leftAlt = "", orientation = "horizontal", right, rightAlt = "" } = props;
+	const { children, height, left, leftAlt = "", orientation = "horizontal", right, rightAlt = "", width } = props;
 
 	const t = useTranslations("content.ImageComparisonSlider");
 
@@ -48,15 +54,35 @@ export function ImageComparisonSlider(props: Readonly<ImageComparisonSliderProps
 	const [separator, setSeparator] = useState({ position: 0, size: 0 });
 	const { position, size } = separator;
 
+	const styles = getImageComparisonSliderStyles(width, height);
+
 	const init = useCallback(
 		(element: HTMLElement | null) => {
 			if (element == null) {
 				return;
 			}
 
-			const size = getSize(element, orientation);
+			const initialSize = getSize(element, orientation);
 
-			setSeparator({ position: size * 0.5, size });
+			setSeparator({ position: initialSize * 0.5, size: initialSize });
+
+			/**
+			 * The slider changes size when the image has loaded (if its size was not known in advance), or with the viewport.
+			 * The separator keeps its relative position.
+			 */
+			const observer = new ResizeObserver(() => {
+				const size = getSize(element, orientation);
+
+				setSeparator((state) => {
+					return { position: state.size === 0 ? size * 0.5 : (state.position / state.size) * size, size };
+				});
+			});
+
+			observer.observe(element);
+
+			return () => {
+				observer.disconnect();
+			};
 		},
 		[orientation],
 	);
@@ -68,7 +94,7 @@ export function ImageComparisonSlider(props: Readonly<ImageComparisonSliderProps
 			<div
 				ref={init}
 				className={cn(
-					"group not-prose relative grid touch-none rounded-sm border border-neutral-200 min-block-12",
+					"group not-prose relative touch-none self-center rounded-sm ring-1 ring-neutral-200",
 					isDragging ? (orientation === "vertical" ? "cursor-row-resize" : "cursor-col-resize") : "cursor-pointer",
 				)}
 				data-dragging={isDragging}
@@ -97,29 +123,29 @@ export function ImageComparisonSlider(props: Readonly<ImageComparisonSliderProps
 					setIsDragging(false);
 					event.currentTarget.releasePointerCapture(event.pointerId);
 				}}
-				style={{ "--position": `${String(position)}px` }}
+				style={{ ...styles.container, "--position": `${String(position)}px` }}
 			>
 				{/* oxlint-disable-next-line @next/next/no-img-element */}
 				<img
 					alt={leftAlt}
-					className={cn(
-						"object-cover select-none [grid-area:1/-1] block-full inline-full max-block-[min(60vh,32rem)]",
-						orientation === "vertical" ? "rounded-t" : "rounded-s",
-					)}
+					className={cn("block object-contain select-none", orientation === "vertical" ? "rounded-t" : "rounded-s")}
 					draggable={false}
+					height={height}
 					src={left}
 					style={{
+						...styles.image,
 						clipPath:
 							orientation === "vertical"
 								? "inset(0 0 calc(100% - var(--position)) 0)"
 								: "inset(0 calc(100% - var(--position)) 0 0)",
 					}}
+					width={width}
 				/>
 				{/* oxlint-disable-next-line @next/next/no-img-element */}
 				<img
 					alt={rightAlt}
 					className={cn(
-						"object-cover select-none [grid-area:1/-1] block-full inline-full max-block-[min(60vh,32rem)]",
+						"absolute inset-0 object-contain select-none block-full inline-full",
 						orientation === "vertical" ? "rounded-b" : "rounded-e",
 					)}
 					draggable={false}
@@ -134,7 +160,7 @@ export function ImageComparisonSlider(props: Readonly<ImageComparisonSliderProps
 					aria-orientation={orientation === "vertical" ? "horizontal" : "vertical"}
 					aria-valuenow={Math.round(percentage)}
 					className={cn(
-						"absolute grid place-items-center",
+						"absolute inset-s-0 inset-bs-0 grid place-items-center",
 						orientation === "vertical"
 							? "translate-y-[calc(var(--position)-50%)] cursor-row-resize inline-full"
 							: "translate-x-[calc(var(--position)-50%)] cursor-col-resize block-full",
