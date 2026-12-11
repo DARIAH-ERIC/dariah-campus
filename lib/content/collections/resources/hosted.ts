@@ -23,7 +23,6 @@ import {
 	createTypographicQuotesPlugin,
 } from "#/lib/content/mdx/remark-plugins.ts";
 import { createRemarkRehypeOptions } from "#/lib/content/mdx/remark-rehype-options.ts";
-import { withImageComparisonSliderSizes } from "#/lib/content/mdx/with-image-comparison-slider-sizes.ts";
 import { getImageDimensions } from "#/lib/content/utils/get-image-dimensions.ts";
 import { defaultLocale, getIntlLanguage } from "#/lib/i18n/locales.ts";
 
@@ -42,16 +41,15 @@ const compileOptions: CompileOptions = {
 		createCustomHeadingIdsPlugin(),
 		createHeadingIdsPlugin(),
 		createIframeTitlesPlugin(["Embed", "Video"]),
-		/** Imported directly rather than via `rehype-plugins.ts`, which is part of the app bundle via the github client. */
-		withImageComparisonSliderSizes,
-		createImageSizesPlugin([
-			"CarouselItem",
-			"Figure",
-			"ImageLayer",
-			"QuizImageDropZones",
-			"QuizImageHotspots",
-			"VideoCard",
-		]),
+		createImageSizesPlugin({
+			CarouselItem: "src",
+			Figure: "src",
+			ImageComparisonSlider: "left",
+			ImageLayer: "src",
+			QuizImageDropZones: "src",
+			QuizImageHotspots: "src",
+			VideoCard: "src",
+		}),
 		createMermaidDiagramsPlugin(),
 		createSyntaxHighlighterPlugin(),
 		createContentSectionsPlugin(),

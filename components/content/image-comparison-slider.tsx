@@ -5,7 +5,7 @@ import { GripVerticalIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { type ReactNode, useCallback, useState } from "react";
 
-import { getImageComparisonSliderStyle, useImageSize } from "#/components/content/get-image-comparison-slider-style.ts";
+import { getImageComparisonSliderStyles } from "#/components/content/get-image-comparison-slider-styles.ts";
 
 type Orientation = "horizontal" | "vertical";
 
@@ -54,7 +54,7 @@ export function ImageComparisonSlider(props: Readonly<ImageComparisonSliderProps
 	const [separator, setSeparator] = useState({ position: 0, size: 0 });
 	const { position, size } = separator;
 
-	const { ref: imageRef, size: imageSize } = useImageSize(width, height);
+	const styles = getImageComparisonSliderStyles(width, height);
 
 	const init = useCallback(
 		(element: HTMLElement | null) => {
@@ -67,8 +67,8 @@ export function ImageComparisonSlider(props: Readonly<ImageComparisonSliderProps
 			setSeparator({ position: initialSize * 0.5, size: initialSize });
 
 			/**
-			 * The slider changes size when the image size becomes known, or with the viewport. The separator keeps its
-			 * relative position.
+			 * The slider changes size when the image has loaded (if its size was not known in advance), or with the viewport.
+			 * The separator keeps its relative position.
 			 */
 			const observer = new ResizeObserver(() => {
 				const size = getSize(element, orientation);
@@ -123,24 +123,23 @@ export function ImageComparisonSlider(props: Readonly<ImageComparisonSliderProps
 					setIsDragging(false);
 					event.currentTarget.releasePointerCapture(event.pointerId);
 				}}
-				style={{ ...getImageComparisonSliderStyle(imageSize), "--position": `${String(position)}px` }}
+				style={{ ...styles.container, "--position": `${String(position)}px` }}
 			>
 				{/* oxlint-disable-next-line @next/next/no-img-element */}
 				<img
-					ref={imageRef}
 					alt={leftAlt}
-					className={cn(
-						"absolute inset-0 object-contain select-none block-full inline-full",
-						orientation === "vertical" ? "rounded-t" : "rounded-s",
-					)}
+					className={cn("block object-contain select-none", orientation === "vertical" ? "rounded-t" : "rounded-s")}
 					draggable={false}
+					height={height}
 					src={left}
 					style={{
+						...styles.image,
 						clipPath:
 							orientation === "vertical"
 								? "inset(0 0 calc(100% - var(--position)) 0)"
 								: "inset(0 calc(100% - var(--position)) 0 0)",
 					}}
+					width={width}
 				/>
 				{/* oxlint-disable-next-line @next/next/no-img-element */}
 				<img

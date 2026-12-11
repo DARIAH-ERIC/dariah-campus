@@ -6,7 +6,7 @@ import cn from "clsx/lite";
 import { GripVerticalIcon } from "lucide-react";
 import { type ReactNode, useCallback, useState } from "react";
 
-import { getImageComparisonSliderStyle, useImageSize } from "#/components/content/get-image-comparison-slider-style.ts";
+import { getImageComparisonSliderStyles } from "#/components/content/get-image-comparison-slider-styles.ts";
 
 interface ImageComparisonSliderPreviewProps {
 	children?: ReactNode;
@@ -27,8 +27,8 @@ export function ImageComparisonSliderPreview(props: Readonly<ImageComparisonSlid
 	const [isDragging, setIsDragging] = useState(false);
 	const [position, setPosition] = useState(0);
 
-	/** Images in the cms are measured once loaded, so the editor can see how the slider will be laid out. */
-	const { ref: imageRef, size: imageSize } = useImageSize(undefined, undefined);
+	/** Image sizes are not known in advance in the cms, so the browser sizes the slider once the left image has loaded. */
+	const styles = getImageComparisonSliderStyles(undefined, undefined);
 
 	const init = useCallback(
 		(element: HTMLElement | null) => {
@@ -96,19 +96,16 @@ export function ImageComparisonSliderPreview(props: Readonly<ImageComparisonSlid
 					setIsDragging(false);
 					event.currentTarget.releasePointerCapture(event.pointerId);
 				}}
-				style={{ ...getImageComparisonSliderStyle(imageSize), "--position": `${String(position)}px` }}
+				style={{ ...styles.container, "--position": `${String(position)}px` }}
 			>
 				{/* oxlint-disable-next-line @next/next/no-img-element */}
 				<img
-					ref={imageRef}
 					alt={leftAlt}
-					className={cn(
-						"absolute inset-0 object-contain select-none block-full! inline-full!",
-						orientation === "vertical" ? "rounded-t" : "rounded-s",
-					)}
+					className={cn("block object-contain select-none", orientation === "vertical" ? "rounded-t" : "rounded-s")}
 					draggable={false}
 					src={left}
 					style={{
+						...styles.image,
 						clipPath:
 							orientation === "vertical"
 								? "inset(0 0 calc(100% - var(--position)) 0)"
