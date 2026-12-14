@@ -35,16 +35,27 @@ export function Figure(props: Readonly<FigureProps>): ReactNode {
 		stretch: undefined,
 	};
 	const isFloating = alignment.startsWith("left") || alignment.startsWith("right");
+	/**
+	 * Flex items stretch to the full width of the figure by default. Size the image (and lightbox trigger) to its content
+	 * instead, so the enlarge icon and focus ring align with the image.
+	 *
+	 * Typography styles only reset image margins for direct children of `<figure>`, so the trigger opts out of them with
+	 * `not-prose`.
+	 */
+	const mediaAlignment = alignment === "center" ? "self-center" : "self-start";
 
 	return (
-		<figure
-			className={cn("flex flex-col", alignment === "center" ? "justify-center" : undefined, figureStyles[alignment])}
-		>
+		<figure className={cn("flex flex-col", figureStyles[alignment])}>
 			{disableLightbox ? (
-				<Image alt={alt} height={height} src={src} width={width} />
+				<Image alt={alt} className={mediaAlignment} height={height} src={src} width={width} />
 			) : (
 				<LightBoxOverlay>
-					<LightboxTrigger className="relative block cursor-zoom-in text-start focus-visible:ring focus-visible:ring-brand-700">
+					<LightboxTrigger
+						className={cn(
+							"not-prose relative block cursor-zoom-in text-start max-inline-full focus-visible:ring focus-visible:ring-brand-700",
+							mediaAlignment,
+						)}
+					>
 						<span className="sr-only">Enlarge image</span>
 						<Image alt={alt} height={height} src={src} width={width} />
 						<span className="absolute inset-e-2 inset-be-2 rounded-full bg-neutral-950/75 p-2 text-white">
@@ -52,13 +63,27 @@ export function Figure(props: Readonly<FigureProps>): ReactNode {
 						</span>
 					</LightboxTrigger>
 					<LightBox label="Enlarged image">
-						<Image
-							alt={alt}
-							className="absolute inset-0 object-contain block-full inline-full"
-							fill={true}
-							sizes="100vw"
-							src={src}
-						/>
+						{width != null && height != null ? (
+							/**
+							 * Show the image at its intrinsic size, scaled down to fit the viewport, but never upscaled, which would
+							 * only make it blurry.
+							 */
+							<Image
+								alt={alt}
+								className="absolute inset-0 m-auto block-auto inline-auto max-block-full max-inline-full"
+								height={height}
+								src={src}
+								width={width}
+							/>
+						) : (
+							<Image
+								alt={alt}
+								className="absolute inset-0 object-contain block-full inline-full"
+								fill={true}
+								sizes="100vw"
+								src={src}
+							/>
+						)}
 					</LightBox>
 				</LightBoxOverlay>
 			)}
