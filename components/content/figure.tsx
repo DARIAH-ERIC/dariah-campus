@@ -63,13 +63,27 @@ export function Figure(props: Readonly<FigureProps>): ReactNode {
 						</span>
 					</LightboxTrigger>
 					<LightBox label="Enlarged image">
-						<Image
-							alt={alt}
-							className="absolute inset-0 object-contain block-full inline-full"
-							fill={true}
-							sizes="100vw"
-							src={src}
-						/>
+						{width != null && height != null ? (
+							/**
+							 * Show the image at its intrinsic size, scaled down to fit the viewport, but never upscaled, which would
+							 * only make it blurry.
+							 */
+							<Image
+								alt={alt}
+								className="absolute inset-0 m-auto block-auto inline-auto max-block-full max-inline-full"
+								height={height}
+								src={src}
+								width={width}
+							/>
+						) : (
+							<Image
+								alt={alt}
+								className="absolute inset-0 object-contain block-full inline-full"
+								fill={true}
+								sizes="100vw"
+								src={src}
+							/>
+						)}
 					</LightBox>
 				</LightBoxOverlay>
 			)}
