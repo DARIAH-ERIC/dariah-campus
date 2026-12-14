@@ -6,6 +6,7 @@ import * as v from "valibot";
 
 import { client } from "#/lib/content/client/index.ts";
 import { resources as sharedMetadata } from "#/lib/content/shared-metadata.config.ts";
+import { getTranslationOf } from "#/lib/content/utils/get-translation-of.ts";
 import {
 	type CurriculumMetadata,
 	type ResourceMetadata,
@@ -115,7 +116,7 @@ export async function createMetadata(): Promise<{
 				"content-type": "curriculum",
 				tags: await Promise.all(item.metadata.tags.map(createTag)),
 				editors: "editors" in item.metadata ? await Promise.all(item.metadata.editors.map(createPerson)) : [],
-				translators: await Promise.all(item.metadata.translators.map(createPerson)),
+				translators: await Promise.all(getTranslationOf(item.metadata["is-translation"]).translators.map(createPerson)),
 				sources: "sources" in item.metadata ? await Promise.all(item.metadata.sources.map(createSource)) : [],
 				resources: item.metadata.sections.flatMap((section) =>
 					section.resources.map((resource) => {
@@ -164,7 +165,9 @@ export async function createMetadata(): Promise<{
 					editors: "editors" in item.metadata ? await Promise.all(item.metadata.editors.map(createPerson)) : [],
 					contributors:
 						"contributors" in item.metadata ? await Promise.all(item.metadata.contributors.map(createPerson)) : [],
-					translators: await Promise.all(item.metadata.translators.map(createPerson)),
+					translators: await Promise.all(
+						getTranslationOf(item.metadata["is-translation"]).translators.map(createPerson),
+					),
 					sources: "sources" in item.metadata ? await Promise.all(item.metadata.sources.map(createSource)) : [],
 					"dariah-national-consortia": item.metadata["dariah-national-consortia"].map(createNationalConsortium),
 					"dariah-working-groups": item.metadata["dariah-working-groups"].map(createWorkingGroup),

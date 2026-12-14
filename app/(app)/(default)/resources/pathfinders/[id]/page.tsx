@@ -23,6 +23,7 @@ import { client } from "#/lib/content/client/index.ts";
 import { createClient } from "#/lib/content/create-client.ts";
 import { createResourceMetadata } from "#/lib/content/utils/create-resource-metadata.ts";
 import { getCurrentContentSection, getHeadingSections } from "#/lib/content/utils/get-content-sections.ts";
+import { getTranslationOf } from "#/lib/content/utils/get-translation-of.ts";
 import { getMetadata } from "#/lib/i18n/metadata.ts";
 import { createFullUrl } from "#/lib/navigation/create-full-url.ts";
 import { pickRandom } from "#/lib/utils/pick-random.ts";
@@ -137,8 +138,7 @@ export default async function PathfinderResourcePage(props: Readonly<PathfinderR
 		tags,
 		title,
 		translations: _translations,
-		"is-translation-of": _isTranslationOf,
-		translators: _translators,
+		"is-translation": isTranslation,
 		version,
 	} = resource.metadata;
 	const Content = resource.content;
@@ -163,6 +163,7 @@ export default async function PathfinderResourcePage(props: Readonly<PathfinderR
 		};
 	}
 
+	const { isTranslationOf: _isTranslationOf, translators: _translators } = getTranslationOf(isTranslation);
 	const translations = await Promise.all(_translations.map((v) => getTranslationMetadata(v)));
 	const isTranslationOf = _isTranslationOf != null ? await getTranslationMetadata(_isTranslationOf) : null;
 	const translators = await Promise.all(

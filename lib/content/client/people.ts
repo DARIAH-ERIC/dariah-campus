@@ -1,6 +1,7 @@
 import { groupByToMap, keyByToMap, unique } from "@acdh-oeaw/lib";
 
 import type { CollectionClient } from "#/lib/content/types.ts";
+import { getTranslationOf } from "#/lib/content/utils/get-translation-of.ts";
 import curricula from "#content/curricula";
 import collection from "#content/people";
 import events from "#content/resources-events";
@@ -13,9 +14,10 @@ function getPersonIds(metadata: {
 	authors?: Array<string>;
 	contributors?: Array<string>;
 	editors?: Array<string>;
-	translators?: Array<string>;
+	"is-translation": Parameters<typeof getTranslationOf>[0];
 }): Array<string> {
-	const { authors = [], contributors = [], editors = [], translators = [] } = metadata;
+	const { authors = [], contributors = [], editors = [] } = metadata;
+	const { translators } = getTranslationOf(metadata["is-translation"]);
 
 	return unique([...authors, ...editors, ...contributors, ...translators]);
 }
