@@ -30,7 +30,7 @@ export const createFigure = createComponent((paths, _locale) => {
 				}),
 				disableLightbox: fields.checkbox({
 					label: "Disable enlarging",
-					description: "Do not let readers open the image in a lightbox to view it enlarged.",
+					description: "Readers will not be able to open the image in an enlarged view.",
 					defaultValue: false,
 				}),
 			},
