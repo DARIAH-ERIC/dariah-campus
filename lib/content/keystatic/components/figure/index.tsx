@@ -28,6 +28,11 @@ export const createFigure = createComponent((paths, _locale) => {
 					options: figureAlignments,
 					defaultValue: "stretch",
 				}),
+				disableLightbox: fields.checkbox({
+					label: "Disable enlarging",
+					description: "Do not let readers open the image in a lightbox to view it enlarged.",
+					defaultValue: false,
+				}),
 			},
 			ContentView(props) {
 				const { children, value } = props;

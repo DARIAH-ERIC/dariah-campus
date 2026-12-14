@@ -11,6 +11,8 @@ interface FigureProps {
 	alignment?: FigureAlignment;
 	alt?: string;
 	children: ReactNode;
+	/** @default false */
+	disableLightbox?: boolean;
 	/** Maybe added by `with-image-sizes` mdx plugin. */
 	height?: number;
 	src: string;
@@ -19,7 +21,7 @@ interface FigureProps {
 }
 
 export function Figure(props: Readonly<FigureProps>): ReactNode {
-	const { alignment = "stretch", alt = "", children, height, src, width } = props;
+	const { alignment = "stretch", alt = "", children, disableLightbox = false, height, src, width } = props;
 	const figureStyles: Record<FigureAlignment, string | undefined> = {
 		center: undefined,
 		"left-one-fourth": "inline-block sm:float-left sm:my-0 sm:me-4 sm:w-1/4",
@@ -38,24 +40,28 @@ export function Figure(props: Readonly<FigureProps>): ReactNode {
 		<figure
 			className={cn("flex flex-col", alignment === "center" ? "justify-center" : undefined, figureStyles[alignment])}
 		>
-			<LightBoxOverlay>
-				<LightboxTrigger className="relative block cursor-zoom-in text-start focus-visible:ring focus-visible:ring-brand-700">
-					<span className="sr-only">Enlarge image</span>
-					<Image alt={alt} height={height} src={src} width={width} />
-					<span className="absolute inset-e-2 inset-be-2 rounded-full bg-neutral-950/75 p-2 text-white">
-						<MaximizeIcon aria-hidden={true} className="block-4 inline-4" />
-					</span>
-				</LightboxTrigger>
-				<LightBox label="Enlarged image">
-					<Image
-						alt={alt}
-						className="absolute inset-0 object-contain block-full inline-full"
-						fill={true}
-						sizes="100vw"
-						src={src}
-					/>
-				</LightBox>
-			</LightBoxOverlay>
+			{disableLightbox ? (
+				<Image alt={alt} height={height} src={src} width={width} />
+			) : (
+				<LightBoxOverlay>
+					<LightboxTrigger className="relative block cursor-zoom-in text-start focus-visible:ring focus-visible:ring-brand-700">
+						<span className="sr-only">Enlarge image</span>
+						<Image alt={alt} height={height} src={src} width={width} />
+						<span className="absolute inset-e-2 inset-be-2 rounded-full bg-neutral-950/75 p-2 text-white">
+							<MaximizeIcon aria-hidden={true} className="block-4 inline-4" />
+						</span>
+					</LightboxTrigger>
+					<LightBox label="Enlarged image">
+						<Image
+							alt={alt}
+							className="absolute inset-0 object-contain block-full inline-full"
+							fill={true}
+							sizes="100vw"
+							src={src}
+						/>
+					</LightBox>
+				</LightBoxOverlay>
+			)}
 			<figcaption className={isFloating ? "sm:contain-inline-size" : undefined}>{children}</figcaption>
 		</figure>
 	);
