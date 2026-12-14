@@ -115,6 +115,7 @@ export async function createMetadata(): Promise<{
 				"content-type": "curriculum",
 				tags: await Promise.all(item.metadata.tags.map(createTag)),
 				editors: "editors" in item.metadata ? await Promise.all(item.metadata.editors.map(createPerson)) : [],
+				translators: await Promise.all(item.metadata.translators.map(createPerson)),
 				sources: "sources" in item.metadata ? await Promise.all(item.metadata.sources.map(createSource)) : [],
 				resources: item.metadata.sections.flatMap((section) =>
 					section.resources.map((resource) => {
@@ -163,6 +164,7 @@ export async function createMetadata(): Promise<{
 					editors: "editors" in item.metadata ? await Promise.all(item.metadata.editors.map(createPerson)) : [],
 					contributors:
 						"contributors" in item.metadata ? await Promise.all(item.metadata.contributors.map(createPerson)) : [],
+					translators: await Promise.all(item.metadata.translators.map(createPerson)),
 					sources: "sources" in item.metadata ? await Promise.all(item.metadata.sources.map(createSource)) : [],
 					"dariah-national-consortia": item.metadata["dariah-national-consortia"].map(createNationalConsortium),
 					"dariah-working-groups": item.metadata["dariah-working-groups"].map(createWorkingGroup),

@@ -138,6 +138,7 @@ export default async function PathfinderResourcePage(props: Readonly<PathfinderR
 		title,
 		translations: _translations,
 		"is-translation-of": _isTranslationOf,
+		translators: _translators,
 		version,
 	} = resource.metadata;
 	const Content = resource.content;
@@ -164,6 +165,14 @@ export default async function PathfinderResourcePage(props: Readonly<PathfinderR
 
 	const translations = await Promise.all(_translations.map((v) => getTranslationMetadata(v)));
 	const isTranslationOf = _isTranslationOf != null ? await getTranslationMetadata(_isTranslationOf) : null;
+	const translators = await Promise.all(
+		_translators.map(async (id) => {
+			const person = await client.collections.people.get(id);
+			assert(person, `Missing person "${id}".`);
+			const { image, name } = person.metadata;
+			return { id, image, name };
+		}),
+	);
 	const [contentLicense, resourceSources] = await Promise.all([
 		client.collections.contentLicenses.get(license),
 		Promise.all(
@@ -230,6 +239,7 @@ export default async function PathfinderResourcePage(props: Readonly<PathfinderR
 						/>
 						<TranslationsList label={t("translations")} translations={translations} />
 						<TranslationOf label={t("is-translation-of")} resource={isTranslationOf} />
+						<PeopleList label={t("translators")} people={translators} />
 						<CurriculaList
 							curricula={await Promise.all(
 								resource.curricula.map(async (id) => {
@@ -306,6 +316,7 @@ export default async function PathfinderResourcePage(props: Readonly<PathfinderR
 						href={resource.href}
 						id={resource.id}
 						isTranslationOf={isTranslationOf}
+						translators={translators}
 						tags={await Promise.all(
 							tags.map(async (id) => {
 								const tag = await client.collections.tags.get(id);

@@ -24,6 +24,7 @@ export async function createDocuments(): Promise<Array<CollectionDocument>> {
 			const authors = "authors" in item.metadata ? item.metadata.authors : [];
 			const editors = "editors" in item.metadata ? item.metadata.editors : [];
 			const contributors = "contributors" in item.metadata ? item.metadata.contributors : [];
+			const translators = item.metadata.translators;
 
 			documents.push({
 				id: item.id,
@@ -37,7 +38,7 @@ export async function createDocuments(): Promise<Array<CollectionDocument>> {
 				summary: item.metadata.summary.content,
 				"summary-title": item.metadata.summary.title,
 				tags: item.metadata.tags,
-				people: unique([...authors, ...editors, ...contributors]),
+				people: unique([...authors, ...editors, ...contributors, ...translators]),
 				authors,
 				editors,
 				contributors,

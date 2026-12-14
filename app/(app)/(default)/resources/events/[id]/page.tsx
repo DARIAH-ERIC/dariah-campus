@@ -146,6 +146,7 @@ export default async function EventResourcePage(props: Readonly<EventResourcePag
 		organisations,
 		translations: _translations,
 		"is-translation-of": _isTranslationOf,
+		translators: _translators,
 	} = resource.metadata;
 	const Content = resource.content;
 	const related = pickRandom(Array.from(resource.related), 4);
@@ -170,6 +171,14 @@ export default async function EventResourcePage(props: Readonly<EventResourcePag
 
 	const translations = await Promise.all(_translations.map((v) => getTranslationMetadata(v)));
 	const isTranslationOf = _isTranslationOf != null ? await getTranslationMetadata(_isTranslationOf) : null;
+	const translators = await Promise.all(
+		_translators.map(async (id) => {
+			const person = await client.collections.people.get(id);
+			assert(person, `Missing person "${id}".`);
+			const { image, name } = person.metadata;
+			return { id, image, name };
+		}),
+	);
 	const [contentLicense, resourceSources] = await Promise.all([
 		client.collections.contentLicenses.get(license),
 		Promise.all(
@@ -274,6 +283,7 @@ export default async function EventResourcePage(props: Readonly<EventResourcePag
 						/>
 						<TranslationsList label={t("translations")} translations={translations} />
 						<TranslationOf label={t("is-translation-of")} resource={isTranslationOf} />
+						<PeopleList label={t("translators")} people={translators} />
 						<AttachmentsList attachments={attachments} label={t("attachments")} />
 						<LinksList label={t("links")} links={links} />
 						<SocialMediaList label={t("social-media")} social={social} />
@@ -339,6 +349,7 @@ export default async function EventResourcePage(props: Readonly<EventResourcePag
 						href={resource.href}
 						id={resource.id}
 						isTranslationOf={isTranslationOf}
+						translators={translators}
 						location={location}
 						organisations={organisations}
 						social={social}

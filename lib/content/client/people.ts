@@ -13,10 +13,11 @@ function getPersonIds(metadata: {
 	authors?: Array<string>;
 	contributors?: Array<string>;
 	editors?: Array<string>;
+	translators?: Array<string>;
 }): Array<string> {
-	const { authors = [], contributors = [], editors = [] } = metadata;
+	const { authors = [], contributors = [], editors = [], translators = [] } = metadata;
 
-	return unique([...authors, ...editors, ...contributors]);
+	return unique([...authors, ...editors, ...contributors, ...translators]);
 }
 
 const resourcesByPersonId = groupByToMap(

@@ -170,6 +170,12 @@ export const createResourcesHosted = createCollection("/resources/hosted/", (pat
 				validation: { isRequired: false },
 				collection: withI18nPrefix("resources-hosted", locale),
 			}),
+			translators: fields.multiRelationship({
+				label: "Translators",
+				validation: { length: { min: 0 } },
+				collection: withI18nPrefix("people", locale),
+				description: "People who translated this resource (where applicable)",
+			}),
 			"dariah-national-consortia": fields.multiRelationship({
 				label: "DARIAH national consortia",
 				validation: { length: { min: 0 } },
