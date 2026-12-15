@@ -51,10 +51,26 @@ interface CurriculumProps {
 	tags: Array<{ id: string; name: string }>;
 	title: string;
 	translations: Array<{ id: string; href: string; title: string; locale: string }>;
+	translators?: Array<{
+		id: string;
+		image: StaticImageData | string;
+		name: string;
+	}>;
 }
 
 export function Curriculum(props: Readonly<CurriculumProps>): ReactNode {
-	const { children, editors, featuredImage, isTranslationOf, sections, sources, tags, title, translations } = props;
+	const {
+		children,
+		editors,
+		featuredImage,
+		isTranslationOf,
+		sections,
+		sources,
+		tags,
+		title,
+		translations,
+		translators = [],
+	} = props;
 
 	const t = useTranslations("Curriculum");
 	const _format = useFormatter();
@@ -68,6 +84,7 @@ export function Curriculum(props: Readonly<CurriculumProps>): ReactNode {
 					<Tags label={t("tags")} tags={tags} />
 					<Translations label={t("translations")} translations={translations} />
 					<TranslationOf label={t("is-translation-of")} resource={isTranslationOf} />
+					<People label={t("translators")} people={translators} />
 					<dl>
 						<Sources sources={sources} />
 					</dl>
