@@ -26,6 +26,7 @@ import { env } from "#/configs/env.config.ts";
 import { client } from "#/lib/content/client/index.ts";
 import { createClient } from "#/lib/content/create-client.ts";
 import { createResourceMetadata } from "#/lib/content/utils/create-resource-metadata.ts";
+import { getTranslationOf } from "#/lib/content/utils/get-translation-of.ts";
 import { getMetadata } from "#/lib/i18n/metadata.ts";
 import { createFullUrl } from "#/lib/navigation/create-full-url.ts";
 import { pickRandom } from "#/lib/utils/pick-random.ts";
@@ -145,7 +146,7 @@ export default async function EventResourcePage(props: Readonly<EventResourcePag
 		location,
 		organisations,
 		translations: _translations,
-		"is-translation-of": _isTranslationOf,
+		"is-translation": isTranslation,
 	} = resource.metadata;
 	const Content = resource.content;
 	const related = pickRandom(Array.from(resource.related), 4);
@@ -168,8 +169,17 @@ export default async function EventResourcePage(props: Readonly<EventResourcePag
 		};
 	}
 
+	const { isTranslationOf: _isTranslationOf, translators: _translators } = getTranslationOf(isTranslation);
 	const translations = await Promise.all(_translations.map((v) => getTranslationMetadata(v)));
 	const isTranslationOf = _isTranslationOf != null ? await getTranslationMetadata(_isTranslationOf) : null;
+	const translators = await Promise.all(
+		_translators.map(async (id) => {
+			const person = await client.collections.people.get(id);
+			assert(person, `Missing person "${id}".`);
+			const { image, name } = person.metadata;
+			return { id, image, name };
+		}),
+	);
 	const [contentLicense, resourceSources] = await Promise.all([
 		client.collections.contentLicenses.get(license),
 		Promise.all(
@@ -274,6 +284,7 @@ export default async function EventResourcePage(props: Readonly<EventResourcePag
 						/>
 						<TranslationsList label={t("translations")} translations={translations} />
 						<TranslationOf label={t("is-translation-of")} resource={isTranslationOf} />
+						<PeopleList label={t("translators")} people={translators} />
 						<AttachmentsList attachments={attachments} label={t("attachments")} />
 						<LinksList label={t("links")} links={links} />
 						<SocialMediaList label={t("social-media")} social={social} />
@@ -339,6 +350,7 @@ export default async function EventResourcePage(props: Readonly<EventResourcePag
 						href={resource.href}
 						id={resource.id}
 						isTranslationOf={isTranslationOf}
+						translators={translators}
 						location={location}
 						organisations={organisations}
 						social={social}
