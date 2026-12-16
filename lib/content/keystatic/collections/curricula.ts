@@ -124,6 +124,7 @@ export const createCurricula = createCollection("/curricula/", (paths, locale) =
 							label: "Introduction",
 							options: {
 								...createContentFieldOptions(paths),
+								strikethrough: false,
 							},
 							components: {
 								...createCallout(paths, locale),
@@ -196,6 +197,7 @@ export const createCurricula = createCollection("/curricula/", (paths, locale) =
 				label: "Content",
 				options: {
 					...createContentFieldOptions(paths),
+					strikethrough: false,
 					/**
 					 * Prefer `<Link>` component over regular markdown links. Note that this also disables _parsing_ regular
 					 * markdown links.
@@ -229,6 +231,7 @@ export const createCurricula = createCollection("/curricula/", (paths, locale) =
 				description: "Use this for further reading, references, or other notes.",
 				options: {
 					...createContentFieldOptions(paths),
+					strikethrough: false,
 				},
 				components: {
 					...createCallout(paths, locale),
