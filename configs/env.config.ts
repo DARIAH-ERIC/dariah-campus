@@ -43,6 +43,12 @@ const validate = define({
 		KEYSTATIC_GITHUB_CLIENT_ID: v.optional(v.pipe(v.string(), v.nonEmpty())),
 		KEYSTATIC_GITHUB_CLIENT_SECRET: v.optional(v.pipe(v.string(), v.nonEmpty())),
 		KEYSTATIC_SECRET: v.optional(v.pipe(v.string(), v.nonEmpty())),
+		/**
+		 * A matomo auth token with `view` access to the site `NEXT_PUBLIC_MATOMO_ID`, for the numbers at `/analytics`. Use
+		 * a dedicated user with view access only, since anything the token can read, the page could show. Without it, the
+		 * page says that analytics are not configured.
+		 */
+		MATOMO_API_TOKEN: v.optional(v.pipe(v.string(), v.nonEmpty())),
 		NEXT_RUNTIME: v.optional(v.picklist(["edge", "nodejs"])),
 		PORT: v.optional(v.pipe(v.string(), v.toNumber(), v.integer(), v.minValue(1))),
 		/** Only needed for search index administration scripts, should not be exposed to preview deployments. */
@@ -64,6 +70,7 @@ export const env = validate({
 		KEYSTATIC_GITHUB_CLIENT_ID: process.env.KEYSTATIC_GITHUB_CLIENT_ID,
 		KEYSTATIC_GITHUB_CLIENT_SECRET: process.env.KEYSTATIC_GITHUB_CLIENT_SECRET,
 		KEYSTATIC_SECRET: process.env.KEYSTATIC_SECRET,
+		MATOMO_API_TOKEN: process.env.MATOMO_API_TOKEN,
 		NEXT_PUBLIC_APP_BASE_URL: process.env.NEXT_PUBLIC_APP_BASE_URL,
 		NEXT_PUBLIC_APP_PRODUCTION_BASE_URL: process.env.NEXT_PUBLIC_APP_PRODUCTION_BASE_URL,
 		NEXT_PUBLIC_BOTS: process.env.NEXT_PUBLIC_BOTS,
