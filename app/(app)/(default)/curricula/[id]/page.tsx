@@ -18,6 +18,7 @@ import { TranslationsList } from "#/components/translations-list.tsx";
 import { env } from "#/configs/env.config.ts";
 import { client } from "#/lib/content/client/index.ts";
 import { createClient } from "#/lib/content/create-client.ts";
+import { getTranslationOf } from "#/lib/content/utils/get-translation-of.ts";
 import { createCurriculumResourceAnchor } from "#/lib/content/utils/resolve-section-ids.ts";
 import { createFullUrl } from "#/lib/navigation/create-full-url.ts";
 import { pickRandom } from "#/lib/utils/pick-random.ts";
@@ -83,7 +84,7 @@ export default async function CurriculumPage(props: Readonly<CurriculumPageProps
 		tags,
 		title,
 		translations: _translations,
-		"is-translation-of": _isTranslationOf,
+		"is-translation": isTranslation,
 		version,
 		"supplementary-information": supplementary,
 	} = curriculum.metadata;
@@ -104,8 +105,17 @@ export default async function CurriculumPage(props: Readonly<CurriculumPageProps
 		};
 	}
 
+	const { isTranslationOf: _isTranslationOf, translators: _translators } = getTranslationOf(isTranslation);
 	const translations = await Promise.all(_translations.map((id) => getTranslationMetadata(id)));
 	const isTranslationOf = _isTranslationOf != null ? await getTranslationMetadata(_isTranslationOf) : null;
+	const translators = await Promise.all(
+		_translators.map(async (id) => {
+			const person = await client.collections.people.get(id);
+			assert(person, `Missing person "${id}".`);
+			const { image, name } = person.metadata;
+			return { id, image, name };
+		}),
+	);
 	const curriculumSources = await Promise.all(
 		sources.map(async (id) => {
 			const source = await client.collections.sources.get(id);
@@ -209,6 +219,7 @@ export default async function CurriculumPage(props: Readonly<CurriculumPageProps
 					/>
 					<TranslationsList label={t("translations")} translations={translations} />
 					<TranslationOf label={t("is-translation-of")} resource={isTranslationOf} />
+					<PeopleList label={t("translators")} people={translators} />
 					<CurriculumResourcesList
 						label={t("overview")}
 						sections={sections.map((section) => {
@@ -264,6 +275,7 @@ export default async function CurriculumPage(props: Readonly<CurriculumPageProps
 						)}
 						featuredImage={featuredImage}
 						isTranslationOf={isTranslationOf}
+						translators={translators}
 						sections={sections}
 						sources={curriculumSources}
 						tags={await Promise.all(

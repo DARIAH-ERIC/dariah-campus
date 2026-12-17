@@ -122,6 +122,7 @@ export const createResourcesPathfinders = createCollection("/resources/pathfinde
 				label: "Content",
 				options: {
 					...createContentFieldOptions(paths),
+					strikethrough: false,
 					/**
 					 * Prefer `<Link>` component over regular markdown links. Note that this also disables _parsing_ regular
 					 * markdown links.
@@ -154,11 +155,28 @@ export const createResourcesPathfinders = createCollection("/resources/pathfinde
 				validation: { length: { min: 0 } },
 				collection: withI18nPrefix("resources-pathfinders", locale),
 			}),
-			"is-translation-of": fields.relationship({
-				label: "Is translation of",
-				validation: { isRequired: false },
-				collection: withI18nPrefix("resources-pathfinders", locale),
-			}),
+			"is-translation": fields.conditional(
+				fields.checkbox({
+					label: "Is translation",
+					description: "Check if this is a translation of another resource.",
+					defaultValue: false,
+				}),
+				{
+					true: fields.object({
+						of: fields.relationship({
+							label: "Is translation of",
+							validation: { isRequired: true },
+							collection: withI18nPrefix("resources-pathfinders", locale),
+						}),
+						translators: fields.multiRelationship({
+							label: "Translators",
+							validation: { length: { min: 1 } },
+							collection: withI18nPrefix("people", locale),
+						}),
+					}),
+					false: fields.empty(),
+				},
+			),
 			"dariah-national-consortia": fields.multiRelationship({
 				label: "DARIAH national consortia",
 				validation: { length: { min: 0 } },

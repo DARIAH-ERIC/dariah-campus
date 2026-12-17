@@ -20,6 +20,7 @@ import { env } from "#/configs/env.config.ts";
 import { client } from "#/lib/content/client/index.ts";
 import { createClient } from "#/lib/content/create-client.ts";
 import { createResourceMetadata } from "#/lib/content/utils/create-resource-metadata.ts";
+import { getTranslationOf } from "#/lib/content/utils/get-translation-of.ts";
 import { getMetadata } from "#/lib/i18n/metadata.ts";
 import { createFullUrl } from "#/lib/navigation/create-full-url.ts";
 import { pickRandom } from "#/lib/utils/pick-random.ts";
@@ -129,7 +130,7 @@ export default async function ExternalResourcePage(props: Readonly<ExternalResou
 		tags,
 		title,
 		translations: _translations,
-		"is-translation-of": _isTranslationOf,
+		"is-translation": isTranslation,
 		version,
 	} = resource.metadata;
 	const Content = resource.content;
@@ -147,8 +148,17 @@ export default async function ExternalResourcePage(props: Readonly<ExternalResou
 		};
 	}
 
+	const { isTranslationOf: _isTranslationOf, translators: _translators } = getTranslationOf(isTranslation);
 	const translations = await Promise.all(_translations.map((v) => getTranslationMetadata(v)));
 	const isTranslationOf = _isTranslationOf != null ? await getTranslationMetadata(_isTranslationOf) : null;
+	const translators = await Promise.all(
+		_translators.map(async (id) => {
+			const person = await client.collections.people.get(id);
+			assert(person, `Missing person "${id}".`);
+			const { image, name } = person.metadata;
+			return { id, image, name };
+		}),
+	);
 	const [contentLicense, resourceSources] = await Promise.all([
 		client.collections.contentLicenses.get(license),
 		Promise.all(
@@ -215,6 +225,7 @@ export default async function ExternalResourcePage(props: Readonly<ExternalResou
 						/>
 						<TranslationsList label={t("translations")} translations={translations} />
 						<TranslationOf label={t("is-translation-of")} resource={isTranslationOf} />
+						<PeopleList label={t("translators")} people={translators} />
 						<CurriculaList
 							curricula={await Promise.all(
 								resource.curricula.map(async (id) => {
@@ -285,6 +296,7 @@ export default async function ExternalResourcePage(props: Readonly<ExternalResou
 						href={resource.href}
 						id={resource.id}
 						isTranslationOf={isTranslationOf}
+						translators={translators}
 						tags={await Promise.all(
 							tags.map(async (id) => {
 								const tag = await client.collections.tags.get(id);
