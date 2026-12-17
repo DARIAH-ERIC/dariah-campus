@@ -2,13 +2,25 @@ allowBuilds:
   '@parcel/watcher': true
   '@swc/core': true
   esbuild: true
+  lefthook: true
   sharp: true
-  simple-git-hooks: true
-  typesense-instantsearch-adapter: true
-  unrs-resolver: true
+
+autoDedupe: true
+
+engineStrict: true
+
+lockfile:
+  includeResolutionSettings: true
+
+minimumReleaseAge: 720
+
+minimumReleaseAgeExclude:
+  - '@acdh-oeaw/mdx-lib@0.4.0'
 
 patchedDependencies:
   "@keystatic/core": patches/@keystatic__core.patch
   next: patches/next.patch
+
+saveTypes: true
 
 shellEmulator: true

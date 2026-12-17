@@ -1,23 +1,25 @@
 "use client";
 
-import { useObjectUrl, type UseObjectUrlParams } from "@acdh-oeaw/keystatic-lib/preview";
+import { type UseObjectUrlParams, useObjectUrl } from "@acdh-oeaw/keystatic-lib/preview";
 import { NotEditable } from "@keystatic/core";
 import cn from "clsx/lite";
 import { GripVerticalIcon } from "lucide-react";
 import { type ReactNode, useCallback, useState } from "react";
 
+import { getImageComparisonSliderStyles } from "#/components/content/get-image-comparison-slider-styles.ts";
+
 interface ImageComparisonSliderPreviewProps {
 	children?: ReactNode;
 	left: UseObjectUrlParams | null;
+	leftAlt?: string;
 	/** @default "horizontal" */
 	orientation?: "horizontal" | "vertical";
 	right: UseObjectUrlParams | null;
+	rightAlt?: string;
 }
 
-export function ImageComparisonSliderPreview(
-	props: Readonly<ImageComparisonSliderPreviewProps>,
-): ReactNode {
-	const { children, left: _left, orientation = "horizontal", right: _right } = props;
+export function ImageComparisonSliderPreview(props: Readonly<ImageComparisonSliderPreviewProps>): ReactNode {
+	const { children, left: _left, leftAlt = "", orientation = "horizontal", right: _right, rightAlt = "" } = props;
 
 	const left = useObjectUrl(_left) ?? undefined;
 	const right = useObjectUrl(_right) ?? undefined;
@@ -25,15 +27,36 @@ export function ImageComparisonSliderPreview(
 	const [isDragging, setIsDragging] = useState(false);
 	const [position, setPosition] = useState(0);
 
+	/** Image sizes are not known in advance in the cms, so the browser sizes the slider once the left image has loaded. */
+	const styles = getImageComparisonSliderStyles(undefined, undefined);
+
 	const init = useCallback(
 		(element: HTMLElement | null) => {
 			if (element == null) {
 				return;
 			}
-			const dimensions = element.getBoundingClientRect();
-			const position =
-				orientation === "vertical" ? dimensions.height * 0.5 : dimensions.width * 0.5;
-			setPosition(position);
+
+			function getSize(element: HTMLElement) {
+				const dimensions = element.getBoundingClientRect();
+				return orientation === "vertical" ? dimensions.height : dimensions.width;
+			}
+
+			let size = getSize(element);
+			setPosition(size * 0.5);
+
+			/** The slider changes size when the image has loaded, or with the viewport. */
+			const observer = new ResizeObserver(() => {
+				const previousSize = size;
+				const nextSize = getSize(element);
+				size = nextSize;
+				setPosition((position) => (previousSize === 0 ? nextSize * 0.5 : (position / previousSize) * nextSize));
+			});
+
+			observer.observe(element);
+
+			return () => {
+				observer.disconnect();
+			};
 		},
 		[orientation],
 	);
@@ -43,12 +66,8 @@ export function ImageComparisonSliderPreview(
 			<NotEditable
 				ref={init}
 				className={cn(
-					"group not-prose relative grid min-h-12 touch-none rounded-sm border border-neutral-200",
-					isDragging
-						? orientation === "vertical"
-							? "cursor-row-resize"
-							: "cursor-col-resize"
-						: "cursor-pointer",
+					"group not-prose relative touch-none self-center rounded-sm ring-1 ring-neutral-200",
+					isDragging ? (orientation === "vertical" ? "cursor-row-resize" : "cursor-col-resize") : "cursor-pointer",
 				)}
 				data-dragging={isDragging}
 				data-orientation={orientation}
@@ -77,48 +96,42 @@ export function ImageComparisonSliderPreview(
 					setIsDragging(false);
 					event.currentTarget.releasePointerCapture(event.pointerId);
 				}}
-				style={{ "--position": `${String(position)}px` }}
+				style={{ ...styles.container, "--position": `${String(position)}px` }}
 			>
-				{/* eslint-disable-next-line @next/next/no-img-element */}
+				{/* oxlint-disable-next-line @next/next/no-img-element */}
 				<img
-					alt=""
-					className={cn(
-						"size-full! object-cover select-none [grid-area:1/-1]",
-						orientation === "vertical" ? "rounded-t" : "rounded-l",
-					)}
+					alt={leftAlt}
+					className={cn("block object-contain select-none", orientation === "vertical" ? "rounded-t" : "rounded-s")}
 					draggable={false}
 					src={left}
 					style={{
+						...styles.image,
 						clipPath:
 							orientation === "vertical"
-								? "inset(0 0 calc(100%-var(--position)) 0)"
-								: "inset(0 calc(100%-var(--position)) 0 0)",
+								? "inset(0 0 calc(100% - var(--position)) 0)"
+								: "inset(0 calc(100% - var(--position)) 0 0)",
 					}}
 				/>
-				{/* eslint-disable-next-line @next/next/no-img-element */}
+				{/* oxlint-disable-next-line @next/next/no-img-element */}
 				<img
-					alt=""
+					alt={rightAlt}
 					className={cn(
-						"size-full! object-cover select-none [grid-area:1/-1]",
-						orientation === "vertical" ? "rounded-b" : "rounded-r",
+						"absolute inset-0 object-contain select-none block-full! inline-full!",
+						orientation === "vertical" ? "rounded-b" : "rounded-e",
 					)}
 					draggable={false}
 					src={right}
 					style={{
-						clipPath:
-							orientation === "vertical"
-								? "inset(var(--position) 0 0 0)"
-								: "inset(0 0 0 var(--position))",
+						clipPath: orientation === "vertical" ? "inset(var(--position) 0 0 0)" : "inset(0 0 0 var(--position))",
 					}}
 				/>
-				{/* eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions */}
 				<div
 					aria-label="Use arrow keys to move separator"
 					className={cn(
-						"absolute grid place-items-center",
+						"absolute inset-s-0 inset-bs-0 grid place-items-center",
 						orientation === "vertical"
-							? "w-full translate-y-[calc(var(--position)-50%)] cursor-row-resize"
-							: "h-full translate-x-[calc(var(--position)-50%)] cursor-col-resize",
+							? "translate-y-[calc(var(--position)-50%)] cursor-row-resize inline-full"
+							: "translate-x-[calc(var(--position)-50%)] cursor-col-resize block-full",
 					)}
 					onKeyDown={(event) => {
 						if (orientation === "vertical") {
@@ -154,18 +167,17 @@ export function ImageComparisonSliderPreview(
 						}
 					}}
 					role="separator"
-					// eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex
 					tabIndex={0}
 				>
 					<div
 						className={cn(
 							"rounded-sm bg-white shadow-sm [grid-area:1/-1]",
-							orientation === "vertical" ? "h-1 w-full" : "h-full w-1",
+							orientation === "vertical" ? "block-1 inline-full" : "block-full inline-1",
 						)}
 					/>
 					<GripVerticalIcon
 						className={cn(
-							"size-3 h-6 rounded-sm bg-white shadow-sm [grid-area:1/-1]",
+							"rounded-sm bg-white shadow-sm [grid-area:1/-1] block-6 inline-3",
 							orientation === "vertical" ? "rotate-90" : "",
 						)}
 					/>

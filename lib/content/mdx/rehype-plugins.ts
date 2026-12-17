@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/explicit-module-boundary-types */
 
 import {
+	type WithImageSizesOptions,
 	withCustomHeadingIds,
 	withIframeTitles,
 	withImageSizes,
@@ -16,8 +17,9 @@ import {
 import withHeadingIds from "rehype-slug";
 import type { Pluggable } from "unified";
 
-import { withMermaidDiagrams } from "@/lib/content/mdx/with-mermaid-diagrams";
-import { withRemoteImageUrls } from "@/lib/content/mdx/with-remote-image-urls";
+import { withContentSections } from "#/lib/content/mdx/with-content-sections.ts";
+import { withMermaidDiagrams } from "#/lib/content/mdx/with-mermaid-diagrams.ts";
+import { withRemoteImageUrls } from "#/lib/content/mdx/with-remote-image-urls.ts";
 
 const syntaxHighlighterConfig: RehypeShikiOptions = {
 	defaultColor: "light",
@@ -36,6 +38,10 @@ const syntaxHighlighterConfig: RehypeShikiOptions = {
 	],
 };
 
+export function createContentSectionsPlugin() {
+	return withContentSections satisfies Pluggable;
+}
+
 export function createCustomHeadingIdsPlugin() {
 	return withCustomHeadingIds satisfies Pluggable;
 }
@@ -48,7 +54,7 @@ export function createIframeTitlesPlugin(components?: Array<string>) {
 	return [withIframeTitles, { components }] satisfies Pluggable;
 }
 
-export function createImageSizesPlugin(components?: Array<string>) {
+export function createImageSizesPlugin(components?: WithImageSizesOptions["components"]) {
 	return [withImageSizes, { components }] satisfies Pluggable;
 }
 
