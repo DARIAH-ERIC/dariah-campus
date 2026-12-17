@@ -61,6 +61,11 @@ export const createResourcesHosted = createCollection("/resources/hosted/", (pat
 				label: "Version",
 				defaultValue: "1.0.0",
 			}),
+			"estimated-effort": fields.text({
+				label: "Estimated effort",
+				description: 'Approximate effort to complete, e.g. "45 min" or "6 ECTS".',
+				validation: { isRequired: false },
+			}),
 			authors: fields.multiRelationship({
 				label: "Authors",
 				validation: { length: { min: 1 } },
@@ -125,6 +130,7 @@ export const createResourcesHosted = createCollection("/resources/hosted/", (pat
 				label: "Content",
 				options: {
 					...createContentFieldOptions(paths),
+					strikethrough: false,
 					/**
 					 * Prefer `<Link>` component over regular markdown links. Note that this also disables _parsing_ regular
 					 * markdown links.
@@ -160,11 +166,28 @@ export const createResourcesHosted = createCollection("/resources/hosted/", (pat
 				validation: { length: { min: 0 } },
 				collection: withI18nPrefix("resources-hosted", locale),
 			}),
-			"is-translation-of": fields.relationship({
-				label: "Is translation of",
-				validation: { isRequired: false },
-				collection: withI18nPrefix("resources-hosted", locale),
-			}),
+			"is-translation": fields.conditional(
+				fields.checkbox({
+					label: "Is translation",
+					description: "Check if this is a translation of another resource.",
+					defaultValue: false,
+				}),
+				{
+					true: fields.object({
+						of: fields.relationship({
+							label: "Is translation of",
+							validation: { isRequired: true },
+							collection: withI18nPrefix("resources-hosted", locale),
+						}),
+						translators: fields.multiRelationship({
+							label: "Translators",
+							validation: { length: { min: 1 } },
+							collection: withI18nPrefix("people", locale),
+						}),
+					}),
+					false: fields.empty(),
+				},
+			),
 			"dariah-national-consortia": fields.multiRelationship({
 				label: "DARIAH national consortia",
 				validation: { length: { min: 0 } },
