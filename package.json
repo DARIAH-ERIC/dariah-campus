@@ -30,6 +30,7 @@
 		"lint:code:check": "oxlint --report-unused-disable-directives --type-aware --type-check",
 		"lint:code:fix": "oxlint --fix --report-unused-disable-directives --type-aware --type-check",
 		"lint:fix": "run-p --continue-on-error \"lint:*:fix\"",
+		"lint:links:check": "tsx ./scripts/content/check-links.ts",
 		"lint:mdx:dead-urls": "tsx ./scripts/content/lint.ts",
 		"lint:styles:check": "stylelint \"./**/*.css\" --cache --ignore-path ./.gitignore",
 		"lint:styles:fix": "stylelint \"./**/*.css\" --cache --fix --ignore-path ./.gitignore",
