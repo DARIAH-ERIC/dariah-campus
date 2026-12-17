@@ -6,7 +6,7 @@ import { Fragment, type ReactNode } from "react";
 
 import { Citation } from "#/components/citation.tsx";
 import { ContentSectionNavigation } from "#/components/content-section-navigation.tsx";
-import { createContentSection } from "#/components/content/content-section.tsx";
+import { createContentSectionComponents } from "#/components/content/content-section.tsx";
 import { CurriculaList } from "#/components/curricula-list.tsx";
 import { FloatingTableOfContents } from "#/components/floating-table-of-contents.tsx";
 import { PeopleList } from "#/components/people-list.tsx";
@@ -23,6 +23,7 @@ import { client } from "#/lib/content/client/index.ts";
 import { createClient } from "#/lib/content/create-client.ts";
 import { createResourceMetadata } from "#/lib/content/utils/create-resource-metadata.ts";
 import { getCurrentContentSection, getHeadingSections } from "#/lib/content/utils/get-content-sections.ts";
+import { getTranslationOf } from "#/lib/content/utils/get-translation-of.ts";
 import { getMetadata } from "#/lib/i18n/metadata.ts";
 import { createFullUrl } from "#/lib/navigation/create-full-url.ts";
 import { pickRandom } from "#/lib/utils/pick-random.ts";
@@ -129,12 +130,13 @@ export default async function HostedResourcePage(props: Readonly<HostedResourceP
 		"featured-image": featuredImage,
 		license,
 		locale: contentLocale,
+		"estimated-effort": estimatedEffort,
 		"publication-date": publicationDate,
 		sources,
 		tags,
 		title,
 		translations: _translations,
-		"is-translation-of": _isTranslationOf,
+		"is-translation": isTranslation,
 		version,
 	} = resource.metadata;
 	const Content = resource.content;
@@ -159,8 +161,17 @@ export default async function HostedResourcePage(props: Readonly<HostedResourceP
 		};
 	}
 
+	const { isTranslationOf: _isTranslationOf, translators: _translators } = getTranslationOf(isTranslation);
 	const translations = await Promise.all(_translations.map((v) => getTranslationMetadata(v)));
 	const isTranslationOf = _isTranslationOf != null ? await getTranslationMetadata(_isTranslationOf) : null;
+	const translators = await Promise.all(
+		_translators.map(async (id) => {
+			const person = await client.collections.people.get(id);
+			assert(person, `Missing person "${id}".`);
+			const { image, name } = person.metadata;
+			return { id, image, name };
+		}),
+	);
 	const [contentLicense, resourceSources] = await Promise.all([
 		client.collections.contentLicenses.get(license),
 		Promise.all(
@@ -227,6 +238,7 @@ export default async function HostedResourcePage(props: Readonly<HostedResourceP
 						/>
 						<TranslationsList label={t("translations")} translations={translations} />
 						<TranslationOf label={t("is-translation-of")} resource={isTranslationOf} />
+						<PeopleList label={t("translators")} people={translators} />
 						<CurriculaList
 							curricula={await Promise.all(
 								resource.curricula.map(async (id) => {
@@ -239,6 +251,7 @@ export default async function HostedResourcePage(props: Readonly<HostedResourceP
 							label={t("contained-in-curricula", { count: resource.curricula.length })}
 						/>
 						<ResourceDetails
+							estimatedEffort={estimatedEffort}
 							license={contentLicense ?? { label: "Unknown" }}
 							locale={contentLocale}
 							publicationDate={new Date(publicationDate)}
@@ -302,6 +315,7 @@ export default async function HostedResourcePage(props: Readonly<HostedResourceP
 						href={resource.href}
 						id={resource.id}
 						isTranslationOf={isTranslationOf}
+						translators={translators}
 						tags={await Promise.all(
 							tags.map(async (id) => {
 								const tag = await client.collections.tags.get(id);
@@ -316,7 +330,9 @@ export default async function HostedResourcePage(props: Readonly<HostedResourceP
 						<div className="prose">
 							<Content
 								components={
-									currentSection != null ? { ContentSection: createContentSection(currentSection.id) } : undefined
+									currentSection != null && headingSections != null
+										? createContentSectionComponents(currentSection.id, headingSections)
+										: undefined
 								}
 							/>
 						</div>
@@ -326,6 +342,7 @@ export default async function HostedResourcePage(props: Readonly<HostedResourceP
 					</Resource>
 					<div className="mx-auto mbs-12 flex flex-col gap-y-12 border-bs border-neutral-200 pbs-12 text-sm text-neutral-500 inline-full max-inline-(--size-content) xl:hidden">
 						<ResourceDetails
+							estimatedEffort={estimatedEffort}
 							license={contentLicense ?? { label: "Unknown" }}
 							locale={contentLocale}
 							publicationDate={new Date(publicationDate)}
