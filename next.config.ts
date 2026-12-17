@@ -55,14 +55,8 @@ const config: Config = {
 				destination: "/api/v1/metadata/:path*",
 				permanent: false,
 			},
+			/** Locale-prefixed variants (`/en/...`) are handled by the generic redirect below. */
 			..._redirects.redirects,
-			// oxlint-disable-next-line oxc/no-map-spread
-			..._redirects.redirects.map((redirect) => {
-				return {
-					...redirect,
-					source: `/en${redirect.source}`,
-				};
-			}),
 			..._redirectsIds.redirects,
 			/**
 			 * Url schemes of previous versions of the website, which are still linked to, and known to search engines.
@@ -84,6 +78,9 @@ const config: Config = {
 			{ source: "/source/:id/page/:page", destination: "/sources/:id", permanent: true },
 			{ source: "/source/:id", destination: "/sources/:id", permanent: true },
 			{ source: "/:list(curricula|resources|sources)/page/:page", destination: "/:list", permanent: true },
+			/** There is no list of all topics, but resources can be filtered by topic on the search page. */
+			{ source: "/tags", destination: "/search", permanent: true },
+			{ source: "/tags/page/:page", destination: "/search", permanent: true },
 			/** The website no longer uses a locale prefix. */
 			{ source: "/en", destination: "/", permanent: true },
 			{ source: "/en/:path*", destination: "/:path*", permanent: true },
