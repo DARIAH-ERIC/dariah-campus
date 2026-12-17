@@ -5,9 +5,12 @@ import type { MetadataRoute } from "next";
 
 import { env } from "#/configs/env.config.ts";
 import { client } from "#/lib/content/client/index.ts";
+import { getContentSectionHrefs } from "#/lib/content/utils/get-content-sections.ts";
 import { createFullUrl } from "#/lib/navigation/create-full-url.ts";
 
 const baseUrl = env.NEXT_PUBLIC_APP_PRODUCTION_BASE_URL;
+
+const excludedRoutes = new Set(["/analytics"]);
 
 /**
  * Google supports up to 50.000 entries per sitemap file. Apps which need more than that can use `generateSitemaps` to
@@ -40,11 +43,22 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 			segments.push(segment);
 		}
 
-		routes.push(`/${segments.join("/")}`);
+		const pathname = `/${segments.join("/")}`;
+
+		/** Not meant to be found, see the analytics page. */
+		if (excludedRoutes.has(pathname)) {
+			continue;
+		}
+
+		routes.push(pathname);
 	}
 
 	(await client.collections.resources.all()).map((resource) => {
 		routes.push(resource.href);
+
+		if ("sections" in resource) {
+			routes.push(...getContentSectionHrefs(resource.href, resource.sections));
+		}
 	});
 	(await client.collections.curricula.all()).map((curriculum) => {
 		routes.push(curriculum.href);
@@ -60,6 +74,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 	});
 	(await client.collections.documentation.all()).map((page) => {
 		routes.push(page.href);
+		routes.push(...getContentSectionHrefs(page.href, page.sections));
 	});
 
 	const entries = routes.map((pathname) => {
