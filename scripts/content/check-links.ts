@@ -1,3 +1,4 @@
+import { existsSync } from "node:fs";
 import { glob, readFile } from "node:fs/promises";
 
 import { log } from "@acdh-oeaw/lib";
@@ -11,6 +12,7 @@ import withMdx from "remark-mdx";
 import type { Plugin } from "unified";
 import { visit } from "unist-util-visit";
 import { VFile } from "vfile";
+import * as YAML from "yaml";
 
 import { createCustomHeadingIdsPlugin, createHeadingIdsPlugin } from "#/lib/content/mdx/rehype-plugins.ts";
 import {
@@ -30,6 +32,8 @@ import { defaultLocale, getIntlLanguage } from "#/lib/i18n/locales.ts";
  *   wordpress upload folder (`wp-content/`) without an origin, usually left over when content is copied from another
  *   website. Links to other resources should use internal links (or `#heading-id` for headings in the same document),
  *   and files should be uploaded as downloads.
+ * - Urls in frontmatter without a scheme (e.g. `www.example.org`), which also resolve as relative paths.
+ * - Paths to local assets and downloads (`/assets/...`) which do not exist.
  * - Cms links with a missing url.
  * - Links to a heading (`#heading-id`), in the same or another document, which does not exist. Heading ids are generated
  *   with the same plugins as when rendering content.
@@ -62,6 +66,37 @@ function check(url: string): string | null {
 	}
 
 	return null;
+}
+
+const assetsPrefix = "/assets/";
+const publicDirectory = "public";
+
+/** Frontmatter fields which hold urls. Social media links are checked separately, since email addresses have no scheme. */
+const frontmatterUrlFields = new Set(["doi", "href", "url"]);
+
+/** Urls in frontmatter must be absolute, or root-relative paths. */
+function checkFrontmatterUrl(url: string): string | null {
+	if (!/^(?:[a-z][a-z0-9+.-]*:|\/)/i.test(url)) {
+		return "url without scheme, use an absolute url, e.g. `https://...`";
+	}
+
+	return null;
+}
+
+const assets = new Map<string, boolean>();
+
+function checkAsset(url: string): string | null {
+	if (!url.startsWith(assetsPrefix)) {
+		return null;
+	}
+
+	const pathname = decode(url.replace(/[?#].*$/, ""));
+
+	if (!assets.has(pathname)) {
+		assets.set(pathname, existsSync(`${publicDirectory}${pathname}`));
+	}
+
+	return assets.get(pathname) === true ? null : "file does not exist";
 }
 
 /**
@@ -165,10 +200,58 @@ async function main() {
 			pathsByDocument.set(document, [path]);
 		}
 
-		const tree = parser.parse(await readFile(path, { encoding: "utf-8" }));
+		const text = await readFile(path, { encoding: "utf-8" });
+		const tree = parser.parse(text);
 
 		function report(node: Node, url: string, reason: string) {
 			issues.push({ path, line: node.position?.start.line ?? 0, url, reason });
+		}
+
+		/** Yaml nodes do not track positions of values, so the line is the first one containing the value. */
+		function reportFrontmatter(url: string, reason: string) {
+			const index = text.indexOf(url);
+			const line = index === -1 ? 1 : text.slice(0, index).split("\n").length;
+			issues.push({ path, line, url, reason });
+		}
+
+		function checkFrontmatter(value: unknown, key?: string): void {
+			if (Array.isArray(value)) {
+				for (const item of value) {
+					checkFrontmatter(item, key);
+				}
+				return;
+			}
+
+			if (value != null && typeof value === "object") {
+				const discriminant = (value as { discriminant?: unknown }).discriminant;
+
+				for (const [k, v] of Object.entries(value as Record<string, unknown>)) {
+					/** Social media links, e.g. `social: [{ discriminant: "website", value: "https://..." }]`. */
+					if (key === "social" && k === "value" && typeof discriminant === "string" && typeof v === "string") {
+						const reason = discriminant === "email" ? null : checkFrontmatterUrl(v);
+
+						if (reason != null) {
+							reportFrontmatter(v, reason);
+						}
+
+						continue;
+					}
+
+					checkFrontmatter(v, k);
+				}
+				return;
+			}
+
+			if (typeof value !== "string" || value === "") {
+				return;
+			}
+
+			const reason =
+				checkAsset(value) ?? (key != null && frontmatterUrlFields.has(key) ? checkFrontmatterUrl(value) : null);
+
+			if (reason != null) {
+				reportFrontmatter(value, reason);
+			}
 		}
 
 		function addAnchor(node: Node, url: string, target: string, anchor: string) {
@@ -180,8 +263,18 @@ async function main() {
 		}
 
 		visit(tree, (node) => {
+			if (node.type === "yaml") {
+				try {
+					checkFrontmatter(YAML.parse(node.value));
+				} catch {
+					report(node, "", "invalid frontmatter");
+				}
+
+				return;
+			}
+
 			if (node.type === "link" || node.type === "image" || node.type === "definition") {
-				const reason = check(node.url);
+				const reason = check(node.url) ?? checkAsset(node.url);
 
 				if (reason != null) {
 					report(node, node.url, reason);
@@ -190,6 +283,19 @@ async function main() {
 				}
 
 				return;
+			}
+
+			/** String attributes of components, e.g. `<Figure src="/assets/...">`. */
+			if (node.type === "mdxJsxTextElement" || node.type === "mdxJsxFlowElement") {
+				for (const attribute of node.attributes) {
+					if (attribute.type === "mdxJsxAttribute" && typeof attribute.value === "string") {
+						const reason = checkAsset(attribute.value);
+
+						if (reason != null) {
+							report(node, attribute.value, reason);
+						}
+					}
+				}
 			}
 
 			/** Links created with the cms link component, e.g. `<Link link={{"discriminant":"external","value":"..."}}>`. */
@@ -221,7 +327,7 @@ async function main() {
 						return;
 					}
 
-					const reason = check(link.value);
+					const reason = check(link.value) ?? checkAsset(link.value);
 
 					if (reason != null) {
 						report(node, link.value, reason);
