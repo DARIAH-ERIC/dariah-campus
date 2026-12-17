@@ -43,6 +43,11 @@ interface ResourceProps {
 	tags: Array<{ id: string; name: string }>;
 	title: string;
 	translations: Array<{ id: string; href: string; title: string; locale: string }>;
+	translators?: Array<{
+		id: string;
+		image: StaticImageData | string;
+		name: string;
+	}>;
 }
 
 export function Resource(props: Readonly<ResourceProps>): ReactNode {
@@ -64,6 +69,7 @@ export function Resource(props: Readonly<ResourceProps>): ReactNode {
 		tags,
 		title,
 		translations,
+		translators = [],
 	} = props;
 
 	const locale = useLocale();
@@ -97,6 +103,7 @@ export function Resource(props: Readonly<ResourceProps>): ReactNode {
 					<Tags label={t("tags")} tags={tags} />
 					<Translations label={t("translations")} translations={translations} />
 					<TranslationOf label={t("is-translation-of")} resource={isTranslationOf} />
+					<People label={t("translators")} people={translators} />
 					<SocialMedia label={t("social-media")} social={social} />
 					<Organisations label={t("organized-by")} organisations={organisations} />
 					<Attachments attachments={attachments} label={t("attachments")} />
@@ -126,6 +133,7 @@ export function Resource(props: Readonly<ResourceProps>): ReactNode {
 								pathname: `/keystatic/branch/main/collection/${encodeURIComponent(withI18nPrefix(collection, getIntlLanguage(locale)))}/item/${encodeURIComponent(id)}`,
 							}),
 						)}
+						rel="nofollow"
 						target="_blank"
 					>
 						<PencilIcon className="shrink-0 block-4 inline-4" />
