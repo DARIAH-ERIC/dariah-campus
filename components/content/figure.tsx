@@ -10,7 +10,7 @@ interface FigureProps {
 	/** @default "stretch" */
 	alignment?: FigureAlignment;
 	alt?: string;
-	children: ReactNode;
+	children?: ReactNode;
 	/** @default false */
 	disableLightbox?: boolean;
 	/** Maybe added by `with-image-sizes` mdx plugin. */
