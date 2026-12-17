@@ -1,0 +1,37 @@
+name: Validate content
+
+# The main validation workflow skips pull requests from the cms (`content/*` branches), so content
+# is checked separately here. Only cheap checks, which need neither generated content nor services.
+concurrency:
+  group: "${{ github.workflow }}-${{ github.ref }}-validate-content"
+  cancel-in-progress: true
+
+on:
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "content/**"
+
+jobs:
+  validate-content:
+    name: Validate content
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      # Installs the pnpm and node.js versions declared in `devEngines` in `package.json`.
+      - name: Install pnpm and node.js
+        uses: pnpm/setup@v3
+        with:
+          cache: true
+          install: false
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Check links
+        run: pnpm run lint:links:check
