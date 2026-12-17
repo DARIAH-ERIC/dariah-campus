@@ -1,3 +1,5 @@
+import type { ReactNode } from "react";
+
 import { Callout } from "#/components/content/callout.tsx";
 import { Carousel, CarouselItem } from "#/components/content/carousel.tsx";
 import { ContentSection } from "#/components/content/content-section.tsx";
@@ -121,13 +123,11 @@ export const components = {
 				{/* FIXME: currently titles are duplicated in markdown  */}
 				{/* <h2>{title}</h2> */}
 				<ul role="list">
-					{files.map(({ file }, index) => {
-						return (
-							<li key={index}>
-								<a href={file}>{file}</a>
-							</li>
-						);
-					})}
+					{files.map(({ file }, index) => (
+						<li key={index}>
+							<a href={file}>{file}</a>
+						</li>
+					))}
 				</ul>
 			</aside>
 		);

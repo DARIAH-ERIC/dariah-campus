@@ -1,5 +1,6 @@
 "use client";
 
+import { log } from "@acdh-oeaw/lib";
 import Script from "next/script";
 import { Fragment, type ReactNode, useEffect, useRef } from "react";
 
@@ -42,13 +43,17 @@ export function H5PWrapper(props: Readonly<H5PWrapperProps>): ReactNode {
 	useEffect(() => {
 		const container = ref.current;
 
-		if (!((window.H5PStandalone?.H5P || window.H5PPlayer) && container)) return;
+		if (!((window.H5PStandalone?.H5P || window.H5PPlayer) && container)) {
+			return;
+		}
 
 		if (window.H5PStandalone?.H5P) {
 			window.H5PPlayer = window.H5PStandalone.H5P;
 		}
 
 		const { H5PPlayer } = window;
+
+		let player: InstanceType<H5PConstructor> | undefined;
 
 		const loadH5P = () => {
 			const options = {
@@ -60,16 +65,17 @@ export function H5PWrapper(props: Readonly<H5PWrapperProps>): ReactNode {
 
 			try {
 				if (H5PPlayer) {
-					new H5PPlayer(container, options);
+					player = new H5PPlayer(container, options);
 				}
 			} catch (error: unknown) {
-				console.error("Error loading H5P content", error);
+				log.error("Error loading H5P content.\n", error);
 			}
 		};
 
 		loadH5P();
 
 		return () => {
+			player?.destroy?.();
 			container.innerHTML = "";
 		};
 	}, [path]);
@@ -77,11 +83,7 @@ export function H5PWrapper(props: Readonly<H5PWrapperProps>): ReactNode {
 	return (
 		<Fragment>
 			<div ref={ref} />
-			<Script
-				id="h5p-script"
-				src="/vendor/h5p-standalone/main.bundle.js"
-				strategy="beforeInteractive"
-			/>
+			<Script id="h5p-script" src="/vendor/h5p-standalone/main.bundle.js" strategy="beforeInteractive" />
 		</Fragment>
 	);
 }
