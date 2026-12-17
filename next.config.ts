@@ -64,6 +64,29 @@ const config: Config = {
 				};
 			}),
 			..._redirectsIds.redirects,
+			/**
+			 * Url schemes of previous versions of the website, which are still linked to, and known to search engines.
+			 * `/resource/:id` (without kind) is handled by `app/(app)/(default)/resource/[id]/page.tsx`, which needs to look
+			 * up the kind of resource.
+			 */
+			{ source: "/resource", destination: "/resources", permanent: true },
+			{
+				source: "/resource/:kind(events|external|hosted|pathfinders)/:id",
+				destination: "/resources/:kind/:id",
+				permanent: true,
+			},
+			{ source: "/event/:id", destination: "/resources/events/:id", permanent: true },
+			{ source: "/docs/:id", destination: "/documentation/:id", permanent: true },
+			{ source: "/tag/:id/page/:page", destination: "/topics/:id", permanent: true },
+			{ source: "/tag/:id", destination: "/topics/:id", permanent: true },
+			{ source: "/author/:id/page/:page", destination: "/people/:id", permanent: true },
+			{ source: "/author/:id", destination: "/people/:id", permanent: true },
+			{ source: "/source/:id/page/:page", destination: "/sources/:id", permanent: true },
+			{ source: "/source/:id", destination: "/sources/:id", permanent: true },
+			{ source: "/:list(curricula|resources|sources)/page/:page", destination: "/:list", permanent: true },
+			/** The website no longer uses a locale prefix. */
+			{ source: "/en", destination: "/", permanent: true },
+			{ source: "/en/:path*", destination: "/:path*", permanent: true },
 		];
 
 		return Promise.resolve(redirects);
