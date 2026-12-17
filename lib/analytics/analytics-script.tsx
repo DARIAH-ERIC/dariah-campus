@@ -1,19 +1,10 @@
 "use client";
 
-import { createUrl } from "@acdh-oeaw/lib";
-import type { NextWebVitalsMetric } from "next/app";
-import { usePathname, useSearchParams } from "next/navigation";
+import { usePathname } from "next/navigation";
 import Script from "next/script";
-import { useReportWebVitals } from "next/web-vitals";
-import { Fragment, type ReactNode, Suspense, useEffect } from "react";
+import { Fragment, type ReactNode, useEffect } from "react";
 
-import { env } from "@/config/env.config";
-
-declare global {
-	interface Window {
-		_paq?: Array<unknown>;
-	}
-}
+import { getPageViewUrl, trackPageView } from "#/lib/analytics/matomo.ts";
 
 interface AnalyticsProps {
 	baseUrl: string | undefined;
@@ -23,20 +14,19 @@ interface AnalyticsProps {
 export function AnalyticsScript(props: Readonly<AnalyticsProps>): ReactNode {
 	const { baseUrl, id } = props;
 
-	if (baseUrl == null || id == null) return null;
+	if (baseUrl == null || id == null) {
+		return null;
+	}
 
 	return (
 		<Fragment>
 			<Script
-				// eslint-disable-next-line @eslint-react/dom/no-dangerously-set-innerhtml
 				dangerouslySetInnerHTML={{
 					__html: `(${String(createAnalyticsScript)})("${baseUrl.endsWith("/") ? baseUrl : `${baseUrl}/`}", "${String(id)}");`,
 				}}
 				id="analytics-script"
 			/>
-			<Suspense>
-				<PageViewTracker />
-			</Suspense>
+			<PageViewTracker />
 		</Fragment>
 	);
 }
@@ -50,38 +40,24 @@ function createAnalyticsScript(baseUrl: string, id: number): void {
 	_paq.push(["setSiteId", id]);
 	const d = document,
 		g = d.createElement("script"),
-		s = d.getElementsByTagName("script")[0];
+		s = d.querySelectorAll("script")[0];
 	g.async = true;
 	g.src = `${u}matomo.js`;
 	s?.parentNode?.insertBefore(g, s);
 }
 
+/**
+ * A page view is tracked when the user arrives on a page, i.e. when the path changes. Search params changing on the
+ * same page - the search page's query typed, a filter toggled - is not a new page view: the search page tracks those
+ * itself, see `SearchTracker`. The params are read from `window.location`, which has been updated by the time the
+ * effect runs, for the campaign params of the landing page.
+ */
 function PageViewTracker(): ReactNode {
 	const pathname = usePathname();
-	const searchParams = useSearchParams();
 
 	useEffect(() => {
-		const url = createUrl({ baseUrl: env.NEXT_PUBLIC_APP_BASE_URL, pathname, searchParams });
-		trackPageView(url);
-	}, [pathname, searchParams]);
-
-	useReportWebVitals(reportWebVitals);
+		trackPageView(getPageViewUrl(new URL(`${pathname}${window.location.search}`, window.location.origin)));
+	}, [pathname]);
 
 	return null;
-}
-
-function trackPageView(url: URL): void {
-	window._paq?.push(["setCustomUrl", url]);
-	window._paq?.push(["trackPageView"]);
-	window._paq?.push(["enableLinkTracking"]);
-}
-
-function reportWebVitals(metric: NextWebVitalsMetric): void {
-	window._paq?.push([
-		"trackEvent",
-		"Analytics",
-		`Web Vitals ${metric.id}`,
-		metric.name,
-		Math.round(metric.name === "CLS" ? metric.value * 1000 : metric.value),
-	]);
 }
