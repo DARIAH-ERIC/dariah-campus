@@ -79,6 +79,7 @@ const config: Config = {
 			{ source: "/source/:id", destination: "/sources/:id", permanent: true },
 			{ source: "/:list(curricula|resources|sources)/page/:page", destination: "/:list", permanent: true },
 			/** There is no list of all topics, but resources can be filtered by topic on the search page. */
+			{ source: "/topics", destination: "/search", permanent: false },
 			{ source: "/tags", destination: "/search", permanent: true },
 			{ source: "/tags/page/:page", destination: "/search", permanent: true },
 			/** The website no longer uses a locale prefix. */
