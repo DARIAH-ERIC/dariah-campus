@@ -133,6 +133,7 @@ export function Resource(props: Readonly<ResourceProps>): ReactNode {
 								pathname: `/keystatic/branch/main/collection/${encodeURIComponent(withI18nPrefix(collection, getIntlLanguage(locale)))}/item/${encodeURIComponent(id)}`,
 							}),
 						)}
+						rel="nofollow"
 						target="_blank"
 					>
 						<PencilIcon className="shrink-0 block-4 inline-4" />

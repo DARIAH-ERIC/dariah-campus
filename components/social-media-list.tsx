@@ -59,7 +59,7 @@ export function SocialMediaList(props: Readonly<SocialMediaListProps>): ReactNod
 							<li key={index} className="list-none">
 								<a
 									className="transition hover:text-brand-700 focus:outline-none focus-visible:ring focus-visible:ring-brand-700"
-									href={value}
+									href={discriminant === "email" ? `mailto:${value}` : value}
 								>
 									<Logo aria-hidden={true} className="inline text-neutral-500 block-5 inline-5" />
 									<span className="sr-only">{discriminant}</span>
