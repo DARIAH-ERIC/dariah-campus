@@ -30,6 +30,7 @@
 		"lint:code:check": "oxlint --report-unused-disable-directives --type-aware --type-check",
 		"lint:code:fix": "oxlint --fix --report-unused-disable-directives --type-aware --type-check",
 		"lint:fix": "run-p --continue-on-error \"lint:*:fix\"",
+		"lint:links:check": "tsx ./scripts/content/check-links.ts",
 		"lint:mdx:dead-urls": "tsx ./scripts/content/lint.ts",
 		"lint:styles:check": "stylelint \"./**/*.css\" --cache --ignore-path ./.gitignore",
 		"lint:styles:fix": "stylelint \"./**/*.css\" --cache --fix --ignore-path ./.gitignore",
@@ -48,7 +49,7 @@
 	"dependencies": {
 		"@acdh-oeaw/keystatic-lib": "^0.8.2",
 		"@acdh-oeaw/lib": "^0.3.7",
-		"@acdh-oeaw/mdx-lib": "^0.2.0",
+		"@acdh-oeaw/mdx-lib": "^0.4.0",
 		"@acdh-oeaw/openapi-nextjs": "^0.0.4",
 		"@acdh-oeaw/style-variants": "^0.1.0",
 		"@keystar/ui": "0.7.21",
