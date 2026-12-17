@@ -91,4 +91,30 @@ test.describe("split points", () => {
 		await expect(page).toHaveURL(`${pathname}/last#the-last-section`);
 		await expect(page.getByRole("heading", { name: "The last section" })).toBeVisible();
 	});
+
+	/** In-page links point at a heading id, which may live in a section other than the displayed one. */
+	test("links in-page links to the section the target heading lives in", async ({ page }) => {
+		await page.goto(pathname);
+
+		const content = page.getByRole("main");
+
+		await expect(content.getByRole("link", { name: "nested heading", exact: true })).toHaveAttribute(
+			"href",
+			`${pathname}/section-2#a-nested-heading`,
+		);
+
+		await content.getByRole("link", { name: "last section", exact: true }).click();
+
+		await expect(page).toHaveURL(`${pathname}/last#the-last-section`);
+		await expect(page.getByRole("heading", { name: "The last section" })).toBeVisible();
+
+		await expect(content.getByRole("link", { name: "first section", exact: true })).toHaveAttribute(
+			"href",
+			`${pathname}#before-the-first-split`,
+		);
+		await expect(content.getByRole("link", { name: "last section", exact: true })).toHaveAttribute(
+			"href",
+			"#the-last-section",
+		);
+	});
 });
