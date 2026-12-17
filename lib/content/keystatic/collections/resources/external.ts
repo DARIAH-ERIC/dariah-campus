@@ -7,21 +7,21 @@ import {
 import { readonly } from "@acdh-oeaw/keystatic-lib/fields/readonly";
 import { collection, fields } from "@keystatic/core";
 
-import { createCallout } from "@/lib/content/keystatic/components/callout";
-import { createExternalResource } from "@/lib/content/keystatic/components/external-resource";
-import { createFigure } from "@/lib/content/keystatic/components/figure";
-import { createGrid } from "@/lib/content/keystatic/components/grid";
-import { createHeadingId } from "@/lib/content/keystatic/components/heading-id";
-import { createLink } from "@/lib/content/keystatic/components/link";
-import { createLinkButton } from "@/lib/content/keystatic/components/link-button";
-import { createQuiz } from "@/lib/content/keystatic/components/quiz";
-import { createVideo } from "@/lib/content/keystatic/components/video";
-import { createVideoCard } from "@/lib/content/keystatic/components/video-card";
-import { createPreviewUrl } from "@/lib/content/keystatic/utils/create-preview-url";
-import { contentLanguages, contentLicenses, contentTypes } from "@/lib/content/options";
+import { createCallout } from "#/lib/content/keystatic/components/callout/index.tsx";
+import { createExternalResource } from "#/lib/content/keystatic/components/external-resource/index.tsx";
+import { createFigure } from "#/lib/content/keystatic/components/figure/index.tsx";
+import { createGrid } from "#/lib/content/keystatic/components/grid/index.tsx";
+import { createHeadingId } from "#/lib/content/keystatic/components/heading-id/index.tsx";
+import { createLinkButton } from "#/lib/content/keystatic/components/link-button/index.tsx";
+import { createLink } from "#/lib/content/keystatic/components/link/index.tsx";
+import { createQuiz } from "#/lib/content/keystatic/components/quiz/index.tsx";
+import { createVideoCard } from "#/lib/content/keystatic/components/video-card/index.tsx";
+import { createVideo } from "#/lib/content/keystatic/components/video/index.tsx";
+import { createPreviewUrl } from "#/lib/content/keystatic/utils/create-preview-url.ts";
+import { contentLanguages, contentLicenses, contentTypes } from "#/lib/content/options.ts";
 
-export const createResourcesExternal = createCollection("/resources/external/", (paths, locale) => {
-	return collection({
+export const createResourcesExternal = createCollection("/resources/external/", (paths, locale) =>
+	collection({
 		label: "External resources",
 		path: paths.contentPath,
 		format: { contentField: "content" },
@@ -49,6 +49,11 @@ export const createResourcesExternal = createCollection("/resources/external/", 
 			version: fields.text({
 				label: "Version",
 				defaultValue: "1.0.0",
+			}),
+			"estimated-effort": fields.text({
+				label: "Estimated effort",
+				description: 'Approximate effort to complete, e.g. "45 min" or "6 ECTS".',
+				validation: { isRequired: false },
 			}),
 			authors: fields.multiRelationship({
 				label: "Authors",
@@ -133,9 +138,10 @@ export const createResourcesExternal = createCollection("/resources/external/", 
 				label: "Content",
 				options: {
 					...createContentFieldOptions(paths),
+					strikethrough: false,
 					/**
-					 * Prefer `<Link>` component over regular markdown links.
-					 * Note that this also disables *parsing* regular markdown links.
+					 * Prefer `<Link>` component over regular markdown links. Note that this also disables _parsing_ regular
+					 * markdown links.
 					 */
 					// link: false,
 				},
@@ -157,11 +163,28 @@ export const createResourcesExternal = createCollection("/resources/external/", 
 				validation: { length: { min: 0 } },
 				collection: withI18nPrefix("resources-external", locale),
 			}),
-			"is-translation-of": fields.relationship({
-				label: "Is translation of",
-				validation: { isRequired: false },
-				collection: withI18nPrefix("resources-external", locale),
-			}),
+			"is-translation": fields.conditional(
+				fields.checkbox({
+					label: "Is translation",
+					description: "Check if this is a translation of another resource.",
+					defaultValue: false,
+				}),
+				{
+					true: fields.object({
+						of: fields.relationship({
+							label: "Is translation of",
+							validation: { isRequired: true },
+							collection: withI18nPrefix("resources-external", locale),
+						}),
+						translators: fields.multiRelationship({
+							label: "Translators",
+							validation: { length: { min: 1 } },
+							collection: withI18nPrefix("people", locale),
+						}),
+					}),
+					false: fields.empty(),
+				},
+			),
 			"dariah-national-consortia": fields.multiRelationship({
 				label: "DARIAH national consortia",
 				validation: { length: { min: 0 } },
@@ -180,5 +203,5 @@ export const createResourcesExternal = createCollection("/resources/external/", 
 			}),
 			draft: fields.ignored(),
 		},
-	});
-});
+	}),
+);

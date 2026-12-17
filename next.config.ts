@@ -2,32 +2,43 @@ import type { NextConfig as Config } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
 
 /**
- * File extensions and import attributes are necessary for node.js native typescript resolution
- * with `--experimental-next-config-strip-types` next.js cli option.
+ * File extensions and import attributes are necessary for node.js native typescript resolution with
+ * `--experimental-next-config-strip-types` next.js cli option.
+ *
+ * Relative paths instead of `#/` subpath imports, because `next typegen` does not support
+ * `--experimental-next-config-strip-types`, and the transpiled config cannot resolve `#/` imports.
  */
-import { env } from "./config/env.config.ts";
-import _redirects from "./public/redirects.json" with { type: "json" };
+// oxlint-disable-next-line no-restricted-imports
 import _redirectsIds from "./public/redirects-ids.json" with { type: "json" };
+// oxlint-disable-next-line no-restricted-imports
+import _redirects from "./public/redirects.json" with { type: "json" };
+
+const reactAriaPackages = [
+	"@react-stately",
+	"@react-aria",
+	"@react-spectrum",
+	"@adobe/react-spectrum",
+	"react-stately",
+	"react-aria",
+	"react-aria-components",
+];
+
+const reactAriaLocales = `**/{${reactAriaPackages.join(",")}}/**/??-??.{js,cjs,mjs,json}`;
 
 const config: Config = {
 	allowedDevOrigins: ["127.0.0.1"],
-	/** Compression should be handled by the `nginx` reverse proxy. */
-	compress: false,
+	// cacheComponents: true,
 	experimental: {
 		globalNotFound: true,
-	},
-	headers() {
-		const headers: Awaited<ReturnType<NonNullable<Config["headers"]>>> = [
-			/** @see https://nextjs.org/docs/app/guides/self-hosting#streaming-and-suspense */
-			{ source: "/:path*{/}?", headers: [{ key: "x-accel-buffering", value: "no" }] },
-		];
-
-		return Promise.resolve(headers);
+		turbopackRustReactCompiler: true,
 	},
 	logging: {
 		browserToTerminal: true,
+		fetches: {
+			hmrRefreshes: true,
+			fullUrl: true,
+		},
 	},
-	output: env.BUILD_MODE,
 	outputFileTracingIncludes: {
 		"**/*": ["./public/assets/fonts/*.ttf"],
 	},
@@ -44,14 +55,36 @@ const config: Config = {
 				destination: "/api/v1/metadata/:path*",
 				permanent: false,
 			},
+			/** Locale-prefixed variants (`/en/...`) are handled by the generic redirect below. */
 			..._redirects.redirects,
-			..._redirects.redirects.map((redirect) => {
-				return {
-					...redirect,
-					source: `/en${redirect.source}`,
-				};
-			}),
 			..._redirectsIds.redirects,
+			/**
+			 * Url schemes of previous versions of the website, which are still linked to, and known to search engines.
+			 * `/resource/:id` (without kind) is handled by `app/(app)/(default)/resource/[id]/page.tsx`, which needs to look
+			 * up the kind of resource.
+			 */
+			{ source: "/resource", destination: "/resources", permanent: true },
+			{
+				source: "/resource/:kind(events|external|hosted|pathfinders)/:id",
+				destination: "/resources/:kind/:id",
+				permanent: true,
+			},
+			{ source: "/event/:id", destination: "/resources/events/:id", permanent: true },
+			{ source: "/docs/:id", destination: "/documentation/:id", permanent: true },
+			{ source: "/tag/:id/page/:page", destination: "/topics/:id", permanent: true },
+			{ source: "/tag/:id", destination: "/topics/:id", permanent: true },
+			{ source: "/author/:id/page/:page", destination: "/people/:id", permanent: true },
+			{ source: "/author/:id", destination: "/people/:id", permanent: true },
+			{ source: "/source/:id/page/:page", destination: "/sources/:id", permanent: true },
+			{ source: "/source/:id", destination: "/sources/:id", permanent: true },
+			{ source: "/:list(curricula|resources|sources)/page/:page", destination: "/:list", permanent: true },
+			/** There is no list of all topics, but resources can be filtered by topic on the search page. */
+			{ source: "/topics", destination: "/search", permanent: false },
+			{ source: "/tags", destination: "/search", permanent: true },
+			{ source: "/tags/page/:page", destination: "/search", permanent: true },
+			/** The website no longer uses a locale prefix. */
+			{ source: "/en", destination: "/", permanent: true },
+			{ source: "/en/:path*", destination: "/:path*", permanent: true },
 		];
 
 		return Promise.resolve(redirects);
@@ -68,23 +101,18 @@ const config: Config = {
 	},
 	turbopack: {
 		rules: {
-			/** @see {@link https://github.com/vercel/next.js/discussions/77721#discussioncomment-14576268} */
-			"*": {
-				condition: {
-					all: [
-						"foreign",
-						"browser",
-						{
-							path: /(@react-stately|@react-aria|@react-spectrum|react-aria-components)\/.*\/[a-z]{2}-[A-Z]{2}/,
-						},
-					],
-				},
-				loaders: ["null-loader"],
+			[reactAriaLocales]: {
+				condition: { all: ["foreign", "browser"] },
+				loaders: ["./configs/turbopack/empty-locale-module-loader.cjs"],
 				as: "*.js",
+			},
+			"*.css": {
+				loaders: ["@tailwindcss/turbopack"],
+				as: "*.css",
 			},
 		},
 	},
-	typedRoutes: true,
+	typedRoutes: false,
 	typescript: {
 		ignoreBuildErrors: true,
 	},
@@ -100,6 +128,4 @@ const plugins: Array<(config: Config) => Config> = [
 	}),
 ];
 
-export default plugins.reduce((config, plugin) => {
-	return plugin(config);
-}, config);
+export default plugins.reduce((config, plugin) => plugin(config), config);
