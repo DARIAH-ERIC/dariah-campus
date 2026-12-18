@@ -130,6 +130,7 @@ export const createResourcesHosted = createCollection("/resources/hosted/", (pat
 				label: "Content",
 				options: {
 					...createContentFieldOptions(paths),
+					strikethrough: false,
 					/**
 					 * Prefer `<Link>` component over regular markdown links. Note that this also disables _parsing_ regular
 					 * markdown links.
