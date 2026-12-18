@@ -15,3 +15,27 @@ body {
 .kui\:reset > img[src^="blob:"] {
 	min-height: 48px;
 }
+
+/**
+ * Hide the built-in link button when the editor also provides the preferred `<Link>` component, so all
+ * toolbar buttons fit without scrolling. We cannot set `link: false` in the editor options, because that
+ * also disables parsing existing markdown links.
+ *
+ * Note that keystatic mislabels the built-in link button as "Divider", so we need to target the second
+ * button with that label.
+ *
+ * @see https://github.com/DARIAH-ERIC/dariah-campus/issues/1997
+ */
+[role="toolbar"]:has([aria-label="Link"]) [aria-label="Divider"] ~ [aria-label="Divider"] {
+	display: none;
+}
+
+/**
+ * Keystatic hides the scrollbar of the editor toolbar, which makes overflowing buttons unreachable when
+ * using a mouse. The scrollbar is only displayed when the toolbar actually overflows.
+ *
+ * @see https://github.com/DARIAH-ERIC/dariah-campus/issues/1997
+ */
+:has(> [role="toolbar"][aria-label="Formatting options"]) {
+	scrollbar-width: thin;
+}
