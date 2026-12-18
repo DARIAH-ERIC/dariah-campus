@@ -167,6 +167,7 @@ export function ImageComparisonSliderPreview(props: Readonly<ImageComparisonSlid
 						}
 					}}
 					role="separator"
+					// oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex
 					tabIndex={0}
 				>
 					<div
