@@ -19,6 +19,8 @@ export default function robots(): MetadataRoute.Robots {
 		host: baseUrl,
 		rules: {
 			allow: "/",
+			/** Cms and cms api routes (e.g. github oauth redirects) should not be crawled. */
+			disallow: ["/admin", "/keystatic", "/api/keystatic"],
 			userAgent: "*",
 		},
 		sitemap: String(createUrl({ baseUrl, pathname: "/sitemap.xml" })),
