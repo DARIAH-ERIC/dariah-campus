@@ -30,6 +30,8 @@ summary:
     collection or dataset.
 content-type: training-module
 translations: []
+is-translation:
+  discriminant: false
 dariah-national-consortia:
   - de
 dariah-working-groups:
@@ -51,7 +53,7 @@ After completing the training module learners will be able to:&#x20;
 
 ## Options for Documentation<HeadingId id="options-documentation" />
 
-There are a lot of options how to realize a documentation for your bibliographic dataset. Here, we only look a four most fitting and popular. <Footnote>For a complete list, see the overview prepared by Mari Wigham.</Footnote> <Footnote>[https://github.com/knaw-huc/data-envelopes/blob/main/related\_initiatives.md](https://github.com/knaw-huc/data-envelopes/blob/main/related_initiatives.md)</Footnote>
+There are a lot of options how to realize a documentation for your bibliographic dataset. Here, we only look a four most fitting and popular. <Footnote>For a complete list, see the overview prepared by Mari Wigham.</Footnote> <Footnote>[https://github.com/knaw-huc/data-envelopes/blob/main/related_initiatives.md](https://github.com/knaw-huc/data-envelopes/blob/main/related_initiatives.md)</Footnote>
 
 ### Data Management Plan
 
@@ -59,7 +61,7 @@ Even if you think a DMP (Data Management Plan) is only done before the start of 
 
 ### Readme
 
-A Readme file is mostly know from repositories like Github or Gitlab and gives information how to use the data in the repository. It can be used for documentation. <Footnote>See [https://github.com/Czech-Data-Steward-Community/README\_FILES\_EXAMPLES](https://github.com/Czech-Data-Steward-Community/README_FILES_EXAMPLES)</Footnote>
+A Readme file is mostly known from repositories like Github or Gitlab and gives information how to use the data in the repository. It can be widely used for documentation. <Footnote>See [https://github.com/Czech-Data-Steward-Community/README_FILES_EXAMPLES](https://github.com/Czech-Data-Steward-Community/README_FILES_EXAMPLES)</Footnote>
 
 ### Data Envelope
 
@@ -69,7 +71,7 @@ Visit the <Link link={{"discriminant":"hash","value":"#context"}}>Context</Link>
 
 ### Datasheet
 
-From all of the above, we decided to use a datasheet for documentation because it gives a standardised structure while still being flexible enough for re-use.&#x20;
+From all of the above, we decided to use a datasheet for documentation because it gives a standardised structure while still being flexible enough for re-use.
 
 Visit the <Link link={{"discriminant":"hash","value":"#context"}}>Context</Link> section to find out more.
 
@@ -81,7 +83,7 @@ You know already that bibliographic data is metadata given in a specified schema
   **Do you really need something like a datasheet to describe your bibliodata collection?**
 </Callout>
 
-<Figure src="/assets/content/assets/en/resources/hosted/documentation-and-datasheets-for-bibliodata-resources/service-pnp-fsa-8d31000-8d31400-8d31419v-sm.jpg" alignment="stretch">
+<Figure src="/assets/content/assets/en/resources/hosted/documentation-and-datasheets-for-bibliodata-resources/service-pnp-fsa-8d31000-8d31400-8d31419v-sm.jpg" alignment="stretch" disableLightbox={false}>
   Library of Congress, Prints & Photographs Division, Image-Credits: Philip Bonn (1943), Farm Security Administration/Office of War Information Black-and-White Negatives. [https://www.loc.gov/pictures/item/2017858503/](https://www.loc.gov/pictures/item/2017858503/)
 </Figure>
 
@@ -102,7 +104,7 @@ Coming up with a fixed template for a specific use case the Euopeana working gro
 1. comparability of collections and&#x20;
 2. to provide a place for contextualisation (both for machines and humans).&#x20;
 
-It is more flexible than a metadata schema but still an agreement on most important fields of information.
+It is more flexible than a metadata schema but still an agreement on most important fields of information. In the future it could be merged with your data management plan for the sake of efficiency.
 
 ### The Datasheet<HeadingId id="datasheetdefinition" />
 
@@ -255,14 +257,16 @@ Let's make an exercise out of it!
   <WorksheetSection title="Your citation information">
     <WorksheetSectionDescription>
       Write here
-
-
     </WorksheetSectionDescription>
   </WorksheetSection>
 </Worksheet>
 
 <Callout kind="none" title="Solution">
-  A typical citaiton might look like this:&#x20;
+  A typical citaiton might look like this (MLA citation style):&#x20;
 
-  XY
+  Vimr, Ondřej, Vojtěch Malínek, and Charlotte Panušková. 2025. ‘Česká literatura v překladu’. Version 2. ASEP Repository. https\://doi.org/10.57680/ASEP.0619239.
+
+  Or with more details (CNS ISO 690 citation style):
+
+  VIMR, Ondřej, MALÍNEK, Vojtěch, PANUŠKOVÁ, Charlotte. Česká literatura v překladu \[dataset]. Version 2. ASEP Repository, 2026 License CC-BY-NC-SA-4.0. Available:  https\://doi.org/10.57680/asep.0619239.
 </Callout>
