@@ -156,6 +156,8 @@ In the following chapters, we'll go through the parts of the template and explai
 
 ## Filling out the Datasheet Template<HeadingId id="datasheet-template" />
 
+For practical and low technical barrier reasons, you can use this <Link link={{"discriminant":"external","value":"https://pad.gwdg.de/fON79587TdK9XdZLcVKctQ?both"}}>markdown pad</Link> to fill out your own datasheet. You can download the datasheet template in markdown and/ or copy it to your own pad in any markdown editor (e. g. hedgedoc, Obsidian Vault, etc.)
+
 ### Mandatory Fields in the Datasheet
 
 The **title** and the **description** can be filled in even before you start your research project. They are usually also mandatory for each research proposal or your DMP (Data Management Plan).
@@ -192,28 +194,13 @@ The template says
 
 If you are a researcher and you created the bibliographic dataset yourself for a specific project, name yourself here. Additionally, there might have been more people (an institutional data steward, etc.) involved who took care of the data publication or preparation. This field can be identical to the contact information field which might or might not be provided.
 
-<Diagram link>
-  <DiagramCodeBlock>
-    flowchart LR
-    A\[Start] --Some text--> B(Continue)
-    B --> C\{Evaluate}
-    C -- One --> D\[Option 1]
-    C -- Two --> E\[Option 2]
-    C -- Three --> F\[fa:fa-car Option 3]
-  </DiagramCodeBlock>
-
-  <DiagramCaption>
-    Whatever Caption
-  </DiagramCaption>
-</Diagram>
-
 &#x20;&#x20;
 
 #### Licencing Information, File Format and Citation Information
 
 All three are essential and even mandatory in most of the data repositories.
 
-If you are free to decide (without any given legal restrictions), bibliographic data should be provided under the free **licence** [CC0 - public domain](https://creativecommons.org/publicdomain/zero/1.0/) - or if you did contribute intellectually to the content itself you might use [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.en).
+If you are free to decide (without any given legal restrictions), bibliographic data should be provided under the free **licence** [CC0 - public domain](https://creativecommons.org/publicdomain/zero/1.0/) - or if you did contribute intellectually to the content itself you might want to use [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.en).
 
 <Callout kind="note" title="That was quite easy? Let's do a quiz!">
 
@@ -237,9 +224,11 @@ If you are free to decide (without any given legal restrictions), bibliographic 
 
 #### File Format
 
-Bibliodata has some standard file formats for data exchange: JSON, XML (METS-MODS), BibTeX, etc.
+For Bibliographic data there are some standard formats for data exchange: JSON, XML (METS-MODS), BibTeX, etc., see also #compliance with standards
 
-The MIME-type of these file formats which include metadata standards are often the same (text/xml). So, it is not suffient but also necessary to indicate the MIME-type and the format.
+<Callout kind="tip">
+  While file formats (MIME-type) of bibliographic data standards are often the same (text/xml), there are many specifications and differences inside the metadata standard (see <Link link={{"discriminant":"external","value":"https://www.oclc.org/bibformats/en/home.html"}}>MARC-21 and other variants</Link>). So, it is recommended to indicate the format (MIME-type) *and* the standard.
+</Callout>
 
 It is recommended to provide your dataset in several of the above mentioned file formats and indicate this in the datasheet.
 
