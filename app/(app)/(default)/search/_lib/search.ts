@@ -1,19 +1,12 @@
 import { assert } from "@acdh-oeaw/lib";
-import type { Result } from "better-result";
+import { AbortError, type CollectionSearch, createTypesenseSearchClient } from "@acdh-oeaw/typesense-lib";
+import { Result } from "better-result";
 
 import { env } from "#/configs/env.config.ts";
-import { cacheSearchResultsForSeconds, limit, maxFacetValues } from "#/configs/search.config.ts";
-import {
-	type ResourceFacetField,
-	type ResourceSearchField,
-	type ResourceSearchResult,
-	type SearchAbortedError,
-	type SearchError,
-	type SearchFacet,
-	type SearchService,
-	createSearchService,
-	toRecord,
-} from "#/lib/search/index.ts";
+import { limit, maxFacetValues, typesenseUrl } from "#/configs/search.config.ts";
+import { resourcesCollection } from "#/lib/search/collections/resources.ts";
+import { SearchAbortedError, SearchError } from "#/lib/search/errors.ts";
+import { toRecord } from "#/lib/utils/to-record.ts";
 
 /** The subset of the collection's facetable fields exposed as filters, in display order. */
 export const facetAttributes = [
@@ -22,60 +15,54 @@ export const facetAttributes = [
 	"content-type",
 	"people",
 	"sources",
-] as const satisfies ReadonlyArray<ResourceFacetField>;
+] as const satisfies typeof resourcesCollection.facetFields;
 
 export type FacetAttribute = (typeof facetAttributes)[number];
-
-const queryBy = ["title", "summary", "tags"] as const satisfies ReadonlyArray<ResourceSearchField>;
 
 export interface SearchState {
 	filters: Record<FacetAttribute, Array<string>>;
 	query: string;
 }
 
-export interface SearchData extends ResourceSearchResult<FacetAttribute> {}
+export type SearchData = Pick<Awaited<ReturnType<typeof searchResources>>, "facets" | "found" | "hits">;
 
 type SearchParameterRecord = Record<string, Array<string> | string | undefined>;
 
 export const emptyFilters: SearchState["filters"] = toRecord(facetAttributes, () => []);
 
 export const emptySearchData: SearchData = {
-	items: [],
-	pagination: { page: 1, perPage: limit, total: 0, totalPages: 0 },
-	facets: toRecord(facetAttributes, (): SearchFacet => {
-		return { values: [], sampled: false, stats: {} };
-	}),
+	hits: [],
+	found: 0,
+	facets: toRecord(facetAttributes, () => []),
 };
 
-let searchService: SearchService | undefined;
+let resources: CollectionSearch<typeof resourcesCollection> | undefined;
 
-function getSearchService(): SearchService {
-	if (searchService != null) {
-		return searchService;
+function getResources(): CollectionSearch<typeof resourcesCollection> {
+	if (resources != null) {
+		return resources;
 	}
 
 	const apiKey = env.NEXT_PUBLIC_TYPESENSE_SEARCH_API_KEY;
 	assert(apiKey, "Missing NEXT_PUBLIC_TYPESENSE_SEARCH_API_KEY environment variable.");
 
-	searchService = createSearchService({
+	const client = createTypesenseSearchClient({
 		apiKey,
-		nodes: [
-			{
-				host: env.NEXT_PUBLIC_TYPESENSE_HOST,
-				port: env.NEXT_PUBLIC_TYPESENSE_PORT,
-				protocol: env.NEXT_PUBLIC_TYPESENSE_PROTOCOL,
-			},
-		],
-		collections: {
-			resources: env.NEXT_PUBLIC_TYPESENSE_COLLECTION,
-		},
-		config: {
-			cacheSearchResultsForSeconds,
-			connectionTimeoutSeconds: 3,
+		url: typesenseUrl,
+		/** Without it, a request that hangs uses up the whole timeout, and is never retried. */
+		attemptTimeout: 3000,
+		/**
+		 * Preview deployments search the index of the live site, whose documents may not match a changed schema yet. Leave
+		 * those out, rather than failing the search.
+		 */
+		onInvalidDocument({ collection, error, id }) {
+			// oxlint-disable-next-line no-console
+			console.error(`Invalid document "${String(id)}" in "${collection}".`, error);
 		},
 	});
+	resources = client.collection(resourcesCollection);
 
-	return searchService;
+	return resources;
 }
 
 export function createSearchState(searchParams: SearchParameterRecord): SearchState {
@@ -107,22 +94,34 @@ export function createSearchParameters(state: SearchState): URLSearchParams {
 	return searchParams;
 }
 
-export function search(
-	state: SearchState,
-	abortSignal?: AbortSignal,
-): Promise<Result<SearchData, SearchAbortedError | SearchError>> {
-	return getSearchService().collections.resources.search(
+function searchResources(state: SearchState, signal?: AbortSignal) {
+	return getResources().facetedSearch(
 		{
-			query: state.query,
-			queryBy,
-			refinements: state.filters,
-			facets: facetAttributes,
-			facetMode: "disjunctive",
+			q: state.query.trim() || "*",
+			queryBy: ["title", "summary", "tags"],
+			/** Counts ignore the facet's own selection, so that sibling values stay visible after a value has been picked. */
+			facets: toRecord(facetAttributes, (attribute) => {
+				return { mode: "or" as const, selected: state.filters[attribute] };
+			}),
 			maxFacetValues,
 			perPage: limit,
 		},
-		{ abortSignal },
+		{ signal },
 	);
+}
+
+export function search(
+	state: SearchState,
+	signal?: AbortSignal,
+): Promise<Result<SearchData, SearchAbortedError | SearchError>> {
+	return Result.tryPromise({
+		try() {
+			return searchResources(state, signal);
+		},
+		catch(cause) {
+			return cause instanceof AbortError ? new SearchAbortedError({ cause }) : new SearchError({ cause });
+		},
+	});
 }
 
 function getValues(value: Array<string> | string | undefined): Array<string> {

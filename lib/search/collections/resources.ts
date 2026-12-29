@@ -1,34 +1,53 @@
-import type { ContentType } from "#/lib/content/options.ts";
-import {
-	type CollectionDocument,
-	type CollectionFacetableFieldName,
-	type CollectionFilterableFieldName,
-	type CollectionSearchableFieldName,
-	type CollectionSortableFieldName,
-	defineCollection,
-} from "#/lib/search/schema.ts";
-import type { SearchCollectionParams, SearchItem, SearchResult } from "#/lib/search/search.ts";
+import { type DocumentInputOf, defineCollection } from "@acdh-oeaw/typesense-lib";
+import * as v from "valibot";
+
+import { env } from "#/configs/env.config.ts";
+import { contentTypes } from "#/lib/content/options.ts";
+
+const contentTypeSchema = v.picklist([
+	...contentTypes.map((contentType) => contentType.value),
+	"curriculum",
+	"event",
+	"pathfinder",
+]);
 
 export const resourcesCollection = defineCollection({
-	fields: [
-		{ name: "title", type: "string", index: true, sort: true },
-		{ name: "locale", type: "string", index: true, facet: true },
-		{ name: "content-type", type: "string", index: true, facet: true },
-		{ name: "publication-timestamp", type: "int64", index: true, facet: true, sort: true },
-		{ name: "people", type: "string[]", index: true, facet: true },
-		{ name: "sources", type: "string[]", index: true, facet: true },
-		{ name: "tags", type: "string[]", index: true, facet: true },
-		{ name: "summary", type: "string", index: true },
+	/** The name of an alias, which points to the collection that was indexed last. */
+	name: env.NEXT_PUBLIC_TYPESENSE_COLLECTION,
+	documentSchema: v.object({
+		id: v.string(),
+		title: v.string(),
+		locale: v.string(),
+		/**
+		 * Piped, so that documents are typed with the known content types, while filters accept any string: a content type
+		 * in a url may be unknown, and should match nothing.
+		 */
+		"content-type": v.pipe(v.string(), contentTypeSchema),
+		"publication-timestamp": v.pipe(v.number(), v.integer()),
+		people: v.array(v.string()),
+		sources: v.array(v.string()),
+		tags: v.array(v.string()),
+		summary: v.string(),
 
-		{ name: "id", type: "string", index: false },
-		{ name: "collection", type: "string", index: false },
-		{ name: "href", type: "string", index: false },
-		{ name: "publication-date", type: "string", index: false },
-		{ name: "authors", type: "string[]", index: false },
-		{ name: "editors", type: "string[]", index: false },
-		{ name: "contributors", type: "string[]", index: false },
-		{ name: "summary-title", type: "string", index: false },
-	] as const,
+		/** Stored, but not indexed. */
+		collection: v.string(),
+		href: v.string(),
+		"publication-date": v.string(),
+		authors: v.array(v.string()),
+		editors: v.array(v.string()),
+		contributors: v.array(v.string()),
+		"summary-title": v.string(),
+	}),
+	fields: {
+		title: { sort: true },
+		locale: { facet: true },
+		"content-type": { facet: true },
+		"publication-timestamp": { facet: true },
+		people: { facet: true },
+		sources: { facet: true },
+		tags: { facet: true },
+		summary: {},
+	},
 	defaultSortingField: "publication-timestamp",
 	metadata: {
 		description: "DARIAH-Campus",
@@ -37,22 +56,4 @@ export const resourcesCollection = defineCollection({
 	},
 });
 
-/** Typesense only knows `content-type` as a string, the collections it is indexed from know better. */
-export interface ResourceDocument extends Omit<CollectionDocument<typeof resourcesCollection>, "content-type"> {
-	"content-type": ContentType | "curriculum" | "event" | "pathfinder";
-}
-
-export type ResourceSearchField = CollectionSearchableFieldName<typeof resourcesCollection>;
-export type ResourceFilterField = CollectionFilterableFieldName<typeof resourcesCollection>;
-export type ResourceSortField = CollectionSortableFieldName<typeof resourcesCollection>;
-export type ResourceFacetField = CollectionFacetableFieldName<typeof resourcesCollection>;
-
-export type SearchResourcesParams<FacetField extends ResourceFacetField = never> = SearchCollectionParams<
-	typeof resourcesCollection,
-	FacetField
->;
-export type ResourceItem = SearchItem<ResourceDocument>;
-export type ResourceSearchResult<FacetField extends ResourceFacetField = never> = SearchResult<
-	ResourceDocument,
-	FacetField
->;
+export type ResourceDocument = DocumentInputOf<typeof resourcesCollection>;

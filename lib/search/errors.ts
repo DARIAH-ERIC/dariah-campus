@@ -25,13 +25,3 @@ export class SearchImportError extends TaggedError("SearchImportError")<{
 	readonly cause?: unknown;
 	readonly message?: string;
 }> {}
-
-export class SearchDocumentUpsertError extends TaggedError("SearchDocumentUpsertError")<{
-	readonly cause?: unknown;
-	readonly message?: string;
-}> {}
-
-export class SearchDocumentDeleteError extends TaggedError("SearchDocumentDeleteError")<{
-	readonly cause?: unknown;
-	readonly message?: string;
-}> {}

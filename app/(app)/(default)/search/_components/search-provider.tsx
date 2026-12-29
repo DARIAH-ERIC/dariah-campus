@@ -12,7 +12,7 @@ import {
 	emptySearchData,
 	search,
 } from "#/app/(app)/(default)/search/_lib/search.ts";
-import type { SearchError } from "#/lib/search/index.ts";
+import type { SearchError } from "#/lib/search/errors.ts";
 
 interface SearchContextValue extends SearchData {
 	clearFilters: () => void;
