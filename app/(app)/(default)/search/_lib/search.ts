@@ -46,7 +46,21 @@ function getResources(): CollectionSearch<typeof resourcesCollection> {
 	const apiKey = env.NEXT_PUBLIC_TYPESENSE_SEARCH_API_KEY;
 	assert(apiKey, "Missing NEXT_PUBLIC_TYPESENSE_SEARCH_API_KEY environment variable.");
 
-	resources = createTypesenseSearchClient({ apiKey, url: typesenseUrl }).collection(resourcesCollection);
+	const client = createTypesenseSearchClient({
+		apiKey,
+		url: typesenseUrl,
+		/** Without it, a request that hangs uses up the whole timeout, and is never retried. */
+		attemptTimeout: 3000,
+		/**
+		 * Preview deployments search the index of the live site, whose documents may not match a changed schema yet. Leave
+		 * those out, rather than failing the search.
+		 */
+		onInvalidDocument({ collection, error, id }) {
+			// oxlint-disable-next-line no-console
+			console.error(`Invalid document "${String(id)}" in "${collection}".`, error);
+		},
+	});
+	resources = client.collection(resourcesCollection);
 
 	return resources;
 }

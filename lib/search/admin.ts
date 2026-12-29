@@ -16,6 +16,9 @@ export function createSearchAdminService(params: CreateSearchAdminServiceParams)
 
 	const alias = resourcesCollection.name;
 
+	/** Collections which the library did not create itself, i.e. the ones from before we used it, are kept by default. */
+	const options = { client: indexClient, deletePreviousCollection: true };
+
 	return {
 		apiKeys: {
 			create(): Promise<Result<string, SearchApiKeyError>> {
@@ -46,7 +49,7 @@ export function createSearchAdminService(params: CreateSearchAdminServiceParams)
 								return;
 							}
 
-							await indexDocuments(resourcesCollection, [], { allowEmpty: true, client: indexClient });
+							await indexDocuments(resourcesCollection, [], { ...options, allowEmpty: true });
 						},
 						catch(cause) {
 							return new SearchCollectionError({ cause });
@@ -58,7 +61,7 @@ export function createSearchAdminService(params: CreateSearchAdminServiceParams)
 				reset(): Promise<Result<void, SearchCollectionError>> {
 					return Result.tryPromise({
 						async try() {
-							await indexDocuments(resourcesCollection, [], { allowEmpty: true, client: indexClient });
+							await indexDocuments(resourcesCollection, [], { ...options, allowEmpty: true });
 						},
 						catch(cause) {
 							return new SearchCollectionError({ cause });
@@ -70,7 +73,7 @@ export function createSearchAdminService(params: CreateSearchAdminServiceParams)
 				replace(documents: Array<ResourceDocument>): Promise<Result<void, SearchImportError>> {
 					return Result.tryPromise({
 						async try() {
-							await indexDocuments(resourcesCollection, documents, { client: indexClient });
+							await indexDocuments(resourcesCollection, documents, options);
 						},
 						catch(cause) {
 							return new SearchImportError({ cause });
