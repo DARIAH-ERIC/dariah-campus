@@ -85,7 +85,7 @@ export function SearchFacetFilter(props: Readonly<SearchFacetFilterProps>): Reac
 	const [pinned, setPinned] = useState<ReadonlySet<string>>(new Set());
 	const items = useMemo(() => {
 		const itemsByValue = new Map<string, FacetItem>(
-			facets[attribute].values.map((item) => [item.value, { count: item.count, value: item.value }] as const),
+			facets[attribute].map((item) => [item.value, { count: item.count, value: item.value }] as const),
 		);
 		/** A refinement restored from the url may not occur in the current result set. */
 		for (const value of selected) {

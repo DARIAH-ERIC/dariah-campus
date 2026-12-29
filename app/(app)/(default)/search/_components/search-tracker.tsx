@@ -27,7 +27,7 @@ interface SearchTrackerProps {
 export function SearchTracker(props: Readonly<SearchTrackerProps>): null {
 	const { knownValues } = props;
 
-	const { error, hasData, isLoading, pagination, query, selectedFilters } = useSearch();
+	const { error, found, hasData, isLoading, query, selectedFilters } = useSearch();
 
 	/**
 	 * `null` while results are loading, or failed to: the number of results is only known once they are in. The state is
@@ -43,7 +43,7 @@ export function SearchTracker(props: Readonly<SearchTrackerProps>): null {
 							return [attribute, selectedFilters[attribute].filter((value) => known.includes(value))];
 						}),
 					),
-					count: pagination.total,
+					count: found,
 				} satisfies SearchState)
 			: null;
 

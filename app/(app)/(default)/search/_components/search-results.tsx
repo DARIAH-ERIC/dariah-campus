@@ -16,7 +16,7 @@ interface SearchResultsProps {
 export function SearchResults(props: Readonly<SearchResultsProps>): ReactNode {
 	const { peopleLabel, peopleById } = props;
 
-	const { error, isLoading, items: hits } = useSearch();
+	const { error, isLoading, hits } = useSearch();
 
 	const items = hits.map((hit) => {
 		const {

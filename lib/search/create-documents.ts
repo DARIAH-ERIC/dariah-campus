@@ -2,12 +2,10 @@ import { unique } from "@acdh-oeaw/lib";
 
 import { client } from "#/lib/content/client/index.ts";
 import { getTranslationOf } from "#/lib/content/utils/get-translation-of.ts";
-import type { ResourceDocument } from "#/lib/search/admin.ts";
+import type { ResourceDocument } from "#/lib/search/collections/resources.ts";
 
-type CollectionDocument = ResourceDocument;
-
-export async function createDocuments(): Promise<Array<CollectionDocument>> {
-	const documents: Array<CollectionDocument> = [];
+export async function createDocuments(): Promise<Array<ResourceDocument>> {
+	const documents: Array<ResourceDocument> = [];
 
 	for (const name of [
 		"resourcesEvents",
