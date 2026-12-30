@@ -60,8 +60,14 @@ export function createMediaFiles(tree: GitTree, base: GitTree) {
 	const addedIds = new Map<string, string>();
 	const replaced = new Map<string, string>();
 	const copied = new Set<string>();
+	/** Files which are in the media library already, e.g. because another branch added them too. */
+	const reused = new Set<string>();
 
-	function createId(src: string, name: string): string {
+	function isSameFile(id: string, path: string): boolean {
+		return readFileSync(String(readEntry(id).key)).equals(tree.read(path));
+	}
+
+	function createId(src: string, name: string, path: string): string {
 		const segments = src.replace(/^\/assets\/content\/(?:assets|downloads)\/en\//, "").split("/");
 		const entry = toSlug(
 			segments[0] === "resources" ? segments[2]! : segments.length > 2 ? segments[1]! : segments[0]!,
@@ -81,6 +87,11 @@ export function createMediaFiles(tree: GitTree, base: GitTree) {
 		let id = prefix;
 
 		for (let count = 2; added.has(id) || existsSync(`content/media/${id}`); count++) {
+			if (!added.has(id) && isSameFile(id, path)) {
+				reused.add(path);
+				break;
+			}
+
 			id = `${prefix}-${String(count)}`;
 		}
 
@@ -117,7 +128,12 @@ export function createMediaFiles(tree: GitTree, base: GitTree) {
 			}
 
 			const name = toSlug(basename(path, extname(path))) || "file";
-			const newId = createId(src, name);
+			const newId = createId(src, name, path);
+			addedIds.set(src, newId);
+
+			if (reused.has(path)) {
+				return newId;
+			}
 
 			added.set(newId, {
 				contentType,
@@ -125,7 +141,6 @@ export function createMediaFiles(tree: GitTree, base: GitTree) {
 				path,
 				uses: [],
 			});
-			addedIds.set(src, newId);
 
 			return newId;
 		},
@@ -177,6 +192,7 @@ export function createMediaFiles(tree: GitTree, base: GitTree) {
 		isUsed(path: string): boolean {
 			return (
 				copied.has(path) ||
+				reused.has(path) ||
 				Array.from(replaced.values()).includes(path) ||
 				Array.from(added.values()).some((file) => file.path === path)
 			);

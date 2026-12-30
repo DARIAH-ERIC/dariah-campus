@@ -1,5 +1,5 @@
 import { existsSync } from "node:fs";
-import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
+import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { parseArgs } from "node:util";
@@ -204,6 +204,11 @@ async function main(): Promise<void> {
 
 		if (existsSync(path)) {
 			if (publishedData == null) {
+				if ((await readFile(path, "utf-8")) === text) {
+					log.info(`Unchanged ${name}`);
+					continue;
+				}
+
 				logError(`${name}: was also added on the current branch, and is overwritten`);
 			} else {
 				const result = await mergeEntry(path, serializeEntry(collection, publishedData), text);
