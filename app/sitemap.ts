@@ -2,6 +2,7 @@ import { glob } from "node:fs/promises";
 import { join } from "node:path";
 
 import type { MetadataRoute } from "next";
+import { cacheLife } from "next/cache";
 
 import { env } from "#/configs/env.config.ts";
 import { client } from "#/lib/content/client/index.ts";
@@ -20,6 +21,11 @@ const excludedRoutes = new Set(["/analytics"]);
  * @see https://nextjs.org/docs/app/api-reference/functions/generate-sitemaps
  */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+	"use cache";
+
+	/** Must be generated when building the site, because the `app` folder is not available on the server. */
+	cacheLife("build");
+
 	const routes: Array<string> = [];
 
 	for await (const path of glob("./**/page.tsx", {

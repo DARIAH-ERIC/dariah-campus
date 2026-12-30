@@ -7,6 +7,7 @@ import { jsonLdScriptProps } from "react-schemaorg";
 
 import { AttachmentsList } from "#/components/attachments-list.tsx";
 import { Citation } from "#/components/citation.tsx";
+import { RichText } from "#/components/content/rich-text.tsx";
 import { CurriculaList } from "#/components/curricula-list.tsx";
 import { FloatingTableOfContents } from "#/components/floating-table-of-contents.tsx";
 import { LinksList } from "#/components/links-list.tsx";
@@ -32,6 +33,15 @@ import { createFullUrl } from "#/lib/navigation/create-full-url.ts";
 import { pickRandom } from "#/lib/utils/pick-random.ts";
 
 interface EventResourcePageProps extends PageProps<"/resources/events/[id]"> {}
+
+/**
+ * The complete page must be prerendered. This also means that the server waits for pages it does not know, and responds
+ * with status 404, instead of sending the app shell with status 200 first.
+ */
+export const ensureStatic = "navigation";
+
+/** The app shell has no content. Links prefetch the complete page instead, see `components/link.tsx`. */
+export const instant = false;
 
 export async function generateStaticParams(): Promise<Array<Pick<Awaited<EventResourcePageProps["params"]>, "id">>> {
 	const ids = await client.collections.resourcesEvents.ids();
@@ -148,8 +158,7 @@ export default async function EventResourcePage(props: Readonly<EventResourcePag
 		translations: _translations,
 		"is-translation": isTranslation,
 	} = resource.metadata;
-	const Content = resource.content;
-	const related = pickRandom(Array.from(resource.related), 4);
+	const related = await pickRandom(resource.id, Array.from(resource.related), 4);
 	const tableOfContents = sessions.map((session, index) => {
 		return {
 			value: session.title,
@@ -321,7 +330,7 @@ export default async function EventResourcePage(props: Readonly<EventResourcePag
 						publicationDate={new Date(publicationDate)}
 						title={title}
 						url={
-							doi ||
+							doi ??
 							String(
 								createFullUrl({
 									baseUrl: env.NEXT_PUBLIC_APP_PRODUCTION_BASE_URL,
@@ -367,23 +376,20 @@ export default async function EventResourcePage(props: Readonly<EventResourcePag
 						translations={translations}
 					>
 						<div className="prose">
-							<Content />
+							<RichText content={resource.content} />
 						</div>
 
 						<ol className="list-none divide-y divide-neutral-200">
 							{await Promise.all(
 								sessions.map(async (session, index) => {
-									const SessionContent = session.content;
-
 									const speakers = await Promise.all(
 										session.speakers.map(async (id) => {
 											const person = await client.collections.people.get(id);
 											assert(person, `Missing person "${id}".`);
-											const SpeakerDescription = person.content;
 											return {
 												id,
 												...person.metadata,
-												SpeakerDescription,
+												description: person.content,
 											};
 										}),
 									);
@@ -399,7 +405,7 @@ export default async function EventResourcePage(props: Readonly<EventResourcePag
 												title={session.title}
 											>
 												<div className="prose">
-													<SessionContent />
+													<RichText content={session.content} />
 												</div>
 											</Session>
 										</li>
@@ -429,7 +435,7 @@ export default async function EventResourcePage(props: Readonly<EventResourcePag
 							publicationDate={new Date(publicationDate)}
 							title={title}
 							url={
-								doi ||
+								doi ??
 								String(
 									createFullUrl({
 										baseUrl: env.NEXT_PUBLIC_APP_PRODUCTION_BASE_URL,

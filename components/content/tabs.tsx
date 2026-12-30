@@ -8,22 +8,18 @@ import {
 	Tabs as AriaTabs,
 } from "react-aria-components";
 
-import { getChildrenElements } from "#/components/content/get-children-elements.ts";
-
 interface TabsProps {
-	children: ReactNode;
+	tabs: Array<{ content: ReactNode; title: string }>;
 }
 
 export function Tabs(props: Readonly<TabsProps>): ReactNode {
-	const { children } = props;
-
-	const tabs = getChildrenElements<TabProps>(children);
+	const { tabs } = props;
 
 	return (
 		<AriaTabs className="my-4">
 			<AriaTabList className="my-4 flex flex-wrap items-center gap-x-4 border-be border-neutral-200">
 				{tabs.map((tab, index) => {
-					const { title } = tab.props;
+					const { title } = tab;
 
 					const id = String(index);
 
@@ -40,25 +36,16 @@ export function Tabs(props: Readonly<TabsProps>): ReactNode {
 			</AriaTabList>
 
 			{tabs.map((tab, index) => {
-				const { children } = tab.props;
+				const { content } = tab;
 
 				const id = String(index);
 
 				return (
 					<AriaTabPanel key={id} id={id}>
-						{children}
+						{content}
 					</AriaTabPanel>
 				);
 			})}
 		</AriaTabs>
 	);
-}
-
-interface TabProps {
-	children: ReactNode;
-	title: string;
-}
-
-export function Tab(_props: Readonly<TabProps>): ReactNode {
-	return null;
 }

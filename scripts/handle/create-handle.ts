@@ -3,10 +3,7 @@ import { join } from "node:path";
 import { parseArgs } from "node:util";
 
 import { log } from "@acdh-oeaw/lib";
-import { read } from "to-vfile";
 import * as v from "valibot";
-import { matter } from "vfile-matter";
-import * as YAML from "yaml";
 
 import { createHandle } from "#/lib/server/handle/create-handle.ts";
 import { createResourceUrl } from "#/lib/server/handle/create-resource-url.ts";
@@ -22,13 +19,11 @@ const ArgsInputSchema = v.object({
 	exclude: v.optional(v.pipe(v.string(), v.nonEmpty())),
 });
 
-const patterns = ["content/*/curricula/*/index.mdx", "content/*/resources/*/*/index.mdx"];
+const patterns = ["content/*/curricula/*/index.json", "content/*/resources/*/*/index.json"];
 
 async function createResourceHandle(path: string) {
 	const absoluteFilePath = join(process.cwd(), path);
-	const vfile = await read(absoluteFilePath, { encoding: "utf-8" });
-	matter(vfile, { strip: true });
-	const metadata = vfile.data.matter as { doi?: string };
+	const metadata = JSON.parse(await readFile(absoluteFilePath, { encoding: "utf-8" })) as { doi?: string };
 
 	// oxlint-disable-next-line @typescript-eslint/strict-boolean-expressions
 	if (metadata.doi) {
@@ -38,11 +33,10 @@ async function createResourceHandle(path: string) {
 	const resourceUrl = createResourceUrl(path);
 	const handle = await createHandle(resourceUrl);
 
-	await writeFile(
-		absoluteFilePath,
-		["---\n", YAML.stringify({ ...metadata, doi: String(handle) }), "---\n", String(vfile)],
-		{ encoding: "utf-8" },
-	);
+	/** Same format as in the cms. */
+	await writeFile(absoluteFilePath, `${JSON.stringify({ ...metadata, doi: String(handle) }, null, "\t")}\n`, {
+		encoding: "utf-8",
+	});
 
 	return handle;
 }

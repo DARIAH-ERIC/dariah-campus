@@ -8,7 +8,7 @@ import { focusStably, waitForHydration } from "#/e2e/utils.ts";
  */
 const pathname = "/resources/hosted/e2e-content-widgets";
 
-const assetPrefix = "/assets/content/assets/en/resources/hosted/e2e-content-widgets";
+const mediaPrefix = "/media/e2e-content-widgets";
 
 test.describe("carousel", () => {
 	test.beforeEach(() => {
@@ -30,7 +30,7 @@ test.describe("carousel", () => {
 		await expect(carousel.getByRole("img", { name: "First slide" })).toBeVisible();
 		await expect(carousel.getByText("Caption of the third slide")).toBeVisible();
 
-		/** The rehype plugin reads the dimensions off disk, so a missing size means the pipeline did not run. */
+		/** The dimensions are read from the media library, so a missing size means the pipeline did not run. */
 		await expect(carousel.getByRole("img", { name: "First slide" })).toHaveAttribute("width", "640");
 	});
 
@@ -146,7 +146,7 @@ test.describe("image comparison slider", () => {
 			Array.from(node.querySelectorAll("img")).map((image) => image.getAttribute("src")),
 		);
 
-		expect(sources).toStrictEqual([`${assetPrefix}/layer-1.png`, `${assetPrefix}/layer-3.png`]);
+		expect(sources).toStrictEqual([`${mediaPrefix}-layer-1/layer-1.png`, `${mediaPrefix}-layer-3/layer-3.png`]);
 	});
 
 	/** The separator between the two images is focusable and moves with the arrow keys. */

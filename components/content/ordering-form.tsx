@@ -49,10 +49,7 @@ interface QuizOrderingFormProps {
 	question?: ReactNode;
 }
 
-/**
- * The interactive half of `QuizOrdering`. Collecting the items out of the children happens in the server component, so
- * components can be identified by comparing `child.type`.
- */
+/** The interactive half of `QuizOrdering`. */
 export function QuizOrderingForm(props: Readonly<QuizOrderingFormProps>): ReactNode {
 	const { initialOrder, instantFeedback, items, question } = props;
 

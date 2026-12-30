@@ -1,7 +1,6 @@
-import { withI18nPrefix } from "@acdh-oeaw/keystatic-lib";
 import { createUrl } from "@acdh-oeaw/lib";
 import { PencilIcon } from "lucide-react";
-import { useFormatter, useLocale, useTranslations } from "next-intl";
+import { useFormatter, useTranslations } from "next-intl";
 import type { StaticImageData } from "next/image";
 import type { ReactNode } from "react";
 
@@ -18,7 +17,6 @@ import { TranslationOf } from "#/components/translation-of.tsx";
 import { Translations } from "#/components/translations.tsx";
 import { env } from "#/configs/env.config.ts";
 import type { SocialMediaKind } from "#/lib/content/options.ts";
-import { getIntlLanguage } from "#/lib/i18n/locales.ts";
 import { createFullUrl } from "#/lib/navigation/create-full-url.ts";
 
 interface ResourceProps {
@@ -38,7 +36,7 @@ interface ResourceProps {
 	links?: Array<{ label: string; href: string }>;
 	location?: string;
 	organisations?: ReadonlyArray<{ name: string; url: string; logo: StaticImageData | string }>;
-	social?: ReadonlyArray<{ discriminant: SocialMediaKind; value: string }>;
+	social?: ReadonlyArray<{ kind: SocialMediaKind; url: string }>;
 	startDate?: Date;
 	tags: Array<{ id: string; name: string }>;
 	title: string;
@@ -72,7 +70,6 @@ export function Resource(props: Readonly<ResourceProps>): ReactNode {
 		translators = [],
 	} = props;
 
-	const locale = useLocale();
 	const t = useTranslations("Resource");
 	const format = useFormatter();
 
@@ -130,7 +127,7 @@ export function Resource(props: Readonly<ResourceProps>): ReactNode {
 						href={String(
 							createUrl({
 								baseUrl: env.NEXT_PUBLIC_APP_PRODUCTION_BASE_URL,
-								pathname: `/keystatic/branch/main/collection/${encodeURIComponent(withI18nPrefix(collection, getIntlLanguage(locale)))}/item/${encodeURIComponent(id)}`,
+								pathname: `/admin/collections/${collection}/entries/${encodeURIComponent(id)}`,
 							}),
 						)}
 						rel="nofollow"

@@ -40,10 +40,7 @@ interface QuizImageDropZonesFormProps {
 	zones: Array<DropZone>;
 }
 
-/**
- * The interactive half of `QuizImageDropZones`. Collecting the zones and their items out of the children happens in the
- * server component, so components can be identified by comparing `child.type`.
- */
+/** The interactive half of `QuizImageDropZones`. */
 export function QuizImageDropZonesForm(props: Readonly<QuizImageDropZonesFormProps>): ReactNode {
 	const { alt, height, instantFeedback, items, question, src, width, zones } = props;
 

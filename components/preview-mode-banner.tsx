@@ -1,30 +1,24 @@
 import { getTranslations } from "next-intl/server";
-import { cookies, draftMode } from "next/headers";
+import { draftMode } from "next/headers";
 import type { ReactNode } from "react";
 
-import { Link } from "#/components/link.tsx";
-
 export async function PreviewModeBanner(): Promise<ReactNode> {
-	const t = await getTranslations("PreviewModeBanner");
+	const { isEnabled } = await draftMode();
 
-	const draft = await draftMode();
-	const isDraftModeEnabled = draft.isEnabled;
-
-	if (!isDraftModeEnabled) {
+	if (!isEnabled) {
 		return null;
 	}
 
-	const cookieStore = await cookies();
-
-	const branch = cookieStore.get("ks-branch")?.value;
-	const token = cookieStore.get("keystatic-gh-access-token")?.value;
+	const t = await getTranslations("PreviewModeBanner");
 
 	return (
 		<aside className="fixed inset-x-0 inset-be-0 z-10 flex justify-between bg-amber-700 px-4 py-2 font-medium text-white">
-			{t("enabled")} ({branch != null && token != null ? t("branch", { branch }) : t("invalid-branch")})
-			<Link className="underline underline-offset-4 hover:no-underline" href="/api/preview/disable" prefetch={false}>
+			{t("enabled")}
+			{/** Not a `Link`, which could be prefetched, and end the preview. */}
+			{/* oxlint-disable-next-line @next/next/no-html-link-for-pages */}
+			<a className="underline underline-offset-4 hover:no-underline" href="/api/cms/preview/exit">
 				{t("disable")}
-			</Link>
+			</a>
 		</aside>
 	);
 }

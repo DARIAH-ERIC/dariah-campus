@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 
-import { type InlineLanguage, getTextDirection } from "#/lib/content/options.ts";
+import type { InlineLanguage } from "#/lib/content/options.ts";
+import { getTextDirection } from "#/lib/content/utils/get-text-direction.ts";
 
 interface LanguageProps {
 	children: ReactNode;

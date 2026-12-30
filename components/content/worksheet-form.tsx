@@ -66,10 +66,7 @@ interface WorksheetFormProps {
 	title?: string;
 }
 
-/**
- * The interactive half of `Worksheet`. Splitting the sections and questions out of the rich-text children happens in
- * the server component, so components can be identified by comparing `child.type`.
- */
+/** The interactive half of `Worksheet`. */
 export function WorksheetForm(props: Readonly<WorksheetFormProps>): ReactNode {
 	const { description, hasDescription, sections, title } = props;
 

@@ -44,6 +44,21 @@ const config = defineConfig({
 				"import/no-default-export": "off",
 			},
 		},
+		{
+			/** Uses the tailwind theme of the cms in `styles/admin.css`, but there can only be one entry point. */
+			files: ["app/(admin)/**/*.tsx"],
+			rules: {
+				"better-tailwindcss/enforce-consistent-class-order": "off",
+				"better-tailwindcss/no-unknown-classes": "off",
+			},
+		},
+		{
+			/** The types of fields are what the types of all content are derived from, and cannot be written down. */
+			files: ["lib/cms/fields.ts", "lib/cms/rich-text.ts"],
+			rules: {
+				"typescript/explicit-module-boundary-types": "off",
+			},
+		},
 	],
 });
 

@@ -1,19 +1,24 @@
-// import { connection } from "next/server";
+import { cacheLife } from "next/cache";
 import type { ReactNode } from "react";
 
 import { getMetadata } from "#/lib/i18n/metadata.ts";
 
-export async function CopyrightNotice(): Promise<ReactNode> {
-	/** Ensure `new Date()` is computed at request time. */
-	// TODO: Enable once we enable PPR (`cacheComponents`).
-	// Otherwise this forces every page to be dynamic.
-	// await connection();
+/** Cached, because prerendered pages must not include values which change on every render. */
+async function getCurrentYear(): Promise<number> {
+	"use cache";
 
+	cacheLife("build");
+
+	return new Date().getUTCFullYear();
+}
+
+export async function CopyrightNotice(): Promise<ReactNode> {
 	const meta = await getMetadata();
+	const year = await getCurrentYear();
 
 	return (
 		<span>
-			&copy; {new Date().getUTCFullYear()} {meta.creator}
+			&copy; {year} {meta.creator}
 		</span>
 	);
 }

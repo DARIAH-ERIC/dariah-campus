@@ -13,7 +13,8 @@ export interface LinkProps
 }
 
 export function Link(props: Readonly<LinkProps>): ReactNode {
-	const { children, onNavigate, prefetch, replace, scroll, shallow, ...rest } = props;
+	/** Also prefetch content, and not only the app shell. Pages are static, so nothing is rendered on the server. */
+	const { children, onNavigate, prefetch = true, replace, scroll, shallow, ...rest } = props;
 
 	return (
 		<AriaLink

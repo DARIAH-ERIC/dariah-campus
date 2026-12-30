@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { Fragment, type ReactNode } from "react";
 
 import { ContentSectionNavigation } from "#/components/content-section-navigation.tsx";
-import { createContentSectionComponents } from "#/components/content/content-section.tsx";
+import { RichText } from "#/components/content/rich-text.tsx";
 import { FloatingTableOfContents } from "#/components/floating-table-of-contents.tsx";
 import { Link } from "#/components/link.tsx";
 import { PageLead } from "#/components/page-lead.tsx";
@@ -18,6 +18,15 @@ import { getCurrentContentSection, getHeadingSections } from "#/lib/content/util
 interface DocumentationPageProps {
 	params: Promise<{ id: string; section?: string }>;
 }
+
+/**
+ * The complete page must be prerendered. This also means that the server waits for pages it does not know, and responds
+ * with status 404, instead of sending the app shell with status 200 first.
+ */
+export const ensureStatic = "navigation";
+
+/** The app shell has no content. Links prefetch the complete page instead, see `components/link.tsx`. */
+export const instant = false;
 
 export async function generateStaticParams(): Promise<Array<Pick<Awaited<DocumentationPageProps["params"]>, "id">>> {
 	const ids = await client.collections.documentation.ids();
@@ -67,7 +76,6 @@ export default async function DocumentationPage(props: Readonly<DocumentationPag
 	}
 
 	const { lead, title } = page.metadata;
-	const Content = page.content;
 	const tableOfContents = page.tableOfContents ?? [];
 
 	const docs = await client.collections.documentation.all();
@@ -145,10 +153,11 @@ export default async function DocumentationPage(props: Readonly<DocumentationPag
 					<div className="mx-auto inline-full max-inline-(--size-content)">
 						<div className="prose">
 							<article>
-								<Content
-									components={
+								<RichText
+									content={page.content}
+									section={
 										currentSection != null && headingSections != null
-											? createContentSectionComponents(currentSection.id, headingSections)
+											? { id: currentSection.id, headingSections }
 											: undefined
 									}
 								/>

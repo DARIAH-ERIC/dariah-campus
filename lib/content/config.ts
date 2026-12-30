@@ -1,17 +1,39 @@
 import { createConfig } from "@acdh-oeaw/content-lib";
 
-import { curricula } from "#/lib/content/collections/curricula.ts";
-import { documentation } from "#/lib/content/collections/documentation.ts";
-import { people } from "#/lib/content/collections/people.ts";
-import { resourcesEvents } from "#/lib/content/collections/resources/events.ts";
-import { resourcesExternal } from "#/lib/content/collections/resources/external.ts";
-import { resourcesHosted } from "#/lib/content/collections/resources/hosted.ts";
-import { resourcesPathfinders } from "#/lib/content/collections/resources/pathfinders.ts";
-import { sources } from "#/lib/content/collections/sources.ts";
-import { tags } from "#/lib/content/collections/tags.ts";
-import { indexPage } from "#/lib/content/singletons/index-page.ts";
-import { legalNotice } from "#/lib/content/singletons/legal-notice.ts";
-import { navigation } from "#/lib/content/singletons/navigation.ts";
+import {
+	createCmsCollection,
+	createCmsSingleton,
+	createDocumentCollection,
+} from "#/lib/content/create-cms-collection.ts";
+import {
+	transformCurriculum,
+	transformDocumentation,
+	transformEventResource,
+	transformExternalResource,
+	transformHostedResource,
+	transformIndexPage,
+	transformNavigation,
+	transformPathfinderResource,
+	transformPerson,
+	transformSource,
+	transformTag,
+} from "#/lib/content/entries/transform-entry.ts";
+
+export const curricula = createCmsCollection("curricula", transformCurriculum);
+export const documentation = createCmsCollection("documentation", transformDocumentation);
+export const people = createCmsCollection("people", transformPerson);
+export const resourcesEvents = createCmsCollection("resources-events", transformEventResource);
+export const resourcesExternal = createCmsCollection("resources-external", transformExternalResource);
+export const resourcesHosted = createCmsCollection("resources-hosted", transformHostedResource);
+export const resourcesPathfinders = createCmsCollection("resources-pathfinders", transformPathfinderResource);
+export const sources = createCmsCollection("sources", transformSource);
+export const tags = createCmsCollection("tags", transformTag);
+
+export const indexPage = createCmsSingleton("index-page", transformIndexPage);
+export const navigation = createCmsSingleton("navigation", transformNavigation);
+
+/** Currently not editable in the cms. */
+export const legalNotice = createDocumentCollection("legal-notice", "./content/en/legal-notice/");
 
 export const config = createConfig({
 	collections: [

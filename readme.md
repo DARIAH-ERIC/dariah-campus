@@ -25,3 +25,18 @@ Visit the website at <https://campus.dariah.eu>.
 
 Follow the contributing guidelines at
 <https://campus.dariah.eu/documentation/proposing-a-contribution>.
+
+## Content management
+
+Content is edited at <https://campus.dariah.eu/admin>, with
+[`@acdh-oeaw/cms`](https://github.com/acdh-oeaw/cms). It is stored in this repository: entries as
+JSON in `content/en/`, and files in `content/media/`. What can be edited is described in
+`lib/cms/config.ts`, and content widgets in `lib/cms/rich-text.ts`.
+
+- Drafts are saved to branches which start with `cms/drafts/`, and can be previewed on the website.
+- Publishing commits to the `main` branch, which deploys the website.
+- Access is managed in the repository: users with the `maintain` or `admin` role can publish, users
+  with the `write` role can save drafts and ask for a review.
+
+In local development, the cms reads and writes the working directory, and anyone can sign in. In
+production, set `CMS_STORAGE="github"`, and the credentials described in `.env.local.example`.

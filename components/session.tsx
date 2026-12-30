@@ -1,12 +1,13 @@
 import { assert } from "@acdh-oeaw/lib";
 import { DownloadIcon } from "lucide-react";
-import type { MDXContent } from "mdx/types";
 import { getTranslations } from "next-intl/server";
 import type { StaticImageData } from "next/image";
 import type { ReactNode } from "react";
 
+import { RichText } from "#/components/content/rich-text.tsx";
 import { Image } from "#/components/image.tsx";
 import { createClient } from "#/lib/content/create-client.ts";
+import type { RichTextContent } from "#/lib/content/rich-text/types.ts";
 
 interface SessionProps {
 	attachments: ReadonlyArray<{ label: string; file: string }>;
@@ -15,7 +16,7 @@ interface SessionProps {
 	links: ReadonlyArray<{ label: string; href: string }>;
 	presentations: ReadonlyArray<{
 		attachments: ReadonlyArray<{ label: string; file: string }>;
-		content: MDXContent;
+		content: RichTextContent;
 		links: ReadonlyArray<{ label: string; href: string }>;
 		speakers: ReadonlyArray<string>;
 		title: string;
@@ -24,7 +25,7 @@ interface SessionProps {
 		id: string;
 		name: string;
 		image: StaticImageData | string;
-		SpeakerDescription: MDXContent;
+		description: RichTextContent;
 	}>;
 	title: string;
 }
@@ -58,7 +59,7 @@ export async function Session(props: Readonly<SessionProps>): Promise<ReactNode>
 								<dd>
 									<ul className="grid list-none content-start gap-y-12" role="list">
 										{speakers.map((speaker, index) => {
-											const { name, image, SpeakerDescription } = speaker;
+											const { description, image, name } = speaker;
 
 											return (
 												<li key={index}>
@@ -73,7 +74,7 @@ export async function Session(props: Readonly<SessionProps>): Promise<ReactNode>
 														/>
 														<strong className="text-lg font-bold">{name}</strong>
 														<div className="prose prose-sm">
-															<SpeakerDescription />
+															<RichText content={description} />
 														</div>
 													</div>
 												</li>
@@ -133,17 +134,14 @@ export async function Session(props: Readonly<SessionProps>): Promise<ReactNode>
 						presentations.map(async (presentation, presentationIndex) => {
 							const { title, links, attachments, content } = presentation;
 
-							const PresentationContent = content;
-
 							const speakers = await Promise.all(
 								presentation.speakers.map(async (id) => {
 									const person = await client.collections.people.get(id);
 									assert(person, `Missing person "${id}".`);
-									const SpeakerDescription = person.content;
 									return {
 										id,
 										...person.metadata,
-										SpeakerDescription,
+										description: person.content,
 									};
 								}),
 							);
@@ -161,7 +159,7 @@ export async function Session(props: Readonly<SessionProps>): Promise<ReactNode>
 										</div>
 
 										<div className="prose">
-											<PresentationContent />
+											<RichText content={content} />
 										</div>
 
 										{speakers.length > 0 || attachments.length > 0 || links.length > 0 ? (
@@ -175,7 +173,7 @@ export async function Session(props: Readonly<SessionProps>): Promise<ReactNode>
 															<dd>
 																<ul className="grid list-none content-start gap-y-12" role="list">
 																	{speakers.map((speaker, index) => {
-																		const { name, image, SpeakerDescription } = speaker;
+																		const { description, image, name } = speaker;
 
 																		return (
 																			<li key={index}>
@@ -190,7 +188,7 @@ export async function Session(props: Readonly<SessionProps>): Promise<ReactNode>
 																					/>
 																					<strong className="text-lg font-bold">{name}</strong>
 																					<div className="prose prose-sm">
-																						<SpeakerDescription />
+																						<RichText content={description} />
 																					</div>
 																				</div>
 																			</li>

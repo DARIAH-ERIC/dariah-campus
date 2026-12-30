@@ -6,7 +6,7 @@ import { Fragment, type ReactNode } from "react";
 
 import { Citation } from "#/components/citation.tsx";
 import { ContentSectionNavigation } from "#/components/content-section-navigation.tsx";
-import { createContentSectionComponents } from "#/components/content/content-section.tsx";
+import { RichText } from "#/components/content/rich-text.tsx";
 import { CurriculaList } from "#/components/curricula-list.tsx";
 import { FloatingTableOfContents } from "#/components/floating-table-of-contents.tsx";
 import { PeopleList } from "#/components/people-list.tsx";
@@ -32,6 +32,15 @@ import { pickRandom } from "#/lib/utils/pick-random.ts";
 interface HostedResourcePageProps {
 	params: Promise<{ id: string; section?: string }>;
 }
+
+/**
+ * The complete page must be prerendered. This also means that the server waits for pages it does not know, and responds
+ * with status 404, instead of sending the app shell with status 200 first.
+ */
+export const ensureStatic = "navigation";
+
+/** The app shell has no content. Links prefetch the complete page instead, see `components/link.tsx`. */
+export const instant = false;
 
 export async function generateStaticParams(): Promise<Array<Pick<Awaited<HostedResourcePageProps["params"]>, "id">>> {
 	const ids = await client.collections.resourcesHosted.ids();
@@ -139,9 +148,8 @@ export default async function HostedResourcePage(props: Readonly<HostedResourceP
 		"is-translation": isTranslation,
 		version,
 	} = resource.metadata;
-	const Content = resource.content;
 	const tableOfContents = resource.tableOfContents;
-	const related = pickRandom(Array.from(resource.related), 4);
+	const related = await pickRandom(resource.id, Array.from(resource.related), 4);
 
 	const sections = resource.sections;
 	const currentSection = getCurrentContentSection(
@@ -287,7 +295,7 @@ export default async function HostedResourcePage(props: Readonly<HostedResourceP
 						publicationDate={new Date(publicationDate)}
 						title={title}
 						url={
-							doi ||
+							doi ??
 							String(
 								createFullUrl({
 									baseUrl: env.NEXT_PUBLIC_APP_PRODUCTION_BASE_URL,
@@ -328,10 +336,11 @@ export default async function HostedResourcePage(props: Readonly<HostedResourceP
 						translations={translations}
 					>
 						<div className="prose">
-							<Content
-								components={
+							<RichText
+								content={resource.content}
+								section={
 									currentSection != null && headingSections != null
-										? createContentSectionComponents(currentSection.id, headingSections)
+										? { id: currentSection.id, headingSections }
 										: undefined
 								}
 							/>
@@ -377,7 +386,7 @@ export default async function HostedResourcePage(props: Readonly<HostedResourceP
 							publicationDate={new Date(publicationDate)}
 							title={title}
 							url={
-								doi ||
+								doi ??
 								String(
 									createFullUrl({
 										baseUrl: env.NEXT_PUBLIC_APP_PRODUCTION_BASE_URL,

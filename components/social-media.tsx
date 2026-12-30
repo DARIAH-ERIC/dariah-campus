@@ -5,7 +5,7 @@ import type { SocialMediaKind } from "#/lib/content/options.ts";
 
 interface SocialMediaProps {
 	label: string;
-	social: ReadonlyArray<{ discriminant: SocialMediaKind; value: string }>;
+	social: ReadonlyArray<{ kind: SocialMediaKind; url: string }>;
 }
 
 export function SocialMedia(props: Readonly<SocialMediaProps>): ReactNode {

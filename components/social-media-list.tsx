@@ -35,7 +35,7 @@ const logos: Record<SocialMediaKind, FC<{ className?: string }>> = {
 
 interface SocialMediaListProps {
 	label: ReactNode;
-	social: ReadonlyArray<{ discriminant: SocialMediaKind; value: string }>;
+	social: ReadonlyArray<{ kind: SocialMediaKind; url: string }>;
 }
 
 export function SocialMediaList(props: Readonly<SocialMediaListProps>): ReactNode {
@@ -51,18 +51,18 @@ export function SocialMediaList(props: Readonly<SocialMediaListProps>): ReactNod
 			<div>
 				<ul className="inline-flex gap-x-4">
 					{social.map((link, index) => {
-						const { discriminant, value } = link;
+						const { kind, url } = link;
 
-						const Logo = logos[discriminant];
+						const Logo = logos[kind];
 
 						return (
 							<li key={index} className="list-none">
 								<a
 									className="transition hover:text-brand-700 focus:outline-none focus-visible:ring focus-visible:ring-brand-700"
-									href={discriminant === "email" ? `mailto:${value}` : value}
+									href={kind === "email" ? `mailto:${url}` : url}
 								>
 									<Logo aria-hidden={true} className="inline text-neutral-500 block-5 inline-5" />
-									<span className="sr-only">{discriminant}</span>
+									<span className="sr-only">{kind}</span>
 								</a>
 							</li>
 						);

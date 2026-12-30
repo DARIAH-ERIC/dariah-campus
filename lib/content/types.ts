@@ -1,16 +1,3 @@
-import type { components } from "#/lib/content/mdx/components.tsx";
-import type { IntlLanguage } from "#/lib/i18n/locales.ts";
-
-declare global {
-	type MDXProvidedComponents = typeof components;
-}
-
-declare module "@acdh-oeaw/mdx-lib" {
-	export interface MdxConfig {
-		locales: IntlLanguage;
-	}
-}
-
 export interface CollectionClient<T extends { id: string }> {
 	ids: () => Promise<Array<string>>;
 	all: () => Promise<Array<T>>;

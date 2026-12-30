@@ -4,8 +4,6 @@ import { assert } from "@acdh-oeaw/lib";
 import { useTranslations } from "next-intl";
 import { type ReactNode, createContext, use, useEffect, useRef, useState } from "react";
 
-import { getChildrenElements } from "#/components/content/get-children-elements.ts";
-
 export type QuizPageStatus = "correct" | "idle" | "incorrect" | "solved";
 
 interface QuizContextValue {
@@ -30,18 +28,16 @@ export function useQuizContext(): QuizContextValue {
 }
 
 interface QuizProps {
-	children: ReactNode;
+	questions: Array<ReactNode>;
 }
 
 export function Quiz(props: Readonly<QuizProps>): ReactNode {
-	const { children } = props;
+	const { questions } = props;
 
 	const t = useTranslations("content.QuizControls");
 
-	const quizzes = getChildrenElements(children);
-
 	const [currentIndex, setCurrentIndex] = useState(0);
-	const [statuses, setStatuses] = useState<Array<QuizPageStatus>>(() => quizzes.map(() => "idle"));
+	const [statuses, setStatuses] = useState<Array<QuizPageStatus>>(() => questions.map(() => "idle"));
 
 	/**
 	 * A quiz page is a page of a form, so navigating moves focus to the new page, like following a link does. Otherwise
@@ -60,14 +56,14 @@ export function Quiz(props: Readonly<QuizProps>): ReactNode {
 		previousIndex.current = currentIndex;
 	}, [currentIndex]);
 
-	if (quizzes.length === 0) {
+	if (questions.length === 0) {
 		return null;
 	}
 
 	const navigation: QuizContextValue["navigation"] = {
-		hasNext: currentIndex < quizzes.length - 1,
+		hasNext: currentIndex < questions.length - 1,
 		hasPrevious: currentIndex > 0,
-		isPaginated: quizzes.length > 1,
+		isPaginated: questions.length > 1,
 		next() {
 			setCurrentIndex((currentIndex) => currentIndex + 1);
 		},
@@ -78,7 +74,7 @@ export function Quiz(props: Readonly<QuizProps>): ReactNode {
 
 	return (
 		<aside>
-			{quizzes.map((quiz, index) => {
+			{questions.map((question, index) => {
 				const isCurrent = index === currentIndex;
 				const status = statuses[index] ?? "idle";
 				const value: QuizContextValue = {
@@ -102,7 +98,7 @@ export function Quiz(props: Readonly<QuizProps>): ReactNode {
 							}}
 							aria-label={
 								navigation.isPaginated
-									? t("page-label", { index: String(index + 1), total: String(quizzes.length) })
+									? t("page-label", { index: String(index + 1), total: String(questions.length) })
 									: undefined
 							}
 							className={navigation.isPaginated ? "focus:outline-none" : undefined}
@@ -110,31 +106,11 @@ export function Quiz(props: Readonly<QuizProps>): ReactNode {
 							role={navigation.isPaginated ? "group" : undefined}
 							tabIndex={navigation.isPaginated ? -1 : undefined}
 						>
-							{quiz}
+							{question}
 						</div>
 					</QuizContext>
 				);
 			})}
 		</aside>
 	);
-}
-
-interface QuizErrorMessageProps {
-	children: ReactNode;
-}
-
-export function QuizErrorMessage(props: Readonly<QuizErrorMessageProps>): ReactNode {
-	const { children } = props;
-
-	return children;
-}
-
-interface QuizSuccessMessageProps {
-	children: ReactNode;
-}
-
-export function QuizSuccessMessage(props: Readonly<QuizSuccessMessageProps>): ReactNode {
-	const { children } = props;
-
-	return children;
 }
