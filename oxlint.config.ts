@@ -21,7 +21,8 @@ const baseRestrictedImports = {
 
 const config = defineConfig({
 	extends: [base, nextjs, playwright, react, regexp, tailwindcss],
-	ignorePatterns: ["**/*.d.ts"],
+	/** The converter for mdx files is temporary, and works with untyped syntax trees. */
+	ignorePatterns: ["**/*.d.ts", "scripts/content/convert-mdx/**"],
 	options: {
 		reportUnusedDisableDirectives: "error",
 		typeAware: true,
