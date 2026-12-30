@@ -1,0 +1,2747 @@
+{
+	"title": "Multilinguality from Research Data Management to Publishing",
+	"locale": "en",
+	"publication-date": "2026-11-19",
+	"version": "1.0.0",
+	"authors": [
+		"gouzi-francoise",
+		"lindemann-david",
+		"montes-carlos-soler",
+		"trigo-luis",
+		"ortega-sara-franco"
+	],
+	"editors": [],
+	"contributors": [],
+	"tags": [
+		"data-management",
+		"linked-open-data",
+		"scholarly-publishing"
+	],
+	"sources": [
+		"dariah"
+	],
+	"license": "cc-by-4.0",
+	"table-of-contents": true,
+	"summary": {
+		"content": "This resource equips researchers with strategies to manage, publish, and disseminate multilingual research data. It covers data management plans, Linked Data identifiers, FAIR and CARE principles, and language-aware publishing. Through practical examples and reflective activities, it promotes inclusivity, local community engagement, and reduced English dominance in scholarly communication.\n"
+	},
+	"content-type": "training-module",
+	"content": {
+		"type": "doc",
+		"content": [
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Introduction"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "How would you ensure output dissemination & data sharing in multiple languages in multiple countries? How would you ensure scientific content is described with appropriate descriptive multilingual metadata to ensure good 'findability' and visibility? This resource equips researchers with strategies to manage, publish, and disseminate multilingual research data. It covers data management plans, Linked Data identifiers, FAIR (Findable, Accessible, Interoperable, and Reusable) and CARE (Collective Benefit; Authority to Control; Responsibility; Ethics) principles, and language-aware publishing. Through practical examples and reflective activities, it promotes inclusivity, local community engagement, and reduced English dominance in scholarly communication. It is aimed at Digital Humanists, and researchers in Linguistics or Humanities."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Learning Outcomes"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "After completing this training resource, learners should be able to:"
+					}
+				]
+			},
+			{
+				"type": "bulletList",
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Know the strategies, tools, and standards to manage multilingual research data"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Plan multilingual research data in order to improve findability and visibility of language diversity"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Publish and disseminate multilingual research"
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "This module is accompanied by examples, reflexive activities and concrete use cases related to multilingual projects."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "1. Strategies, Tools and Standards in Managing Multilingual Research Data"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "A research dataset typically contains data about entities and/or relations between entities. If your goal is to make your research dataset readable in several languages, you do not need to translate the names of the entities you describe to other languages. You would rather choose to describe these entities using a Uniform Resource Identifier (URI), which enables you to retrieve multilingual labels (and more), and use these as entity descriptor, instead of literal values (names). If you start from an existing dataset containing literal values instead of identifiers, you can use tools like "
+					},
+					{
+						"type": "text",
+						"text": "OpenRefine",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://marketplace.sshopencloud.eu/tool-or-service/hpBfcf"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " for finding the URI you need."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "In the following, we give main recommendations for which sources for web identifiers to choose, together with examples. Clicking on the URI, you get to lists of multilingual entity labels (and more information). If you use a Linked Data database software, you can import all these labels (together with any other information found in these sources) into your own database environment."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 3
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "1.1 Open Source Wikimedia Tools and Platforms for Multilingual Purposes"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Wikimedia tools",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://en.wikipedia.org/wiki/Wikimedia_movement#Content_projects"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " are interoperable and multilingual from the start, enabling the integration of researchers' content and data in the semantic web to expand research impact beyond Academia."
+					}
+				]
+			},
+			{
+				"type": "figure",
+				"attrs": {
+					"image": "multilinguality-from-research-data-management-to-publishing-wikimedia-logo-svg",
+					"caption": {
+						"type": "doc",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Fig 1. Wikimedia logo"
+									}
+								]
+							}
+						]
+					},
+					"alignment": "left-one-fourth",
+					"disableLightbox": false
+				}
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "MediaWiki",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://www.mediawiki.org/wiki/MediaWiki"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " is a multilingual documentation platform with advanced collaborative features that is used by Wikipedia and the other Wikimedia tools."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Wikibase is a set of MediaWiki extensions that enables the use of semantically organized data. This suite supports the "
+					},
+					{
+						"type": "text",
+						"text": "Wikidata",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "http://wikidata.org/"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " platform."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "It can also be used by researchers with no maintenance costs in a "
+					},
+					{
+						"type": "text",
+						"text": "cloud service",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://www.wikibase.cloud/"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ". Researchers may create Wikibase.cloud service instances to host their own documentation and data and connect it to Wikidata, functioning as an indexer hub, enabling federated queries with organizations like GLAM (Galleries, Libraries, Archives and Museums) institutions ("
+					},
+					{
+						"type": "text",
+						"text": "GLAM cultural heritage",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://en.wikipedia.org/wiki/GLAM_(cultural_heritage)"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ")."
+					}
+				]
+			},
+			{
+				"type": "figure",
+				"attrs": {
+					"image": "multilinguality-from-research-data-management-to-publishing-paris-orsay-museum",
+					"caption": {
+						"type": "doc",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Fig 2. GLAM concept in Wikipedia. Interior view of the Musée d'Orsay in Paris"
+									}
+								]
+							}
+						]
+					},
+					"alignment": "stretch",
+					"disableLightbox": false
+				}
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Wikisource is the digital library for hosting texts in public domain and creative commons licences. It integrates powerful OCR (Optical Character Recognition) and HTR (Handwritten Text Recognition)  tools (free credits within Wikisource) to enable digital publishing and content linking."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Wikipedia",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://www.wikipedia.org/"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " uses an encyclopedic, simpler language and may be used to reference researchers publications. An interesting academic extension activity is to promote editathons in the language of target communities and reach wider publics."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 4
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Set of Recommendations and Examples"
+					}
+				]
+			},
+			{
+				"type": "orderedList",
+				"attrs": {
+					"start": 1
+				},
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Use a database solution that provides a multilingual user interface"
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Wikibase",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://marketplace.sshopencloud.eu/tool-or-service/ETC9Ld"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " is a set of extensions to MediaWiki, which is available in 215 languages. "
+					},
+					{
+						"type": "text",
+						"text": "Translations are crowdsourced",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://translatewiki.net/"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ", you can contribute. To learn more about Wikibase, visit "
+					},
+					{
+						"type": "text",
+						"text": "DHwiki Wikibase",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://marketplace.sshopencloud.eu/tool-or-service/tuV3dg"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ". Wikibase supports URI natively, in a way that users see entity labels in their preferred language, while, under the hood, the entity is represented by a web identifier, which is the same for all its labels, in all available languages."
+					}
+				]
+			},
+			{
+				"type": "orderedList",
+				"attrs": {
+					"start": 2
+				},
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Do not use literal values (names) for representing entities, and make use of established Linked Data identifiers instead."
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Choose identifiers that lead to human readable labels in multiple languages. "
+					},
+					{
+						"type": "text",
+						"text": "CESSDA",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://marketplace.sshopencloud.eu/tool-or-service/TxIgnX"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " (Consortium of European Social Science Data Archives) lists vocabularies that contain such multilingual identifiers. A general source for multilingually labelled identifiers for entities of all domains is Wikidata."
+					}
+				]
+			},
+			{
+				"type": "callout",
+				"attrs": {
+					"kind": "note",
+					"title": "Examples",
+					"content": {
+						"type": "doc",
+						"content": [
+							{
+								"type": "bulletList",
+								"content": [
+									{
+										"type": "listItem",
+										"content": [
+											{
+												"type": "paragraph",
+												"content": [
+													{
+														"type": "text",
+														"text": "Instead of “Edinburgh”, use "
+													},
+													{
+														"type": "text",
+														"text": "http://www.wikidata.org/entity/Q23436",
+														"marks": [
+															{
+																"type": "link",
+																"attrs": {
+																	"href": "http://www.wikidata.org/entity/Q23436"
+																}
+															}
+														]
+													},
+													{
+														"type": "text",
+														"text": " or "
+													},
+													{
+														"type": "text",
+														"text": "https://www.geonames.org/2650225",
+														"marks": [
+															{
+																"type": "link",
+																"attrs": {
+																	"href": "https://www.geonames.org/2650225"
+																}
+															}
+														]
+													}
+												]
+											}
+										]
+									},
+									{
+										"type": "listItem",
+										"content": [
+											{
+												"type": "paragraph",
+												"content": [
+													{
+														"type": "text",
+														"text": "Instead of a literal like “nominative”, or items in a Linked Data vocabulary that has no multilingual labels for most of the entities it describes (see "
+													},
+													{
+														"type": "text",
+														"text": "LexInfo",
+														"marks": [
+															{
+																"type": "link",
+																"attrs": {
+																	"href": "http://www.lexinfo.net/ontology/3.0/lexinfo#nominativeCase"
+																}
+															}
+														]
+													},
+													{
+														"type": "text",
+														"text": "), use "
+													},
+													{
+														"type": "text",
+														"text": "http://www.wikidata.org/entity/Q131105",
+														"marks": [
+															{
+																"type": "link",
+																"attrs": {
+																	"href": "http://www.wikidata.org/entity/Q131105"
+																}
+															}
+														]
+													},
+													{
+														"type": "text",
+														"text": " or "
+													},
+													{
+														"type": "text",
+														"text": "http://www.lexinfo.net/ontology/3.0/lexinfo#nominativeCase",
+														"marks": [
+															{
+																"type": "link",
+																"attrs": {
+																	"href": "http://www.lexinfo.net/ontology/3.0/lexinfo#nominativeCase"
+																}
+															}
+														]
+													}
+												]
+											}
+										]
+									},
+									{
+										"type": "listItem",
+										"content": [
+											{
+												"type": "paragraph",
+												"content": [
+													{
+														"type": "text",
+														"text": "Instead of “Torre di Pisa”, use "
+													},
+													{
+														"type": "text",
+														"text": "http://www.wikidata.org/entity/Q39054",
+														"marks": [
+															{
+																"type": "link",
+																"attrs": {
+																	"href": "http://www.wikidata.org/entity/Q39054"
+																}
+															}
+														]
+													},
+													{
+														"type": "text",
+														"text": " or "
+													},
+													{
+														"type": "text",
+														"text": "https://www.geonames.org/6269273",
+														"marks": [
+															{
+																"type": "link",
+																"attrs": {
+																	"href": "https://www.geonames.org/6269273"
+																}
+															}
+														]
+													}
+												]
+											}
+										]
+									},
+									{
+										"type": "listItem",
+										"content": [
+											{
+												"type": "paragraph",
+												"content": [
+													{
+														"type": "text",
+														"text": "Instead of “The Buddha” use "
+													},
+													{
+														"type": "text",
+														"text": "http://www.wikidata.org/entity/Q9441",
+														"marks": [
+															{
+																"type": "link",
+																"attrs": {
+																	"href": "http://www.wikidata.org/entity/Q9441"
+																}
+															}
+														]
+													},
+													{
+														"type": "text",
+														"text": ", instead of “Angela Davis” use "
+													},
+													{
+														"type": "text",
+														"text": "https://www.wikidata.org/wiki/Q160456",
+														"marks": [
+															{
+																"type": "link",
+																"attrs": {
+																	"href": "https://www.wikidata.org/wiki/Q160456"
+																}
+															}
+														]
+													},
+													{
+														"type": "text",
+														"text": " (or "
+													},
+													{
+														"type": "text",
+														"text": "https://viaf.org/viaf/108895419",
+														"marks": [
+															{
+																"type": "link",
+																"attrs": {
+																	"href": "https://viaf.org/viaf/108895419"
+																}
+															}
+														]
+													},
+													{
+														"type": "text",
+														"text": ")"
+													}
+												]
+											}
+										]
+									},
+									{
+										"type": "listItem",
+										"content": [
+											{
+												"type": "paragraph",
+												"content": [
+													{
+														"type": "text",
+														"text": "For subject headings or content-describing keywords, instead of an English-Centred vocabulary like LCSH, use Wikidata (e.g. “Archaeology”, "
+													},
+													{
+														"type": "text",
+														"text": "http://www.wikidata.org/entity/Q23498",
+														"marks": [
+															{
+																"type": "link",
+																"attrs": {
+																	"href": "http://www.wikidata.org/entity/Q23498"
+																}
+															}
+														]
+													},
+													{
+														"type": "text",
+														"text": " (see "
+													},
+													{
+														"type": "text",
+														"text": "in LCSH",
+														"marks": [
+															{
+																"type": "link",
+																"attrs": {
+																	"href": "https://id.loc.gov/authorities/subjects/sh85006507.html"
+																}
+															}
+														]
+													},
+													{
+														"type": "text",
+														"text": ")"
+													}
+												]
+											}
+										]
+									},
+									{
+										"type": "listItem",
+										"content": [
+											{
+												"type": "paragraph",
+												"content": [
+													{
+														"type": "text",
+														"text": "For dates and time spans, use Wikidata (e.g. “20th century”: "
+													},
+													{
+														"type": "text",
+														"text": "http://www.wikidata.org/entity/Q6927",
+														"marks": [
+															{
+																"type": "link",
+																"attrs": {
+																	"href": "http://www.wikidata.org/entity/Q6927"
+																}
+															}
+														]
+													},
+													{
+														"type": "text",
+														"text": "), or PeriodO ("
+													},
+													{
+														"type": "text",
+														"text": "https://perio.do/en/",
+														"marks": [
+															{
+																"type": "link",
+																"attrs": {
+																	"href": "https://perio.do/en/"
+																}
+															}
+														]
+													},
+													{
+														"type": "text",
+														"text": ")"
+													}
+												]
+											}
+										]
+									},
+									{
+										"type": "listItem",
+										"content": [
+											{
+												"type": "paragraph",
+												"content": [
+													{
+														"type": "text",
+														"text": "Not only for entities like the above, but also for a property or “relation”, instead of “born in” or “has birthplace” or a Linked Data vocabulary that has no multilingual labels (see this property e.g. "
+													},
+													{
+														"type": "text",
+														"text": "in schema.org",
+														"marks": [
+															{
+																"type": "link",
+																"attrs": {
+																	"href": "https://schema.org/birthPlace"
+																}
+															}
+														]
+													},
+													{
+														"type": "text",
+														"text": ") use "
+													},
+													{
+														"type": "text",
+														"text": "http://www.wikidata.org/entity/P19",
+														"marks": [
+															{
+																"type": "link",
+																"attrs": {
+																	"href": "http://www.wikidata.org/entity/P19"
+																}
+															}
+														]
+													}
+												]
+											}
+										]
+									}
+								]
+							}
+						]
+					}
+				}
+			},
+			{
+				"type": "orderedList",
+				"attrs": {
+					"start": 3
+				},
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Using URI (identifiers on the web) instead of literal values will, by the way, make your dataset ready for "
+									},
+									{
+										"type": "text",
+										"text": "Linked Data",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "https://www.wikidata.org/wiki/Q515701"
+												}
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": "."
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "For sharing your research data as "
+					},
+					{
+						"type": "text",
+						"text": "Five-Star Open Data",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://5stardata.info"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ", you should use W3C-recommended ontologies for modeling your data. For example, for lexical data, you would use "
+					},
+					{
+						"type": "text",
+						"text": "Ontolex-Lemon",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://en.wikipedia.org/wiki/OntoLex"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": "."
+					}
+				]
+			},
+			{
+				"type": "orderedList",
+				"attrs": {
+					"start": 4
+				},
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "If a Wikidata entity misses a label in one of the languages you want to cover, just add it to Wikidata, so that it becomes available for everyone."
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "If you have a dataset containing literal values, you can use "
+									},
+									{
+										"type": "text",
+										"text": "OpenRefine",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "https://marketplace.sshopencloud.eu/tool-or-service/hpBfcf"
+												}
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " for finding the corresponding identifiers, e.g. in Wikidata."
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 3
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "1.2 CLARIN Open Source Tools for Multilingual Text Analysis"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "The Common Language Resources and Technology Infrastructure (CLARIN) platform is a digital research infrastructure that provides language data, tools, and services for researchers in the humanities and social sciences following FAIR principles. This platform is multilingual and supports low-resource and underrepresented languages. It maps Natural Language Processing tools to support text and analysis (e.g., Part of Speech, Named Entity Recognition, Open Large Language Models, dictionaries, parallel corpora). It actively supports projects like"
+					},
+					{
+						"type": "text",
+						"text": " ",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://www.clarin.eu/content/industry-and-beyond"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": "LLMs4EU",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://www.llms4eu.eu/"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " to build open multilingual Artificial Intelligence models for underrepresented European languages."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "The"
+					},
+					{
+						"type": "text",
+						"text": " Language Resource Switchboard",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://switchboard.clarin.eu/"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " is the CLARIN tool that enables the language detection of uploaded resources and lists all compatible NLP tools available in the CLARIN repository."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "The "
+					},
+					{
+						"type": "text",
+						"text": "Virtual Language Observatory",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://vlo.clarin.eu"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " (VLO) enables researchers to explore linguistic resources, services and tools available within CLARIN and related communities. Its aim is to provide an easy-to-use interface, allowing for a uniform search and discovery process for a large number of resources from a wide variety of domains and providers."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "2. Plan Multilingual Research Data"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Making research data multilingual contributes to the implementation of the FAIR principles and supports more inclusive, accessible and equitable research practices."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Research data are not produced in a linguistically neutral environment. Throughout the research lifecycle, researchers make decisions about which languages to use when formulating research questions, engaging with participants, collecting and interpreting data, collaborating with others, documenting research processes and sharing results. These decisions can influence not only how research data are communicated, but also how knowledge is produced, understood, recognised and reused."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Language is therefore not simply a means of accessing research data; it can also shape what those data mean, how they are interpreted and whose knowledge is represented."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "For example, when data are collected in one language but analysed or documented in another, certain concepts, categories or culturally specific meanings may be transformed, simplified or lost through translation. Similarly, the decision to describe a dataset exclusively in English may increase its visibility within international academic infrastructures while limiting its discoverability and usability among the communities from which the data originated."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "This highlights the importance of considering the linguistic dimensions of research data throughout their lifecycle, rather than treating multilingualism solely as a matter of dissemination."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Planning multilingual research data also means recognising that language choices are shaped by institutional expectations, disciplinary conventions, available resources and unequal relations of linguistic power. Not all languages enjoy the same levels of visibility, technological support or recognition within research environments. Consequently, decisions about which languages to include, prioritise or exclude may affect who can participate in research and whose knowledge becomes accessible or reusable."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Researchers should consider which communities may benefit from their data, which linguistic resources those communities use, and which elements of the research data require multilingual representation. These may include metadata, documentation, research instruments, terminology, variable descriptions, codebooks and other materials necessary for understanding and reusing the data."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Ultimately, planning multilingual research data is both a practical and a reflective process. It involves anticipating linguistic needs, identifying potential barriers and considering how language choices may enable or constrain participation in the production and reuse of knowledge."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 3
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "2.1 Include Language Diversity in Your Data Management Plan (DMP) and Use Descriptive Metadata"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "In your DMP, include your outputs and data in the language of the country of study to make sure it’s accessible and visible to the local communities, and ensure inclusivity (avoid research extractivism). You have to make sure your research process is aligned with "
+					},
+					{
+						"type": "text",
+						"text": "CARE ",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://www.gida-global.org/careprinciples"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": "principles."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "C",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " (Collective Benefit): Data ecosystems shall be designed and function in ways that enable Indigenous Peoples to derive benefit from the data."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "A",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " (Authority to Control): Indigenous Peoples’ rights and interests in Indigenous data must be recognised and their authority to control such data be empowered."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "R",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " (Responsibility): Those working with Indigenous data have a responsibility to share how those data are used to support Indigenous Peoples’ self- determination and collective benefit."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "E",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " (Ethics): Indigenous Peoples’ rights and wellbeing should be the primary concern at all stages of the data life cycle and across the data ecosystem."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "In your DMP, translate your researcher profile into the language of the community you will be working with."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Using descriptive metadata is key to ensure findability of research data. For content indexation, libraries use controlled vocabularies instead of freely chosen keywords. The Library of Congress Subject Headings (LCSH) are a widely used controlled vocabulary for that purpose. The use of Linked Data enhances multilinguality."
+					}
+				]
+			},
+			{
+				"type": "callout",
+				"attrs": {
+					"kind": "note",
+					"title": "Example",
+					"content": {
+						"type": "doc",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "If you use Wikidata ID instead of LCSH terms as descriptors for your content, these descriptors are accessible using labels in multiple languages. For this example, see this "
+									},
+									{
+										"type": "text",
+										"text": "query",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "https://qlever.dev/wikidata/RkxNYT"
+												}
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": ", where you can choose to see LCSH in your language through Wikidata."
+									}
+								]
+							}
+						]
+					}
+				}
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 3
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "2.2 Use a Workflow to Manage a Corpora in Under-Resourced Languages"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Four workflows were designed during the "
+					},
+					{
+						"type": "text",
+						"text": "workshop \"Creating Managing and Archiving Textual Corpora in Under-resourced Languages”",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://gitlab-ce.rrz.uni-hamburg.de/uahh-digitale-dienste/creating-managing-and-archiving-textual-corpora/"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " co-organised by DARIAH Working Groups "
+					},
+					{
+						"type": "text",
+						"text": "Research Data Management",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://www.dariah.eu/activities/working-groups/research-data-management/"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " and "
+					},
+					{
+						"type": "text",
+						"text": "Multilingual DH",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://www.dariah.eu/activities/working-groups/multilingual-dh/"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " in August 2024. It brought together experts from different fields of studies working on corpora to discuss how to address pressing issues in the management of under-resourced languages."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "The workflow "
+					},
+					{
+						"type": "text",
+						"text": "‘Managing corpora in under-resourced languages’",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://marketplace.sshopencloud.eu/workflow/fbXfuH"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " provides a complete set of steps to manage your corpora while staying compliant with FAIR and Open Science principles. Best practices, dedicated tools and references to other workflows are provided."
+					}
+				]
+			},
+			{
+				"type": "bulletList",
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Preparing material"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Documenting your Corpora"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Creating metadata"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Using standardised vocabularies"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Updating your Data Management Plan"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Assigning (open) license"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Versioning"
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 3
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "2.3 Take the CARE Principles into Account in Your DMP"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Collective Benefit and Authority to Control is most of the time enabled by providing key research processes and results documentation in the language of the community that is being studied."
+					}
+				]
+			},
+			{
+				"type": "bulletList",
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "For digital content that is culturally sensitive, researchers may use a baseline license from "
+									},
+									{
+										"type": "text",
+										"text": "Creative Commons",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "https://creativecommons.org/"
+												}
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": ": Creative Commons Attribution-Non Commercial-No Derivatives (CC BY-NC-ND)"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "For signalling culturally sensitive and communicate community-defined protocols for its use, researchers may use "
+									},
+									{
+										"type": "text",
+										"text": "Traditional Knowledge Labels - TK Labels",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "https://onlineacademiccommunity.uvic.ca/scholarlycommunications/2022/08/08/tk-labels-indigenous-peoples-assert-sovereignty-knowledges/"
+												}
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "To ensure openness does not compromise collective benefit, consider adopting Less Open Equity-based Licenses - "
+									},
+									{
+										"type": "text",
+										"text": "NOODLE",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "https://openfuture.eu/publication/noodl-an-experiment-in-equitable-data-licensing-promise-and-limits/"
+												}
+											}
+										]
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Implementing licenses and practices that align with CARE principles to ensure community-centric control may also imply using the community’s own hardware and human maintenance infrastructure. Linked open data ecosystems like Wikidata, Wikibase.cloud, and Wikimedia Commons and other public infrastructure operate under very strict open licensing frameworks that strictly enforce FAIR principles. The "
+					},
+					{
+						"type": "text",
+						"text": "Very Small GLAM",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://meta.wikimedia.org/wiki/Very_Small_GLAM"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " project describes the implementation of Wikimedia-based tools on-premise. Even if an on-premise setup may be ideal as a sovereign solution, it may still require too many resources. A sub-optimal alternative may be to use other "
+					},
+					{
+						"type": "text",
+						"text": "hosting services",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://dhwiki.wikibase.cloud/wiki/Structure_and_features_of_Wikibase_for_DH#Wikibase%20Hosting%20Solutions"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": "."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 3
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "2.4 Sociolinguistic Approach of Multilingual Research"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Planning multilingual research data involves more than translating datasets or metadata after research has been completed. It requires recognising linguistic diversity as an integral dimension of research data management from the outset."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "This is particularly relevant when research involves communities whose languages differ from those predominantly used in academic institutions, scientific publications or research infrastructures. If a researcher's target community communicates in a different language, members of that community should, wherever possible, be able to discover, access, understand and reuse the research data in ways that are linguistically meaningful to them."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Communities that currently lack the institutional, financial or technical resources to conduct similar research independently may nevertheless possess valuable linguistic, cultural and contextual knowledge that enables them to interpret, enrich and reuse existing data. Providing multilingual research resources can help create opportunities for these communities to engage with research findings, develop new applications and contribute to further knowledge production."
+					}
+				]
+			},
+			{
+				"type": "callout",
+				"attrs": {
+					"kind": "note",
+					"title": "Example",
+					"content": {
+						"type": "doc",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "This is an example of a linguistically inclusive project and live corpus of languages, including Spanish and some parts of San Andrés Creole: "
+									},
+									{
+										"type": "text",
+										"text": "“",
+										"marks": [
+											{
+												"type": "italic"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": "Creole Connections. Conexiones Creoles",
+										"marks": [
+											{
+												"type": "italic"
+											},
+											{
+												"type": "link",
+												"attrs": {
+													"href": "https://www.creoleconnections.cahss.ed.ac.uk/interactive/"
+												}
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": "”",
+										"marks": [
+											{
+												"type": "italic"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": "."
+									}
+								]
+							},
+							{
+								"type": "embed",
+								"attrs": {
+									"src": "https://www.creoleconnections.cahss.ed.ac.uk/interactive/",
+									"caption": {
+										"type": "doc",
+										"content": [
+											{
+												"type": "paragraph",
+												"content": [
+													{
+														"type": "text",
+														"text": "Creole Connections emerged from an urgent need to share the stories, needs and experiences voiced across the Raizal-Creole diaspora in order to build back ancestral connections, forge intergenerational exchange, and develop prosperous futures. The sets of thematized videos are organised according to location of interview, and present Raizal-Creole concerns and aspirations from a diverse range of views and positionalities."
+													}
+												]
+											}
+										]
+									}
+								}
+							}
+						]
+					}
+				}
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "3. Publish and Disseminate Multilingual Research"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Currently, 95% of all global scientific publications are published in English. The second language used is Spanish which accounts for 1% of the total (González Alcaide et al., 2009; Badillo, 2022; Instituto Cervantes, 2023). This has many implications at many levels. Citizen engagement with scientific discoveries across disciplines is highly dependent on access to the appropriate content in their mother tongue. The progress of new technologies in machine translation of texts opens up a new range of opportunities, and challenges, for the use of languages other than English in research. However, the absence of a significant body of (scientific) publications in a particular language is hindering the research and development of the necessary AI tools. An increasing number of scholars are drawing attention to the challenges posed to researchers, science, and society by the emphasis on using English as the primary language for scholarly communication."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 3
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "3.1 Activity “"
+					},
+					{
+						"type": "text",
+						"text": "Inside a Multilingual Research Journal”",
+						"marks": [
+							{
+								"type": "italic"
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Academic publishing is a key site in which decisions about language, audience, visibility, and scholarly legitimacy are made. Journals working in multilingual fields must negotiate the role of English as a dominant language of international academic communication alongside the languages that constitute their objects of study and scholarly communities."
+					}
+				]
+			},
+			{
+				"type": "callout",
+				"attrs": {
+					"kind": "note",
+					"title": "Activity",
+					"content": {
+						"type": "doc",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "In this activity, we will analyse a number of research journals to explore how they can operate within a bilingual or multilingual research environment."
+									}
+								]
+							},
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "First, choose one of the following three journals in the area of the Humanities, and begin by looking at the journal's aims and scope, author guidelines, recent issues, article titles, abstracts, keywords, and other relevant sections."
+									}
+								]
+							},
+							{
+								"type": "grid",
+								"attrs": {
+									"layout": "three-columns",
+									"alignment": "stretch",
+									"items": [
+										{
+											"content": {
+												"type": "doc",
+												"content": [
+													{
+														"type": "paragraph",
+														"content": [
+															{
+																"type": "text",
+																"text": "Journal of Spanish Language Teaching",
+																"marks": [
+																	{
+																		"type": "link",
+																		"attrs": {
+																			"href": "https://www.tandfonline.com/journals/rslt20"
+																		}
+																	},
+																	{
+																		"type": "italic"
+																	}
+																]
+															}
+														]
+													}
+												]
+											},
+											"alignment": "stretch"
+										},
+										{
+											"content": {
+												"type": "doc",
+												"content": [
+													{
+														"type": "paragraph",
+														"content": [
+															{
+																"type": "text",
+																"text": "Modern Languages Open",
+																"marks": [
+																	{
+																		"type": "link",
+																		"attrs": {
+																			"href": "https://modernlanguagesopen.org/"
+																		}
+																	},
+																	{
+																		"type": "italic"
+																	}
+																]
+															}
+														]
+													}
+												]
+											},
+											"alignment": "stretch"
+										},
+										{
+											"content": {
+												"type": "doc",
+												"content": [
+													{
+														"type": "paragraph",
+														"content": [
+															{
+																"type": "text",
+																"text": "Transformations: A DARIAH Journal",
+																"marks": [
+																	{
+																		"type": "link",
+																		"attrs": {
+																			"href": "https://transformations.episciences.org/"
+																		}
+																	},
+																	{
+																		"type": "italic"
+																	}
+																]
+															}
+														]
+													}
+												]
+											},
+											"alignment": "stretch"
+										}
+									]
+								}
+							}
+						]
+					}
+				}
+			},
+			{
+				"type": "worksheet",
+				"attrs": {
+					"title": "Recommendations and Good Practices",
+					"description": {
+						"type": "doc",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Use this worksheet to reflect on your own experiences, and type your responses directly into this worksheet. You can then download and save it to your computer for future use."
+									}
+								]
+							},
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "As you explore a potential journal for publication, do not focus only on the language in which full articles are written. Consider all the different spaces in which languages appear."
+									}
+								]
+							}
+						]
+					},
+					"sections": [
+						{
+							"title": "Use the following questions to guide your investigation",
+							"questions": [
+								{
+									"label": "What languages does the journal accept for publication?",
+									"variant": "long"
+								},
+								{
+									"label": "Is there an explicit language policy? ",
+									"variant": "long"
+								},
+								{
+									"label": "How does the journal describe its relationship with the different languages they publish in the international research community?",
+									"variant": "long"
+								}
+							]
+						}
+					]
+				}
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 3
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "3.2 Reflexive Activity"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Choose one research project (your own or a hypothetical one) involving more than one language. Imagine that you are preparing an article based on this research."
+					}
+				]
+			},
+			{
+				"type": "callout",
+				"attrs": {
+					"kind": "note",
+					"title": "Think about the following questions:",
+					"content": {
+						"type": "doc",
+						"content": [
+							{
+								"type": "bulletList",
+								"content": [
+									{
+										"type": "listItem",
+										"content": [
+											{
+												"type": "paragraph",
+												"content": [
+													{
+														"type": "text",
+														"text": "In which language would you write the article, and why?"
+													}
+												]
+											}
+										]
+									},
+									{
+										"type": "listItem",
+										"content": [
+											{
+												"type": "paragraph",
+												"content": [
+													{
+														"type": "text",
+														"text": "In which language(s) would you provide the title, abstract, and keywords?"
+													}
+												]
+											}
+										]
+									},
+									{
+										"type": "listItem",
+										"content": [
+											{
+												"type": "paragraph",
+												"content": [
+													{
+														"type": "text",
+														"text": "How would you present quotations or data originally produced in another language?"
+													}
+												]
+											}
+										]
+									},
+									{
+										"type": "listItem",
+										"content": [
+											{
+												"type": "paragraph",
+												"content": [
+													{
+														"type": "text",
+														"text": "Which audiences would gain access to the research through your language choices? Which audiences might be excluded?"
+													}
+												]
+											}
+										]
+									},
+									{
+										"type": "listItem",
+										"content": [
+											{
+												"type": "paragraph",
+												"content": [
+													{
+														"type": "text",
+														"text": "How might your decisions change if your priority were international visibility, local impact, or participant/community accessibility?"
+													}
+												]
+											}
+										]
+									}
+								]
+							}
+						]
+					}
+				}
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 3
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "3.3 Examples of Recommended Journals Enabling Multilingual Publishing",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "You should prioritise journals where abstract and keywords in a second language should be mandatory."
+					}
+				]
+			},
+			{
+				"type": "bulletList",
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Publishing House",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "https://conductscience.org/resources/multilingual-publishing"
+												}
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " containing useful terminology;"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Transformations Journal",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "https://transformations.episciences.org/"
+												}
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": ", Diamond Open Access: authors are asked to provide abstract and keywords in a language different to the article language. Special issues are welcoming submissions in other language than English;"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Modern Languages Open ",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "https://modernlanguagesopen.org/"
+												}
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": "(MLO) Journal where you can publish in more than one language;"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Journal of Spanish Language Teaching ",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "https://www.tandfonline.com/journals/rslt20"
+												}
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": "Q1 Spanish-English journal with three articles in English and three in Spanish in each volume, book reviews aim to cover the book in the opposite language to give them more visibility;"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Revista Colombiana de Tecnologias de Avanzada",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "https://ojs.unipamplona.edu.co/rcta/issue/view/328"
+												}
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " where articles have to be ubmitted in English and Spanish"
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Concluding Remarks"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "The rich environment of Wikimedia and CLARIN tools and standards is central to support researchers in making their research dataset readable in several languages but also to ensure findability, accessibility, and reproducibility of multilingual data."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Refining multilingual research processes in your DMP or using specific workflows are also very helpful to manage your corpora while staying compliant with FAIR and Open Science principles."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "These recommendations and best practices contribute to promoting inclusivity, local community engagement, and reduced English dominance in scholarly communication."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "By integrating multilingual considerations into research data management from the beginning, researchers can contribute to FAIRer research practices while supporting greater linguistic diversity, more equitable access to knowledge and broader opportunities for meaningful data reuse."
+					}
+				]
+			},
+			{
+				"type": "callout",
+				"attrs": {
+					"kind": "note",
+					"title": "Acknowledgements",
+					"content": {
+						"type": "doc",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "The present resource was created during the workshop \"Research Data Management Tools and Strategies for Language Diversity”. The workshop was run by the DARIAH Working Groups Multilingual DH and Research Data Management, financed by the DARIAH-EU Funding Scheme for Working Group Activities 2026-27, and hosted by the University of Edinburgh on 3rd and 4th September 2026. Principal investigator was Alíz Horváth; the related grant was administered by the Central European University. Further financial support was provided by the Society of Spanish Researchers in the United Kingdom (SRUK/CERU), the King’s College London, the Etxepare Euskal Institutua, the Fundación Española para la Ciencia y la Tecnología (FECYT) and the University of Edinburgh."
+									}
+								]
+							}
+						]
+					}
+				}
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Organisations Involved in this Resource",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "bulletList",
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "DARIAH-EU"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "The University of Edinburgh"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Spanish Researchers in the United Kingdom (SRUK/CERU)"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Fundación Española para la Ciencia y la Tecnología (FECYT)"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "The Etxepare Basque Institute"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "King’s College London"
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "disclosure",
+				"attrs": {
+					"title": "Bibliography",
+					"content": {
+						"type": "doc",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Colin-Arce, A.,  Amell, B.,  (2025), \"Multilingualism in Open Access Scholarly Publishing\", HSSCommons, "
+									},
+									{
+										"type": "text",
+										"text": "https://doi.org/10.25547/3GS3-6R44",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "https://doi.org/10.25547/3GS3-6R44"
+												}
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Curry MJ, Lillis T. Multilingualism in academic writing for publication: Putting English in its place. "
+									},
+									{
+										"type": "text",
+										"text": "Language Teaching",
+										"marks": [
+											{
+												"type": "italic"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": ". (2024); 57(1): 87-100. "
+									},
+									{
+										"type": "text",
+										"text": "https://doi.org/10.1017/S0261444822000040",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "https://doi.org/10.1017/S0261444822000040"
+												}
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Erzsébet Tóth-Czifra, Marta Błaszczyńska, Francesco Gelati, Femmy Admiraal, Mirjam Blümm, Erik Buelinckx, Vera Chiquet, Rita Gautschy, Peter Gietz, Péter Király, Maria Vivas-Romero, Walter Scholger, Bartłomiej Szleszyński, & Ulrike Wuttke. (2023). Research Data Management for Arts and Humanities: Integrating Voices of the Community. Zenodo."
+									},
+									{
+										"type": "text",
+										"text": " https://doi.org/10.5281/zenodo.8059626",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "https://doi.org/10.5281/zenodo.8059626"
+												}
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Grallert, T., Horvath, A., Spence, P., Battaner Moro, E., Boot, P., Candela, G., del Rio Riande, G., Khemka, A., le Rell, A., McGinn, E., Mende, J.-K., Miyagawa, S., Müller-Laackman, J., Nagasaki, K., Sanz, A., Sigurðarson, E. S., Tekgürler, M., Tharsen, J., Viglianti, R., … Wrisley, D. J. (2026). Manifesto for Multilingual Digital Humanities. Zenodo."
+									},
+									{
+										"type": "text",
+										"text": " https://doi.org/10.5281/zenodo.21431692",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "https://doi.org/10.5281/zenodo.21431692"
+												}
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Kátia Monteiro, Eliana Hirano. (2026). Balancing the North and the South: A Brazilian perspective on multilingual publishing, "
+									},
+									{
+										"type": "text",
+										"text": "Journal of English for Academic Purposes",
+										"marks": [
+											{
+												"type": "italic"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " ; Volume 81, "
+									},
+									{
+										"type": "text",
+										"text": "https://doi.org/10.1016/j.jeap.2026.101678",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "https://doi.org/10.1016/j.jeap.2026.101678"
+												}
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Kulczycki E, Guns R, Pölönen J, et al. (2020). Multilingual publishing in the social sciences and humanities: A seven-country European study. "
+									},
+									{
+										"type": "text",
+										"text": "J. Assoc. Inf. Sci. Technol",
+										"marks": [
+											{
+												"type": "italic"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": ". ; Volume 71: 1371–1385, "
+									},
+									{
+										"type": "text",
+										"text": " https://doi.org/10.1002/asi.24336",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "https://doi.org/10.1002/asi.24336"
+												}
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Lindemann, D., Candela, G., Marchetti, A., Pellizzari di San Girolamo, C. C., Olea, I., Varvantakis, C., Assis, T., Moitinho de Almeida, V., Obregón Sierra, Á., Salgado, A., Santiago Faria, A., Schöch, C., & Trigo, L. (2026). The Wikibase Ecosystem in DH and GLAM. "
+									},
+									{
+										"type": "text",
+										"text": "Transformations",
+										"marks": [
+											{
+												"type": "italic"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": ", Volume 2 “The Past” (Research paper), "
+									},
+									{
+										"type": "text",
+										"text": "https://doi.org/10.46298/transformations.17200",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "https://doi.org/10.46298/transformations.17200"
+												}
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Lorella Viola, Paul Spence (Eds). (2024). Multilingual Digital Humanities, Routledge & CRC Press,  246 p. ISBN 9781032494173"
+									}
+								]
+							},
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Olea, I. (2026, March 24). Very Small GLAM. Wikimedia Meta-Wiki. "
+									},
+									{
+										"type": "text",
+										"text": "https://meta.wikimedia.org/wiki/Very_Small_GLAM",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "https://meta.wikimedia.org/wiki/Very_Small_GLAM"
+												}
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Pölönen, J. (Ed.), Garnier-Rizet, M., Greco, G. M., Kulczycki, E., Brasil Varandas Pinto, A. L., Conceição, M. C., Cots, J.-M., Dantas, L., Dendrinos, B., García-Sánchez, S., Laihonen, P., Soler Montes, C., Ochsner, M., Peruginelli, G., Rafols, I., & Urbanc, M. (2025). "
+									},
+									{
+										"type": "text",
+										"text": "Implementation Proposal for Language-Aware Assessments",
+										"marks": [
+											{
+												"type": "italic"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": ". CoARA WG on Multilingualism and Language Biases in Research Assessment. "
+									},
+									{
+										"type": "text",
+										"text": "https://doi.org/10.5281/zenodo.17881907",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "https://doi.org/10.5281/zenodo.17881907"
+												}
+											}
+										]
+									}
+								]
+							}
+						]
+					}
+				}
+			}
+		]
+	},
+	"translations": [],
+	"dariah-national-consortia": [],
+	"dariah-working-groups": [
+		"dhwiki",
+		"research-data-management",
+		"multilingual-dh"
+	],
+	"doi": "https://hdl.handle.net/21.11159/01a1f375-a9f2-7568-ad9a-54bbfbf9d140"
+}

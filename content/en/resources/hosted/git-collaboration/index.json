@@ -1,0 +1,2015 @@
+{
+	"title": "Git Collaboration",
+	"locale": "en",
+	"publication-date": "2024-12-18",
+	"version": "1.0.0",
+	"authors": [
+		"siam-omar"
+	],
+	"editors": [],
+	"contributors": [],
+	"tags": [
+		"data-management",
+		"git"
+	],
+	"sources": [
+		"acdh"
+	],
+	"license": "cc-by-4.0",
+	"table-of-contents": true,
+	"summary": {
+		"content": "This short course will help learners understand how to work with Git in a collaborative setting such as teamwork or group projects, and how to make use of platforms like GitHub or GitLab to complete that work."
+	},
+	"content-type": "training-module",
+	"content": {
+		"type": "doc",
+		"content": [
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Introduction"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "This short course will help you understand how to work with Git in an open and collaborative setting; including the use of platforms like GitHub or GitLab. Using Git for version control to work on the same project in small teams is a good way to share and co-edit content and to keep track of all the changes."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Learning Outcomes"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "After completing this learning resource, you will be able to:"
+					}
+				]
+			},
+			{
+				"type": "bulletList",
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "work collaboratively with Git"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "create, clone and change a remote repository"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "understand the commands git fetch, git push and git pull"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "create a personal access token to use in a code editor"
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Using Git for Collaborative Team Work"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "In this section we'll look at using Git to manage files in a project that is being worked on by more than one person as this is the most likely reason why you might be asked to use Git."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "This involves synchronizing changes across computer networks, and resolving conflicts between document versions that can arise when two people have changed the same document in different ways."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Many "
+					},
+					{
+						"type": "text",
+						"text": "\"drive\" services in the cloud",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " like "
+					},
+					{
+						"type": "text",
+						"text": "https://www.dropbox.com",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://www.dropbox.com"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ", "
+					},
+					{
+						"type": "text",
+						"text": "https://onedrive.live.com/",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://onedrive.live.com/"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " or "
+					},
+					{
+						"type": "text",
+						"text": "https://drive.google.com",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://drive.google.com"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": "\" provide such mechanisms in their Web interface as well. Git however offers more fine grained tracking of changes, as well as more control over the handling of changes, versions and conflicts."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "It is also easier for applications to interact with Git services than with \"drive\" services. That's why software developers often ask you to use Git instead of any \"drive\" service."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "If you get into the Git workflow you may want to use it also locally for any kind of documents (remember Git is best at text documents, but not limited to them)."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Most importantly however, everything we have learned in the first part is still valid: in Git everybody always works on a local copy of a project, and Git helps to keep local project copies in sync. This is why Git is sometimes called a distributed version control system."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Remote Repositories"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Remote repositories are versions of your project that are hosted \"elsewhere\", usually somewhere on the internet. There can be multiple such remote versions. Remote repositories are the principle mechanism that allow to synchronize changes between collaborators in a team. While it would be in principle possible to set up the local repository of a colleague as a remote repository and synchronize directly between individual colleagues, this would become complicated very quickly with teams of more than two members. Therefore almost invariably a dedicated Git hosting provider like GitHub or GitLab is used to store a primary copy of our project, with which all team members can synchronize their local project copies."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "In the following, we will learn a few new Git commands needed to work with remote repositories."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 3
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Creating a Remote Repository"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "If no remote repository for a project has been established yet, you need to create a new one."
+					}
+				]
+			},
+			{
+				"type": "callout",
+				"attrs": {
+					"kind": "note",
+					"title": "Git hosting providers",
+					"content": {
+						"type": "doc",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "There are various Git hosting providers out there, some of the most prominent ones being GitHub and GitLab."
+									}
+								]
+							},
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "We are going to use "
+									},
+									{
+										"type": "text",
+										"text": "GitHub",
+										"marks": [
+											{
+												"type": "bold"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " in this section, but other services like GitLab work very similarly. Although "
+									},
+									{
+										"type": "text",
+										"text": "GitHub",
+										"marks": [
+											{
+												"type": "bold"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " has a nice "
+									},
+									{
+										"type": "text",
+										"text": "browser-based graphical user interface at ",
+										"marks": [
+											{
+												"type": "bold"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": "https://github.com",
+										"marks": [
+											{
+												"type": "bold"
+											},
+											{
+												"type": "link",
+												"attrs": {
+													"href": "https://github.com"
+												}
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": ", and also provides a "
+									},
+									{
+										"type": "text",
+										"text": "Desktop client",
+										"marks": [
+											{
+												"type": "bold"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " for all operating systems, we are going to keep using the terminal to communicate with GitHub first."
+									}
+								]
+							},
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "If you want to follow along, please download and install the GitHub CLI and "
+									},
+									{
+										"type": "text",
+										"text": "create a GitHub user",
+										"marks": [
+											{
+												"type": "bold"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " account if you don't have one already."
+									}
+								]
+							}
+						]
+					}
+				}
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "First, let's create a new empty remote repository called my-test-project on GitHub's servers:"
+					}
+				]
+			},
+			{
+				"type": "codeBlock",
+				"attrs": {
+					"language": "bash"
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "gh repo create my-test-project"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "To connect a local Git project with the newly created remote repository, type:"
+					}
+				]
+			},
+			{
+				"type": "codeBlock",
+				"attrs": {
+					"language": "bash"
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "git remote add origin https://github.com/my-git-username/my-test-project"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "By convention, the remote repository which holds the primary copy of a project is called \"origin\"."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 3
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Cloning a Remote Repository"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "In a collaborative setup, there is a good chance that a remote repository has already been set up and we just need to \"connect\" to it, that is, create a local copy, or "
+					},
+					{
+						"type": "text",
+						"text": "clone",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " a remote repository, which will take care of initializing the project locally, connecting it with the remote, and synchronizing the local project with the current state of the remote."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "To "
+					},
+					{
+						"type": "text",
+						"text": "clone",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " a local repository from a remote repository, we just need to specify its URL and create a local copy on our machine in a directory of our choosing, using the command "
+					},
+					{
+						"type": "text",
+						"text": "git clone <url>",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": "."
+					}
+				]
+			},
+			{
+				"type": "codeBlock",
+				"attrs": {
+					"language": "bash"
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "git clone https://github.com/my-git-username/my-test-project"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "The above will create a local directory for the Git repository that has the same name as the remote repo, \"my-test-project\". You are free to choose the local directory's name to your liking:"
+					}
+				]
+			},
+			{
+				"type": "codeBlock",
+				"attrs": {
+					"language": "bash"
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "git clone https://github.com/my-git-username/my-test-project the_new_project"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Now, our local Git repo sits in a directory called "
+					},
+					{
+						"type": "text",
+						"text": "the_new_project",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": "."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Alternatively to the "
+					},
+					{
+						"type": "text",
+						"text": "https://",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " protocol, you can also use the SSH transfer protocol. Check the "
+					},
+					{
+						"type": "text",
+						"text": "Git documentation",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://git-scm.com/book/en/v2/Git-Basics-Getting-a-Git-Repository"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " for further information."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 3
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Keeping Repositories In Sync: Fetch, Pull, Push"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Working collaboratively also means keeping in sync with changes that have been created as well as bringing your own work back into the remote repository."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "These three commands are essential to keep your local version in sync with the remote repository:"
+					}
+				]
+			},
+			{
+				"type": "codeBlock",
+				"attrs": {
+					"language": "bash"
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "git fetch"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Git fetch",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " fetches any changes that have been made to the remote repository while you were working on your own local repository. The command will show changes that are not in your local version yet. They need to be integrated before you can push your version back into the remote repository. You can specify which branch you want to fetch by adding its name. Using "
+					},
+					{
+						"type": "text",
+						"text": "git log",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " in the terminal will give you further information on the changes. Use "
+					},
+					{
+						"type": "text",
+						"text": "git commit",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " and "
+					},
+					{
+						"type": "text",
+						"text": "git merge",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " to integrate the changes."
+					}
+				]
+			},
+			{
+				"type": "codeBlock",
+				"attrs": {
+					"language": "bash"
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "git pull"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Git pull",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " is similar to "
+					},
+					{
+						"type": "text",
+						"text": "git fetch",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ". However, when you use this command, the change in the remote repository or remote branch are merged into your local copy straight away. While "
+					},
+					{
+						"type": "text",
+						"text": "git fetch",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " gives you more control, "
+					},
+					{
+						"type": "text",
+						"text": "git pull",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " is faster when you want to perform multiple actions."
+					}
+				]
+			},
+			{
+				"type": "codeBlock",
+				"attrs": {
+					"language": "bash"
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "git push"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Git push",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " is the opposite action of "
+					},
+					{
+						"type": "text",
+						"text": "git fetch",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " and "
+					},
+					{
+						"type": "text",
+						"text": "git pull",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ". You "
+					},
+					{
+						"type": "text",
+						"text": "push back",
+						"marks": [
+							{
+								"type": "italic"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " your local branch or repository into the remote repository. If you have already an upstream remote for your local branch, "
+					},
+					{
+						"type": "text",
+						"text": "git push",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " can push to that branch as a default. In case you don't want to use the default branch, you can specify the branch every time you push: "
+					},
+					{
+						"type": "text",
+						"text": "git push <remote> <branch-name>",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": "."
+					}
+				]
+			},
+			{
+				"type": "callout",
+				"attrs": {
+					"kind": "tip",
+					"title": "Good practice when collaborating",
+					"content": {
+						"type": "doc",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "When you collaborate with others, it is considered good practice to "
+									},
+									{
+										"type": "text",
+										"text": "git pull",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " before you "
+									},
+									{
+										"type": "text",
+										"text": "git push",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " to the remote. This way, you can resolve conflicts locally and avoid conflicts in the remote. These so-called "
+									},
+									{
+										"type": "text",
+										"text": "merge conflicts",
+										"marks": [
+											{
+												"type": "italic"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " are sometimes difficult to entangle, so take your time when pushing your work. Code editors clearly visualize conflicts and help you with a clean work flow."
+									}
+								]
+							}
+						]
+					}
+				}
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Working Collaboratively in Code Editors"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Alternatively to working on the command line, some hosting providers like GitHub offer a desktop client or a browser based interface. In addition, there are various code editors available that provide a graphical user interface that support working with your team fast, diligently and easily. Some of the more well-known ones are "
+					},
+					{
+						"type": "text",
+						"text": "VS Codium",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://vscodium.com/"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ", "
+					},
+					{
+						"type": "text",
+						"text": "Visual Studio Code",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://code.visualstudio.com/"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ", and "
+					},
+					{
+						"type": "text",
+						"text": "Git Kraken",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://www.gitkraken.com/"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": "."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "In order to work with your team but use a code editor, you need to link the code editor and your respective GitHub, GitLab, Bitbucket etc account. This way, the code editor can access the remote repository and you can set up your local version and/or bring locally created files into the remote repo. Follow the installation instructions for your favourite code editor and come back for information on linking the editor with your hosting provider."
+					}
+				]
+			},
+			{
+				"type": "callout",
+				"attrs": {
+					"kind": "note",
+					"title": "Working with VS Code and GitLab",
+					"content": {
+						"type": "doc",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "In the Git: VS Code resource, you can find more details on how to use a code editor, for example VS Code and VSCodium. In that resource, the hosting service is GitLab."
+									}
+								]
+							}
+						]
+					}
+				}
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 3
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Getting a Throw Away Password for Git: Creating an Access Token"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Security experts will tell you that you should never save a password on a computer. Write it down on a peace of paper and put it into a locked drawer maybe but never save it to a computer in a readable way. This of course can mean that you need to type a password again and again and again when working with some data and that is tiresome."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "So the solution are throw away passwords no one needs to remember and that have a scope, that is they can only be used to do certain things with a service."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Besides "
+					},
+					{
+						"type": "text",
+						"text": "gitlab.oeaw.ac.at",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " allows you to use a number of other services (like Google, GitHub, etc) you already might have an account for to log into "
+					},
+					{
+						"type": "text",
+						"text": "gitlab.oeaw.ac.at",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ". If you use that, and that is in general a good idea, "
+					},
+					{
+						"type": "text",
+						"text": "gitlab.oeaw.ac.at",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " has no idea what your password is. It just trusts the other services to check your password and tell it that you are who you claim to be."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "So to get our data from "
+					},
+					{
+						"type": "text",
+						"text": "gitlab.oeaw.ac.at",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " we need to create a password for exactly that purpose. This is called an \"access token\"."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Go to "
+					},
+					{
+						"type": "text",
+						"text": "gitlab.oeaw.ac.at and sign in",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://gitlab.oeaw.ac.at/users/sign_in"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": "."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "In the top right corner you see your user settings menu. Open it and choose "
+					},
+					{
+						"type": "text",
+						"text": "preferences",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": "."
+					}
+				]
+			},
+			{
+				"type": "figure",
+				"attrs": {
+					"image": "git-collaboration-gitlab-com-preferences",
+					"caption": {
+						"type": "doc",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "gitlab.oeaw.ac.at",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " user preference"
+									}
+								]
+							}
+						]
+					},
+					"alignment": "stretch",
+					"disableLightbox": false
+				}
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "On the left side select \""
+					},
+					{
+						"type": "text",
+						"text": "Access Tokens",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": "\""
+					}
+				]
+			},
+			{
+				"type": "figure",
+				"attrs": {
+					"image": "git-collaboration-gitlab-com-access-tokens",
+					"caption": {
+						"type": "doc",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "gitlab.oeaw.ac.at",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " preferences Access Tokens"
+									}
+								]
+							}
+						]
+					},
+					"alignment": "stretch",
+					"disableLightbox": false
+				}
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "We will create a new access token that has all available rights or scopes so Git and Visual Studio Code can interact with "
+					},
+					{
+						"type": "text",
+						"text": "gitlab.oeaw.ac.at",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ". We enter a descriptive "
+					},
+					{
+						"type": "text",
+						"text": "Token Name",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " like "
+					},
+					{
+						"type": "text",
+						"text": "Visual Studio Code",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " or "
+					},
+					{
+						"type": "text",
+						"text": "Git",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " and add a name for the computer we will use this on. This is a hint for us for later."
+					}
+				]
+			},
+			{
+				"type": "figure",
+				"attrs": {
+					"image": "git-collaboration-gitlab-com-all-access-token",
+					"caption": {
+						"type": "doc",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "gitlab.oeaw.ac.at",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " create all access token"
+									}
+								]
+							}
+						]
+					},
+					"alignment": "stretch",
+					"disableLightbox": false
+				}
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "We could only grant a particular set of rights here, limit the scopes the token is valid for. We can also set an expiration date if we know we won't use the token for very long, for example when trying some new software."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "After we click on "
+					},
+					{
+						"type": "text",
+						"text": "Create personal access token!",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " we see this new generated password in our browser. As the text clearly states we won't be able to see it again. If we need access for another tool we just create a new access token."
+					}
+				]
+			},
+			{
+				"type": "figure",
+				"attrs": {
+					"image": "git-collaboration-gitlab-com-access-token-generated",
+					"caption": {
+						"type": "doc",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "gitlab.oeaw.ac.at",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " access token created"
+									}
+								]
+							}
+						]
+					},
+					"alignment": "stretch",
+					"disableLightbox": false
+				}
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "For the purpose of this workshop we should leave the browser tab open or copy the access token we just created somewhere. We might need it later for enabling an add-on."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "If we ever forget what the purpose of a token was or if we don't use it anymore we find the token by name and "
+					},
+					{
+						"type": "text",
+						"text": "Revoke",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " it, we delete it."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Similar to GitLab, an access token can be created in GitHub too:"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Creating a personal access token",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/creating-a-personal-access-token"
+								}
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 3
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Quiz"
+					}
+				]
+			},
+			{
+				"type": "quiz",
+				"attrs": {
+					"questions": [
+						{
+							"id": "question-1",
+							"type": "choice",
+							"data": {
+								"variant": "multiple",
+								"question": {
+									"type": "doc",
+									"content": [
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "What are GitHub, GitLab and Bitbucket?"
+												}
+											]
+										}
+									]
+								},
+								"answers": [
+									{
+										"kind": "incorrect",
+										"label": {
+											"type": "doc",
+											"content": [
+												{
+													"type": "paragraph",
+													"content": [
+														{
+															"type": "text",
+															"text": "Version control systems"
+														}
+													]
+												}
+											]
+										}
+									},
+									{
+										"kind": "correct",
+										"label": {
+											"type": "doc",
+											"content": [
+												{
+													"type": "paragraph",
+													"content": [
+														{
+															"type": "text",
+															"text": "hosting providers"
+														}
+													]
+												}
+											]
+										}
+									},
+									{
+										"kind": "incorrect",
+										"label": {
+											"type": "doc",
+											"content": [
+												{
+													"type": "paragraph",
+													"content": [
+														{
+															"type": "text",
+															"text": "code editors"
+														}
+													]
+												}
+											]
+										}
+									}
+								],
+								"successMessage": {
+									"type": "doc",
+									"content": [
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "Correct!"
+												}
+											]
+										}
+									]
+								},
+								"errorMessage": {
+									"type": "doc",
+									"content": [
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "Try again"
+												}
+											]
+										}
+									]
+								}
+							}
+						},
+						{
+							"id": "question-2",
+							"type": "choice",
+							"data": {
+								"variant": "multiple",
+								"question": {
+									"type": "doc",
+									"content": [
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "What is the difference between "
+												},
+												{
+													"type": "text",
+													"text": "git fetch",
+													"marks": [
+														{
+															"type": "code"
+														}
+													]
+												},
+												{
+													"type": "text",
+													"text": " and "
+												},
+												{
+													"type": "text",
+													"text": "git pull",
+													"marks": [
+														{
+															"type": "code"
+														}
+													]
+												},
+												{
+													"type": "text",
+													"text": "?"
+												}
+											]
+										}
+									]
+								},
+								"answers": [
+									{
+										"kind": "incorrect",
+										"label": {
+											"type": "doc",
+											"content": [
+												{
+													"type": "paragraph",
+													"content": [
+														{
+															"type": "text",
+															"text": "They are the same."
+														}
+													]
+												}
+											]
+										}
+									},
+									{
+										"kind": "incorrect",
+										"label": {
+											"type": "doc",
+											"content": [
+												{
+													"type": "paragraph",
+													"content": [
+														{
+															"type": "text",
+															"text": "Git fetch",
+															"marks": [
+																{
+																	"type": "code"
+																}
+															]
+														},
+														{
+															"type": "text",
+															"text": " allows to integrate all the changes that have been made to the remote repository into your local repo at the same time."
+														}
+													]
+												}
+											]
+										}
+									},
+									{
+										"kind": "correct",
+										"label": {
+											"type": "doc",
+											"content": [
+												{
+													"type": "paragraph",
+													"content": [
+														{
+															"type": "text",
+															"text": "Git pull",
+															"marks": [
+																{
+																	"type": "code"
+																}
+															]
+														},
+														{
+															"type": "text",
+															"text": " allows to integrate all the changes that have been made to the remote repository into your local repo at the same time."
+														}
+													]
+												}
+											]
+										}
+									}
+								],
+								"successMessage": {
+									"type": "doc",
+									"content": [
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "Correct!"
+												}
+											]
+										}
+									]
+								},
+								"errorMessage": {
+									"type": "doc",
+									"content": [
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "Try again"
+												}
+											]
+										}
+									]
+								}
+							}
+						}
+					]
+				}
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 3
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Training Task"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Open your terminal / command line / git shell. Clone the repository \""
+					},
+					{
+						"type": "text",
+						"text": "https://github.com/acdh-oeaw/howto_trainingmaterials",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://github.com/acdh-oeaw/howto_trainingmaterials"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": "\" to your local work station."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Inspect the repository by checking its status."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Create another file named "
+					},
+					{
+						"type": "text",
+						"text": "abc.txt",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " with the following text:"
+					}
+				]
+			},
+			{
+				"type": "codeBlock",
+				"attrs": {
+					"language": "text"
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "A, B, C,\nGranny caught a flea\nShe salted it and peppered it\nAnd put it in her tea\nThe flea died and Granny cried.\nA, B, C."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Add the file to the repo, and commit the file with commit message."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Then, check the local repo's status."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Before you push your repo, perfom "
+					},
+					{
+						"type": "text",
+						"text": "git fetch",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " (if you think others are working in the same remote repo), or "
+					},
+					{
+						"type": "text",
+						"text": "git pull",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " (if you think you are the only person working on it)."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Perform "
+					},
+					{
+						"type": "text",
+						"text": "git push",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": "."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Conclusion"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Git is an essential tool for collaborative team work, allowing multiple contributors to work on the same project while keeping track of all changes. By understanding how to use Git commands like "
+					},
+					{
+						"type": "text",
+						"text": "git fetch",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ", "
+					},
+					{
+						"type": "text",
+						"text": "git push",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ", and "
+					},
+					{
+						"type": "text",
+						"text": "git pull",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ", and learning to manage remote repositories, you can effectively synchronize work across team members. Platforms like GitHub and GitLab further enhance this collaboration, offering robust tools for handling version control, resolving conflicts, and maintaining detailed project histories. Embracing Git in your workflow ensures efficient collaboration and streamlined project management, whether working locally or in a distributed setting."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "End note"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "This resource was originally published to the ACDH-CH 'HowTo' internal training platform on 5th November 2023.  The publication date of this present resource reflects the date it was migrated to DARIAH-Campus."
+					}
+				]
+			}
+		]
+	},
+	"translations": [],
+	"dariah-national-consortia": [
+		"at"
+	],
+	"dariah-working-groups": [],
+	"doi": "https://hdl.handle.net/21.11159/019595c5-1886-727e-9761-8feda0af6da0"
+}

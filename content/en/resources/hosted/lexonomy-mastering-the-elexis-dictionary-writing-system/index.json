@@ -1,0 +1,2424 @@
+{
+	"title": "Lexonomy: Mastering the ELEXIS Dictionary Writing System",
+	"locale": "en",
+	"publication-date": "2022-01-02",
+	"version": "1.1.0",
+	"authors": [
+		"varadi-tamas",
+		"matuska-ondrej",
+		"tiberius-carole",
+		"kosem-iztok",
+		"kovar-vojtech",
+		"jakubicek-milos"
+	],
+	"editors": [],
+	"contributors": [],
+	"tags": [
+		"lexicography"
+	],
+	"sources": [
+		"dariah"
+	],
+	"license": "cc-by-4.0",
+	"table-of-contents": true,
+	"summary": {
+		"content": "The course will explore how software tools for dictionary production (so-called dictionary writing systems, or DWS) can be used to streamline and facilitate the structural coherence and quality assurance in a dictionary project by focusing on Lexonomy, a dictionary-writing system developed as part of ELEXIS."
+	},
+	"content-type": "training-module",
+	"content": {
+		"type": "doc",
+		"content": [
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "The course will explore how software tools for dictionary production (so-called dictionary writing systems, or DWS) can be used to streamline and facilitate the structural coherence and quality assurance in a dictionary project by focusing on Lexonomy, a dictionary-writing system developed as part of ELEXIS. At the end of this course, the students will know how to use Lexonomy in various stages of the lexicographic workflow, from creating a dictionary, selecting a suitable data model, and setting up different configuration options, to using advanced features such as workflow monitoring, and preparing the dictionary for publication. Selected existing projects will be used as case studies."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Learning Outcomes"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Upon completion of this course, students will be able to"
+					}
+				]
+			},
+			{
+				"type": "bulletList",
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "assess DWS in general"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "create a dictionary in Lexonomy (monolingual and bilingual)"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "set up different configuration options (including defining the entry structure)"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "set up and use the Sketch Engine API for pulling data"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "use advanced features such as workflow monitoring"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "upload/download a dictionary"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "prepare the dictionary for publication"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "(link to other dictionaries)"
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 3
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Introduction"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "This short course introduces Lexonomy, a cloud-based lexicographic tool and dictionary writing system. First, we look at XML (Extensible Markup Language) based dictionary writing systems (DWS) in general, and see that cloud-based systems such as Lexonomy store data in a 'cloud' (as opposed to locally), which promotes up-to-date access to the most recent version of the dictionary and easy online publication. Then, the course contains guidance on creating dictionaries in Lexonomy from scratch and from an automatically generated draft. Lastly, we focus on editing a dictionary in preparation for online publication through the Lexonomy website, and setting it to public and back to private whenever you wish. We also present two example dictionaries in Tagalog and Urdu as case studies to demonstrate several of the featured actions and what can be achieved through Lexonomy."
+					}
+				]
+			},
+			{
+				"type": "bulletList",
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph"
+							},
+							{
+								"type": "heading",
+								"attrs": {
+									"level": 3
+								},
+								"content": [
+									{
+										"type": "text",
+										"text": "What is a DWS"
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "A dictionary writing system (DWS) is a type of specialised software used by lexicographers, publishers, researchers and individuals for compiling dictionaries and other lexical resources, such as thesauri, ontologies, vocabularies, or glossaries. The topic of the current course, Lexonomy, is an \"off the shelf\", cloud-based dictionary writing system. This means that the software is standardised, can be used immediately, and provides a broad range of features that a wide range of users will find useful. Your data will be stored in a 'cloud', which means that you won't have to worry about sending files of different versions of the dictionary, as the data is stored on distant servers instead of your own computer or a server of a local network."
+					}
+				]
+			},
+			{
+				"type": "blockquote",
+				"content": [
+					{
+						"type": "paragraph",
+						"content": [
+							{
+								"type": "text",
+								"text": "However, please note that it is unwise to fully rely on the cloud. If you want to have safe backups of your dictionaries, you should regularly download backup versions."
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Other examples of \"off the shelf\" DWS software you may be familiar with are XML editors such as iLEX, TLex, IDM DPS, SDL MultiTerm, Xmetal and many more. However, many organisations use their own, dedicated DWS that had been developed exclusively for their purposes, and which are dependent on their own internal databases."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Generally, the main aim of a DWS is to provide an efficient, ergonomic and customisable dictionary writing platform, through which production time and costs can be reduced. Many of these software enable collaboration by sharing a central database that hosts the project in some way, for example, by using an online collaborative workspace."
+					}
+				]
+			},
+			{
+				"type": "bulletList",
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph"
+							},
+							{
+								"type": "heading",
+								"attrs": {
+									"level": 3
+								},
+								"content": [
+									{
+										"type": "text",
+										"text": "Introducing Lexonomy"
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Lexonomy is a free, cloud-based, open-source dictionary writing and publishing system that is part of the ELEXIS project infrastructure. It aims to provide an easy, standardised, straightforward platform for dictionary creation using XML, the standard file format for creating, storing and editing dictionaries. XML is a tree structure made up of nodes called elements. Elements are made up of a starting tag, the content text, and a closing tag."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Lexonomy is highly scalable, so it can be used for large dictionary projects as well as small glossaries or terminology resources. Since its introduction in 2017, over 5000 dictionaries were created in Lexonomy by more than 2500 users, hosting more than 34 million entries. Lexonomy is compatible with Sketch Engine, enabling already existing dictionary data to be imported, edited, and published through Lexonomy."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "inlineImage",
+						"attrs": {
+							"image": "lexonomy-mastering-the-elexis-dictionary-writing-system-lex-1"
+						}
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 3
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Let's get started!"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "First, you will need to create a Lexonomy account. To do this, click "
+					},
+					{
+						"type": "text",
+						"text": "Get an account",
+						"marks": [
+							{
+								"type": "italic"
+							},
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://lexonomy.elex.is/#register"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " on the home page and enter your email address. The password will then be sent to you via email. You can change the generated password by clicking on your user name (same as your email address) in the top right corner, selecting "
+					},
+					{
+						"type": "text",
+						"text": "Your profile",
+						"marks": [
+							{
+								"type": "italic"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " and setting up a password at the bottom of the page. Now, to go back to the "
+					},
+					{
+						"type": "text",
+						"text": "Home",
+						"marks": [
+							{
+								"type": "italic"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " page, you can click the Lexonomy logo in the top left corner or select "
+					},
+					{
+						"type": "text",
+						"text": "Home",
+						"marks": [
+							{
+								"type": "italic"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " in the top right corner under the user name menu."
+					}
+				]
+			},
+			{
+				"type": "bulletList",
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph"
+							},
+							{
+								"type": "heading",
+								"attrs": {
+									"level": 3
+								},
+								"content": [
+									{
+										"type": "text",
+										"text": "Creating a new dictionary from scratch"
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "On the "
+					},
+					{
+						"type": "text",
+						"text": "Home",
+						"marks": [
+							{
+								"type": "italic"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " page, you will see a section called "
+					},
+					{
+						"type": "text",
+						"text": "Your dictionaries",
+						"marks": [
+							{
+								"type": "italic"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ". To create a dictionary, click "
+					},
+					{
+						"type": "text",
+						"text": "Create a dictionary",
+						"marks": [
+							{
+								"type": "italic"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ", set a title, an URL and select a template if you want to use one. This will create a dictionary that only contains a few pre-generated example entries. Using a template is highly recommended if this is your first time experimenting with Lexonomy - the tool offers a "
+					},
+					{
+						"type": "text",
+						"text": "simple monolingual",
+						"marks": [
+							{
+								"type": "italic"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " "
+					},
+					{
+						"type": "text",
+						"text": "dictionary",
+						"marks": [
+							{
+								"type": "italic"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " and a "
+					},
+					{
+						"type": "text",
+						"text": "simple bilingual dictionary",
+						"marks": [
+							{
+								"type": "italic"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " template in a drop-down list. You can also use your own template (i.e. XML schema) by selecting none in the template drop-down list and then configuring the XML structure by yourself (more on this later - see "
+					},
+					{
+						"type": "text",
+						"text": "Structure",
+						"marks": [
+							{
+								"type": "italic"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " under the "
+					},
+					{
+						"type": "text",
+						"text": "Entry settings",
+						"marks": [
+							{
+								"type": "italic"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " header)."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Don't worry, these basic settings can all be changed later on the "
+					},
+					{
+						"type": "text",
+						"text": "Configure",
+						"marks": [
+							{
+								"type": "italic"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " page, in case you change your mind about anything. (If you wish to read more about general dictionary settings, just scroll down to the "
+					},
+					{
+						"type": "text",
+						"text": "Configuring a dictionary",
+						"marks": [
+							{
+								"type": "italic"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " header!) Once you are ready, click the URL to go to the home page of your newly created dictionary."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Now, let's start to create our own entries in the dictionary! By clicking the "
+					},
+					{
+						"type": "text",
+						"text": "Edit",
+						"marks": [
+							{
+								"type": "italic"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " button on the home page of the dictionary, you can access "
+					},
+					{
+						"type": "text",
+						"text": "Lexonomy's editing interface",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " (image below)."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "inlineImage",
+						"attrs": {
+							"image": "lexonomy-mastering-the-elexis-dictionary-writing-system-lex-2"
+						}
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "On the left-hand side, you see a list of the entries in the dictionary. A few entries will be automatically created for you if you select a dictionary template while creating your dictionary. Automatically generated sample entries can be deleted just like any other entry. To access an entry, just select it from the list."
+					}
+				]
+			},
+			{
+				"type": "blockquote",
+				"content": [
+					{
+						"type": "paragraph",
+						"content": [
+							{
+								"type": "text",
+								"text": "Note: The number of entries is unlimited in Lexonomy."
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "inlineImage",
+						"attrs": {
+							"image": "lexonomy-mastering-the-elexis-dictionary-writing-system-lex-3"
+						}
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Now you can see what the entry would look like if you decided to publish your dictionary through the Lexonomy servers right away. This is also where you can create and modify the entries in your dictionary: you can edit the entry (by clicking "
+					},
+					{
+						"type": "text",
+						"text": "Edit",
+						"marks": [
+							{
+								"type": "italic"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": "), duplicate it (by clicking "
+					},
+					{
+						"type": "text",
+						"text": "Clone",
+						"marks": [
+							{
+								"type": "italic"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ") and delete it ("
+					},
+					{
+						"type": "text",
+						"text": "Delete",
+						"marks": [
+							{
+								"type": "italic"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": "). Note that you cannot modify the ID of the entry, the ID bar is only for finding entries."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "If you click edit, you will see the underlying structure of the entry in XML. There are two editing views: the Nerd view (more advanced) and the Laic view (less advanced) - you can switch between them by clicking on the icons at the bottom of the editing screen."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Let's create a "
+					},
+					{
+						"type": "text",
+						"text": "new entry",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": "! If you click "
+					},
+					{
+						"type": "text",
+						"text": "New",
+						"marks": [
+							{
+								"type": "italic"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ", Lexonomy will generate a basic XML structure for your new entry - this is the backbone of dictionary creation."
+					}
+				]
+			},
+			{
+				"type": "blockquote",
+				"content": [
+					{
+						"type": "paragraph",
+						"content": [
+							{
+								"type": "text",
+								"text": "Every entry in Lexonomy is a small XML document that consists of multiple elements, such as a headword and one or multiple sense elements."
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "The headword element starts with the opening tag "
+					},
+					{
+						"type": "text",
+						"text": "<headword>",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " and ends with the closing tag "
+					},
+					{
+						"type": "text",
+						"text": "</headword>",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ". The content of the element (the headword itself) comes between these two - that is how the system recognises what constitutes which part of an entry."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "inlineImage",
+						"attrs": {
+							"image": "lexonomy-mastering-the-elexis-dictionary-writing-system-lex-4"
+						}
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "To create an entry, you will need to add a headword to the XML structure (that is, to add a word between the opening and the closing tag) and then click on "
+					},
+					{
+						"type": "text",
+						"text": "Save",
+						"marks": [
+							{
+								"type": "italic"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ". If you work with one of the templates of Lexonomy, an entry minimally requires a headword and one sense (this can even be empty). Deleting any of these from the structure will cause errors."
+					}
+				]
+			},
+			{
+				"type": "blockquote",
+				"content": [
+					{
+						"type": "paragraph",
+						"content": [
+							{
+								"type": "text",
+								"text": "Warning messages appear in the form of little yellow warning triangles. If you click on the triangle, you can read a description of the error.",
+								"marks": [
+									{
+										"type": "italic"
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "inlineImage",
+						"attrs": {
+							"image": "lexonomy-mastering-the-elexis-dictionary-writing-system-lex-5"
+						}
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "You can do the same with element names such as headword or sense (or, in the case of your own XML template, the names that you have defined there): if you click on an element, a menu will appear listing all the actions you can perform on it."
+					}
+				]
+			},
+			{
+				"type": "blockquote",
+				"content": [
+					{
+						"type": "paragraph",
+						"content": [
+							{
+								"type": "text",
+								"text": "An important feature of Lexonomy is that it only allows decisions that \"make sense\" according to the dictionary structure you have selected or defined. This promotes consistency."
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "For example, if you work with any of the set Lexonomy dictionary templates, you will only be able to add a new "
+					},
+					{
+						"type": "text",
+						"text": "example",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " element to an entry within a "
+					},
+					{
+						"type": "text",
+						"text": "sense",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ", and nowhere else. This is because of the entry structure defined by the template: examples always belong to a sense first and only then to the headword. Similarly, sometimes, when you click on a piece of text between tags, you will be given a choice from a list instead of a free-form textbox. This is because Lexonomy knows what is supposed to go inside each element and acts accordingly."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "inlineImage",
+						"attrs": {
+							"image": "lexonomy-mastering-the-elexis-dictionary-writing-system-lex-6"
+						}
+					}
+				]
+			},
+			{
+				"type": "bulletList",
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph"
+							},
+							{
+								"type": "heading",
+								"attrs": {
+									"level": 3
+								},
+								"content": [
+									{
+										"type": "text",
+										"text": "Creating a new dictionary from an automatically generated draft"
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Lexonomy provides the option to upload existing data instead of creating all entries by hand. You can do this by clicking "
+					},
+					{
+						"type": "text",
+						"text": "Upload",
+						"marks": [
+							{
+								"type": "italic"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " in the top menu. Keep in mind, however, that this is an advanced feature that needs careful attention."
+					}
+				]
+			},
+			{
+				"type": "blockquote",
+				"content": [
+					{
+						"type": "paragraph",
+						"content": [
+							{
+								"type": "text",
+								"text": "The XML data you are uploading must match the entry structure of the dictionary in Lexonomy, or you need to upload your own XML schema as well."
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "You can choose to remove everything from your dictionary by ticking the "
+					},
+					{
+						"type": "text",
+						"text": "purge before upload",
+						"marks": [
+							{
+								"type": "italic"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " box, in which case all data that is currently in your dictionary will be permanently deleted as you upload your new data."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Lexonomy can be used together with "
+					},
+					{
+						"type": "text",
+						"text": "Sketch Engine",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ", the most popular corpus query system. Everything related to Sketch Engine can be reached under the Sketch Engine menu in "
+					},
+					{
+						"type": "text",
+						"text": "Configure",
+						"marks": [
+							{
+								"type": "italic"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ". You can \"pull\" example sentences and other data (even an entire pre-generated dictionary) from a Sketch Engine corpus into Lexonomy."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "This can be done by configuring your connection with Sketch Engine. This happens in two steps. First, click on your email address in the top right corner, and select "
+					},
+					{
+						"type": "text",
+						"text": "Your profile",
+						"marks": [
+							{
+								"type": "italic"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ". Here, you will need to link your Lexonomy account to your Sketch Engine account. You will be redirected to the Sketch Engine website. Second, open the "
+					},
+					{
+						"type": "text",
+						"text": "Configure",
+						"marks": [
+							{
+								"type": "italic"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " menu, and click "
+					},
+					{
+						"type": "text",
+						"text": "Sketch Engine",
+						"marks": [
+							{
+								"type": "italic"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " . Here, you need to fill in the "
+					},
+					{
+						"type": "text",
+						"text": "Sketch Engine URL",
+						"marks": [
+							{
+								"type": "italic"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ", "
+					},
+					{
+						"type": "text",
+						"text": "Sketch Engine API URL",
+						"marks": [
+							{
+								"type": "italic"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " and "
+					},
+					{
+						"type": "text",
+						"text": "Corpus name",
+						"marks": [
+							{
+								"type": "italic"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " mandatory fields. Note that the "
+					},
+					{
+						"type": "text",
+						"text": "Corpus name",
+						"marks": [
+							{
+								"type": "italic"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " field will only be available once you have completed step one and linked your Sketch Engine account to your Lexonomy profile."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "inlineImage",
+						"attrs": {
+							"image": "lexonomy-mastering-the-elexis-dictionary-writing-system-lex-7"
+						}
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Now, we move to the specific things you can do once you have linked your Sketch Engine and Lexonomy profiles. In Lexonomy, "
+					},
+					{
+						"type": "text",
+						"text": "pulling example sentences",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " (picture below) works just as "
+					},
+					{
+						"type": "text",
+						"text": "pulling collocations, thesaurus items, and definitions",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " from Sketch Engine. In all of these cases, you need to select the element in which every example will be put (wrapped), then provide a general XML template for every example, collocation, thesaurus item or definition that will be inserted into your entries. In the case of examples, you can select the element that marks the headword, if relevant."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "inlineImage",
+						"attrs": {
+							"image": "lexonomy-mastering-the-elexis-dictionary-writing-system-lex-8"
+						}
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 3
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Configuring a dictionary"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Click the "
+					},
+					{
+						"type": "text",
+						"text": "Configure",
+						"marks": [
+							{
+								"type": "italic"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " link in the top menu bar and Lexonomy will take you to its configuration menu. This is where you can set up various things that affect the entire dictionary. There are four main groups of actions:"
+					}
+				]
+			},
+			{
+				"type": "bulletList",
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Manage dictionary",
+										"marks": [
+											{
+												"type": "italic"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": ": dictionary settings such as the name, URL, and description of the dictionary, the users that can edit it, and the option to make it public."
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Entry settings",
+										"marks": [
+											{
+												"type": "italic"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": ": settings to change the entry structure, to format how it appears, how headwords are displayed and what is searchable."
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Expert settings",
+										"marks": [
+											{
+												"type": "italic"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": ": entry editor, setting up flags and auto-numbering, linking entries, creating subentries, as well as as establishing the connection between Lexonomy and Sketch Engine and KonText."
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "inlineImage",
+						"attrs": {
+							"image": "lexonomy-mastering-the-elexis-dictionary-writing-system-lex-9"
+						}
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 5
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Manage dictionary"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "We have already explored the Sketch Engine settings, so now let's see the first group, "
+					},
+					{
+						"type": "text",
+						"text": "Manage dictionary",
+						"marks": [
+							{
+								"type": "italic"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ". Here, the "
+					},
+					{
+						"type": "text",
+						"text": "Description",
+						"marks": [
+							{
+								"type": "italic"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " setting allows you to change the name of your dictionary, and provide its description (e.g. size, last time of update, authors, how to reference it etc.). You can use a more advanced presentation format with MarkDown. Don't forget to click the "
+					},
+					{
+						"type": "text",
+						"text": "Save",
+						"marks": [
+							{
+								"type": "italic"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " button if you change anything here!"
+					}
+				]
+			},
+			{
+				"type": "blockquote",
+				"content": [
+					{
+						"type": "paragraph",
+						"content": [
+							{
+								"type": "text",
+								"text": "Of course, creating a dictionary may involve lots of work by many people. You can give access to other users to make changes to your dictionary if you click "
+							},
+							{
+								"type": "text",
+								"text": "Users",
+								"marks": [
+									{
+										"type": "italic"
+									}
+								]
+							},
+							{
+								"type": "text",
+								"text": " in the Configure menu."
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Here, you will see a list of email addresses. These are all the users of Lexonomy that currently have access to the dictionary you have been working on so far. To add another user, type the e-mail address they used to sign up to Lexonomy into the text box and click "
+					},
+					{
+						"type": "text",
+						"text": "Add",
+						"marks": [
+							{
+								"type": "italic"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ". You can also specify the level of access you want to give to them:"
+					}
+				]
+			},
+			{
+				"type": "bulletList",
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Edit: they will be able to edit the dictionary entries."
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Configure: they will be able to enter Configure options."
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Download: they will be able to download dictionary entries."
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Upload: they will be able to upload new entries."
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "inlineImage",
+						"attrs": {
+							"image": "lexonomy-mastering-the-elexis-dictionary-writing-system-lex-10"
+						}
+					}
+				]
+			},
+			{
+				"type": "blockquote",
+				"content": [
+					{
+						"type": "paragraph",
+						"content": [
+							{
+								"type": "text",
+								"text": "If you have a team of people working on the dictionary, generally, it is a good idea to only have one person with permission to configure the dictionary."
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "This way, while your co-workers will be able to contribute to the dictionary, they won't be able to accidentally remove you from the dictionary or modify other users' access permissions. It is also possible to add someone with view-only access (relevant for a private dictionary), in this case, you need to add them without selecting any of the above options, and then click "
+					},
+					{
+						"type": "text",
+						"text": "Save",
+						"marks": [
+							{
+								"type": "italic"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": "."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 5
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Entry settings"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Now, let's see the "
+					},
+					{
+						"type": "text",
+						"text": "Entry settings",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ". If you click "
+					},
+					{
+						"type": "text",
+						"text": "Structure",
+						"marks": [
+							{
+								"type": "italic"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ", you can change the structure of the entries here, and Lexonomy will adjust its warning messages (what elements are allowed where, what content can go inside an element, etc.) to these settings."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "inlineImage",
+						"attrs": {
+							"image": "lexonomy-mastering-the-elexis-dictionary-writing-system-lex-11"
+						}
+					}
+				]
+			},
+			{
+				"type": "blockquote",
+				"content": [
+					{
+						"type": "paragraph",
+						"content": [
+							{
+								"type": "text",
+								"text": "Note that once your dictionary already contains some entries (i.e. it is not empty), you will need to be careful with what you do with the entry structure. It is easy to make changes that will render your existing entries full of warning triangles - after all, they followed different rules when you created them. An easy rule that could help you navigate this is to remember that you should only add to the existing rules and avoid taking away anything."
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "On the other hand, feel free to play around with these settings as much as you want if you have an empty dictionary: you can rename elements, change the hierarchy of elements, specify searchable elements, and so on, to make Lexonomy a better fit for your purposes. Now let's move on to exploring these!"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Under "
+					},
+					{
+						"type": "text",
+						"text": "Headword list",
+						"marks": [
+							{
+								"type": "italic"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ", you can "
+					},
+					{
+						"type": "text",
+						"text": "configure the headword list",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " and its display, and select the element that contains the entry's headword - normally, it is the headword element, but you can change this too. You can also change how the entry list is sorted, just specify the element that should be used for sorting (e.g. part-of-speech, source, sense). You can also sort these items in a descending order. If you wish, you can display additional content besides the headword in the entry list, for example, part-of-speech labels or homograph numbers. This is also the place where you can look up any language and select its alphabet for sorting items in alphabetical order."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "inlineImage",
+						"attrs": {
+							"image": "lexonomy-mastering-the-elexis-dictionary-writing-system-lex-12"
+						}
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "You may wish to reach additional information about an entry and not only its headword. To "
+					},
+					{
+						"type": "text",
+						"text": "change the search box settings",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ", just select "
+					},
+					{
+						"type": "text",
+						"text": "Searching",
+						"marks": [
+							{
+								"type": "italic"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " in "
+					},
+					{
+						"type": "text",
+						"text": "Configure",
+						"marks": [
+							{
+								"type": "italic"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ", and tick the elements you want to be able to search for."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "inlineImage",
+						"attrs": {
+							"image": "lexonomy-mastering-the-elexis-dictionary-writing-system-lex-13"
+						}
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 5
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Some expert settings"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Now that we have covered creating and editing a dictionary and its entries, and using Sketch Engine with Lexonomy, it's time to look into some more advanced features."
+					}
+				]
+			},
+			{
+				"type": "blockquote",
+				"content": [
+					{
+						"type": "paragraph",
+						"content": [
+							{
+								"type": "text",
+								"text": "Some of these Expert settings really require expertise with JavaScript or CSS (Cascading Stylesheets), while others are just extra ways to make dictionary creation even smoother for you. This course won't cover all of these in depth; however, if you decide to read what follows, you will get a basic understanding of every option you see in the menu."
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "You can change the default setting of the entry editor (Nerd or Laic mode) on the "
+					},
+					{
+						"type": "text",
+						"text": "Entry editor",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " page. The size of the editor can also be set to either a single-line or a multi-line view. The page also contains some options to customise the entry editor for yourself using JavaScript and CSS."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "With "
+					},
+					{
+						"type": "text",
+						"text": "Flags",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ", you can flag entries to monitor their status, and thus to have a straightforward way to "
+					},
+					{
+						"type": "text",
+						"text": "monitor the workflow for dictionary creation",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ". Do this by adding an element such as "
+					},
+					{
+						"type": "text",
+						"text": "<status>",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " with workflow values, such as \"AE\", \"L\", and \"C\", standing for \"automatic entry not yet checked\", \"checked by lexicographer\" and \"confirmed by the editor\". Then, if you select this element in the Flags section, you can specify the values the flags should consult, their labels, and how they will be visualised (colours). If you click on the flag circle next to an entry, you can see its status label and change it."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "inlineImage",
+						"attrs": {
+							"image": "lexonomy-mastering-the-elexis-dictionary-writing-system-lex-14"
+						}
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Entry elements can be numbered automatically using "
+					},
+					{
+						"type": "text",
+						"text": "Auto-numbering",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ". You can see detailed instructions about this on the Auto-numbering page. Note that this is not the same as generating the ID of the dictionary entry."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "inlineImage",
+						"attrs": {
+							"image": "lexonomy-mastering-the-elexis-dictionary-writing-system-lex-15"
+						}
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "It is also possible to create links between entries (cross-reference) using "
+					},
+					{
+						"type": "text",
+						"text": "Linking",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ". You can read more about how this works on the Linking page."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Under "
+					},
+					{
+						"type": "text",
+						"text": "Download settings",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ", you can set an XSLT transformation that will apply automatically when the dictionary is downloaded. This is not required to download the dictionary. If your XSLT input is not valid in this editor, no transformation will be applied."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "You can select the elements you want to function as subentries on the "
+					},
+					{
+						"type": "text",
+						"text": "Subentries",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " page. These will be the sections of the XML that are 'shareable', that is, these are the pieces of XML that are allowed to appear in several entries simultaneously. Shareable subentries have a shaded background in the editing interface of Lexonomy, and are followed by a button that tells you the number of entries that make use of the subentry besides the current one."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "The "
+					},
+					{
+						"type": "text",
+						"text": "KonText",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " page can be used to pull data via the KonText corpus query interface and corpus data integration platform. If you are not familiar with KonText already, you will not need this option."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "If you want your dictionary to have pictures or text-to-speech, use the "
+					},
+					{
+						"type": "text",
+						"text": "Multimedia API",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " page. Here, select the licence type you want your pictures to have in the dictionary. Pictures can come from websites such as Google search or Pixabay. For text-to-speech, you will need to insert your VoiceRSS API key also on this page to enable TTS."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 3
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Publishing a dictionary"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Now, we can explore how to set up the dictionary for publishing. Click "
+					},
+					{
+						"type": "text",
+						"text": "Formatting",
+						"marks": [
+							{
+								"type": "italic"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " in "
+					},
+					{
+						"type": "text",
+						"text": "Configure.",
+						"marks": [
+							{
+								"type": "italic"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " This is where you can fine-tune how you would like your entries to appear to the public. You can change the colours, the fonts, and so on. If you are familiar with CSS or XSL (Extensible Stylesheet Language), this will be especially easy for you, but if not, don't worry either: you can work with the provided templates, or you can try and explore the appearance features by yourself."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "To publish your dictionary, go into the "
+					},
+					{
+						"type": "text",
+						"text": "Configure",
+						"marks": [
+							{
+								"type": "italic"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " menu, click "
+					},
+					{
+						"type": "text",
+						"text": "Publishing",
+						"marks": [
+							{
+								"type": "italic"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ", and select "
+					},
+					{
+						"type": "text",
+						"text": "Public",
+						"marks": [
+							{
+								"type": "italic"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ". From the moment you click "
+					},
+					{
+						"type": "text",
+						"text": "Save",
+						"marks": [
+							{
+								"type": "italic"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ", your dictionary will be visible to anyone who knows its URL."
+					}
+				]
+			},
+			{
+				"type": "blockquote",
+				"content": [
+					{
+						"type": "paragraph",
+						"content": [
+							{
+								"type": "text",
+								"text": "If you decided to change your mind, you can set the dictionary as private again whenever you want."
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "inlineImage",
+						"attrs": {
+							"image": "lexonomy-mastering-the-elexis-dictionary-writing-system-lex-16"
+						}
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "However, if you decide to stick with your published dictionary, you will notice that its webpage has changed: it now contains a search box and a few other things that allow people to search and browse the dictionary."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "One thing you need to be aware of is that when making a dictionary public, you're making it available under a permissive open-source licence. This allows other people to reuse your data freely, without the restrictions of copyright. The only thing they are legally required to do is acknowledge you publicly as the author of the data."
+					}
+				]
+			},
+			{
+				"type": "blockquote",
+				"content": [
+					{
+						"type": "paragraph",
+						"content": [
+							{
+								"type": "text",
+								"text": "Don't forget that Lexonomy does not have any backups of your dictionary - if you wish to have one, you have to manually download the XML file by clicking "
+							},
+							{
+								"type": "text",
+								"text": "Download",
+								"marks": [
+									{
+										"type": "italic"
+									}
+								]
+							},
+							{
+								"type": "text",
+								"text": " in the menu bar on the top of the page. This will lead you to a page showing 'nameofyourdictionary.xml'. If you click on the file name, the XML file of your dictionary will automatically download in your browser."
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 3
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "A case study"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "It's time to see some example entries from actual dictionaries built and published in Lexonomy, using the Sketch Engine tools."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "inlineImage",
+						"attrs": {
+							"image": "lexonomy-mastering-the-elexis-dictionary-writing-system-exampletagalog"
+						}
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Visitors are presented with the displayed name of the dictionary, a search bar and the first words of the dictionary. If you start to type in a word, the word list will gradually reduce so that you will only see entries that start with the same letters as those typed into the search bar. Let's see words that start with 'ad'..."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "inlineImage",
+						"attrs": {
+							"image": "lexonomy-mastering-the-elexis-dictionary-writing-system-ad-1"
+						}
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Now, we can select any entry we are interested in. This time, we click on 'adulto'."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "inlineImage",
+						"attrs": {
+							"image": "lexonomy-mastering-the-elexis-dictionary-writing-system-ad"
+						}
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "This is a full example entry in this dictionary. First, you can see the headword, the part of speech it belongs to, and its inflected forms. There is an audio file of the word and a picture for the entry as well."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "As this a Tagalog - English - Korean dictionary, you can see the English and Korean translation of the word and the same example sentence in three languages. Dictionary creators can specify the number of example sentences that appear here. For this dictionary, we see the first example sentence in three languages, and two others only in Tagalog."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "This part of the entry is then followed by "
+					},
+					{
+						"type": "text",
+						"text": "Collocations",
+						"marks": [
+							{
+								"type": "italic"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " - namely, the most frequent modifiers of the headword, the most frequent nouns modified by the headword, and its antonym, 'bata', which is the Tagalog word for 'child'."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "But what happens if a word has multiple meanings? Let's look at an example from the Urdu - English - Korean dictionary. In Urdu, ' آئینہ ' is the word for 'mirror' as the object but the word form is also used in a more abstract sense for 'showing reality'. You can see the two senses for the word below."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "inlineImage",
+						"attrs": {
+							"image": "lexonomy-mastering-the-elexis-dictionary-writing-system-ayna"
+						}
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "If we scroll down, we see that both sense are embedded under the same headword, and the audio file and the inflected forms only appear once. However, each sense has its own translations in English and Korean followed by one example sentence translated into both languages and two other example sentences only in Urdu."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "inlineImage",
+						"attrs": {
+							"image": "lexonomy-mastering-the-elexis-dictionary-writing-system-ayna2"
+						}
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "These examples demonstrate that Lexonomy, used separately or together with Sketch Engine, is a powerful tool for dictionary creation and publication - we have quickly developed our simple and easy-to-use XML formula into an impressive dictionary with example sentences, pictures and audio files."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 3
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Where to go next"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Congratulations, you have now arrived at the end of this course! If you are looking to expand your skills, you could consider moving on to the next course in the ELEXIS curriculum entitled "
+					},
+					{
+						"type": "text",
+						"text": "Automating the Process of Dictionary Creation",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "entry:resources-hosted/automating-the-process-of-dictionary-creation"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ". It builds on the material covered in this course and in "
+					},
+					{
+						"type": "text",
+						"text": "LEX2: Mastering ELEXIS Corpus Tools for Lexicographic Purposes",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "entry:resources-hosted/lex2-mastering-elexis-corpus-tools-for-lexicographic-purposes"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " that taught you how to create a corpus in Sketch Engine."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "You could read more about Lexonomy in the paper "
+					},
+					{
+						"type": "text",
+						"text": "Introducing Lexonomy: an open-source dictionary writing and publishing system",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://www.lexonomy.eu/docs/elex2017.pdf"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " and explore the "
+					},
+					{
+						"type": "text",
+						"text": "Lexonomy website",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://lexonomy.elex.is/"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " yourself."
+					}
+				]
+			}
+		]
+	},
+	"translations": [],
+	"dariah-national-consortia": [
+		"hu",
+		"cz",
+		"nl",
+		"si"
+	],
+	"dariah-working-groups": [],
+	"doi": "https://hdl.handle.net/21.11159/019595c5-1e71-73fb-822e-3a13cce530ed"
+}

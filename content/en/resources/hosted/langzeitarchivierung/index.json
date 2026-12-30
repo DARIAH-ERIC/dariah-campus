@@ -1,0 +1,4661 @@
+{
+	"title": "Langzeitarchivierung",
+	"locale": "de",
+	"publication-date": "2024-11-21",
+	"version": "1.0.0",
+	"authors": [
+		"trognitz-martina"
+	],
+	"editors": [
+		"wiencek-florian"
+	],
+	"contributors": [],
+	"tags": [
+		"data-management"
+	],
+	"sources": [
+		"acdh"
+	],
+	"license": "cc-by-4.0",
+	"table-of-contents": true,
+	"summary": {
+		"content": "Dieser Kurs gibt einen Einblick in die langfristige Bewahrung digitaler Daten, d.h. die Archivierung digitaler Daten. Es werden praktische Tipps aus der Perspektive der Datenersteller gegeben."
+	},
+	"content-type": "training-module",
+	"content": {
+		"type": "doc",
+		"content": [
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "A. Einleitung"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Im letzten Kapitel der Reihe zu Datenmanagement geht es um das Thema digitale Langzeitarchivierung. Bei diesem Schritt zeigt sich auch, ob man im Projekt ein aktives und konsistentes Datenmanagement betrieben hat, oder nicht. Umso wichtiger ist es, die Archivierung bereits bei der Planung und Implementierung eines Projekts mit zu berücksichtigen."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Lernergebnisse"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Nach Abschluss dieses Kurses werden Lernende in der Lage sein:"
+					}
+				]
+			},
+			{
+				"type": "bulletList",
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "den Begriff und die Notwendigkeit der (Langzeit)Archivierung zu verstehen"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "die Unterschiede von analoger und digitaler Archivierung erklären zu können"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "digitale Langzeitarchive zu finden, kennenzulernen und zu vergleichen"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "digitale Langzeitarchivierung für das eigene Projekt zu planen und umzusetzen"
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "callout",
+				"attrs": {
+					"kind": "tip",
+					"title": "Tipp: Video verfügbar",
+					"content": {
+						"type": "doc",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Die Inhalte des Kapitels beruhen auf dem Impulsvortrag \"Langzeitarchivierung\" der Tool Gallery 7.2. (17. November 2021) des ACDH-CH, dessen Aufzeichnung (Deutsch) auf Youtube verfügbar ist."
+									}
+								]
+							}
+						]
+					}
+				}
+			},
+			{
+				"type": "video",
+				"attrs": {
+					"provider": "youtube",
+					"id": "G3MsDinXS7U",
+					"startTime": 12,
+					"caption": {
+						"type": "doc",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Impulsvortrag zu Langzeitarchivierung von Martina Trognitz im Rahmen der ACDH-CH Tool Gallery 7.2, 17.11.2021."
+									}
+								]
+							}
+						]
+					}
+				}
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Bevor wir zu den konkreten Planungsschritten und Arbeitsabläufen in der digitalen Langzeitarchivierung kommen, fangen wir zunächst mit der Klärung der Grundbegriffe zur Archivierung an."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "B. Definition von Archivierung"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Die Definition für das Archiv auf Wikipedia bietet bereits eine sehr gute Ausgangsbasis:"
+					}
+				]
+			},
+			{
+				"type": "blockquote",
+				"content": [
+					{
+						"type": "paragraph",
+						"content": [
+							{
+								"type": "text",
+								"text": "\"Ein Archiv (lat. archivum 'Aktenschrank'; aus altgr. ἀρχεῖον archeíon 'Amtsgebäude') ist eine Institution oder Organisationseinheit, in der Archivgut zeitlich unbegrenzt im Rahmen der Zuständigkeit des Archivs oder des jeweiligen Sammlungsschwerpunktes aufbewahrt, benutzbar gemacht und erhalten wird (Archivierung).\" "
+							},
+							{
+								"type": "text",
+								"text": "(Wikipedia, Archiv)",
+								"marks": [
+									{
+										"type": "link",
+										"attrs": {
+											"href": "https://de.wikipedia.org/wiki/Archiv"
+										}
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Dies zeigt, dass die Begriffe \"Archiv\" und \"Archivierung\" eng zusammenhängen."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Analoge Archive – also Archive, die physisches Material aufbewahren – enthalten dabei die zu bewahrenden Objekte sowie eventuell begleitendes Material, das diese Objekte dokumentiert. Bei analogen Archiven sind die Objekte und das archivierte Material nur lokal am physischen Ort des Archivs zugänglich. Als digitales Hilfsmittel gibt es aber Online-Findbücher – zumeist eine digitale Version der analogen Findbücher oder Karteikarten – um die Objekte im physischen Archiv zu finden. Findbücher dienen auch als ein Verzeichnis des erschlossenen archivierten Materials. Neben einem physischen Standort benötigt ein analoges Archiv auch spezifische klimatische Bedingungen in den Räumlichkeiten, um z.B. alte Manuskripte zu erhalten."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 3
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Digitale Archivierung"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Wenn man dieser Beschreibung die digitale Archivierung (auch digitale Langzeitarchivierung) gegenüberstellt, so wird deutlich, dass man es im Digitalen - vor allem bei Digitalisaten von physischen Objekten - im Grunde "
+					},
+					{
+						"type": "text",
+						"text": "nur",
+						"marks": [
+							{
+								"type": "italic"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " mit Dokumentationsmaterial zu tun hat: entweder direkt digital erstellt oder digitalisiert. Die physischen Objekte wie ein Buch oder ein Keramikgefäß wird man im Digitalen nicht finden, sondern immer nur ihre digitalen Surrogate. Dabei gehen Informationen und Qualitäten der physischen Objekte verloren, die durch das Dokumentationsmaterial bzw. die Metadaten ergänzt und angereichert werden müssen. Der Vorteil von einem digitalen Archiv ist, dass die darin gespeicherten Daten ortsunabhängig angesehen und abgerufen werden können. Um Daten in einem digitalen Archiv zu finden, gibt es analog zu den Findbüchern durchsuchbare Online-Kataloge."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Ein digitales Archiv hat allerdings auch eine physische Komponente, denn es benötigt redundanten Speicherplatz in der physischen Welt. Redundant bedeutet, dass die Daten idealerweise nicht nur in einem, sondern parallel in zwei oder drei Rechenzentren gespeichert werden. Daneben braucht es spezialisierte Workflows um Daten ins Archiv zu überführen und langfristig dort zu behalten. Eine Dokumentation und Spezifikation von verschiedenen Aufgaben im Bereich der digitalen Archivierung aus Sicht der Betreiber*innen eines digitalen Archivs findet sich im "
+					},
+					{
+						"type": "text",
+						"text": "OAIS Referenzmodell",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "http://www.oais.info/"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": "."
+					}
+				]
+			},
+			{
+				"type": "figure",
+				"attrs": {
+					"image": "langzeitarchivierung-oais-functional-model-en-wikimediacommons",
+					"caption": {
+						"type": "doc",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Abbildung: \"Diagramm des funktionellen Modells von OAIS.\" Quelle: Wikimedia Commons, "
+									},
+									{
+										"type": "text",
+										"text": "CC-BY-SA 3.0",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "https://creativecommons.org/licenses/by-sa/3.0"
+												}
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": "."
+									}
+								]
+							}
+						]
+					},
+					"alignment": "stretch",
+					"disableLightbox": false
+				}
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Das primäre Ziel der digitalen Archivierung ist es, digitale Materialien zu bewahren, um diese zu lesen, zu öffnen und deren Bearbeitung zu ermöglichen. Wenn man von Langzeitarchivierung spricht, geht man von einem Zeitraum von mindestens 10 Jahren aus. Eine Festlegung auf eine bestimmte Aufbewahrungsdauer ist jedoch schwierig, da sie u.a. davon abhängig ist, wie lange die bewahrende Institution besteht und wie es um die Finanzierung des Archivs bestellt ist."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Es gibt generell zwei unterschiedliche Ansätze zur digitalen Archivierung:"
+					}
+				]
+			},
+			{
+				"type": "bulletList",
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Die "
+									},
+									{
+										"type": "text",
+										"text": "Migration von Dateiformaten:",
+										"marks": [
+											{
+												"type": "bold"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " Hierbei werden veraltete bzw. obsolete Dateiformate in ein aktuelles Dateiformat überführt. Ein gutes Beispiel ist MS Word. Das Dateiformat von MS Word wurde mit Microsoft Word 2007 von "
+									},
+									{
+										"type": "text",
+										"text": ".doc",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " auf das XML-basierte Dateiformat "
+									},
+									{
+										"type": "text",
+										"text": ".docx",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " umgestellt. Wenn ein Archiv nun Dateien im MS-Word-Format archiviert, dann müssten alle vorhandenen Dokumente in "
+									},
+									{
+										"type": "text",
+										"text": ".doc",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": "-Format nach "
+									},
+									{
+										"type": "text",
+										"text": ".docx",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " überführt, also migriert, werden."
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Die "
+									},
+									{
+										"type": "text",
+										"text": "Emulation von Softwareumgebungen:",
+										"marks": [
+											{
+												"type": "bold"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " In diesem zweiten Ansatz belässt man Dateien in ihrem originalen Format. Stattdessen stellt das Archiv Softwarepakete bereit, welche die originale Softwareumgebung bei der Erstellung und Bearbeitung einer Datei emulieren und somit ermöglichen, die Dateien im Ausgangsformat öffnen und nutzen zu können."
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Zusätzlich zu den Daten werden weitere Informationen wie beispielsweise Metadaten gespeichert, die dann dabei helfen, das Material zu finden, zu lokalisieren und abzurufen bzw. zu öffnen."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "C. Digitale Langzeitarchivierung"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Kommen wir zum Thema der digitalen Langzeitarchivierung. Zunächst stellt sich die Frage: Warum sollte man eigentlich Daten archivieren? Dies wurde in den Grundlagen des Datenmanagements schon ausführlicher behandelt. Das Hauptziel ist es, den Lebenszyklus der Daten zu erhalten."
+					}
+				]
+			},
+			{
+				"type": "figure",
+				"attrs": {
+					"image": "langzeitarchivierung-datalifecycle",
+					"caption": {
+						"type": "doc",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Abbildung: \"DataLifeCycle\", von Martina Trognitz, lizenziert unter "
+									},
+									{
+										"type": "text",
+										"text": "CC-BY 4.0",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "https://creativecommons.org/licenses/by/4.0"
+												}
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": ". Die Abbildung basiert auf dem IANUS-Lebenszyklus und dem Zyklus des UK Data Service."
+									}
+								]
+							}
+						]
+					},
+					"alignment": "stretch",
+					"disableLightbox": false
+				}
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Gerade die Aspekte archivieren (preserve) und teilen (share) sind wichtige Bestandteile aus diesem Lebenszyklus, für den eine Langzeitarchivierung Grundvoraussetzung ist, um nachhaltig zu funktionieren."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Ein weiterer Grund, Daten zu archivieren, ist die Einhaltung der "
+					},
+					{
+						"type": "text",
+						"text": "FAIR-Data-Prinzipien",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://www.go-fair.org/fair-principles/"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ". Diese wurden 2016 in der Zeitschrift \""
+					},
+					{
+						"type": "text",
+						"text": "Scientific Data",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://www.nature.com/articles/sdata201618"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": "\" veröffentlicht und beziehen sich sowohl auf digitale Daten als auch deren Metadaten. Das Akronym FAIR steht für \""
+					},
+					{
+						"type": "text",
+						"text": "F",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": "indable – "
+					},
+					{
+						"type": "text",
+						"text": "A",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": "ccessible – "
+					},
+					{
+						"type": "text",
+						"text": "I",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": "nteroperable – "
+					},
+					{
+						"type": "text",
+						"text": "R",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": "eusable\". Diese Prinzipien sollen den Zugang und die Nachnutzung von Daten nicht nur für Menschen erleichtern, sondern auch die Maschinenlesbarkeit der Daten spielt eine große Rolle."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Was versteckt sich nun hinter den Schlagwörtern?"
+					}
+				]
+			},
+			{
+				"type": "bulletList",
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Findable:",
+										"marks": [
+											{
+												"type": "bold"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " Daten sollen auffindbar sein. Relevant dafür sind die Metadaten sowie auch ein persistenter Identifikator (PID), mit dem man die Daten wieder finden kann."
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Accessible:",
+										"marks": [
+											{
+												"type": "bold"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " Die Daten sollen zugänglich sein. Dies bedeutet nicht unbedingt \"frei zugänglich\", sondern – gerade im Hinblick auf maschinenlesbare Daten – über ein standardisiertes Protokoll abrufbar und zugreifbar."
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Interoperable:",
+										"marks": [
+											{
+												"type": "bold"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " Daten sollen interoperabel sein, also mit Daten aus anderen Quellen kombiniert werden können. Dies bedingt, dass Standards für Daten und Metadaten angewendet werden, um sicherzustellen, dass Daten nicht nur in ihrer eigenen Umgebung verwendet werden, sondern auch zusammen mit anderen Daten nachgenutzt werden können."
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Reusable:",
+										"marks": [
+											{
+												"type": "bold"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " Daten sollen zudem auch nachnutzbar sein. Dies bedingt unter anderem eine hinreichende Dokumentation der Daten, also die Beantwortung der Frage: Wie und in welchem Kontext sind die Daten zu verstehen? Zudem soll über eine Lizenzinformation geklärt werden, in welcher Form oder unter welchen Bedingungen die Daten nachgenutzt werden können. Wichtig ist es auch hier, institutions- und fachabhängige Standards einzuhalten."
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Die meisten Archive sorgen dafür, dass möglichst viele FAIR-Data-Prinzipien eingehalten werden. Dies bedeutet, dass man sich im besten Falle nur noch darum kümmern muss, eine ordentliche Dokumentation bereitzustellen und die passende Lizenz auszuwählen."
+					}
+				]
+			},
+			{
+				"type": "callout",
+				"attrs": {
+					"kind": "note",
+					"title": "Mehr Informationen zu den FAIR-Prinzipien",
+					"content": {
+						"type": "doc",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Mehr Informationen zu den FAIR-Prinzipien unter folgenden URLs:"
+									}
+								]
+							},
+							{
+								"type": "bulletList",
+								"content": [
+									{
+										"type": "listItem",
+										"content": [
+											{
+												"type": "paragraph",
+												"content": [
+													{
+														"type": "text",
+														"text": "Forschungsdaten.info, FAIRE Daten",
+														"marks": [
+															{
+																"type": "link",
+																"attrs": {
+																	"href": "https://www.forschungsdaten.info/themen/veroeffentlichen-und-archivieren/faire-daten/"
+																}
+															}
+														]
+													}
+												]
+											}
+										]
+									},
+									{
+										"type": "listItem",
+										"content": [
+											{
+												"type": "paragraph",
+												"content": [
+													{
+														"type": "text",
+														"text": "Top 10 FAIR Data & Software Things",
+														"marks": [
+															{
+																"type": "link",
+																"attrs": {
+																	"href": "https://librarycarpentry.org/Top-10-FAIR/"
+																}
+															}
+														]
+													}
+												]
+											}
+										]
+									},
+									{
+										"type": "listItem",
+										"content": [
+											{
+												"type": "paragraph",
+												"content": [
+													{
+														"type": "text",
+														"text": "A FAIRy tale",
+														"marks": [
+															{
+																"type": "link",
+																"attrs": {
+																	"href": "https://doi.org/10.5281/zenodo.2248200"
+																}
+															}
+														]
+													}
+												]
+											}
+										]
+									},
+									{
+										"type": "listItem",
+										"content": [
+											{
+												"type": "paragraph",
+												"content": [
+													{
+														"type": "text",
+														"text": "FAIR Data Austria",
+														"marks": [
+															{
+																"type": "link",
+																"attrs": {
+																	"href": "https://forschungsdaten.at/fda/"
+																}
+															}
+														]
+													}
+												]
+											}
+										]
+									},
+									{
+										"type": "listItem",
+										"content": [
+											{
+												"type": "paragraph",
+												"content": [
+													{
+														"type": "text",
+														"text": "Jones & Grootveld 2017",
+														"marks": [
+															{
+																"type": "link",
+																"attrs": {
+																	"href": "https://doi.org/10.5281/zenodo.1065991"
+																}
+															}
+														]
+													}
+												]
+											}
+										]
+									}
+								]
+							}
+						]
+					}
+				}
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 3
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Beispiele für digitale Archive"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Es gibt eine Vielzahl an digitalen Archiven, die man grob in fachübergreifende bzw. auf bestimmte Disziplinen fokussierte Repositorien einteilen kann. Hier einige Beispiele:"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Fachübergreifende Archive:"
+					}
+				]
+			},
+			{
+				"type": "bulletList",
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "DANS in Den Haag (NL)",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "https://easy.dans.knaw.nl/ui/home"
+												}
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "GAMS in Graz (AT)",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "http://gams.uni-graz.at/context:gams"
+												}
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "ARCHE in Wien (AT)",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "https://arche.acdh.oeaw.ac.at/browser/"
+												}
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "SND Swedish National Data Service in Göteborg (SWE)",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "https://snd.gu.se/en"
+												}
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Zenodo (CERN) in Genf (CH)",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "https://zenodo.org/"
+												}
+											}
+										]
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Auf die Disziplin Archäologie fokussierte Archive:"
+					}
+				]
+			},
+			{
+				"type": "bulletList",
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "ads Archaeology Data Service in York (UK)",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "https://archaeologydataservice.ac.uk/"
+												}
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "tDAR The Digital Archaeological Record in Tempe, AZ",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "https://www.tdar.org/about/"
+												}
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " & "
+									},
+									{
+										"type": "text",
+										"text": "Open Context in San Francisco, CA",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "https://opencontext.org/"
+												}
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " (USA)"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "AIS CR Archaeological Information System of the Czech Republic in Brünn/Prag (CZ)",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "http://www.aiscr.cz/en/"
+												}
+											}
+										]
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "D. Wie findet man ein digitales Archiv für seine Daten?"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Ein empfehlenswerter Startpunkt ist die Suche über "
+					},
+					{
+						"type": "text",
+						"text": "re3data.org",
+						"marks": [
+							{
+								"type": "bold"
+							},
+							{
+								"type": "link",
+								"attrs": {
+									"href": "http://www.re3data.org"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " ("
+					},
+					{
+						"type": "text",
+						"text": "Registry of Research Data Repositories",
+						"marks": [
+							{
+								"type": "italic"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": "). Dort kann man Repositorien zum Beispiel nach Land, Fachdisziplin und anderen Kriterien filtern. Ähnliche Portale sind "
+					},
+					{
+						"type": "text",
+						"text": "OpenDOAR",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://v2.sherpa.ac.uk/opendoar/"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " und "
+					},
+					{
+						"type": "text",
+						"text": "ROAR",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "http://roar.eprints.org/"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ". Auf letzteren Portalen sind aber viele Repositorien gelistet, die rein auf Publikationen spezialisiert sind. Idealerweise beginnt man daher die Suche auf re3data.org, und wenn man dort zu keinem zufriedenstellenden Ergebnis kommt, kann man über die anderen Portale weitersuchen."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 3
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Welche Fragen sollte man sich bei der Suche nach einem geeigneten Archiv für seine Daten stellen?"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Passen die Daten in die Sammlungsstrategie des Archivs?",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "In "
+					},
+					{
+						"type": "text",
+						"text": "ARCHE",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://arche.acdh.oeaw.ac.at/"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " werden beispielsweise nur geisteswissenschaftliche Daten aufgenommen. Das heißt z.B. eine meteorologische Sammlung wäre dort nicht gut aufgehoben und müsste in einem anderen Archiv abgelegt werden."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Werden alle Datentypen innerhalb der eigenen Daten vom Archiv unterstützt?",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Gerade wenn man beispielsweise mit 3D-Modellen oder geoinformatischen Daten arbeitet, sollte man darauf achten, ob das Archiv Expertise im Umgang mit diesen Daten hat und diese unterstützt."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Ist das Archiv vertrauenswürdig?",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Um das zu beurteilen, gibt es verschiedene Mechanismen oder Hinweise. Zum einen kann man sich die Webpräsenz des Archivs ansehen, quasi als dessen Visitenkarte. Zum anderen kann man sich die Zertifizierungen des Archivs ansehen. Hier gibt es zum Beispiel das "
+					},
+					{
+						"type": "text",
+						"text": "CoreTrustSeal",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://www.coretrustseal.org/"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ", die "
+					},
+					{
+						"type": "text",
+						"text": "Nestor",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://www.langzeitarchivierung.de/Webs/nestor/DE/Zertifizierung/zertifizierung_node.html"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": "-Zertifizierung oder eine Zertifizierung nach "
+					},
+					{
+						"type": "text",
+						"text": "ISO 16363",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "http://www.iso16363.org/"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ". Bei Archiven mit einem Core Trust Seal – dem am leichtesten zu erreichenden Zertifikat der drei Beispiele – ist man aber schon sehr gut aufgehoben. Üblicherweise halten sich die zertifizierten Archive an bestimmte Referenzmodelle – allen voran das "
+					},
+					{
+						"type": "text",
+						"text": "OAIS Referenzmodell",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "http://www.oais.info/"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " (siehe auch "
+					},
+					{
+						"type": "text",
+						"text": "Open Archival Information System",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://www.oclc.org/research/publications/2000/lavoie-oais.html"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ", sowie "
+					},
+					{
+						"type": "text",
+						"text": "CCSDS, Magenta Book",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://public.ccsds.org/pubs/650x0m2.pdf"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ".)"
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "E. Datensammlungen und Archivinterfaces in der Praxis"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Schauen wir uns ein paar Beispielen an, wie Datensammlungen in verschiedenen Archiven aussehen und wie ihre jeweilige Präsentation aufgebaut ist."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 3
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "E.1. DANS - French Literary Manuscripts in England, 1100-1500"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "URL: "
+					},
+					{
+						"type": "text",
+						"text": "https://easy.dans.knaw.nl/ui/datasets/id/easy-dataset:111039",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://easy.dans.knaw.nl/ui/datasets/id/easy-dataset:111039"
+								}
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Als erstes werfen wir einen Blick in das Archiv DANS des KNAW und NWO (NL) mit dem System \"Easy\"."
+					}
+				]
+			},
+			{
+				"type": "figure",
+				"attrs": {
+					"image": "langzeitarchivierung-dans-overview-2",
+					"caption": {
+						"type": "doc",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Übersichtsinformation der Datensammlung \"French Literary Manuscripts in England, 1100-1500\" in DANS."
+									}
+								]
+							}
+						]
+					},
+					"alignment": "stretch",
+					"disableLightbox": false
+				}
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Oben findet sich die Suchmaske, auf dem unteren Teil der Seite wird die Detailansicht einer Datensammlung angezeigt – in unserem Beispiel die \"French Literary Manuscripts in England, 1100-1500\". Die Detailansicht gliedert sich in drei Reiter: Übersicht (Overview), Beschreibung (Description) und die Dateien der Datensammlung (Data files). Die Übersicht gliedert sich in einen Zitierhinweis, eine allgemeine Beschreibung und die Beziehungen z.B. zu anderen Datensammlungen."
+					}
+				]
+			},
+			{
+				"type": "figure",
+				"attrs": {
+					"image": "langzeitarchivierung-dans-description-2",
+					"caption": {
+						"type": "doc",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Beschreibung der Datensammlung \"French Literary Manuscripts in England, 1100-1500\" in DANS."
+									}
+								]
+							}
+						]
+					},
+					"alignment": "stretch",
+					"disableLightbox": false
+				}
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Die Beschreibung listet detaillierte Metadaten zur Datensammlung auf."
+					}
+				]
+			},
+			{
+				"type": "figure",
+				"attrs": {
+					"image": "langzeitarchivierung-dans-datafiles-2",
+					"caption": {
+						"type": "doc",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Dateienübersicht der Datensammlung \"French Literary Manuscripts in England, 1100-1500\" in DANS."
+									}
+								]
+							}
+						]
+					},
+					"alignment": "stretch",
+					"disableLightbox": false
+				}
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Der Reiter Dateien beinhaltet ein Downloadinterface für alle Dateien der Datensammlung. Hier kann man einzelne Dateien anklicken und diese entweder herunterladen oder – wenn ein Online-Viewer für das jeweilige Format eingebaut ist – sich diese auch direkt online ansehen."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Vertiefende Fragen zu DANS",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "quiz",
+				"attrs": {
+					"questions": [
+						{
+							"id": "question-1",
+							"type": "choice",
+							"data": {
+								"variant": "single",
+								"question": {
+									"type": "doc",
+									"content": [
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "Sie möchten im Archiv DANS nach Datenbanken suchen, die sich mit Menschenrechten beschäftigen. Gehen Sie auf die Website und finden Sie heraus, was Sie dabei beachten sollten."
+												}
+											]
+										}
+									]
+								},
+								"answers": [
+									{
+										"kind": "incorrect",
+										"label": {
+											"type": "doc",
+											"content": [
+												{
+													"type": "paragraph",
+													"content": [
+														{
+															"type": "text",
+															"text": "Da DANS eine niederländische Datenbank ist, kann ich den Begriff nur auf Niederländisch eingeben."
+														}
+													]
+												}
+											]
+										}
+									},
+									{
+										"kind": "incorrect",
+										"label": {
+											"type": "doc",
+											"content": [
+												{
+													"type": "paragraph",
+													"content": [
+														{
+															"type": "text",
+															"text": "Ich benutze die englische Übersetzung \"human rights\" und muss nichts weiter beachten."
+														}
+													]
+												}
+											]
+										}
+									},
+									{
+										"kind": "correct",
+										"label": {
+											"type": "doc",
+											"content": [
+												{
+													"type": "paragraph",
+													"content": [
+														{
+															"type": "text",
+															"text": "Ich benuzte die englische Übersetzung \"human rights\". Da diese aus zwei Wörtern besteht, benutze ich doppelte Anführungszeichen in der Suchanfrage."
+														}
+													]
+												}
+											]
+										}
+									}
+								],
+								"successMessage": {
+									"type": "doc",
+									"content": [
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "Sehr gut - das ist richtig! DANS akzeptiert nur englische und niederländische Begriffe und Wortkombinationen sollten in Anführungszeichen gesetzt werden."
+												}
+											]
+										}
+									]
+								},
+								"errorMessage": {
+									"type": "doc",
+									"content": [
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "Falsch - In der Hilfeseite finden Sie Tipps zur Suche."
+												}
+											]
+										}
+									]
+								}
+							}
+						},
+						{
+							"id": "question-2",
+							"type": "choice",
+							"data": {
+								"variant": "single",
+								"question": {
+									"type": "doc",
+									"content": [
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "Mit welcher Lizenz ist die Datenbank \"Human Rights Uses Consensus\", die man im Archiv DANS finden kann, versehen?"
+												}
+											]
+										}
+									]
+								},
+								"answers": [
+									{
+										"kind": "incorrect",
+										"label": {
+											"type": "doc",
+											"content": [
+												{
+													"type": "paragraph",
+													"content": [
+														{
+															"type": "text",
+															"text": "CC-BY"
+														}
+													]
+												}
+											]
+										}
+									},
+									{
+										"kind": "correct",
+										"label": {
+											"type": "doc",
+											"content": [
+												{
+													"type": "paragraph",
+													"content": [
+														{
+															"type": "text",
+															"text": "CC-BY-SA"
+														}
+													]
+												}
+											]
+										}
+									},
+									{
+										"kind": "incorrect",
+										"label": {
+											"type": "doc",
+											"content": [
+												{
+													"type": "paragraph",
+													"content": [
+														{
+															"type": "text",
+															"text": "CC-BY-NC"
+														}
+													]
+												}
+											]
+										}
+									}
+								],
+								"successMessage": {
+									"type": "doc",
+									"content": [
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "Sehr gut, das ist richtig!"
+												}
+											]
+										}
+									]
+								},
+								"errorMessage": {
+									"type": "doc",
+									"content": [
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "Das ist nicht korrekt - die Lizenzangabe finden Sie unter \"Description\"."
+												}
+											]
+										}
+									]
+								}
+							}
+						}
+					]
+				}
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 3
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "E.2. GAMS – CoReMa (Cooking Recipes of the Middle Ages)"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "URL: "
+					},
+					{
+						"type": "text",
+						"text": "https://gams.uni-graz.at/context:corema",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://gams.uni-graz.at/context:corema"
+								}
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "figure",
+				"attrs": {
+					"image": "langzeitarchivierung-gams-corema-startseite",
+					"caption": {
+						"type": "doc",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Startseite des Projekts \"CoReMA\" in GAMS."
+									}
+								]
+							}
+						]
+					},
+					"alignment": "stretch",
+					"disableLightbox": false
+				}
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Das zweite Beispiel kommt von GAMS in Graz. Das Repositorium verfolgt einen projektbasierten Ansatz mit individuell gestalteten Oberflächen. Hier zu sehen ist das Projekt \"Cooking Recipes of the Middle Ages\", in dem die verschiedenen Rezepte zu sehen und aufzurufen sind. Über ein Menü kann man innerhalb des Projekts navigieren und weitere Informationen dazu finden. Eine Übersicht über die Anzahl der vorhandenen Rezepte oder alle Daten ist hier nicht sofort ersichtlich."
+					}
+				]
+			},
+			{
+				"type": "figure",
+				"attrs": {
+					"image": "langzeitarchivierung-gams-corema-rezept",
+					"caption": {
+						"type": "doc",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Detailansicht eines Rezepts im Projekt \"CoReMA\" in GAMS."
+									}
+								]
+							}
+						]
+					},
+					"alignment": "stretch",
+					"disableLightbox": false
+				}
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Vertiefende Fragen zu GAMS",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "quiz",
+				"attrs": {
+					"questions": [
+						{
+							"id": "section-3",
+							"type": "choice",
+							"data": {
+								"variant": "single",
+								"question": {
+									"type": "doc",
+									"content": [
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "Sie möchten gerne die Datensammlung \"CoReMa\" aus GAMS zitieren. Wo finden Sie die notwendigen bibliographischen Angaben auf der Website?"
+												}
+											]
+										}
+									]
+								},
+								"answers": [
+									{
+										"kind": "correct",
+										"label": {
+											"type": "doc",
+											"content": [
+												{
+													"type": "paragraph",
+													"content": [
+														{
+															"type": "text",
+															"text": "In der Fußzeile mit dem Link \"Imprint\" kann ich eine Informationsseite öffnen und hier den Zitierhinweis für die Datenbanksammlung finden."
+														}
+													]
+												}
+											]
+										}
+									},
+									{
+										"kind": "incorrect",
+										"label": {
+											"type": "doc",
+											"content": [
+												{
+													"type": "paragraph",
+													"content": [
+														{
+															"type": "text",
+															"text": "Im Reiter \"To-Dos\" finde ich die notwendigen Hinweise."
+														}
+													]
+												}
+											]
+										}
+									},
+									{
+										"kind": "incorrect",
+										"label": {
+											"type": "doc",
+											"content": [
+												{
+													"type": "paragraph",
+													"content": [
+														{
+															"type": "text",
+															"text": "Im Reiter \"Project\" finden sich neben Informationen zum Projekt und dessen Gestaltung auch der Zitierhinweis für die gesammte Sammlung."
+														}
+													]
+												}
+											]
+										}
+									}
+								],
+								"successMessage": {
+									"type": "doc",
+									"content": [
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "Richtig! Unter \"Imprint\" finden Sie den Zitierhinweis für die gesamte Datenbanksammlung \"CoReMa\"."
+												}
+											]
+										}
+									]
+								},
+								"errorMessage": {
+									"type": "doc",
+									"content": [
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "Leider nicht richtig. To-Dos ist eine Aufgabenliste; \"Projects\" bietet zwar ebenfalls eine Option \"How to cite\", allerdings bezieht sich dies auf den Artikel mit den Projektinformationen (About the project)."
+												}
+											]
+										}
+									]
+								}
+							}
+						},
+						{
+							"id": "section-4",
+							"type": "choice",
+							"data": {
+								"variant": "multiple",
+								"question": {
+									"type": "doc",
+									"content": [
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "Dürfen Sie die mittelalterlichen Rezepte aus \"CoReMa\" weiterverwenden und z.B. auf Ihrer eigenen Projektseite veröffentlichen? (Mehrfachantwort)"
+												}
+											]
+										}
+									]
+								},
+								"answers": [
+									{
+										"kind": "incorrect",
+										"label": {
+											"type": "doc",
+											"content": [
+												{
+													"type": "paragraph",
+													"content": [
+														{
+															"type": "text",
+															"text": "Sowohl die Texte als auch alle in GAMS vorliegenden Faksimilies dürfen uneingeschränkt und sofort weiterverwendet werden."
+														}
+													]
+												}
+											]
+										}
+									},
+									{
+										"kind": "correct",
+										"label": {
+											"type": "doc",
+											"content": [
+												{
+													"type": "paragraph",
+													"content": [
+														{
+															"type": "text",
+															"text": "Bei den Bildern ist vorab zu prüfen, welche Lizenz die Besitzer*innen der Originalobjekte dafür vorgesehen und vergeben haben."
+														}
+													]
+												}
+											]
+										}
+									},
+									{
+										"kind": "correct",
+										"label": {
+											"type": "doc",
+											"content": [
+												{
+													"type": "paragraph",
+													"content": [
+														{
+															"type": "text",
+															"text": "Ich darf die Texte veröffentlichen, da sie mit einer entsprechenden Lizenz versehen sind."
+														}
+													]
+												}
+											]
+										}
+									}
+								],
+								"successMessage": {
+									"type": "doc",
+									"content": [
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "Sehr gut! Die Texte haben eine CC-BY 4.0 Lizenz, während bei den Bildern die Lizenzen vorab zu überprüfen sind."
+												}
+											]
+										}
+									]
+								},
+								"errorMessage": {
+									"type": "doc",
+									"content": [
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "Leider falsch. Schauen Sie nochmal unter \"Imprint\" nach, welche Lizenzen vergeben wurden."
+												}
+											]
+										}
+									]
+								}
+							}
+						}
+					]
+				}
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 3
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "E.3. ARCHE – travel!digital Collection"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "URL: "
+					},
+					{
+						"type": "text",
+						"text": "https://arche.acdh.oeaw.ac.at/browser/oeaw_detail/19641",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://arche.acdh.oeaw.ac.at/browser/oeaw_detail/19641"
+								}
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Unser hauseigenes Archiv am ACDH-CH ist "
+					},
+					{
+						"type": "text",
+						"text": "ARCHE",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://arche.acdh.oeaw.ac.at/"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ". Hier dargestellt, ist das Beispiel der travel!digital Collection."
+					}
+				]
+			},
+			{
+				"type": "figure",
+				"attrs": {
+					"image": "langzeitarchivierung-arche-traveldigital-overview",
+					"caption": {
+						"type": "doc",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Überblick über die Sammlung \"travel!digital\" in ARCHE in der Basisansicht (Basic-View)."
+									}
+								]
+							}
+						]
+					},
+					"alignment": "stretch",
+					"disableLightbox": false
+				}
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Als Einstieg in die Sammlung bekommt man eine Liste an Metadaten, die sich mithilfe der Expertenansicht (Expert-View) erweitern lässt."
+					}
+				]
+			},
+			{
+				"type": "figure",
+				"attrs": {
+					"image": "langzeitarchivierung-arche-traveldigital-expertview",
+					"caption": {
+						"type": "doc",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Überblick über die Sammlung \"travel!digital\" in ARCHE in der Expertenansicht (Expert-View)."
+									}
+								]
+							}
+						]
+					},
+					"alignment": "stretch",
+					"disableLightbox": false
+				}
+			},
+			{
+				"type": "figure",
+				"attrs": {
+					"image": "langzeitarchivierung-arche-disseminationservices",
+					"caption": {
+						"type": "doc",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "\"Dissemination Services\" der Sammlung \"travel!digital\" in ARCHE."
+									}
+								]
+							}
+						]
+					},
+					"alignment": "stretch",
+					"disableLightbox": false
+				}
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Mithilfe der \"Dissemination Services\" hat man die Möglichkeit, die Daten der Sammlung herunterzuladen, ihre Metadaten und auch die einzelnen Dateien in verschiedenen Formaten anzuzeigen und mit ihnen zu arbeiten."
+					}
+				]
+			},
+			{
+				"type": "figure",
+				"attrs": {
+					"image": "langzeitarchivierung-arche-traveldigital-summary-v2",
+					"caption": {
+						"type": "doc",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Zusammenfassung, Zitationshinweis und \"Child-Resources\" als Teil des Überblicks über die Sammlung \"travel!digital\" in ARCHE."
+									}
+								]
+							}
+						]
+					},
+					"alignment": "stretch",
+					"disableLightbox": false
+				}
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Es gibt einen Zitierhinweis, und unter \"Child Resources\" wird aufgelistet, welche Dateien Bestandteil der Sammlung sind. Die Elemente in \"Child Resources\" können entweder als Liste oder mittels \"Tree-View\" als aufklappbarer Dateibaum betrachtet werden."
+					}
+				]
+			},
+			{
+				"type": "figure",
+				"attrs": {
+					"image": "langzeitarchivierung-arche-traveldigital-childresources-treeview",
+					"caption": {
+						"type": "doc",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "\"Child Resources\" der Sammlung \"travel!digital\" in ARCHE als Baumansicht."
+									}
+								]
+							}
+						]
+					},
+					"alignment": "stretch",
+					"disableLightbox": false
+				}
+			},
+			{
+				"type": "figure",
+				"attrs": {
+					"image": "langzeitarchivierung-arche-traveldigital-metadatendatei",
+					"caption": {
+						"type": "doc",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Überblick über die Metadaten einer Datei aus der Sammlung \"travel!digital\" in ARCHE in der Basisansicht."
+									}
+								]
+							}
+						]
+					},
+					"alignment": "stretch",
+					"disableLightbox": false
+				}
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Wenn man dann auf eine Datei klickt, wird man – anders als in DANS – nicht gleich zum Download weitergeleitet, sondern bekommt zunächst eine Ansicht der Metadaten der ausgewählten Datei. Der Download ist von dieser Überblicksseite über den Download-Button als einer von vielen \"Dissemination Services\" möglich."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Vertiefende Fragen zu ARCHE des ACDH-CH",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "quiz",
+				"attrs": {
+					"questions": [
+						{
+							"id": "section-5",
+							"type": "choice",
+							"data": {
+								"variant": "single",
+								"question": {
+									"type": "doc",
+									"content": [
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "Öffnen Sie die Website von ARCHE ("
+												},
+												{
+													"type": "text",
+													"text": "https://arche.acdh.oeaw.ac.at",
+													"marks": [
+														{
+															"type": "link",
+															"attrs": {
+																"href": "https://arche.acdh.oeaw.ac.at"
+															}
+														}
+													]
+												},
+												{
+													"type": "text",
+													"text": "). Welche Linzenzmodelle werden bei ARCHE für eingereichte Daten bevorzugt?"
+												}
+											]
+										}
+									]
+								},
+								"answers": [
+									{
+										"kind": "incorrect",
+										"label": {
+											"type": "doc",
+											"content": [
+												{
+													"type": "paragraph",
+													"content": [
+														{
+															"type": "text",
+															"text": "Um die gespeicherten Daten jederzeit allen zugänglich zu machen, können diese nur mit einer CC0-Lizenz hinterlegt werden."
+														}
+													]
+												}
+											]
+										}
+									},
+									{
+										"kind": "correct",
+										"label": {
+											"type": "doc",
+											"content": [
+												{
+													"type": "paragraph",
+													"content": [
+														{
+															"type": "text",
+															"text": "Im Sinne von FAIR Data und Open Access empfiehlt ARCHE die Nutzung von CC-BY oder CC-BY-SA."
+														}
+													]
+												}
+											]
+										}
+									},
+									{
+										"kind": "incorrect",
+										"label": {
+											"type": "doc",
+											"content": [
+												{
+													"type": "paragraph",
+													"content": [
+														{
+															"type": "text",
+															"text": "Da Forschungsdaten eine oder mehrere Urheber*innen haben und nicht verändert werden sollten, können diese nur mit der Lizenz CC-BY-NC-SA im Archiv hinterlegt werden."
+														}
+													]
+												}
+											]
+										}
+									}
+								],
+								"successMessage": {
+									"type": "doc",
+									"content": [
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "Sehr gut! Das ist richtig."
+												}
+											]
+										}
+									]
+								},
+								"errorMessage": {
+									"type": "doc",
+									"content": [
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "Das stimmt nicht - schauen Sie noch einmal in den FAQs unter \"Archivierung\" nach."
+												}
+											]
+										}
+									]
+								}
+							}
+						},
+						{
+							"id": "section-6",
+							"type": "choice",
+							"data": {
+								"variant": "single",
+								"question": {
+									"type": "doc",
+									"content": [
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "Was ist laut den FAQs auf der ARCHE-Website die PID, die für digitale Objekte in ARCHE vergeben wird?"
+												}
+											]
+										}
+									]
+								},
+								"answers": [
+									{
+										"kind": "correct",
+										"label": {
+											"type": "doc",
+											"content": [
+												{
+													"type": "paragraph",
+													"content": [
+														{
+															"type": "text",
+															"text": "PID steht für Persistent Identifier und ist eine eindeutige Zeichenfolge, die einem digitalen Objekt dauerhaft zugewiesen wird."
+														}
+													]
+												}
+											]
+										}
+									},
+									{
+										"kind": "incorrect",
+										"label": {
+											"type": "doc",
+											"content": [
+												{
+													"type": "paragraph",
+													"content": [
+														{
+															"type": "text",
+															"text": "PID steht für Personal Identification Number, die jede*r Autor*in in ARCHE bei der ersten Registrierung zugewiesen bekommt."
+														}
+													]
+												}
+											]
+										}
+									},
+									{
+										"kind": "incorrect",
+										"label": {
+											"type": "doc",
+											"content": [
+												{
+													"type": "paragraph",
+													"content": [
+														{
+															"type": "text",
+															"text": "PID steht für Process ID. Aus ihr kann man das Erstellungs- und Archivierungsdatum einer digitalen Datei ablesen."
+														}
+													]
+												}
+											]
+										}
+									}
+								],
+								"successMessage": {
+									"type": "doc",
+									"content": [
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "Sehr gut! Das ist richtig."
+												}
+											]
+										}
+									]
+								},
+								"errorMessage": {
+									"type": "doc",
+									"content": [
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "Leider falsch. Sehen Sie auf der ARCHE Website unter FAQs nach."
+												}
+											]
+										}
+									]
+								}
+							}
+						}
+					]
+				}
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 3
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "E.4. SND – Climate history database for Sweden 1500-1870"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "URL: "
+					},
+					{
+						"type": "text",
+						"text": "https://snd.gu.se/en/catalogue/study/snd1216/1/1#dataset",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://snd.gu.se/en/catalogue/study/snd1216/1/1#dataset"
+								}
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "figure",
+				"attrs": {
+					"image": "langzeitarchivierung-snd-klimahistoriskdatabas-dokumentation-und-daten-2-en",
+					"caption": {
+						"type": "doc",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Die Datensammlung \"Climate history database for Sweden 1500-1870\" des SND in der Ansicht \"Data and documentation\"."
+									}
+								]
+							}
+						]
+					},
+					"alignment": "stretch",
+					"disableLightbox": false
+				}
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Das Beispiel des Swedish National Dataservice (SND) beinhaltet eine Datenbank mit aus historischen Dokumenten extrahierten Klimadaten. Es gibt die Reiter Beschreibung (Description) sowie Daten und ihre Dokumentation (Data and documentation). Letzterer wird zuerst angezeigt und beinhaltet einen Zitierhinweis mit der Option, sich das Zitat in bestimmten Zitierstilen oder Formaten (z.B. Harvard, BibTex oder RIS) herunterzuladen. Zudem finden sich weitere Eckdaten wie Information zu Personen, die an der Erstellung der Datensammlung beteiligt waren oder der Lizenzhinweis."
+					}
+				]
+			},
+			{
+				"type": "figure",
+				"attrs": {
+					"image": "langzeitarchivierung-snd-klimahistoriskdatabas-beschreibung-en",
+					"caption": {
+						"type": "doc",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Beschreibung der Datenquelle von \"Climate history database for Sweden 1500-1870\" des SND."
+									}
+								]
+							}
+						]
+					},
+					"alignment": "stretch",
+					"disableLightbox": false
+				}
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Im Reiter \"Description\" findet sich die Beschreibung der Ressourcen inklusive Metadaten zum Projekt wie etwa die genaue Zeitspanne, die mit den Daten abgedeckt wird, die Projektförderung, die beteiligten Wissenschaftler*innen sowie Publikationen, die mit der Ressource zusammenhängen."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Vertiefende Fragen zum Swedish National Dataservice",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "quiz",
+				"attrs": {
+					"questions": [
+						{
+							"id": "section-7",
+							"type": "choice",
+							"data": {
+								"variant": "single",
+								"question": {
+									"type": "doc",
+									"content": [
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "Das SND nutzt unterschiedliche Symbole, um die Zugänglichkeit der enthaltenen Datenbanken zu kennzeichnen. Finden Sie mit Hilfe der Website heraus, welches Symbol anzeigt, dass Daten frei zugänglich sind?"
+												}
+											]
+										}
+									]
+								},
+								"answers": [
+									{
+										"kind": "incorrect",
+										"label": {
+											"type": "doc",
+											"content": [
+												{
+													"type": "paragraph",
+													"content": [
+														{
+															"type": "text",
+															"text": "Das Logo des SND in der Form von zwei Ringen mit einem Pfeil."
+														}
+													]
+												}
+											]
+										}
+									},
+									{
+										"kind": "incorrect",
+										"label": {
+											"type": "doc",
+											"content": [
+												{
+													"type": "paragraph",
+													"content": [
+														{
+															"type": "text",
+															"text": "Der nach oben gerichtete Pfeil."
+														}
+													]
+												}
+											]
+										}
+									},
+									{
+										"kind": "correct",
+										"label": {
+											"type": "doc",
+											"content": [
+												{
+													"type": "paragraph",
+													"content": [
+														{
+															"type": "text",
+															"text": "Das offene Schloss."
+														}
+													]
+												}
+											]
+										}
+									}
+								],
+								"successMessage": {
+									"type": "doc",
+									"content": [
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "Sehr gut!"
+												}
+											]
+										}
+									]
+								},
+								"errorMessage": {
+									"type": "doc",
+									"content": [
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "Leider nein. Die Erkärung der Symbole finden Sie unter \"Accessibility levels\"."
+												}
+											]
+										}
+									]
+								}
+							}
+						},
+						{
+							"id": "section-8",
+							"type": "choice",
+							"data": {
+								"variant": "single",
+								"question": {
+									"type": "doc",
+									"content": [
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "Schauen Sie sich noch einmal die Archive und Suchfunktionen genau an. Welches der zuvor vorgestellten Archive bietet genauso wie die SND die Möglichkeit an, CLARIN Virtual Collection Registry zu nutzen?"
+												}
+											]
+										}
+									]
+								},
+								"answers": [
+									{
+										"kind": "correct",
+										"label": {
+											"type": "doc",
+											"content": [
+												{
+													"type": "paragraph",
+													"content": [
+														{
+															"type": "text",
+															"text": "ARCHE"
+														}
+													]
+												}
+											]
+										}
+									},
+									{
+										"kind": "incorrect",
+										"label": {
+											"type": "doc",
+											"content": [
+												{
+													"type": "paragraph",
+													"content": [
+														{
+															"type": "text",
+															"text": "DANS"
+														}
+													]
+												}
+											]
+										}
+									},
+									{
+										"kind": "incorrect",
+										"label": {
+											"type": "doc",
+											"content": [
+												{
+													"type": "paragraph",
+													"content": [
+														{
+															"type": "text",
+															"text": "GAMS"
+														}
+													]
+												}
+											]
+										}
+									}
+								],
+								"successMessage": {
+									"type": "doc",
+									"content": [
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "Richtig!"
+												}
+											]
+										}
+									]
+								},
+								"errorMessage": {
+									"type": "doc",
+									"content": [
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "Leider falsch! Schauen Sie sich die Archive noch einmal an."
+												}
+											]
+										}
+									]
+								}
+							}
+						}
+					]
+				}
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 3
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "E.5. Zenodo - Official GO FAIR Foundation icons for the Three-Point FAIRification Framework"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "URL: "
+					},
+					{
+						"type": "text",
+						"text": "https://zenodo.org/record/4678333#.Yfp1YurMKPo",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://zenodo.org/record/4678333#.Yfp1YurMKPo"
+								}
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "figure",
+				"attrs": {
+					"image": "langzeitarchivierung-zenodo-recordoverview",
+					"caption": {
+						"type": "doc",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Übersicht über die Sammlung \"Official GO FAIR Foundation Icons for the Three-Point FAIRification Framework\" auf Zenodo."
+									}
+								]
+							}
+						]
+					},
+					"alignment": "stretch",
+					"disableLightbox": false
+				}
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Auch auf Zenodo werden Name, Titel, die Bestandteile der Datensammlung sowie Metadaten angezeigt. Letztere sind bei Zenodo allerdings nicht ganz so umfangreich wie bei den bisherigen Beispielen."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Die fünf angeführten Beispiele machen deutlich, dass es einige grundlegenden Elemente gibt, die sich innerhalb aller Repositorien wiederfinden:"
+					}
+				]
+			},
+			{
+				"type": "bulletList",
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Eine Sammlung von Dateien (Datensammlung)"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Metadaten für die Datensammlung und teilweise für einzelne Dateien"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Ein Link, meist in Form eines persistenten Identifikators wie DOI oder Handle"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Hinweise und Funktionalitäten für die Nutzung der Dateien"
+									}
+								]
+							},
+							{
+								"type": "bulletList",
+								"content": [
+									{
+										"type": "listItem",
+										"content": [
+											{
+												"type": "paragraph",
+												"content": [
+													{
+														"type": "text",
+														"text": "Ein Zitierhinweis"
+													}
+												]
+											}
+										]
+									},
+									{
+										"type": "listItem",
+										"content": [
+											{
+												"type": "paragraph",
+												"content": [
+													{
+														"type": "text",
+														"text": "Eine Lizenz"
+													}
+												]
+											}
+										]
+									},
+									{
+										"type": "listItem",
+										"content": [
+											{
+												"type": "paragraph",
+												"content": [
+													{
+														"type": "text",
+														"text": "Eine Download-Funktion"
+													}
+												]
+											}
+										]
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Vertiefende Fragen zum Archiv Zenodo",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "quiz",
+				"attrs": {
+					"questions": [
+						{
+							"id": "section-9",
+							"type": "choice",
+							"data": {
+								"variant": "multiple",
+								"question": {
+									"type": "doc",
+									"content": [
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "Sie haben sich nun schon unterschiedliche Archive und deren Websites angesehen. Was unterscheidet Zenodo von den anderen, in diesem Kapitel vorgestellten, Beispielen von Datensammlungen? (Mehrfachantwort)"
+												}
+											]
+										}
+									]
+								},
+								"answers": [
+									{
+										"kind": "incorrect",
+										"label": {
+											"type": "doc",
+											"content": [
+												{
+													"type": "paragraph",
+													"content": [
+														{
+															"type": "text",
+															"text": "Zenodo akzeptiert nur offene Daten."
+														}
+													]
+												}
+											]
+										}
+									},
+									{
+										"kind": "correct",
+										"label": {
+											"type": "doc",
+											"content": [
+												{
+													"type": "paragraph",
+													"content": [
+														{
+															"type": "text",
+															"text": "Zenodo akzeptiert Forschungsdaten aus allen Disziplinen."
+														}
+													]
+												}
+											]
+										}
+									},
+									{
+										"kind": "correct",
+										"label": {
+											"type": "doc",
+											"content": [
+												{
+													"type": "paragraph",
+													"content": [
+														{
+															"type": "text",
+															"text": "Für einen Upload von Daten benötigt man einen GitHub-Account."
+														}
+													]
+												}
+											]
+										}
+									},
+									{
+										"kind": "incorrect",
+										"label": {
+											"type": "doc",
+											"content": [
+												{
+													"type": "paragraph",
+													"content": [
+														{
+															"type": "text",
+															"text": "Zenodo wird von keiner Forschungseinrichtung betrieben."
+														}
+													]
+												}
+											]
+										}
+									}
+								],
+								"successMessage": {
+									"type": "doc",
+									"content": [
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "Das ist richtig!"
+												}
+											]
+										}
+									]
+								},
+								"errorMessage": {
+									"type": "doc",
+									"content": [
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "Das stimmt nicht ganz. Überprüfen Sie Ihre Angaben noch einmal auf der Website von Zenodo."
+												}
+											]
+										}
+									]
+								}
+							}
+						}
+					]
+				}
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "F. Praxishinweise für Langzeitarchivierung"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Diese grundlegenden Gemeinsamkeiten der Repositorien bilden eine gute Basis für einige Praxishinweise. Aus den im vorherigen Abschnitt präsentierten sichtbaren Elementen lassen sich aus Sicht des Archivs folgende zentrale Komponenten der Langzeitarchivierung einer Datensammlung auflisten:"
+					}
+				]
+			},
+			{
+				"type": "callout",
+				"attrs": {
+					"kind": "note",
+					"title": "Zentrale Komponenten der Langzeitarchivierung einer Datensammlung",
+					"content": {
+						"type": "doc",
+						"content": [
+							{
+								"type": "bulletList",
+								"content": [
+									{
+										"type": "listItem",
+										"content": [
+											{
+												"type": "paragraph",
+												"content": [
+													{
+														"type": "text",
+														"text": "Eine Datensammlung enthält zumeist eine "
+													},
+													{
+														"type": "text",
+														"text": "Reihe an Dateien",
+														"marks": [
+															{
+																"type": "bold"
+															}
+														]
+													},
+													{
+														"type": "text",
+														"text": ", die in "
+													},
+													{
+														"type": "text",
+														"text": "bestimmten Formaten",
+														"marks": [
+															{
+																"type": "bold"
+															}
+														]
+													},
+													{
+														"type": "text",
+														"text": " vorliegen."
+													}
+												]
+											}
+										]
+									},
+									{
+										"type": "listItem",
+										"content": [
+											{
+												"type": "paragraph",
+												"content": [
+													{
+														"type": "text",
+														"text": "Die Dateien werden mit "
+													},
+													{
+														"type": "text",
+														"text": "Metadaten",
+														"marks": [
+															{
+																"type": "bold"
+															}
+														]
+													},
+													{
+														"type": "text",
+														"text": " näher beschrieben – je nach Archiv mit verschiedenen Attributen und zumeist ist eine Lizenzangabe enthalten."
+													}
+												]
+											}
+										]
+									},
+									{
+										"type": "listItem",
+										"content": [
+											{
+												"type": "paragraph",
+												"content": [
+													{
+														"type": "text",
+														"text": "Es gibt eine "
+													},
+													{
+														"type": "text",
+														"text": "persistente URI",
+														"marks": [
+															{
+																"type": "bold"
+															},
+															{
+																"type": "link",
+																"attrs": {
+																	"href": "https://www.fosteropenscience.eu/content/final-report-testbed-persistent-identifiers"
+																}
+															}
+														]
+													},
+													{
+														"type": "text",
+														"text": " – z.B. in Form eines DOI, Handle, URI, ARK o.ä."
+													}
+												]
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Zwei weitere, meist nicht sehr sichtbare, jedoch wichtige Komponenten aus Sicht des Archivs sind folgende:"
+									}
+								]
+							},
+							{
+								"type": "bulletList",
+								"content": [
+									{
+										"type": "listItem",
+										"content": [
+											{
+												"type": "paragraph",
+												"content": [
+													{
+														"type": "text",
+														"text": "Im Hintergrund besteht meist eine "
+													},
+													{
+														"type": "text",
+														"text": "redundante Datenspeicherung",
+														"marks": [
+															{
+																"type": "bold"
+															}
+														]
+													},
+													{
+														"type": "text",
+														"text": "."
+													}
+												]
+											}
+										]
+									},
+									{
+										"type": "listItem",
+										"content": [
+											{
+												"type": "paragraph",
+												"content": [
+													{
+														"type": "text",
+														"text": "Es gibt in den meisten Fällen einen definierten "
+													},
+													{
+														"type": "text",
+														"text": "Workflow zur Vorbereitung der Daten",
+														"marks": [
+															{
+																"type": "bold"
+															}
+														]
+													},
+													{
+														"type": "text",
+														"text": ", welcher der Einspeisung ins Archiv vorausgeht."
+													}
+												]
+											}
+										]
+									}
+								]
+							}
+						]
+					}
+				}
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Für die "
+					},
+					{
+						"type": "text",
+						"text": "Datengeber*innen",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " resultieren daraus folgende Aufgaben:"
+					}
+				]
+			},
+			{
+				"type": "bulletList",
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Die Beschäftigung mit "
+									},
+									{
+										"type": "text",
+										"text": "Formatvorgaben der Ziel-Archive",
+										"marks": [
+											{
+												"type": "bold"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": ". "
+									},
+									{
+										"type": "text",
+										"text": "DANS",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "https://dans.knaw.nl/en/file-formats/"
+												}
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": ", "
+									},
+									{
+										"type": "text",
+										"text": "GAMS",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "http://gams.uni-graz.at/archive/objects/context:gams/methods/sdef:Context/get?mode=about&locale=de"
+												}
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": ", "
+									},
+									{
+										"type": "text",
+										"text": "ARCHE",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "https://arche.acdh.oeaw.ac.at/browser/formats-filenames-and-metadata"
+												}
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " (vgl. "
+									},
+									{
+										"type": "text",
+										"text": "IANUS",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "https://ianus-fdz.de/it-empfehlungen/dateiformate/index"
+												}
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": "), oder "
+									},
+									{
+										"type": "text",
+										"text": "SND",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "https://snd.gu.se/en/manage-data/organise/file-format"
+												}
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " haben Vorgaben zu Dateiformaten. Zenodo hat keine spezifischen Vorgaben zu Dateiformaten. Allerdings garantiert Zenodo im Gegensatz zu den genannten Archiven auch nicht, dass die Dateien immer zu öffnen sind, sondern lediglich, dass die Dateien, so wie sie abgelegt sind, nicht kaputt gehen, also eine sog. "
+									},
+									{
+										"type": "text",
+										"text": "data degradation",
+										"marks": [
+											{
+												"type": "italic"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " oder "
+									},
+									{
+										"type": "text",
+										"text": "bit rot",
+										"marks": [
+											{
+												"type": "italic"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " vermieden wird."
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Die Archive haben unterschiedliche "
+									},
+									{
+										"type": "text",
+										"text": "Metadatenschemata",
+										"marks": [
+											{
+												"type": "bold"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " (dazu mehr in Kapitel Metadaten) in Verwendung. Beispiele sind "
+									},
+									{
+										"type": "text",
+										"text": "Dublin Core",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "https://www.dublincore.org/"
+												}
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": ", "
+									},
+									{
+										"type": "text",
+										"text": "DataCite",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "https://schema.datacite.org/"
+												}
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": ", "
+									},
+									{
+										"type": "text",
+										"text": "ARCHE",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "https://arche.acdh.oeaw.ac.at/browser/formats-filenames-and-metadata#metadata"
+												}
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": ", etc."
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Zudem ist eine "
+									},
+									{
+										"type": "text",
+										"text": "Lizenz",
+										"marks": [
+											{
+												"type": "bold"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " für die Daten auszuwählen. Gut geeignet sind meist "
+									},
+									{
+										"type": "text",
+										"text": "Creative Commons",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "https://creativecommons.org/"
+												}
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": "-Lizenzen. Der "
+									},
+									{
+										"type": "text",
+										"text": "Licence Selector",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "https://ufal.github.io/public-license-selector/"
+												}
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " ist ein sehr empfehlenswertes Tool, das Unterstützung bei der Entscheidung für eine bestimmte Lizenz bieten kann."
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Die oben genannten Aufgaben kann man als Datengeber*in bereits im "
+									},
+									{
+										"type": "text",
+										"text": "Datenmanagementplan",
+										"marks": [
+											{
+												"type": "bold"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " vorsehen, um so die Vorbereitung der Daten zur Langzeitarchivierung bereits von Projektbeginn an zu berücksichtigen und die nötigen Arbeitsschritte einzuplanen (siehe nächster Abschnitt)."
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Um eine persistente URI und den redundanten Speicher kümmert sich das Archiv."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "G. Planung der Langzeitarchivierung im Datenmanagementplan"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Um die Archivierung schon vor oder bei Projektstart im "
+					},
+					{
+						"type": "text",
+						"text": "Datenmanagementplan",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " einzuplanen, sollte man folgende Überlegungen anstellen:"
+					}
+				]
+			},
+			{
+				"type": "figure",
+				"attrs": {
+					"image": "langzeitarchivierung-arche-depositionprocess-crop",
+					"caption": {
+						"type": "doc",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Abbildung: \"ARCHE - Deposition Process\", "
+									},
+									{
+										"type": "text",
+										"text": "CC-BY-4.0",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "https://creativecommons.org/licenses/by/4.0"
+												}
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": "."
+									}
+								]
+							}
+						]
+					},
+					"alignment": "stretch",
+					"disableLightbox": false
+				}
+			},
+			{
+				"type": "bulletList",
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Welches Archiv",
+										"marks": [
+											{
+												"type": "bold"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " möchte man zur Archivierung seiner Daten verwenden?"
+									}
+								]
+							},
+							{
+								"type": "bulletList",
+								"content": [
+									{
+										"type": "listItem",
+										"content": [
+											{
+												"type": "paragraph",
+												"content": [
+													{
+														"type": "text",
+														"text": "Welche Vorgaben macht das Zielarchiv?"
+													}
+												]
+											}
+										]
+									},
+									{
+										"type": "listItem",
+										"content": [
+											{
+												"type": "paragraph",
+												"content": [
+													{
+														"type": "text",
+														"text": "Welche Vorlaufzeiten sind einzuplanen und welche Kosten fallen an?"
+													}
+												]
+											}
+										]
+									},
+									{
+										"type": "listItem",
+										"content": [
+											{
+												"type": "paragraph",
+												"content": [
+													{
+														"type": "text",
+														"text": "Es empfiehlt sich, frühzeitig Kontakt mit dem Zielarchiv im Hinblick auf eine beabsichtigte Archivierung und deren Planung aufzunehmen."
+													}
+												]
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Bereits im Laufe des Projekts – z.B. am Ende eines Arbeitspakets – sollte man die "
+									},
+									{
+										"type": "text",
+										"text": "Daten auswählen, die aus dem entsprechenden Arbeitsschritt archiviert werden sollen",
+										"marks": [
+											{
+												"type": "bold"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": ". Am Ende des Projekts erfolgt dann noch einmal ein Review und eine Zusammenstellung aller zu archivierenden Daten."
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Anhand der Informationen des Archivs zur Datenvorbereitung kann man planen, wie die Daten vorbereitet werden müssen."
+									}
+								]
+							},
+							{
+								"type": "bulletList",
+								"content": [
+									{
+										"type": "listItem",
+										"content": [
+											{
+												"type": "paragraph",
+												"content": [
+													{
+														"type": "text",
+														"text": "Welche "
+													},
+													{
+														"type": "text",
+														"text": "Dateiformate",
+														"marks": [
+															{
+																"type": "bold"
+															}
+														]
+													},
+													{
+														"type": "text",
+														"text": " müssen am Ende vorliegen?"
+													}
+												]
+											}
+										]
+									},
+									{
+										"type": "listItem",
+										"content": [
+											{
+												"type": "paragraph",
+												"content": [
+													{
+														"type": "text",
+														"text": "Welche "
+													},
+													{
+														"type": "text",
+														"text": "Metadaten",
+														"marks": [
+															{
+																"type": "bold"
+															}
+														]
+													},
+													{
+														"type": "text",
+														"text": " muss ich am Ende bereitstellen?"
+													}
+												]
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Bereits am Anfang des Projekts sollte man sich über die anzuwendende "
+									},
+									{
+										"type": "text",
+										"text": "Lizenz",
+										"marks": [
+											{
+												"type": "bold"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " Gedanken machen."
+									}
+								]
+							},
+							{
+								"type": "bulletList",
+								"content": [
+									{
+										"type": "listItem",
+										"content": [
+											{
+												"type": "paragraph",
+												"content": [
+													{
+														"type": "text",
+														"text": "ARCHE und auch "
+													},
+													{
+														"type": "text",
+														"text": "DARIAH Open",
+														"marks": [
+															{
+																"type": "link",
+																"attrs": {
+																	"href": "https://dariahopen.hypotheses.org/495"
+																}
+															}
+														]
+													},
+													{
+														"type": "text",
+														"text": " empfehlen die "
+													},
+													{
+														"type": "text",
+														"text": "CC-BY 4.0",
+														"marks": [
+															{
+																"type": "link",
+																"attrs": {
+																	"href": "https://creativecommons.org/licenses/by/4.0/"
+																}
+															}
+														]
+													},
+													{
+														"type": "text",
+														"text": " Lizenz. Diese kommt den Praktiken einer klassischen wissenschaftlichen Arbeit mit Zitation und Nachnutzung von Information sowie Daten am Nächsten."
+													}
+												]
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Zudem muss man sich überlegen, "
+									},
+									{
+										"type": "text",
+										"text": "wann",
+										"marks": [
+											{
+												"type": "bold"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " man die "
+									},
+									{
+										"type": "text",
+										"text": "Daten ans Archiv übergeben",
+										"marks": [
+											{
+												"type": "bold"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " möchte."
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Wenn man diese Überlegungen von Anfang an mit ins Datenmanagement einbezieht, minimiert das den Arbeitsaufwand am Ende des Projekts."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 3
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Auswahlkriterien für die zu archivierenden Daten"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Um Daten für die Archivierung auszuwählen, gibt es eine Reihe von sinnvollen "
+					},
+					{
+						"type": "text",
+						"text": "Auswahlkriterien",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": "."
+					}
+				]
+			},
+			{
+				"type": "bulletList",
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Relevanz wie z. B. der wissenschaftliche oder historische Wert der Daten."
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Sind die Daten einzigartig oder leicht replizierbar?"
+									}
+								]
+							},
+							{
+								"type": "bulletList",
+								"content": [
+									{
+										"type": "listItem",
+										"content": [
+											{
+												"type": "paragraph",
+												"content": [
+													{
+														"type": "text",
+														"text": "Wenn die Daten bereits an anderer Stelle archiviert sind, müssen sie nicht ein zweites Mal archiviert werden."
+													}
+												]
+											}
+										]
+									},
+									{
+										"type": "listItem",
+										"content": [
+											{
+												"type": "paragraph",
+												"content": [
+													{
+														"type": "text",
+														"text": "Wenn Daten leicht replizierbar sind, ist eine Archivierung ggf. nicht unbedingt notwendig. Jedoch sollten die Schritte zur Replikation dokumentiert und ggf. archiviert werden."
+													}
+												]
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Wie ist das Disseminationspotential der Daten?"
+									}
+								]
+							},
+							{
+								"type": "bulletList",
+								"content": [
+									{
+										"type": "listItem",
+										"content": [
+											{
+												"type": "paragraph",
+												"content": [
+													{
+														"type": "text",
+														"text": "Kann ich die Daten gut teilen?"
+													}
+												]
+											}
+										]
+									},
+									{
+										"type": "listItem",
+										"content": [
+											{
+												"type": "paragraph",
+												"content": [
+													{
+														"type": "text",
+														"text": "Sind die Daten gut nachnutzbar?"
+													}
+												]
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Gibt es rechtliche Vorgaben, die eine Archivierung verhindern oder einschränken?"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Die Qualität der Daten ist relevant für die Archivierung."
+									}
+								]
+							},
+							{
+								"type": "bulletList",
+								"content": [
+									{
+										"type": "listItem",
+										"content": [
+											{
+												"type": "paragraph",
+												"content": [
+													{
+														"type": "text",
+														"text": "Verwackelte Fotos muss man nicht unbedingt archivieren, es sei denn, es ist z.B. das einzige verbleibende Foto eines wichtigen historischen Objekts, das zerstört wurde."
+													}
+												]
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Wie hoch sind die Kosten für die Datenerstellung?"
+									}
+								]
+							},
+							{
+								"type": "bulletList",
+								"content": [
+									{
+										"type": "listItem",
+										"content": [
+											{
+												"type": "paragraph",
+												"content": [
+													{
+														"type": "text",
+														"text": "In der Herstellung sehr zeit- oder kostenintensive Daten sollten eher archiviert werden."
+													}
+												]
+											}
+										]
+									},
+									{
+										"type": "listItem",
+										"content": [
+											{
+												"type": "paragraph",
+												"content": [
+													{
+														"type": "text",
+														"text": "Liegt eine ausreichende Dokumentation vor, die insbesondere eine Nachnutzung der Daten ermöglicht?"
+													}
+												]
+											}
+										]
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Quizfragen zum Abschnitt „Praxishinweise für Langzeitarchvierung\"",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "quiz",
+				"attrs": {
+					"questions": [
+						{
+							"id": "section-10",
+							"type": "choice",
+							"data": {
+								"variant": "multiple",
+								"question": {
+									"type": "doc",
+									"content": [
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "Um welche der folgenden Aspekte können Sie sich schon während des Projekts kümmern, um eine effiziente Übergabe Ihrer Forschungsdaten an ein Archiv zu gewährleisten? (Mehrfachantwort)"
+												}
+											]
+										}
+									]
+								},
+								"answers": [
+									{
+										"kind": "correct",
+										"label": {
+											"type": "doc",
+											"content": [
+												{
+													"type": "paragraph",
+													"content": [
+														{
+															"type": "text",
+															"text": "Ich kann mich vorab informieren, welche Dateiformate vom gewünschten Archiv präferiert werden und Daten in dieser Form abspeichern."
+														}
+													]
+												}
+											]
+										}
+									},
+									{
+										"kind": "correct",
+										"label": {
+											"type": "doc",
+											"content": [
+												{
+													"type": "paragraph",
+													"content": [
+														{
+															"type": "text",
+															"text": "Ich kann eine geeignete Lizenz für meine Daten auswählen."
+														}
+													]
+												}
+											]
+										}
+									},
+									{
+										"kind": "incorrect",
+										"label": {
+											"type": "doc",
+											"content": [
+												{
+													"type": "paragraph",
+													"content": [
+														{
+															"type": "text",
+															"text": "Ich kann vorab eine URI für meine Daten beantragen und an das Archiv übermitteln."
+														}
+													]
+												}
+											]
+										}
+									}
+								],
+								"successMessage": {
+									"type": "doc",
+									"content": [
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "Das ist richtig!"
+												}
+											]
+										}
+									]
+								},
+								"errorMessage": {
+									"type": "doc",
+									"content": [
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "Das stimmt nicht. Die persistente URI wird immer vom Archiv bei der Einreichung erstellt."
+												}
+											]
+										}
+									]
+								}
+							}
+						},
+						{
+							"id": "section-11",
+							"type": "choice",
+							"data": {
+								"variant": "multiple",
+								"question": {
+									"type": "doc",
+									"content": [
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "Bei welcher Art von Forschungsdaten ist eine Archivierung zu empfehlen?"
+												}
+											]
+										}
+									]
+								},
+								"answers": [
+									{
+										"kind": "correct",
+										"label": {
+											"type": "doc",
+											"content": [
+												{
+													"type": "paragraph",
+													"content": [
+														{
+															"type": "text",
+															"text": "Die vorliegenden Forschungsdaten sind in keinem anderem Archiv zugänglich und haben einen historischen Wert."
+														}
+													]
+												}
+											]
+										}
+									},
+									{
+										"kind": "incorrect",
+										"label": {
+											"type": "doc",
+											"content": [
+												{
+													"type": "paragraph",
+													"content": [
+														{
+															"type": "text",
+															"text": "Eine Nachnutzung der Daten ist aufgrund von rechtlichen Vorgaben nur schwer möglich."
+														}
+													]
+												}
+											]
+										}
+									},
+									{
+										"kind": "correct",
+										"label": {
+											"type": "doc",
+											"content": [
+												{
+													"type": "paragraph",
+													"content": [
+														{
+															"type": "text",
+															"text": "Die Forschungsdaten wurden von einem großen Team über einen längeren Zeitraum erhoben und waren daher in der Erstellung sehr kostenintensiv."
+														}
+													]
+												}
+											]
+										}
+									},
+									{
+										"kind": "incorrect",
+										"label": {
+											"type": "doc",
+											"content": [
+												{
+													"type": "paragraph",
+													"content": [
+														{
+															"type": "text",
+															"text": "Die Forschungsdaten wurden bereits in zwei anderen Archiven abgesichert, damit sie nicht verloren gehen."
+														}
+													]
+												}
+											]
+										}
+									}
+								],
+								"successMessage": {
+									"type": "doc",
+									"content": [
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "Richtig! Historisch wertvolle und in der Erstellung kostenintensive Daten sollten archiviert werden."
+												}
+											]
+										}
+									]
+								},
+								"errorMessage": {
+									"type": "doc",
+									"content": [
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "Das stimmt nicht ganz. Schauen Sie sich die Kriterien noch einmal an und überlegen Sie, welche zwei Bedingungen für eine Archivierung sprechen."
+												}
+											]
+										}
+									]
+								}
+							}
+						}
+					]
+				}
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "H. Zusammenfassung"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Im letzten Kapitel der Reihe zum Datenmanagement geht es um digitale Langzeitarchivierung. Es wird erklärt, warum Langzeitarchivierung wichtig ist und wie sie sich von analoger Archivierung unterscheidet. Die Lernziele umfassen das Verständnis der Archivierungsbegriffe, das Erklären der Unterschiede zwischen analoger und digitaler Archivierung, das Finden und Vergleichen digitaler Langzeitarchive sowie die Planung und Umsetzung einer digitalen Langzeitarchivierung für eigene Projekte."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Schlussbemerkung"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Dieser Artikel wurde am 14.Juli 2022 vom ACDH-CH erstmals veröffentlicht."
+					}
+				]
+			}
+		]
+	},
+	"translations": [],
+	"dariah-national-consortia": [
+		"at"
+	],
+	"dariah-working-groups": [],
+	"doi": "https://hdl.handle.net/21.11159/019595c5-1d9f-711a-8c3b-326036aa778c"
+}

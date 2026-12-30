@@ -1,0 +1,2160 @@
+{
+	"title": "R you Ready? Data analysis in R",
+	"locale": "en",
+	"publication-date": "2025-09-02",
+	"version": "1.0.0",
+	"authors": [
+		"buschenhenke-floor"
+	],
+	"editors": [],
+	"contributors": [],
+	"tags": [
+		"data-visualisation",
+		"corpus-analysis"
+	],
+	"sources": [
+		"dariah"
+	],
+	"license": "cc-by-4.0",
+	"table-of-contents": true,
+	"summary": {
+		"content": "Using the reader survey R package LitRiddle, this resource offers a gentle introduction to tabular data analysis in Rstudio. Following along the code examples, students will learn about Rstudio, Markdown files, and how to explore, analyse and transform quantitative data in R."
+	},
+	"content-type": "training-module",
+	"content": {
+		"type": "doc",
+		"content": [
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Introduction"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "This tutorial demonstrates the building blocks of quantitative data analysis in the programming language R. We will introduce Rstudio, a free programme (IDE) in which you can create and run R scripts. The dataset we will explore comes from the Dutch National Readers' Survey, in which readers' judgements on 401 novels were captured. This dataset is wrapped in an R package called "
+					},
+					{
+						"type": "text",
+						"text": "litRiddle",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://www.rdocumentation.org/packages/litRiddle/versions/1.0.0"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": "."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "To make the most of this tutorial, I encourage you to first download R and Rstudio, and then open "
+					},
+					{
+						"type": "text",
+						"text": "this file",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "entry:media/data-analysis-in-r-data-analysisin-r-dariah-resource"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " in Rstudio. That way, you can try out the code for yourself, work through the exercises and modify the code when you take the next step of applying your new knowledge to your own data and your own research questions."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Learning outcomes"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "After completing this module, learners will be able to:"
+					}
+				]
+			},
+			{
+				"type": "bulletList",
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Use the main functionalities of Rstudio."
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Create R markdown files, understand their components, and export them."
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Perform the basic steps of quantitative data analysis in Rstudio, making use of the tidyverse syntax."
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Import datasets, inspect their data, create a plot, select information, add new columns to a table, understand ifelse statements, and group and summarise their data."
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Find their way around the litRiddle dataset, which contains Dutch readers' assessments of the (literary) quality of 401 popular Dutch and international novels."
+									}
+								]
+							},
+							{
+								"type": "horizontalRule"
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Preparatory notes"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "You can download and install R and Rstudio (in that order!) from:"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "https://posit.co/download/rstudio-desktop/",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://posit.co/download/rstudio-desktop/"
+								}
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "You can download the tutorial file "
+					},
+					{
+						"type": "text",
+						"text": "here",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "entry:media/data-analysis-in-r-data-analysisin-r-dariah-resource"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": "  "
+					},
+					{
+						"type": "text",
+						"text": "a",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": "nd open it with Rstudio. The text is identical to this webpage. You can also read through the steps below, "
+					},
+					{
+						"type": "text",
+						"text": "but the code samples are not executable.",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "blockquote",
+				"content": [
+					{
+						"type": "paragraph",
+						"content": [
+							{
+								"type": "text",
+								"text": "The code output is given below the code blocks, though, marked like this, with a black bar in front."
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Getting started with Rstudio & R markdown"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Before you begin this module, you should familiarise yourself with R and RStudio.  If this is your first time using these tools, we recommend that you take a look at the tutorials available via the links below before continuing with this module:"
+					}
+				]
+			},
+			{
+				"type": "bulletList",
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Tutorial on Rstudio",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "https://docs.posit.co/ide/user/"
+												}
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Overview",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "https://docs.posit.co/ide/user/ide/guide/ui/ui-panes.html"
+												}
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " of the four base elements of the User Interface."
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Executing code",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "https://docs.posit.co/ide/user/ide/guide/code/execution.html"
+												}
+											}
+										]
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 3
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "R Markdown files"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Many different types of files can be created in Rstudio, including Python files. The filetype we will work with is .Rmd, an R Markdown file. Markdown files combine text and code, allowing you to integrate the code output, such as a graph or a table, with your report. The advantage here is that others can see both your analyses and the computational steps you took to create your output. Markdown files can be exported into various formats (pdf, Word, html), for easy sharing with others. Before exporting, you can also customise which parts of the document to show or keep hidden. For example, you can hide your code blocks, but keep their output."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Let's check out some functions of a Markdown file. When you have this file open in Rstudio, you will notice at the left top the options 'Source' and 'Visual' mode. The source mode reveals the code used for text layout. The visual mode is easier to use for now."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Then, at the right-hand side of the document, you see a menu item called 'Outline': it is handy to keep that one active, to better navigate the file."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Under the 'Knit' menu, you will find the export options."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "You can add code blocks through the shortcut Ctrl-Alt-I or through the green square with the C."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "In this tutorial, you will find several exercises, where you are asked to adjust and write your own code. Correct answers to these exercises are to be found near the end of this document (there are many ways to correctly solve the exercises though)."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "The Riddle project - exploring literary quality"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "It is time to run our first code. In the code block below, you see lines with # in front of them as well as black text. The # 'comments' a line; treating it like text instead of code. You can easily comment and uncomment lines through placement of the hashtags. In the .rmd file, you can run a code block through pressing the green 'play' button on the top right, or through placing your cursor somewhere in the block and pressing Ctrl-Enter. The output of your code will show up directly underneath the code block. You will see some 'tidyverse_conflicts' in that output, which we can safely ignore."
+					}
+				]
+			},
+			{
+				"type": "codeBlock",
+				"attrs": {
+					"language": "r"
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "{r installing the packages}\n\n# these top two lines only need to be run once, you can put a # in front of the line to \n# deactivate the code \ninstall.packages('litRiddle')\ninstall.packages(\"tidyverse\")\n\n# here the packages are loaded into your workspace. These lines need to be run every time you're working with these packages.\n\nlibrary(litRiddle)\nlibrary(tidyverse)\n"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Now we have access to the dataset of the "
+					},
+					{
+						"type": "text",
+						"text": "Riddle of Literary Quality",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://literaryquality.huygens.knaw.nl/"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " project. This project investigated literariness by examining both readerly assessments of general and literary quality, as well as textual characteristics, for a corpus of 401 books: both original Dutch and translated works, in several genres of fiction (romance, suspense, literary fiction and other). 13,541 respondents have shared their opinions. Together, they provided 448,055 book reviews. Allthough, due to copyright concerns, the full texts of the novels are not available, the dataset does include word frequencies for the 5000 most frequent words, for each book, unlocking stylometric analyses for this corpus."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "A selection of publications from the Riddle-project",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Van Dalen-Oskam, K. (2023). "
+					},
+					{
+						"type": "text",
+						"text": "The Riddle of Literary Quality: A Computational Approach",
+						"marks": [
+							{
+								"type": "italic"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ". Amsterdam University Press. "
+					},
+					{
+						"type": "text",
+						"text": "https://library.oapen.org/handle/20.500.12657/63705",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://library.oapen.org/handle/20.500.12657/63705"
+								}
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Corina Koolen, Karina van Dalen-Oskam, Andreas van Cranenburgh, Erica Nagelhout (2020). Literary quality in the eye of the Dutch reader: The National Reader Survey. "
+					},
+					{
+						"type": "text",
+						"text": "Poetics",
+						"marks": [
+							{
+								"type": "italic"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " 79: 101439, "
+					},
+					{
+						"type": "text",
+						"text": "https://doi.org/10.1016/j.poetic.2020.101439",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://doi.org/10.1016/j.poetic.2020.101439"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": "."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Corina Koolen (2018). "
+					},
+					{
+						"type": "text",
+						"text": "Reading beyond the female. The relationship between perception of author gender and literary quality",
+						"marks": [
+							{
+								"type": "italic"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ". "
+					},
+					{
+						"type": "text",
+						"text": "PhD thesis",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "http://hdl.handle.net/11245.1/cb936704-8215-4f47-9013-0d43d37f1ce7"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " University of Amsterdam"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Andreas van Cranenburgh (2016). "
+					},
+					{
+						"type": "text",
+						"text": "Rich statistical parsing and literary language",
+						"marks": [
+							{
+								"type": "italic"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ". "
+					},
+					{
+						"type": "text",
+						"text": "PhD thesis",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "http://hdl.handle.net/11245/1.543163"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " University of Amsterdam ("
+					},
+					{
+						"type": "text",
+						"text": "revised version",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "http://andreasvc.github.io/phdthesis_v1.1.pdf"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": "; "
+					},
+					{
+						"type": "text",
+						"text": "errata",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "http://andreasvc.github.io/phderrata.txt"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ")."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "The litRiddle package"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "In Rstudio, running the code below will open the introduction to the package, in the 'Help' tab. Here you can find out about the three combinable tables of reader survey data, as well as some helpful code snippets to get you started with exploring this dataset. You are free to use this dataset for your own research, but please include a reference to the package. The vignette includes citation information."
+					}
+				]
+			},
+			{
+				"type": "codeBlock",
+				"attrs": {
+					"language": "r"
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": " {r accessing the readme of litriddle }\nvignette('litRiddle')"
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "The wonderful world of tidyverse"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "The other package that is loaded is called tidyverse. It can help with all steps of data analysis, from loading and cleaning your data to visualising it in graphs and charts. If you would like to learn more about tidyverse, and the data philosophy behind it, this is the manual:"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "https://r4ds.hadley.nz/",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://r4ds.hadley.nz/"
+								}
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "'Base' R can do lots of the things the tidyverse can do too, but the tidyverse functions are more intuitive and user-friendly."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Usually, the first step would be loading your data in the working directory, so that Rstudio can access it. Now, as we will work with the data from the litRiddle package, we can do this through the code below - it works a bit differently when you have your own files to work with. The second step would be inspection and cleaning - as this data is already in mint condition, we will also skip the cleaning. So let's check out the data!"
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Data inspection"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "In the code block below, you see part of the syntax of R. The first line, between { } is the title of the code block. The two lines of code both have the format function(object). Our object in this case is the table 'books'."
+					}
+				]
+			},
+			{
+				"type": "codeBlock",
+				"attrs": {
+					"language": "r"
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "{r using data and head}\ndata(books)\n# data loads the table in the working environment\n\n# head displays the first five rows of a table\nhead(books)"
+					}
+				]
+			},
+			{
+				"type": "blockquote",
+				"content": [
+					{
+						"type": "table",
+						"content": [
+							{
+								"type": "tableRow",
+								"content": [
+									{
+										"type": "tableHeader",
+										"content": [
+											{
+												"type": "paragraph"
+											}
+										]
+									},
+									{
+										"type": "tableHeader",
+										"content": [
+											{
+												"type": "paragraph",
+												"content": [
+													{
+														"type": "text",
+														"text": "short.title",
+														"marks": [
+															{
+																"type": "bold"
+															}
+														]
+													}
+												]
+											}
+										]
+									},
+									{
+										"type": "tableHeader",
+										"content": [
+											{
+												"type": "paragraph",
+												"content": [
+													{
+														"type": "text",
+														"text": "author",
+														"marks": [
+															{
+																"type": "bold"
+															}
+														]
+													}
+												]
+											}
+										]
+									},
+									{
+										"type": "tableHeader",
+										"content": [
+											{
+												"type": "paragraph",
+												"content": [
+													{
+														"type": "text",
+														"text": "title.english",
+														"marks": [
+															{
+																"type": "bold"
+															}
+														]
+													}
+												]
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableRow",
+								"content": [
+									{
+										"type": "tableCell",
+										"content": [
+											{
+												"type": "paragraph",
+												"content": [
+													{
+														"type": "text",
+														"text": "1"
+													}
+												]
+											}
+										]
+									},
+									{
+										"type": "tableCell",
+										"content": [
+											{
+												"type": "paragraph",
+												"content": [
+													{
+														"type": "text",
+														"text": "Rosnay_HaarNaamWas"
+													}
+												]
+											}
+										]
+									},
+									{
+										"type": "tableCell",
+										"content": [
+											{
+												"type": "paragraph",
+												"content": [
+													{
+														"type": "text",
+														"text": "Rosnay, Tatiana de"
+													}
+												]
+											}
+										]
+									},
+									{
+										"type": "tableCell",
+										"content": [
+											{
+												"type": "paragraph",
+												"content": [
+													{
+														"type": "text",
+														"text": "Sarah's Key"
+													}
+												]
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableRow",
+								"content": [
+									{
+										"type": "tableCell",
+										"content": [
+											{
+												"type": "paragraph",
+												"content": [
+													{
+														"type": "text",
+														"text": "2"
+													}
+												]
+											}
+										]
+									},
+									{
+										"type": "tableCell",
+										"content": [
+											{
+												"type": "paragraph",
+												"content": [
+													{
+														"type": "text",
+														"text": "Zwagerman_Duel"
+													}
+												]
+											}
+										]
+									},
+									{
+										"type": "tableCell",
+										"content": [
+											{
+												"type": "paragraph",
+												"content": [
+													{
+														"type": "text",
+														"text": "Zwagerman, Joost"
+													}
+												]
+											}
+										]
+									},
+									{
+										"type": "tableCell",
+										"content": [
+											{
+												"type": "paragraph",
+												"content": [
+													{
+														"type": "text",
+														"text": "Duel"
+													}
+												]
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableRow",
+								"content": [
+									{
+										"type": "tableCell",
+										"content": [
+											{
+												"type": "paragraph",
+												"content": [
+													{
+														"type": "text",
+														"text": "3"
+													}
+												]
+											}
+										]
+									},
+									{
+										"type": "tableCell",
+										"content": [
+											{
+												"type": "paragraph",
+												"content": [
+													{
+														"type": "text",
+														"text": "Abdolah_Kraai"
+													}
+												]
+											}
+										]
+									},
+									{
+										"type": "tableCell",
+										"content": [
+											{
+												"type": "paragraph",
+												"content": [
+													{
+														"type": "text",
+														"text": "Abdolah, Kader"
+													}
+												]
+											}
+										]
+									},
+									{
+										"type": "tableCell",
+										"content": [
+											{
+												"type": "paragraph",
+												"content": [
+													{
+														"type": "text",
+														"text": "The Crow"
+													}
+												]
+											}
+										]
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "The general concept of a 'tidy' table is that each row is a unique observation, and each column is a variable. This is also the case for the three tables in the litRiddle package."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "For less than super-tidy data, the summary would tell you how many NA's (missing values) there were, as well as if your columns are of the right data type (integer (whole number), double (number like 3.5) characters, time/date). You can also use it to check if the values are as would be expected. The summary gives you descriptive statistics for each column of the table. In the case of labels, such as the author names, this will be a count of the rows. So we can tell that Hollander, Loes den, is represented with 13 books in this table. For the column 'publication date', we can see that the oldest book in the corpus is from 2007, and the newest book is from 2013. If we look at the column word.count, we see that the mean length of the novels in this corpus is 109,052 words."
+					}
+				]
+			},
+			{
+				"type": "codeBlock",
+				"attrs": {
+					"language": "r"
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "{r summarise a table }\n\n#summary is a base R function, so you don't need special packages for this one\nsummary(books)\n\n"
+					}
+				]
+			},
+			{
+				"type": "blockquote",
+				"content": [
+					{
+						"type": "codeBlock",
+						"attrs": {
+							"language": "r"
+						},
+						"content": [
+							{
+								"type": "text",
+								"text": "                          short.title                    author                title    \n Abdolah_Koning                 :  1   Hollander, Loes den  : 13    De affaire    :  3  \n Abdolah_Kraai                  :  1   Baldacci, David      : 11    1 Fifth Avenue:  1  \n Adler-Olsen_Bedrijfsterrorist  :  1   Läckberg, Camilla    :  9   13 uur        :  1  \n Adler-Olsen_Dossier64          :  1   Vermeer, Suzanne     :  9    1953          :  1  \n Adler-Olsen_Fazantenmoordenaars:  1   Slaughter, Karin     :  7    1q84          :  1  \n Adler-Olsen_NoodkreetInFles    :  1   Vlugt, Simone van der:  7    22/11/63      :  1  \n (Other)                        :395   (Other)              :345    (Other)       :393  \n                 title.english      genre        book.id   \n *The Neighbour         :  2   Fiction :147   Min.   :  1  \n The Affair             :  2   Other   : 27   1st Qu.:101  \n *1953                  :  1   Romantic: 41   Median :201  \n *A Breeze              :  1   Suspense:186   Mean   :201  \n *A Carpet of Shards    :  1                  3rd Qu.:301  \n *A Corpse in the Closet:  1                  Max.   :401  \n (Other)                :393                               \n                              riddle.code \n 301-302 (VERTAALDE) LITERAIRE ROMAN:150  \n 305 LITERAIRE THRILLER             :111  \n 332 THRILLER                       : 55  \n Humoristisch-Romantisch*           : 23  \n Andere*                            : 20  \n Romantisch*                        : 17  \n (Other)                            : 25  \n                                         riddle.code.english translated          gender.author\n 301 Literary novel / 302 translated literary novel:150      no :152    female          :196  \n 305 Literary thriller                             :111      yes:249    male            :192  \n 332 Thriller                                      : 55                 unknown/multiple: 13  \n Humoristic-romantic                               : 23                                       \n Other                                             : 20                                       \n Romantic                                          : 17                                       \n (Other)                                           : 25                                       \n origin.author original.language         inclusion.criterion publication.date      first.print  \n NL     :150   EN     :180       bestseller        :364      Min.   :2007-06-04   Min.   :1983  \n US     :104   NL     :152       boekenweekgeschenk:  4      1st Qu.:2010-03-01   1st Qu.:2009  \n UK     : 67   SE     : 27       library           : 19      Median :2010-09-27   Median :2010  \n SE     : 27   IT     :  7       literair_juweeltje: 14      Mean   :2010-09-25   Mean   :2010  \n FR     :  7   SP     :  7                                   3rd Qu.:2011-06-27   3rd Qu.:2011  \n IT     :  7   DK     :  6                                   Max.   :2013-03-18   Max.   :2013  \n (Other): 39   (Other): 22                                                                      \n                                    publisher     word.count       type.count   \n Bruna Uitgevers B.V., A.W.              : 55   Min.   :  6362   Min.   : 1319  \n Bezige Bij b.v., Uitgeverij De          : 48   1st Qu.: 72588   1st Qu.: 5811  \n Ambo/Anthos B.V.                        : 44   Median :107790   Median : 7353  \n Samenw. uitgeverijen Meulenhoff Boekerij: 28   Mean   :109052   Mean   : 7542  \n House of Books B.V., The                : 27   3rd Qu.:138471   3rd Qu.: 9169  \n Luitingh-Sijthoff B.V., Uitgeverij      : 25   Max.   :354628   Max.   :17243  \n (Other)                                 :174                                   \n sentence.length.mean sentence.length.variance paragraph.count sentence.count \n Min.   : 6.668       Min.   : 3.672           Min.   :   75   Min.   :  511  \n 1st Qu.: 9.636       1st Qu.: 6.951           1st Qu.: 1967   1st Qu.: 6737  \n Median :10.853       Median : 7.949           Median : 2946   Median : 9683  \n Mean   :11.198       Mean   : 8.297           Mean   : 3254   Mean   : 9919  \n 3rd Qu.:12.273       3rd Qu.: 9.111           3rd Qu.: 4279   3rd Qu.:12708  \n Max.   :20.890       Max.   :18.273           Max.   :11933   Max.   :34436  \n                                                                              \n paragraph.length.mean    raw.TTR         sampled.TTR    \n Min.   :  7.07        Min.   :0.02960   Min.   :0.1838  \n 1st Qu.: 28.73        1st Qu.:0.06050   1st Qu.:0.2365  \n Median : 34.61        Median :0.07010   Median :0.2525  \n Mean   : 38.03        Mean   :0.08162   Mean   :0.2548  \n 3rd Qu.: 43.22        3rd Qu.:0.08740   3rd Qu.:0.2724  \n Max.   :228.25        Max.   :0.26200   Max.   :0.3704  "
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "If you have forgotten the variable names, the code below is very convenient."
+					}
+				]
+			},
+			{
+				"type": "codeBlock",
+				"attrs": {
+					"language": "r"
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "{r column names}\nnames(books)"
+					}
+				]
+			},
+			{
+				"type": "blockquote",
+				"content": [
+					{
+						"type": "codeBlock",
+						"attrs": {
+							"language": "r"
+						},
+						"content": [
+							{
+								"type": "text",
+								"text": " [1] \"short.title\"              \"author\"                   \"title\"                   \n [4] \"title.english\"            \"genre\"                    \"book.id\"                 \n [7] \"riddle.code\"              \"riddle.code.english\"      \"translated\"              \n[10] \"gender.author\"            \"origin.author\"            \"original.language\"       \n[13] \"inclusion.criterion\"      \"publication.date\"         \"first.print\"             \n[16] \"publisher\"                \"word.count\"               \"type.count\"              \n[19] \"sentence.length.mean\"     \"sentence.length.variance\" \"paragraph.count\"         \n[22] \"sentence.count\"           \"paragraph.length.mean\"    \"raw.TTR\"                 \n[25] \"sampled.TTR\"             "
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Apart from 'books', the tables 'respondents' and 'reviews' are also present. Pick one and activate it, then check the contents using one of the methods above - by writing your code in this next code block."
+					}
+				]
+			},
+			{
+				"type": "codeBlock",
+				"attrs": {
+					"language": "r"
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "{r excercise 1: data loading and inspecting}\n"
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Exploring through plots"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "There are translated and Dutch books in the corpus, and there is also a column indicating the original language. Let's create a plot that shows us how many books are written in each of these languages. The plot is built using 'ggplot', which is part of the tidyverse. It is highly adaptable, but we will keep it simple for now. Here is a cheatsheet with most of the plotting options: "
+					},
+					{
+						"type": "text",
+						"text": "https://github.com/rstudio/cheatsheets/blob/main/data-visualization.pdf",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://github.com/rstudio/cheatsheets/blob/main/data-visualization.pdf"
+								}
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "codeBlock",
+				"attrs": {
+					"language": "r"
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "{r bar plot for original language}\n\n# ggplot syntax starts off with the function(object) structure again, and then uses '+' symbols to connect various ingredients. In this case a bar plot function is added, called 'geom_bar'. A bar_plot counts the number of occurences, so rows, which in our case are books.\n\nggplot(books)+\n   # the structure is (aes(variable X, variable Y, other properties))\n  geom_bar(aes(original.language))\n# original.language is the name of one of the columns in 'books'. "
+					}
+				]
+			},
+			{
+				"type": "blockquote",
+				"content": [
+					{
+						"type": "figure",
+						"attrs": {
+							"image": "data-analysis-in-r-barplotwithlanguage",
+							"caption": {
+								"type": "doc",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "A barplot showing the count of books from different languages in the litRiddle corpus."
+											}
+										]
+									}
+								]
+							},
+							"alignment": "stretch",
+							"disableLightbox": false
+						}
+					}
+				]
+			},
+			{
+				"type": "codeBlock",
+				"attrs": {
+					"language": "r"
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "{r bar plot for original language with riddle codes}\nggplot(books)+\n  # 'fill' is the colour of the bars - you can take another variable and add it here.\n  #  riddle.code.english is a column from our table 'books'.\n  geom_bar(aes(original.language, fill = riddle.code.english))"
+					}
+				]
+			},
+			{
+				"type": "blockquote",
+				"content": [
+					{
+						"type": "figure",
+						"attrs": {
+							"image": "data-analysis-in-r-barplotwithfillforgenre",
+							"caption": {
+								"type": "doc",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "A barplot showing the count of books from different languages. Their genre codes are shown through the colouring of the bars."
+											}
+										]
+									}
+								]
+							},
+							"alignment": "stretch",
+							"disableLightbox": false
+						}
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "We see that the Scandi thriller trend is present; Norwegian (NO), Danish (DK), Swedish (SE) and Icelandic (IS) books are predominantly Literary Thrillers."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "For the next exercise, create a new barplot of the riddle.code.english, to see how many books have got each genre labelling."
+					}
+				]
+			},
+			{
+				"type": "blockquote",
+				"content": [
+					{
+						"type": "codeBlock",
+						"attrs": {
+							"language": "r"
+						},
+						"content": [
+							{
+								"type": "text",
+								"text": "{r excercise 2: creating a ggplot}\n \n# add this bit to the end of your code to flip the x and y axes \n# else the labels on the x-axis are unreadable\n# in a ggplot, the + symbol should be on the same line as the preceding code. \n+coord_flip()"
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "If you're curious to see more visualisations of this dataset, visit "
+					},
+					{
+						"type": "text",
+						"text": "https://karinavdo.github.io/RiddleOfLiteraryQuality/",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://karinavdo.github.io/RiddleOfLiteraryQuality/"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " for interactive versions of the plots used in the book "
+					},
+					{
+						"type": "text",
+						"text": "The Riddle of Literary Quality: A Computational Approach",
+						"marks": [
+							{
+								"type": "italic"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ". (Van Dalen-Oskam, 2023)"
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Transforming data"
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 3
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Filter and select"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Which of these books were translated from Italian (IT) into Dutch? We could open the big table and scroll around or sort a column to find out, but if we want to calculate something only for the Italian books, it is more efficient to filter and make a new table with the selection. In the tidyverse:"
+					}
+				]
+			},
+			{
+				"type": "bulletList",
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Filter = selecting rows (in this case, books)"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Select = selecting columns."
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "For the next exercise, change the 'IT' below to another language and rerun the code. Create a new selection by adding the column with the author's gender.  How many books are there in your selection?"
+					}
+				]
+			},
+			{
+				"type": "codeBlock",
+				"attrs": {
+					"language": "r"
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "{r exercise 3: using filter and select}\n# The %>% symbol is called a pipe - it passes on the output of one thing as the input\n# of the next thing. See https://r4ds.hadley.nz/workflow-style.html#sec-pipes\n\n# We copy books and give it the new name Italian.\nItalian <- books%>%\n   # 'is equal to' is ==\n  filter(original.language == 'IT')%>%\n  # Let's only look at titles and author \n  select(title, author)\n\n# Typing the name of a table will print it. \nItalian"
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 3
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Mutate"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "We can add columns to the table based on certain conditions that are taken from other columns, using the function 'mutate'. For example, let's say we want to create two new groups of books; one with a word count of 50,000 or less, which we want to call 'novella' and one for the rest, which we want to call 'novel'."
+					}
+				]
+			},
+			{
+				"type": "codeBlock",
+				"attrs": {
+					"language": "r"
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "{r mutate}\n#creating a second table - so we are not overwriting the original\nbooks2 <- books%>%\n  # novella_novel = the new column's name\n  # the ifelse has this structure(test, yes, no)\n  mutate(novella_novel = ifelse(word.count < 50001, 'novella', 'novel'))\n\n#view opens the table in a new tab - you can sort the column 'novella_novel' by \n# clicking the little arrow next to the header\nview(books2)\n\n# how many novella's are there?\n# note that now we are only summarising one column from the whole table, \n# using the structure table$column \nsummary(books2$novella_novel)"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "This gives us the following output:"
+					}
+				]
+			},
+			{
+				"type": "blockquote",
+				"content": [
+					{
+						"type": "codeBlock",
+						"attrs": {
+							"language": "r"
+						},
+						"content": [
+							{
+								"type": "text",
+								"text": "Length     Class      Mode \n      401 character character "
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "This is not yet informative.  The problem was that the new column was read as data type 'character' (you may also know that as 'string' or 'text' data). We need to factorise this column, that is, telling R to instead read it as a set of labels (called 'levels')."
+					}
+				]
+			},
+			{
+				"type": "codeBlock",
+				"attrs": {
+					"language": "r"
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "{r factorising a column}\n\n# both 'novel' and 'novella' are now turned into levels of a factor\n\nbooks2$novella_novel <- as.factor(books2$novella_novel)\n\n#this line gives us the names of the levels in this column\nlevels(books2$novella_novel)"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Now we get:"
+					}
+				]
+			},
+			{
+				"type": "blockquote",
+				"content": [
+					{
+						"type": "codeBlock",
+						"attrs": {
+							"language": "r"
+						},
+						"content": [
+							{
+								"type": "text",
+								"text": "[1] \"novel\"   \"novella\""
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "codeBlock",
+				"attrs": {
+					"language": "r"
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "{r summary count novellas}\nsummary(books2$novella_novel)\n"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "The summary counts the number of rows in each group:"
+					}
+				]
+			},
+			{
+				"type": "blockquote",
+				"content": [
+					{
+						"type": "codeBlock",
+						"attrs": {
+							"language": "r"
+						},
+						"content": [
+							{
+								"type": "text",
+								"text": "novel novella \n    349      52 "
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "For the next exercise, we will add a new column with two labels: 'non-fiction' for books whose riddle.code.english is one of three categories, and 'fiction' for all other books. Use the structure of the code in the codeblock 'mutate', so with the ifelse(test, yes, no), as your blueprint for your own code."
+					}
+				]
+			},
+			{
+				"type": "codeBlock",
+				"attrs": {
+					"language": "r"
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "{r exercise 4: mutate}\n\nriddle.code == 'Non-fiction [and more than one essay, KvDO]' | \nriddle.code == 'Non-fiction [and too old, and collection of essays, KvDO]'  | \nriddle.code == 'Non-fiction'\n\n# you can incorporate these lines into the ifelse statement of your new code \n# the '|' means 'OR'\n"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Once you can do this, you are a programmer ;)"
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 3
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Grouping and summarising"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "What is the mean sentence length for different genres of books? Maybe literary books have longer sentences?",
+						"marks": [
+							{
+								"type": "italic"
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "In order to answer this question, we need to employ two useful tricks: grouping our data by one variable (the genre), and then summarising another variable (mean sentence length) for each of the genres separately. This means we are creating a new table based on the original one."
+					}
+				]
+			},
+			{
+				"type": "codeBlock",
+				"attrs": {
+					"language": "r"
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "{r grouping and summarising data}\n\n#create a new table\n# the <- assigns the right part to the left part\ngenre_length <- books%>%\n  #this is grouping by genre\n   group_by(genre)%>%\n  # summarise makes the new table\n   summarise(mean(sentence.length.mean))\n\n#just writing the name of the table prints it  \ngenre_length"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "A boxplot visualisation offers a bit more information; not just the median (the middle value), but also the distribution of all datapoints. Within the 'box' are the middle 50% of datapoints, (in this case: the middle 200 books) and the line cutting through the box is the median value. The vertical lines above the boxes indicate the range of observed values that are within (1.5 * the range of values in the box) higher than the highest value still within the box. The lines underneath the boxes represent the values found that are within (1.5 * the range of values in the box) lower than the lowest value within the box. The occasional dots indicate outliers. For example, the dot at the top of the Romantic boxplot is a novel with a mean sentence length of 15.10 words. This is a bigger value than 11.34 (the highest value still within the box) + (1.5 x 2.20) = 14.64."
+					}
+				]
+			},
+			{
+				"type": "codeBlock",
+				"attrs": {
+					"language": "r"
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "{r boxplot for distribution}\nggplot(books)+geom_boxplot(aes(genre, sentence.length.mean))"
+					}
+				]
+			},
+			{
+				"type": "blockquote",
+				"content": [
+					{
+						"type": "figure",
+						"attrs": {
+							"image": "data-analysis-in-r-boxplotgenresentencelengths",
+							"caption": {
+								"type": "doc",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "A boxplot showing the distribution of the mean sentence length for books in the litRiddle corpus."
+											}
+										]
+									}
+								]
+							},
+							"alignment": "stretch",
+							"disableLightbox": false
+						}
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Are translated books less lexically rich than Dutch books?",
+						"marks": [
+							{
+								"type": "italic"
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "For this question, we need to look at the sampled TTR = the type-token ratio. A type = unique word, token = a word's occurrence. Although this is a different question, you can use exactly the same steps to answer it, namely grouping and summarising the data."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Can you try and write your own code? The columns you need are called 'translated' and 'sampled.TTR'"
+					}
+				]
+			},
+			{
+				"type": "codeBlock",
+				"attrs": {
+					"language": "r"
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "{r excercise 5: translation and TTR}"
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Running a statistical test"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "A next step for both of these questions would be to run a statistical test. Statistical testing helps us figure out if a result we see in data is likely real or just due to random chance. We compare one or more independent variables (something we change, like through an intervention, or different groups of things, like book genre) to a dependent variable (the outcome we measure, like sentence length or reader ratings). If the relationship looks strong enough, the test checks whether it’s statistically significant, meaning unlikely to have happened by accident. If the results are not significant, this does not mean there is definitely no relationship at all, but it does mean more study is needed to discover those."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Let's test the relationship between translation and lexical richness, by running an independent samples t-test. Many tests are available in base R, and others can be used through packages. The examples below are all a part of base R."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Selecting the rights test for your research question requires some knowledge of statistics - if you are new to that, "
+					},
+					{
+						"type": "text",
+						"text": "Seeing theory",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://seeing-theory.brown.edu/#firstPage"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " is a resource aimed at beginners."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "In this particular case, an independent samples t-test was selected because our independent variable is a grouping variable with two groups (translated versus non-translated books). Each measurement only belongs to one of the two groups, hence 'independent samples'. Our dependent variable is numerical (the mean type-token ratio)."
+					}
+				]
+			},
+			{
+				"type": "codeBlock",
+				"attrs": {
+					"language": "r"
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "{r running a statistical test}\n# independent 2-group t-test\nt.test(books$sampled.TTR~books$translated) \n# where y is numeric and x is a binary factor"
+					}
+				]
+			},
+			{
+				"type": "blockquote",
+				"content": [
+					{
+						"type": "codeBlock",
+						"attrs": {
+							"language": "r"
+						},
+						"content": [
+							{
+								"type": "text",
+								"text": "Welch Two Sample t-test\n\ndata:  books$sampled.TTR by books$translated\nt = 2.7949, df = 253.45, p-value = 0.005589\nalternative hypothesis: true difference in means between group no and group yes is not equal to 0\n95 percent confidence interval:\n 0.002654899 0.015322511\nsample estimates:\n mean in group no mean in group yes \n        0.2603875         0.2513988 "
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "The p-value is the number the test produces to show how much evidence we have against pure chance: the smaller it is, the stronger the evidence. We decide on a p-value cut-off point in advance of running the test. For humanities research, it is usually set at 0.05. The not-translated books (called 'group no' in the output) have a significantly (p < 0.01) higher mean TTR (0.26) than the translated books (0.25)."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Let's have a look at the sentence length & genre question too. Instead of a t-test we can use a one way ANOVA. T-tests are suitable when there are two groups, and here there are 4 different groups (genres)."
+					}
+				]
+			},
+			{
+				"type": "codeBlock",
+				"attrs": {
+					"language": "r"
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "{r running a one way anova test on sentence length & genre}\n# Compute the analysis of variance\nanova <- aov(books$sentence.length.mean ~ books$genre)\n# Summary of the analysis\nsummary(anova)\n"
+					}
+				]
+			},
+			{
+				"type": "blockquote",
+				"content": [
+					{
+						"type": "codeBlock",
+						"attrs": {
+							"language": "r"
+						},
+						"content": [
+							{
+								"type": "text",
+								"text": "     Df Sum Sq Mean Sq F value   Pr(>F)    \nbooks$genre   3  260.9   86.96   18.58 2.68e-11 ***\nResiduals   397 1857.9    4.68    "
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "The one way ANOVA tells us that there is a significant difference between the genres for the mean sentence length. The Pr (>F) value, notated as 2.68e-11 *** in the output, (0.0000000000268 in regular numbers) is smaller than 0.05."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "However, the ANOVA does not yet tell us which of the four genres differ significantly from each other. For this we perform a Tukey test. Looking at the 'p adj' column in the output below, can you see which genres differ from each other in a significant way? (significant = the value here should be < 0.05)"
+					}
+				]
+			},
+			{
+				"type": "codeBlock",
+				"attrs": {
+					"language": "r"
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "{r}\nTukeyHSD(anova)"
+					}
+				]
+			},
+			{
+				"type": "blockquote",
+				"content": [
+					{
+						"type": "codeBlock",
+						"attrs": {
+							"language": "r"
+						},
+						"content": [
+							{
+								"type": "text",
+								"text": " Tukey multiple comparisons of means\n    95% family-wise confidence level\n\nFit: aov(formula = books$sentence.length.mean ~ books$genre)\n\n$`books$genre`\n                        diff       lwr        upr     p adj\nOther-Fiction     -0.7566841 -1.925283  0.4119150 0.3406922\nRomantic-Fiction  -1.8081351 -2.793869 -0.8224009 0.0000183\nSuspense-Fiction  -1.6783662 -2.294306 -1.0624261 0.0000000\nRomantic-Other    -1.0514509 -2.434737  0.3318356 0.2046489\nSuspense-Other    -0.9216821 -2.071113  0.2277490 0.1652009\nSuspense-Romantic  0.1297689 -0.833164  1.0927018 0.9855475\n"
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Exporting a markdown file"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "To end our exploration of R and the litRiddle corpus, you can try to 'Knit' the markdown file by selecting your preferred output from the dropdown menu next to the ball of yarn in the menu bar. Knitting is useful when you want to share the output of your work with others, for example when you want to submit your work to a journal. You can export your file as Word, pdf, or html - and other options are available through packages, and you can tweak what to show for each code block. For example, you could preserve certain output but not show any code in your knitted document."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Knitting only works when all code works; if you have not completed the exercises, there will be some code fragments that hinder the knitting. You can work around this by either 'commenting' these lines through placing a # in front of them, or by preventing the whole code block from running. This can be done by clicking on the gear icon in the right top hand of a code block, and under 'Output' select 'Show nothing (don't run code)'."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Once you have successfully knitted an output file, it will show up under the tab Files at the right-hand side of the Rstudio screen."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Conclusion"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "After reading and working through this resource, you have hopefully gained an understanding of the quantitative data analysis workflow in R, from inspecting your raw data, to selecting and transforming it, to answering your research questions. Learning how to code for data analysis is best done through doing, and therefore I encourage you to start your own project and apply what you have learned here to your own work."
+					}
+				]
+			},
+			{
+				"type": "horizontalRule"
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Answers to the exercises"
+					}
+				]
+			},
+			{
+				"type": "codeBlock",
+				"attrs": {
+					"language": "r"
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "{r exercise 1}\n\ndata(respondents)\nglimpse(respondents)\n# or:\nnames(respondents)\n# or:\nsummary(respondents)\n# or:\nhead(respondents)\n\n{r exercise 2}\nggplot(books)+\n    geom_bar(aes(riddle.code))+\n  coord_flip()\n\n{r exercise 3}\nswedish <- books%>%\n  # change the 'IT' below to another language and rerun the code\n  filter(original.language == 'SE')%>%\n  # Let's only check out titles and author \n  # select(title, author)\n  # now also add the column with the author's gender \n  select(title, author, gender.author)\nswedish\n\n{r exercise 4}\n# add a new column with two labels: 'non-fiction' for books whose riddle.code is one of three categories: \n\n books3 <- books2%>%\n  mutate(fictionality = ifelse(riddle.code.english == 'Non-fiction [and more than one essay, KvDO]' | \nriddle.code.english == 'Non-fiction [and too old, and collection of essays, KvDO]'  | \nriddle.code.english == 'Non-fiction', 'non-fiction', 'fiction'))\n#view(books3)\n\n{r exercise 5}\ntrans_ttr <- books%>%\n    group_by(translated)%>%\n    summarise(mean(sampled.TTR))\ntrans_ttr\n"
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Taking the next step"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "When you start working with your own material in Rstudio, it is highly recommended to create 'Projects'; basically a working directory that keeps your data, scripts and plots all in one place. See this excellent resource for setting up projects (and working with Rstudio in general): "
+					},
+					{
+						"type": "text",
+						"text": "https://intro2r.com/rsprojs.html",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://intro2r.com/rsprojs.html"
+								}
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Then, you will need to import your data. The same resource will show you how to do that: "
+					},
+					{
+						"type": "text",
+						"text": "https://intro2r.com/importing-data.html",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://intro2r.com/importing-data.html"
+								}
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "If you get stuck coding, at "
+					},
+					{
+						"type": "text",
+						"text": "Stackoverflow",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://stackoverflow.com/questions"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " you will probably find the answer to your question, as provided by humans. You can also use Chat-GPT or other AI support, but make sure you understand and can test the solutions it offers you - as it occasionally does hallucinate and can provide working code that solves a different problem from the one you have prompted it with."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "If you are working with textual rather than numeric data, this is the parallel approach to the Tidyverse: Tidytext ("
+					},
+					{
+						"type": "text",
+						"text": "https://www.tidytextmining.com/",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://www.tidytextmining.com/"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " )"
+					}
+				]
+			}
+		]
+	},
+	"translations": [],
+	"dariah-national-consortia": [],
+	"dariah-working-groups": [],
+	"doi": "https://hdl.handle.net/21.11159/01990b1b-2502-75ea-bcce-eef03e96aa63"
+}

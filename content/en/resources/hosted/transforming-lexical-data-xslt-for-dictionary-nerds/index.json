@@ -1,0 +1,5835 @@
+{
+	"title": "Transforming Lexical Data: XSLT for Dictionary Nerds",
+	"locale": "en",
+	"publication-date": "2022-01-02",
+	"version": "1.0.0",
+	"authors": [
+		"tasovac-toma"
+	],
+	"editors": [],
+	"contributors": [],
+	"tags": [
+		"lexicography"
+	],
+	"sources": [
+		"dariah"
+	],
+	"license": "cc-by-4.0",
+	"table-of-contents": true,
+	"summary": {
+		"content": "The course builds upon Extracting Lexical Data: XPath for Dictionary Nerds and introduces the basics of XSL Transformations (XSLT), a standard language for transforming XML documents."
+	},
+	"content-type": "training-module",
+	"content": {
+		"type": "doc",
+		"content": [
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "The course builds upon Extracting Lexical Data: XPath for Dictionary Nerds and introduces the basics of XSL Transformations (XSLT), a standard language for transforming XML documents. After explaining the basic syntax and processing model of XSLT (stylesheet declarations, templates, pattern matching etc.), the course will guide students through a number of real-life dictionary-specific scenarios (renaming, adding or removing elements and attributes, rearranging and sorting elements, performing tests, hiding and showing portions of the dictionary content etc.) in order to help them improve their skills. At the end of this course, students will be able to write their own XSLT stylesheets to transform lexicographic data."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Learning Outcomes"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Upon completion of this course, students will be able to"
+					}
+				]
+			},
+			{
+				"type": "bulletList",
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "understand the basic syntax and processing model of XSLT"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "assess different use-case scenarios for XPath and XSLT"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "write their own XSLT stylesheets to transform lexicographic data"
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Introduction"
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 3
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "What is XSLT?"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "XSLT (Extensible Stylesheet Language Transformations) is a standard, XML-based programming language for transforming XML documents."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "With XSLT, an XML file can be transformed into:"
+					}
+				]
+			},
+			{
+				"type": "orderedList",
+				"attrs": {
+					"start": 1
+				},
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "a different kind of XML (for instance, if you decide to rename your elements, change your attribute values or altogether express the content of your file using a different XML vocabulary or schema)."
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "HTML, for displaying your content in a web-browser; or"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "an altogether different format, such as, for instance, PDF."
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 3
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "What is an XSLT stylesheet?"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "An XSLT stylesheet is a script which defines rules for transforming XML files using the XSLT langauge. In this course, you will learn how to write your own stylesheets to trasnform lexicographic data."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 3
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "What is an XSLT processor?"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "To perform an XSLT trasnformation, you will need an XSLT processor or a text editor which comes with a bundled XSLT Processor."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "An XSLT processor is a piece of software which takes one or more XML files as input and applies rules defined in XSLT stylesheet(s) in order to produce the desired output."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "In this course, we'll be using Oxygen XML Editor."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 3
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Prerequisites"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "You should already be familiar with the fundamentals of XML and XPath. If not, you could visit the sections on XML in "
+					},
+					{
+						"type": "text",
+						"text": "Capturing, Modeling and Transforming Lexical Data: An Introduction",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "entry:resources-hosted/capturing-modeling-and-transforming-lexical-data-an-introduction"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ", and "
+					},
+					{
+						"type": "text",
+						"text": "Extracting Lexicographic Data: XPath for Dictionary Nerds",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "entry:resources-hosted/xpath-for-dictionary-nerds"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": "."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "This really bears repeating: you can't do XSLT without XPath. This is because XSLT uses XPath to identify the parts of the XML that you want to transform."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 3
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "The logic of XSLT"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "XSLT was created specifically for trasnforming XML. It's data-centric, purpose-built and quite clever: unlike general programming languages, which can be used to create all sorts of different pieces of software, XSLT does one thing, and it does it well. (Calm down, XSLT afficionados! XSLT "
+					},
+					{
+						"type": "text",
+						"text": "is",
+						"marks": [
+							{
+								"type": "italic"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " very powerful and can do many things, but we're trying to make a point here.)"
+					}
+				]
+			},
+			{
+				"type": "figure",
+				"attrs": {
+					"image": "transforming-lexical-data-xslt-for-dictionary-nerds-cat",
+					"caption": {
+						"type": "doc",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Like a lazy cat, XSLT will always go for the absolute minimum! (Photo by "
+									},
+									{
+										"type": "text",
+										"text": "@ludemeula",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "https://unsplash.com/photos/9UUoGaaHtNE"
+												}
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": ")"
+									}
+								]
+							}
+						]
+					},
+					"alignment": "right-one-half",
+					"disableLightbox": false
+				}
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "When you start writing and using XSLT stylesheets, you will notice a particular kind of slacker logic: XSLT never wants you to go for anything but the bare minimum! Instead of writing specific rules for each and every element in your XML tree, XSLT teaches you to do more by doing less. You will write one generic, default rule, which will cover all your elements and attributes unless you add specific templates to override them."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Why is this cool? Just imagine how much effort it would take to write explicit rules for every single element in your dictionary if all you want to do is, for instance, change the numbering of your senses, or add brackets around your usage labels? XSLT makes it possible to write specific transformation rules or "
+					},
+					{
+						"type": "text",
+						"text": "templates",
+						"marks": [
+							{
+								"type": "italic"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ", as they are known in the XSLT universe, and apply them only there where you want to see something other than the default behavior."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "If your stylesheet does not contain any templates of your own, XSLT will output all the plain text from your XML without any markup. In other words, unless you instruct your XSLT processor ohterwise, it will navigate from the top of your XML tree (in our case, most likely from the root "
+					},
+					{
+						"type": "text",
+						"text": "/TEI",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " node ) all the way down, outputting text whenever it encounters it. This is probably not particularly useful -- after all, you encoded your dictionary in TEI XML so that you can do more interesting things than simply strip the file of all markup -- but it illustrates the power of defaults in XSLT."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Your first XSLT transformation"
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 3
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Get the files"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "To proceed with this course, you will need to get some files and make sure you know how to create and apply XSLT stylesheets in oXygen XML Editor."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "TODO: Add instructions for downloading the files from the DARIAH lexical resources Github."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "When you click on the project file, "
+					},
+					{
+						"type": "text",
+						"text": "XSLTforDictionaryNerds.xpr",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " the project will open in oXygen. You should see something like this:"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "TODO: Add screenshot (when all the files to be used in this course can be seen in the project file.)"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "To get us started, in your Project View, click on the file "
+					},
+					{
+						"type": "text",
+						"text": "johnson-in-bad-TEI.xml",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ". As the title suggests, this is not a \"good\" TEI file. And oXygen will tell you the same by:"
+					}
+				]
+			},
+			{
+				"type": "bulletList",
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "underlining problematic content in the main editing pane;"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "displying red markers in the right-side vertical stripe; and"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "displaying the overall result of the failed validation in at the bottom of the screen with a total number of errors."
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "inlineImage",
+						"attrs": {
+							"image": "transforming-lexical-data-xslt-for-dictionary-nerds-04"
+						}
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "We will create an XSLT stylesheet to fix all these errors."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 3
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Create a new stylesheet"
+					}
+				]
+			},
+			{
+				"type": "orderedList",
+				"attrs": {
+					"start": 1
+				},
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Click the New button (which looks like an empty sheet of paper) on the toolbar or select File > New from the main menu."
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "If you don't see \"XSLT Stylesheet\" in the popup window, type \"XSLT\" in the filter search box."
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Click on \"XSLT Stylesheet\" to select it as the document type you want to create."
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Check the \"Save as\" checkbox and specify the file path. You can enter the file path by hand or choose the folder on your file system by clicking on the yellow folder icon next to the default file path. Make sure that you save the newly created stylesheet in the same folder as your "
+									},
+									{
+										"type": "text",
+										"text": "johnson-in-bad-TEI.xml",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " and name it "
+									},
+									{
+										"type": "text",
+										"text": "johnson2TEI.xsl",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": "."
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "inlineImage",
+						"attrs": {
+							"image": "transforming-lexical-data-xslt-for-dictionary-nerds-05"
+						}
+					}
+				]
+			},
+			{
+				"type": "orderedList",
+				"attrs": {
+					"start": 5
+				},
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Click on the blue \"Create\" button."
+									}
+								]
+							},
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "This will create a new stylesheet file with the so-called "
+									},
+									{
+										"type": "text",
+										"text": "stylesheet declaration",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": ", i.e. the "
+									},
+									{
+										"type": "text",
+										"text": "<xsl:stylesheet>",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " element which tells the processor that this file is indeed an XSLT stylesheet:"
+									}
+								]
+							},
+							{
+								"type": "codeBlock",
+								"attrs": {
+									"language": "xml"
+								},
+								"content": [
+									{
+										"type": "text",
+										"text": "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n<xsl:stylesheet\n  xmlns:xsl=\"http://www.w3.org/1999/XSL/Transform\"\n  xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n  exclude-result-prefixes=\"xs\"\n  version=\"2.0\"\n>\n\n</xsl:stylesheet>"
+									}
+								]
+							},
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "We'll explain a little later what these lines of code mean. But let's first finish setting up oXygen in such a way that we can view both our bad TEI "
+									},
+									{
+										"type": "text",
+										"text": "and",
+										"marks": [
+											{
+												"type": "italic"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " the XSLT stylesheet, and making sure that we can run an XSLT trasnformation. To do that:"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Select Window > Open perspective > XSLT Debugger from the main menu, or click on the XSLT icon in the upper right conrer of the main window. This will open the XSLT Debugger perspective, in which you will see both of your files side-by-side."
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "If you have other files open in oXygen, make sure that you've selected "
+									},
+									{
+										"type": "text",
+										"text": "johnson-in-bad-TEI.xml",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " from the XML dropdown menu in the upper left corner of the window, as well as "
+									},
+									{
+										"type": "text",
+										"text": "johson2TEI.xsl",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " in the XSL dropdown next to it."
+									}
+								]
+							},
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "inlineImage",
+										"attrs": {
+											"image": "transforming-lexical-data-xslt-for-dictionary-nerds-01"
+										}
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "To test the XSLT transformation in the Debugger Perspective, click, on the blue arrow icon below the XSL dropdow, or select Debugger > Run from the main menu."
+									}
+								]
+							},
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "inlineImage",
+										"attrs": {
+											"image": "transforming-lexical-data-xslt-for-dictionary-nerds-02"
+										}
+									}
+								]
+							},
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Congratulations! You've just run your first XSLT transformation. In the Output pane, to the right of your stylesheet, you will see that the text from your XML file has been copied without any markup. This is the result of the built-in default because you didn't provide any specific rules in your stylesheet."
+									}
+								]
+							},
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "inlineImage",
+										"attrs": {
+											"image": "transforming-lexical-data-xslt-for-dictionary-nerds-03"
+										}
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 3
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Stylesheet declaration"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "XSLT stylesheets are written in XML. So everything you already know about elements and attributes in XML will apply here as well."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "As you could see from the template created by oXygen for you, XSLT uses the "
+					},
+					{
+						"type": "text",
+						"text": "xsl",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " namespace to distinguish itself from the xml content it will be transforming."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Because we'll be working with TEI files for the rest of this course, let's learn how to adjust the default stylesheet declaration from oXygen to something that will make our life just a little bit easier when working with TEI."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Replace the content of "
+					},
+					{
+						"type": "text",
+						"text": "johnson2TEI.xsl",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " with this:"
+					}
+				]
+			},
+			{
+				"type": "codeBlock",
+				"attrs": {
+					"language": "xml"
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "  <?xml version=\"1.0\" encoding=\"UTF-8\"?>\n  <xsl:stylesheet xmlns:xsl=\"http://www.w3.org/1999/XSL/Transform\"\n      xmlns:tei=\"http://www.tei-c.org/ns/1.0\"\n      exclude-result-prefixes=\"tei\"\n      xpath-default-namespace=\"http://www.tei-c.org/ns/1.0\"\n      version=\"3.0\">\n\n  </xsl:stylesheet>"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "You will notice several things:"
+					}
+				]
+			},
+			{
+				"type": "bulletList",
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "the namespace declaration for XSL itself: "
+									},
+									{
+										"type": "text",
+										"text": "xmlns:xsl=\"http://www.w3.org/1999/XSL/Transform\"",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " which will tell the XSLT processor that all the elements in the "
+									},
+									{
+										"type": "text",
+										"text": "xsl",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " namespace will contain trasnformation instructions;"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "the namespace declaration for TEI: "
+									},
+									{
+										"type": "text",
+										"text": "xmlns:tei=\"http://www.tei-c.org/ns/1.0\"",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": ", which will tell the XSLT processor that all the element in this namespace are TEI content;"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "the "
+									},
+									{
+										"type": "text",
+										"text": "exclude-result-prefixes",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " attribute wtih a signle value "
+									},
+									{
+										"type": "text",
+										"text": "tei",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": ", which will tell the XSLT processor that it doesn't have to add explicit "
+									},
+									{
+										"type": "text",
+										"text": "tei",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " prefix to the output document, because we know that the entire document will be in TEI anyway, so that would be a little superflous;"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "the "
+									},
+									{
+										"type": "text",
+										"text": "xpath-default-namespace",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " attribute with the value "
+									},
+									{
+										"type": "text",
+										"text": "http://www.tei-c.org/ns/1.0",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " which declares the TEI namespace also to be default namespace for identifying nodes in the XML file. This way when you look for the "
+									},
+									{
+										"type": "text",
+										"text": "entry",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " node in your TEI file, you'll be able to type "
+									},
+									{
+										"type": "text",
+										"text": "//entry",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " as opposed to "
+									},
+									{
+										"type": "text",
+										"text": "//tei:entry",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": "; and"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "the "
+									},
+									{
+										"type": "text",
+										"text": "version",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " attribute, which instructs your XSLT processor which version of the XSLT language to use. In the rest of this course, we'll be using XSLT 3.0."
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "After you've replaced the content of your "
+					},
+					{
+						"type": "text",
+						"text": "johnson2TEI.xsl",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " file, try running the transformation again. The result won't be any different, because we haven't yet added any specific rules, but do this anyway to make sure that you've copied things correctly."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 3
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Default behavior"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Another thing we want to change is the default behavior of the XSTL processor. We don't want to output all text of every node for which we haven't created a specific rule."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Add this line to your stylesheet:"
+					}
+				]
+			},
+			{
+				"type": "codeBlock",
+				"attrs": {
+					"language": "xml"
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "<xsl:mode on-no-match=\"shallow-copy\" />"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "With this instruction, the XSLT processor will know that you want it to copy each node for which it has not encountered any specific instructions and then continue doing the same with its children: copy, unless there are more specific instructions."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "So, your current stylesheet should look like this:"
+					}
+				]
+			},
+			{
+				"type": "codeBlock",
+				"attrs": {
+					"language": "xml"
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n<xsl:stylesheet\n  xmlns:xsl=\"http://www.w3.org/1999/XSL/Transform\"\n  xmlns:tei=\"http://www.tei-c.org/ns/1.0\"\n  exclude-result-prefixes=\"tei\"\n  xpath-default-namespace=\"http://www.tei-c.org/ns/1.0\"\n  version=\"3.0\"\n>\n\n    <xsl:mode on-no-match=\"shallow-copy\" />\n\n</xsl:stylesheet>"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Now, run this transformation."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "What happened? The entire structure and content of your \"bad\" TEI file has been reproduced in the output. This is because we told the XSLT processor to copy every node and every attribute for which it couldn't find specific rules, and keep doing that until it reaches the end of the \"bad\" TEI file."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 3
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Templates and pattern matching"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "So let's start making some real changes!"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "XSLT rules are packaged as templates. For instance, the following template will identify all entry elements in your dictionary:"
+					}
+				]
+			},
+			{
+				"type": "codeBlock",
+				"attrs": {
+					"language": "xml"
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "<xsl:template match=\"entry\">\n    <!-- here you need to give specific\n    instructions regarding output -->\n</xsl:template>"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "What will happen if you add this template to your stylesheet (in a new row after the "
+					},
+					{
+						"type": "text",
+						"text": "<xsl:mode on-no-match=\"shallow-copy\"/>",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ") and run the transformation in oXygen?"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "In the output, you should be seeing something like this:"
+					}
+				]
+			},
+			{
+				"type": "codeBlock",
+				"attrs": {
+					"language": "xml"
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><?xml-model href=\"http://www.tei-c.org/release/xml/tei/custom/schema/relaxng/tei_all.rng\" type=\"application/xml\" schematypens=\"http://relaxng.org/ns/structure/1.0\"?><?xml-model href=\"http://www.tei-c.org/release/xml/tei/custom/schema/relaxng/tei_all.rng\" type=\"application/xml\"\n\tschematypens=\"http://purl.oclc.org/dsdl/schematron\"?>\n<TEI xmlns=\"http://www.tei-c.org/ns/1.0\">\n   <teiHeader>\n      <fileDesc>\n         <titleStmt>\n            <title>Bad TEI example of Johnson's entry 'Lexicographer'</title>\n         </titleStmt>\n         <publicationStmt>\n            <p>Data for the DARIAH-Campus course \"Transforming Lexicographic Data: XSLT for Dictionary Nerds\"</p>\n         </publicationStmt>\n         <sourceDesc>\n            <p>Information about the source</p>\n         </sourceDesc>\n      </fileDesc>\n   </teiHeader>\n   <text>\n      <body>\n\n      </body>\n   </text>\n</TEI>"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Wait, what? Why did my precious entry from Johnson's dictionary disapper? This is a feature, not a bug. In our stylesheet, we created a template for entries, but we didn't tell the processor what to do when it encounters an entry. Because our entry template was empty, the processor understood that it didn't need to produce "
+					},
+					{
+						"type": "text",
+						"text": "any",
+						"marks": [
+							{
+								"type": "italic"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " output when encountering an entry."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Remember, you have to be explicit, otherwise XSLT slacker entropy will prevail!"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Take a look at the following stylesheet:"
+					}
+				]
+			},
+			{
+				"type": "codeBlock",
+				"attrs": {
+					"language": "xml"
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n<xsl:stylesheet\n  xmlns:xsl=\"http://www.w3.org/1999/XSL/Transform\"\n  xmlns:tei=\"http://www.tei-c.org/ns/1.0\"\n  exclude-result-prefixes=\"tei\"\n  xpath-default-namespace=\"http://www.tei-c.org/ns/1.0\"\n  version=\"3.0\"\n>\n\n    <xsl:mode on-no-match=\"shallow-copy\" />\n\n    <xsl:template match=\"entry\">\n        This is a fancy dictionary entry.\n    </xsl:template>\n\n</xsl:stylesheet>"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "What do you think will happen when you run this transformation on your Johnson entry?"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "The processor will think: ok, this dictionary nerd wants me to look for entries in their dictionary. When I encounter an entry, I should spit out this literal stament \"This is a fancy dictionary entry.\". An this is, indeed what happened:"
+					}
+				]
+			},
+			{
+				"type": "codeBlock",
+				"attrs": {
+					"language": "xml"
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><?xml-model href=\"http://www.tei-c.org/release/xml/tei/custom/schema/relaxng/tei_all.rng\" type=\"application/xml\" schematypens=\"http://relaxng.org/ns/structure/1.0\"?><?xml-model href=\"http://www.tei-c.org/release/xml/tei/custom/schema/relaxng/tei_all.rng\" type=\"application/xml\"\n\tschematypens=\"http://purl.oclc.org/dsdl/schematron\"?>\n<TEI xmlns=\"http://www.tei-c.org/ns/1.0\">\n   <teiHeader>\n      <fileDesc>\n         <titleStmt>\n            <title>Bad TEI example of Johnson's entry 'Lexicographer'</title>\n         </titleStmt>\n         <publicationStmt>\n            <p>Data for the DARIAH-Campus course \"Transforming Lexicographic Data: XSLT for Dictionary Nerds\"</p>\n         </publicationStmt>\n         <sourceDesc>\n            <p>Information about the source</p>\n         </sourceDesc>\n      </fileDesc>\n   </teiHeader>\n   <text>\n      <body>\n\n        This is a fancy dictionary entry.\n\n      </body>\n   </text>\n</TEI>"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Hm... Isn't the "
+					},
+					{
+						"type": "text",
+						"text": "<xsl:mode on-no-match=\"shallow-copy\"/>",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " supposed to let us copy everything that we don't have an explicit rule for? Shulnd't that also apply to the descendants of "
+					},
+					{
+						"type": "text",
+						"text": "<entry>",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": "? How come they, too, have vanished without a trace? Is "
+					},
+					{
+						"type": "text",
+						"text": "<xsl:mode on-no-match=\"shallow-copy\"/>",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " workign as it's supposed to?"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Well yes it is, thank you for asking! As you can see, everything else but the entry element was copied correctly. The processor didn't process the descendants of "
+					},
+					{
+						"type": "text",
+						"text": "<entry>",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " because we gave it a very explit rule: when you match an entry, simply print out: \"This is a fancy dictionary entry.\" and and don't do anything else there. Remember the rule of doing the bare minimum? This is it in practice."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "If we wanted to print out the text \"This is a fancy dictionary entry.\" and make sure that the descendants of "
+					},
+					{
+						"type": "text",
+						"text": "<entry>",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " do not disappear, we would have to tell the XSLT processor to stop being so lazy and keep working."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "If you add "
+					},
+					{
+						"type": "text",
+						"text": "<xsl:apply-templates/>",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " to your entry-template like this:"
+					}
+				]
+			},
+			{
+				"type": "codeBlock",
+				"attrs": {
+					"language": "xml"
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n<xsl:stylesheet\n  xmlns:xsl=\"http://www.w3.org/1999/XSL/Transform\"\n  xmlns:tei=\"http://www.tei-c.org/ns/1.0\"\n  exclude-result-prefixes=\"tei\"\n  xpath-default-namespace=\"http://www.tei-c.org/ns/1.0\"\n  version=\"3.0\"\n>\n\n    <xsl:mode on-no-match=\"shallow-copy\" />\n\n    <xsl:template match=\"entry\">\n        This is a fancy dicitonary entry.\n        <xsl:apply-templates />\n    </xsl:template>\n\n</xsl:stylesheet>"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "and you run the transformation again (don't just read about it here, do it in oXygen!), the output will be different:"
+					}
+				]
+			},
+			{
+				"type": "codeBlock",
+				"attrs": {
+					"language": "xml"
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><?xml-model href=\"http://www.tei-c.org/release/xml/tei/custom/schema/relaxng/tei_all.rng\" type=\"application/xml\" schematypens=\"http://relaxng.org/ns/structure/1.0\"?><?xml-model href=\"http://www.tei-c.org/release/xml/tei/custom/schema/relaxng/tei_all.rng\" type=\"application/xml\"\n\tschematypens=\"http://purl.oclc.org/dsdl/schematron\"?><TEI xmlns=\"http://www.tei-c.org/ns/1.0\">\n   <teiHeader>\n      <fileDesc>\n         <titleStmt>\n            <title>Bad TEI example of Johnson's entry 'Lexicographer'</title>\n         </titleStmt>\n         <publicationStmt>\n            <p>Data for the DARIAH-Campus course \"Transforming Lexicographic Data: XSLT for Dictionary Nerds\"</p>\n         </publicationStmt>\n         <sourceDesc>\n            <p>Information about the source</p>\n         </sourceDesc>\n      </fileDesc>\n   </teiHeader>\n   <text>\n      <body>\n\n        This is a fancy dicitonary entry.\n\n            <lemma>Lexico'grapher</lemma>\n            <pos>n.s.</pos>\n            <etymology>[<greek>λεξικὸν</greek> and <greek>γράφω</greek>;\n                  <italic>lexicographe</italic>, <language>Fr.</language>]</etymology>\n            <sense>\n               <def>A writer of dictionaries; a harmless drudge, that busies himself in tracing the\n                  original, and detailing the signification of words.</def>\n               <quote>Commentators and lexicographers acquainted with the Syriac language, have\n                  given these hints in their writings on scripture.</quote>\n               <author>Watts.</author>\n            </sense>\n\n      </body>\n   </text>\n</TEI>"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Wait, seriously? The "
+					},
+					{
+						"type": "text",
+						"text": "<entry></entry>",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " is still missing? We have our sentence and the descendants of "
+					},
+					{
+						"type": "text",
+						"text": "<entry>",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ", but not the "
+					},
+					{
+						"type": "text",
+						"text": "<entry>",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " element itself? Why is that?"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Because the XSLT processor takes our instructions literally. The instructions said:"
+					}
+				]
+			},
+			{
+				"type": "bulletList",
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "when you find an entry node in my dictionary, do the following:"
+									}
+								]
+							},
+							{
+								"type": "bulletList",
+								"content": [
+									{
+										"type": "listItem",
+										"content": [
+											{
+												"type": "paragraph",
+												"content": [
+													{
+														"type": "text",
+														"text": "print out the sentence \"This is a fancy dicitonary entry\"; and then"
+													}
+												]
+											}
+										]
+									},
+									{
+										"type": "listItem",
+										"content": [
+											{
+												"type": "paragraph",
+												"content": [
+													{
+														"type": "text",
+														"text": "keep slaving away for these dictionary nerds, by processing the rest of the entry."
+													}
+												]
+											}
+										]
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "The \"rest of the dictionary entry\" does not include the element "
+					},
+					{
+						"type": "text",
+						"text": "<entry>",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " itself."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "So, how would be go about including both the entry element, "
+					},
+					{
+						"type": "text",
+						"text": "and",
+						"marks": [
+							{
+								"type": "italic"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " our sentence "
+					},
+					{
+						"type": "text",
+						"text": "and",
+						"marks": [
+							{
+								"type": "italic"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " the rest of the content?"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "It will be quite easy with the help of the "
+					},
+					{
+						"type": "text",
+						"text": "<xsl:copy></xsl:copy>",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " instruction, which copies the context node, i.e. it copies the whatever node our current template has matched, but it does so in the so-called shallow mode, without the attributes, children etc."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "So let's try the following stylesheet:"
+					}
+				]
+			},
+			{
+				"type": "codeBlock",
+				"attrs": {
+					"language": "xml"
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n<xsl:stylesheet\n  xmlns:xsl=\"http://www.w3.org/1999/XSL/Transform\"\n  xmlns:tei=\"http://www.tei-c.org/ns/1.0\"\n  exclude-result-prefixes=\"tei\"\n  xpath-default-namespace=\"http://www.tei-c.org/ns/1.0\"\n  version=\"3.0\"\n>\n\n    <xsl:mode on-no-match=\"shallow-copy\" />\n\n    <xsl:template match=\"entry\">\n        <xsl:copy>\n            <xsl:comment>This is a fancy dicitonary entry.</xsl:comment>\n            <xsl:apply-templates />\n        </xsl:copy>\n    </xsl:template>\n\n</xsl:stylesheet>"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Note that we enclosed our fancy sentence in an "
+					},
+					{
+						"type": "text",
+						"text": "<xsl:comment></xsl:comment>",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ", which tells the processor to comment out our sentence in the output. When you run the transformation, you should be seeing this:"
+					}
+				]
+			},
+			{
+				"type": "codeBlock",
+				"attrs": {
+					"language": "xml"
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><?xml-model href=\"http://www.tei-c.org/release/xml/tei/custom/schema/relaxng/tei_all.rng\" type=\"application/xml\" schematypens=\"http://relaxng.org/ns/structure/1.0\"?><?xml-model href=\"http://www.tei-c.org/release/xml/tei/custom/schema/relaxng/tei_all.rng\" type=\"application/xml\"\n\tschematypens=\"http://purl.oclc.org/dsdl/schematron\"?>\n<TEI xmlns=\"http://www.tei-c.org/ns/1.0\">\n   <teiHeader>\n      <fileDesc>\n         <titleStmt>\n            <title>Bad TEI example of Johnson's entry 'Lexicographer'</title>\n         </titleStmt>\n         <publicationStmt>\n            <p>Data for the DARIAH-Campus course \"Transforming Lexicographic Data: XSLT for Dictionary Nerds\"</p>\n         </publicationStmt>\n         <sourceDesc>\n            <p>Information about the source</p>\n         </sourceDesc>\n      </fileDesc>\n   </teiHeader>\n   <text>\n      <body>\n         <entry><!--This is a fancy dicitonary entry.-->\n            <lemma>Lexico'grapher</lemma>\n            <pos>n.s.</pos>\n            <etymology>[<greek>λεξικὸν</greek> and <greek>γράφω</greek>;\n                  <italic>lexicographe</italic>, <language>Fr.</language>]</etymology>\n            <sense>\n               <def>A writer of dictionaries; a harmless drudge, that busies himself in tracing the\n                  original, and detailing the signification of words.</def>\n               <quote>Commentators and lexicographers acquainted with the Syriac language, have\n                  given these hints in their writings on scripture.</quote>\n               <author>Watts.</author>\n            </sense>\n         </entry>\n      </body>\n   </text>\n</TEI>"
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 3
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Let's fix that bad TEI"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "So far, we've been playing with XSLT and getting to know how it works. What have we learned so far:"
+					}
+				]
+			},
+			{
+				"type": "bulletList",
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "how to create new XSLT stylesheets in oXygen"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "how to run trasnformations"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "how to write an XSLT 3.0 instruction on what to do with unmatched elements"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "how to match a particular element ("
+									},
+									{
+										"type": "text",
+										"text": "<entry>",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": "), coppy the context node, add a comment to it and process the rest of it by issuing the "
+									},
+									{
+										"type": "text",
+										"text": "<xsl:apply-templates/>",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " instruction."
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "We should now move on to do "
+					},
+					{
+						"type": "text",
+						"text": "actual",
+						"marks": [
+							{
+								"type": "italic"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " work on the bad TEI example. Let's first analyze what we need to do. Before writing your own XSLT stylesheets, you should always make sure that you know both the structure of your current XML file and the structure that you want to transform it to. So, always start with a bit of anylsis and formulate specific goals."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "So, what's wrong with our TEI example and what changes to we want to see in it?"
+					}
+				]
+			},
+			{
+				"type": "orderedList",
+				"attrs": {
+					"start": 1
+				},
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "there is no "
+									},
+									{
+										"type": "text",
+										"text": "<lemma>",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " element in TEI; we should replace it with a "
+									},
+									{
+										"type": "text",
+										"text": "<form type='lemma'><orth></orth></form>",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " contstruct;"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "<pos>",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " exists in TEI, but it can't be the child of "
+									},
+									{
+										"type": "text",
+										"text": "<entry>",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": "; let's replace it with a "
+									},
+									{
+										"type": "text",
+										"text": "<gramGrp><gram type='pos'></gram></gramGrp>",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " construct;"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "there is no "
+									},
+									{
+										"type": "text",
+										"text": "<etymology>",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " in TEI and the whole section is a mess with a bunch of made-up elements; for the sake of simplicity, let's just skip it, i.e. not have it in the output at all;"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "<quote>",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " is a valid TEI element, but it's not allowed as a child of "
+									},
+									{
+										"type": "text",
+										"text": "<sense>",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": "; let's wrap the "
+									},
+									{
+										"type": "text",
+										"text": "<quote>",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " with a "
+									},
+									{
+										"type": "text",
+										"text": "<cit type='example'></cit>",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": ";"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "there is no "
+									},
+									{
+										"type": "text",
+										"text": "<author>",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " in TEI; let's replace it with "
+									},
+									{
+										"type": "text",
+										"text": "<bibl>",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": "; and"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "let's also make sure the newly created "
+									},
+									{
+										"type": "text",
+										"text": "<bibl>",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " is grouped together with "
+									},
+									{
+										"type": "text",
+										"text": "<quote>",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " inside "
+									},
+									{
+										"type": "text",
+										"text": "<cit type='example'></cit>",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": "."
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "So let's write templates for each of these problems:"
+					}
+				]
+			},
+			{
+				"type": "orderedList",
+				"attrs": {
+					"start": 1
+				},
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "To transform "
+									},
+									{
+										"type": "text",
+										"text": "<lemma>Lexico'grapher</lemma>",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " into "
+									},
+									{
+										"type": "text",
+										"text": "<form type='lemma'><orth>Lexico'grapher</orth></form>",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": ", we need to create a template that will"
+									}
+								]
+							},
+							{
+								"type": "bulletList",
+								"content": [
+									{
+										"type": "listItem",
+										"content": [
+											{
+												"type": "paragraph",
+												"content": [
+													{
+														"type": "text",
+														"text": "match the "
+													},
+													{
+														"type": "text",
+														"text": "<lemma>",
+														"marks": [
+															{
+																"type": "code"
+															}
+														]
+													},
+													{
+														"type": "text",
+														"text": " element"
+													}
+												]
+											}
+										]
+									},
+									{
+										"type": "listItem",
+										"content": [
+											{
+												"type": "paragraph",
+												"content": [
+													{
+														"type": "text",
+														"text": "create a typed "
+													},
+													{
+														"type": "text",
+														"text": "<form>",
+														"marks": [
+															{
+																"type": "code"
+															}
+														]
+													},
+													{
+														"type": "text",
+														"text": " element"
+													}
+												]
+											}
+										]
+									},
+									{
+										"type": "listItem",
+										"content": [
+											{
+												"type": "paragraph",
+												"content": [
+													{
+														"type": "text",
+														"text": "create a nested "
+													},
+													{
+														"type": "text",
+														"text": "<orth>",
+														"marks": [
+															{
+																"type": "code"
+															}
+														]
+													},
+													{
+														"type": "text",
+														"text": " element inside "
+													},
+													{
+														"type": "text",
+														"text": "<form>",
+														"marks": [
+															{
+																"type": "code"
+															}
+														]
+													},
+													{
+														"type": "text",
+														"text": ", and"
+													}
+												]
+											}
+										]
+									},
+									{
+										"type": "listItem",
+										"content": [
+											{
+												"type": "paragraph",
+												"content": [
+													{
+														"type": "text",
+														"text": "copy the text content of the original "
+													},
+													{
+														"type": "text",
+														"text": "<lemma>",
+														"marks": [
+															{
+																"type": "code"
+															}
+														]
+													},
+													{
+														"type": "text",
+														"text": " element."
+													}
+												]
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "This can be achieved with the following template:"
+									}
+								]
+							},
+							{
+								"type": "codeBlock",
+								"attrs": {
+									"language": "xml"
+								},
+								"content": [
+									{
+										"type": "text",
+										"text": "<xsl:template match=\"lemma\">\n    <form type=\"lemma\">\n        <orth>\n            <xsl:value-of select=\"./text()\" />\n        </orth>\n    </form>\n</xsl:template>"
+									}
+								]
+							},
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "You should be familiar with what's going on here because of what we tried to do with the entry element above. But there are some new things happenning here as well:"
+									}
+								]
+							},
+							{
+								"type": "bulletList",
+								"content": [
+									{
+										"type": "listItem",
+										"content": [
+											{
+												"type": "paragraph",
+												"content": [
+													{
+														"type": "text",
+														"text": "we're creating a "
+													},
+													{
+														"type": "text",
+														"text": "<form>",
+														"marks": [
+															{
+																"type": "code"
+															}
+														]
+													},
+													{
+														"type": "text",
+														"text": " element with an attribute "
+													},
+													{
+														"type": "text",
+														"text": "@type",
+														"marks": [
+															{
+																"type": "code"
+															}
+														]
+													},
+													{
+														"type": "text",
+														"text": ";"
+													}
+												]
+											}
+										]
+									},
+									{
+										"type": "listItem",
+										"content": [
+											{
+												"type": "paragraph",
+												"content": [
+													{
+														"type": "text",
+														"text": "we're nesting an "
+													},
+													{
+														"type": "text",
+														"text": "<orth>",
+														"marks": [
+															{
+																"type": "code"
+															}
+														]
+													},
+													{
+														"type": "text",
+														"text": " element inside "
+													},
+													{
+														"type": "text",
+														"text": "<form>",
+														"marks": [
+															{
+																"type": "code"
+															}
+														]
+													},
+													{
+														"type": "text",
+														"text": "; and"
+													}
+												]
+											}
+										]
+									},
+									{
+										"type": "listItem",
+										"content": [
+											{
+												"type": "paragraph",
+												"content": [
+													{
+														"type": "text",
+														"text": "we're using "
+													},
+													{
+														"type": "text",
+														"text": "<xsl:value-of select=\"./text()\"/>",
+														"marks": [
+															{
+																"type": "code"
+															}
+														]
+													},
+													{
+														"type": "text",
+														"text": " instruction to select the text value from the original XML file that we want to insert."
+													}
+												]
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "From XPath, you should be familiar with the dot notation: the dot indicates the current context node. What is the context node in this, for the lack of a better word, context? Because we're inside a template that's matching on the "
+									},
+									{
+										"type": "text",
+										"text": "<lemma>",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " element, that means that the current context node "
+									},
+									{
+										"type": "text",
+										"text": "is",
+										"marks": [
+											{
+												"type": "italic"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " the "
+									},
+									{
+										"type": "text",
+										"text": "<lemma>",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " in our original XML file."
+									}
+								]
+							},
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "From XPath, you should also know that "
+									},
+									{
+										"type": "text",
+										"text": "./text()",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " will select the text of the current context node, which in our case is "
+									},
+									{
+										"type": "text",
+										"text": "Lexico'grapher",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": "."
+									}
+								]
+							},
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Action:",
+										"marks": [
+											{
+												"type": "bold"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " copy the above template to your stylesheet and run the transformation!"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "To tranform "
+									},
+									{
+										"type": "text",
+										"text": "<pos>",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " into "
+									},
+									{
+										"type": "text",
+										"text": "<gramGrp><gram type='pos'></gram></gramGrp>",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": ", we should use the same kind of template as we did above for transforming our "
+									},
+									{
+										"type": "text",
+										"text": "<lemma>",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " element."
+									}
+								]
+							},
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Action:",
+										"marks": [
+											{
+												"type": "bold"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " Try it on your own! If you run into difficulties, you'll be able to check out the solution in the full stylesheet at the end of this section."
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "With apologies to our dear etymologist friends, we've decided to skip the entire "
+									},
+									{
+										"type": "text",
+										"text": "<etmymology>",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " section. We've actually covered this already above, when we were playing around with the "
+									},
+									{
+										"type": "text",
+										"text": "<entry>",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " element."
+									}
+								]
+							},
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Action:",
+										"marks": [
+											{
+												"type": "bold"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " Write a template which will not output any content from "
+									},
+									{
+										"type": "text",
+										"text": "<etymology>",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": ". If you run into difficulties, you'll be able to check out the solution in the full stylesheet at the end of this section."
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "To wrap the "
+									},
+									{
+										"type": "text",
+										"text": "<quote>",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " with a "
+									},
+									{
+										"type": "text",
+										"text": "<cit type='example'></cit>",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": ", we should follow the same approach as above, but since we'll be wrapping an element around "
+									},
+									{
+										"type": "text",
+										"text": "<quote>",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": ", which is itself an element, we won't be able to use the instruction "
+									},
+									{
+										"type": "text",
+										"text": "<xsl:value-of>",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": ". So let's look at this more closely."
+									}
+								]
+							},
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "To begin with, add this template to the stylesheet:"
+									}
+								]
+							},
+							{
+								"type": "codeBlock",
+								"attrs": {
+									"language": "xml"
+								},
+								"content": [
+									{
+										"type": "text",
+										"text": "<xsl:template match=\"quote\">\n    <cit type=\"example\">\n\n    </cit>\n</xsl:template>"
+									}
+								]
+							},
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "When you run the trasnformation containing this template, your transformed "
+									},
+									{
+										"type": "text",
+										"text": "<sense>",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " will look like this:"
+									}
+								]
+							},
+							{
+								"type": "codeBlock",
+								"attrs": {
+									"language": "xml"
+								},
+								"content": [
+									{
+										"type": "text",
+										"text": "<sense>\n   <def\n  >A writer of dictionaries; a harmless drudge, that busies himself with tracing the original, and detailing the signification of words.</def>\n   <cit type=\"example\" />\n   <author>Watts.</author>\n</sense>"
+									}
+								]
+							},
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "As a next step, we want to copy the original "
+									},
+									{
+										"type": "text",
+										"text": "<quote>",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " element together with its content. How do we do this?"
+									}
+								]
+							},
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "If you have been practicing all the steps so far, you should have encountered the "
+									},
+									{
+										"type": "text",
+										"text": "<xsl:copy>",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " instruction, which copies the context node, but not its attributes or children. You should also be familiar with how to copy the content of the text node from the previous examples, using "
+									},
+									{
+										"type": "text",
+										"text": "<xsl:value-of>",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": ". So in principle, you should be able to concoct a template like this:"
+									}
+								]
+							},
+							{
+								"type": "codeBlock",
+								"attrs": {
+									"language": "xml"
+								},
+								"content": [
+									{
+										"type": "text",
+										"text": "<xsl:template match=\"quote\">\n    <cit type=\"example\">\n        <xsl:copy>\n           <xsl:value-of select=\"./text()\" />\n        </xsl:copy>\n    </cit>\n</xsl:template>"
+									}
+								]
+							},
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "The "
+									},
+									{
+										"type": "text",
+										"text": "<xsl:copy>",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " instruction copies the context node, which is "
+									},
+									{
+										"type": "text",
+										"text": "<quote>",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " and inside it the "
+									},
+									{
+										"type": "text",
+										"text": "<xsl:value-of>",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " instruction selects and copies the text value of the same context node."
+									}
+								]
+							},
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "But, as you will learn when working with XSLT, there are often numerous ways of achieving the same result. And there is an easier way to achieve the above using the "
+									},
+									{
+										"type": "text",
+										"text": "<xsl:copy-of>",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " instruction, which copies not only the context node, but also all its attributes, children and descendants. This is what is referred to as "
+									},
+									{
+										"type": "text",
+										"text": "deep copy",
+										"marks": [
+											{
+												"type": "italic"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": "."
+									}
+								]
+							},
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Let's try the following template in our stylesheet:"
+									}
+								]
+							},
+							{
+								"type": "codeBlock",
+								"attrs": {
+									"language": "xml"
+								},
+								"content": [
+									{
+										"type": "text",
+										"text": "<xsl:template match=\"quote\">\n    <cit type=\"example\">\n        <xsl:copy-of select=\".\" />\n    </cit>\n</xsl:template>"
+									}
+								]
+							},
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "The resulting "
+									},
+									{
+										"type": "text",
+										"text": "<sense>",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " element will be the same as in the previous example. You will get:"
+									}
+								]
+							},
+							{
+								"type": "codeBlock",
+								"attrs": {
+									"language": "xml"
+								},
+								"content": [
+									{
+										"type": "text",
+										"text": "<sense>\n    <def\n  >A writer of dictionaries; a harmless drudge, that busies himself in tracing the original, and detailing the signification of words.</def>\n        <cit type=\"example\">\n             <quote\n    >Commentators and lexicographers acquainted with the Syriac language, have given these hints in their writings on scripture.</quote>\n        </cit>\n     <author>Watts.</author>\n</sense>"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "So the only remaining thing for us to do is to make sure that the non-valid element "
+									},
+									{
+										"type": "text",
+										"text": "<author>",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " is transformed into "
+									},
+									{
+										"type": "text",
+										"text": "<bibl>",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " and output as the child of "
+									},
+									{
+										"type": "text",
+										"text": "<cit>",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " and not "
+									},
+									{
+										"type": "text",
+										"text": "<sense>",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": ":"
+									}
+								]
+							},
+							{
+								"type": "codeBlock",
+								"attrs": {
+									"language": "xml"
+								},
+								"content": [
+									{
+										"type": "text",
+										"text": "<xsl:template match=\"quote\">\n    <cit type=\"example\">\n        <xsl:copy-of select=\".\" />\n        <!--here we need to transform <author> into <bibl>-->\n    </cit>\n</xsl:template>"
+									}
+								]
+							},
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "First of all, we need to figure out what is the relationship of the context node ("
+									},
+									{
+										"type": "text",
+										"text": "<quote>",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": ") and "
+									},
+									{
+										"type": "text",
+										"text": "<author>",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " in our input XML? How do we get from "
+									},
+									{
+										"type": "text",
+										"text": "<quote>",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " to "
+									},
+									{
+										"type": "text",
+										"text": "<author>",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " with XPath? In our input XML, "
+									},
+									{
+										"type": "text",
+										"text": "<quote>",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " and "
+									},
+									{
+										"type": "text",
+										"text": "<author>",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " are "
+									},
+									{
+										"type": "text",
+										"text": "siblings",
+										"marks": [
+											{
+												"type": "italic"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": ". If "
+									},
+									{
+										"type": "text",
+										"text": ".",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " is the context node, then we need to go one step up the tree to the parent node (which in this case would be "
+									},
+									{
+										"type": "text",
+										"text": "<sense>",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": ") and then one step down to "
+									},
+									{
+										"type": "text",
+										"text": "<author>",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": ". As you, do doubt, will remember from our XPath course, going one step up the XML hierarchy is expressed with two dots."
+									}
+								]
+							},
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "So let's, for a moment, just make sure that our dot notation works. Try running the following template:"
+									}
+								]
+							},
+							{
+								"type": "codeBlock",
+								"attrs": {
+									"language": "xml"
+								},
+								"content": [
+									{
+										"type": "text",
+										"text": "<xsl:template match=\"quote\">\n   <cit type=\"example\">\n       <xsl:copy-of select=\".\" />\n       <xsl:copy-of select=\"../author\" />\n   </cit>\n</xsl:template>"
+									}
+								]
+							},
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "The resulting XML shouldn't surprise you."
+									}
+								]
+							},
+							{
+								"type": "codeBlock",
+								"attrs": {
+									"language": "xml"
+								},
+								"content": [
+									{
+										"type": "text",
+										"text": "<sense>\n     <def\n  >A writer of dictionaries; a harmless drudge, that busies himself in tracing the original, and detailing the signification of words.</def>\n         <cit type=\"example\">\n           <quote\n    >Commentators and lexicographers acquainted with the Syriac language, have given these hints in their writings on scripture.</quote>\n           <author>Watts.</author>\n        </cit>\n     <author>Watts.</author>\n</sense>"
+									}
+								]
+							},
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "We're getting closer to where we want to be, but we're not quite there yet. With "
+									},
+									{
+										"type": "text",
+										"text": "<xsl:copy-of select=\"../author\"/>",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": ", we selected the right node, but "
+									},
+									{
+										"type": "text",
+										"text": "<xsl:copy-of>",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " selected the "
+									},
+									{
+										"type": "text",
+										"text": "<author>",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " element as well, which we don't want to have in the output. So we need a different strategy."
+									}
+								]
+							},
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "We should explicitly create the correct TEI element to replace the "
+									},
+									{
+										"type": "text",
+										"text": "<author>",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " and then either copy the value of the text node from "
+									},
+									{
+										"type": "text",
+										"text": "<author>",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": ":"
+									}
+								]
+							},
+							{
+								"type": "codeBlock",
+								"attrs": {
+									"language": "xml"
+								},
+								"content": [
+									{
+										"type": "text",
+										"text": "<xsl:template match=\"quote\">\n    <cit type=\"example\">\n        <xsl:copy-of select=\".\" />\n        <bibl>\n            <xsl:value-of select=\"../author/text()\" />\n        </bibl>\n    </cit>\n</xsl:template>"
+									}
+								]
+							},
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Running the above template inside our stylesheet will produce this output:"
+									}
+								]
+							},
+							{
+								"type": "codeBlock",
+								"attrs": {
+									"language": "xml"
+								},
+								"content": [
+									{
+										"type": "text",
+										"text": "<sense>\n     <def\n  >A writer of dictionaries; a harmless drudge, that busies himself in tracing the original, and detailing the signification of words.</def>\n         <cit type=\"example\">\n           <quote\n    >Commentators and lexicographers acquainted with the Syriac language, have given these hints in their writings on scripture.</quote>\n           <bibl>Watts.</bibl>\n        </cit>\n     <author>Watts.</author>\n</sense>"
+									}
+								]
+							},
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "As far as our "
+									},
+									{
+										"type": "text",
+										"text": "cit",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " object is concerned, we are done: we have both the "
+									},
+									{
+										"type": "text",
+										"text": "quote",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " and the "
+									},
+									{
+										"type": "text",
+										"text": "bibl",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " inside the "
+									},
+									{
+										"type": "text",
+										"text": "cit",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": ", where they belong, according to TEI Gospel. But take a good look at our last output. There is is still one thing left to do. What do you think it is?"
+									}
+								]
+							},
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "We still have a dangling "
+									},
+									{
+										"type": "text",
+										"text": "<author>",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " element oustide the "
+									},
+									{
+										"type": "text",
+										"text": "<cit>",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": "? Why is that? This is because we didn't create a special template to match the "
+									},
+									{
+										"type": "text",
+										"text": "cit",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " element. We got to the value of the "
+									},
+									{
+										"type": "text",
+										"text": "author",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " text node from within the template which matched "
+									},
+									{
+										"type": "text",
+										"text": "quote",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": ". This means that, from the point of view of our lazy XSLT processor, "
+									},
+									{
+										"type": "text",
+										"text": "<author>",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " was not explictly matched, and therefore it was subject to the shallow copy instruction on no match, which we introduced at the top of our stylesheet."
+									}
+								]
+							},
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "It is essential, however, that you remember the difference between "
+									},
+									{
+										"type": "text",
+										"text": "<xsl:copy>",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " and "
+									},
+									{
+										"type": "text",
+										"text": "<xsl:copy-of>",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " as well as how these two instructions differ from "
+									},
+									{
+										"type": "text",
+										"text": "<xsl:value-of>",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": ". We'll review them one more time at the end of this section."
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "To get rid of the dangling author, write a template that will match it and produce no output. We have encountered this kind of template before. If you can't remember, go over the previous sections and remember what happened when we started playing with the entry."
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "By now, you should have a working stylesheet that turn bad TEI into good TEI. As an additional bonus, you should change the title in your "
+					},
+					{
+						"type": "text",
+						"text": "teiHeader",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " to something more appropriate than \"Bad TEI example...\""
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Make sure you've tried all the steps above before simply copying and pasting the following full stylesheet into oXygen",
+						"marks": [
+							{
+								"type": "italic"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ". Seriously, you need to understand all of the above steps and experiment with them yourself, otherwise it will be very hard, if not impossible, for you to continue with this course."
+					}
+				]
+			},
+			{
+				"type": "codeBlock",
+				"attrs": {
+					"language": "xml"
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n<xsl:stylesheet\n  xmlns:xsl=\"http://www.w3.org/1999/XSL/Transform\"\n  xmlns:tei=\"http://www.tei-c.org/ns/1.0\"\n  exclude-result-prefixes=\"tei\"\n  xpath-default-namespace=\"http://www.tei-c.org/ns/1.0\"\n  version=\"3.0\"\n>\n\n    <xsl:mode on-no-match=\"shallow-copy\" />\n\n    <xsl:template match=\"entry\">\n        <xsl:copy>\n            <xsl:comment>This is a fancy dicitonary entry.</xsl:comment>\n            <xsl:apply-templates />\n        </xsl:copy>\n    </xsl:template>\n\n    <xsl:template match=\"lemma\">\n        <form type=\"lemma\">\n            <orth>\n                <xsl:value-of select=\"text()\" />\n            </orth>\n        </form>\n    </xsl:template>\n\n    <xsl:template match=\"pos\">\n        <gramGrp>\n            <gram type=\"pos\">\n                <xsl:value-of select=\"text()\" />\n            </gram>\n        </gramGrp>\n    </xsl:template>\n\n    <xsl:template match=\"etymology\" />\n\n    <xsl:template match=\"quote\">\n        <cit type=\"example\">\n            <xsl:copy-of select=\".\" />\n            <bibl>\n                <xsl:value-of select=\"../author/text()\" />\n            </bibl>\n        </cit>\n    </xsl:template>\n\n    <xsl:template match=\"title\">\n        <xsl:copy>\n            Good TEI example, transformed by XSLT, of Johnson's entry 'Lexicographer'\n        </xsl:copy>\n    </xsl:template>\n</xsl:stylesheet>"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Running the above stylesheet on our "
+					},
+					{
+						"type": "text",
+						"text": "johnson-in-bad-TEI.xml",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " file will now produce the following output:"
+					}
+				]
+			},
+			{
+				"type": "codeBlock",
+				"attrs": {
+					"language": "xml"
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><?xml-model href=\"http://www.tei-c.org/release/xml/tei/custom/schema/relaxng/tei_all.rng\" type=\"application/xml\" schematypens=\"http://relaxng.org/ns/structure/1.0\"?><?xml-model href=\"http://www.tei-c.org/release/xml/tei/custom/schema/relaxng/tei_all.rng\" type=\"application/xml\"\n\tschematypens=\"http://purl.oclc.org/dsdl/schematron\"?>\n<TEI xmlns=\"http://www.tei-c.org/ns/1.0\">\n    <teiHeader>\n        <fileDesc>\n            <titleStmt>\n                <title> Good TEI example, transformed by XSLT, of Johnson's entry 'Lexicographer'\n                </title>\n            </titleStmt>\n            <publicationStmt>\n                <p>Data for the DARIAH-Campus course \"Transforming Lexicographic Data: XSLT for\n                    Dictionary Nerds\"</p>\n            </publicationStmt>\n            <sourceDesc>\n                <p>Information about the source</p>\n            </sourceDesc>\n        </fileDesc>\n    </teiHeader>\n    <text>\n        <body>\n            <entry>\n                <!--This is a fancy dicitonary entry.-->\n                <form type=\"lemma\">\n                    <orth>Lexico'grapher</orth>\n                </form>\n                <gramGrp>\n                    <gram type=\"pos\">n.s.</gram>\n                </gramGrp>\n                <sense>\n                    <def>A writer of dictionaries; a harmless drudge, that busies himself in tracing\n                        the original, and detailing the signification of words.</def>\n                    <cit type=\"example\">\n                        <quote>Commentators and lexicographers acquainted with the Syriac language,\n                            have given these hints in their writings on scripture.</quote>\n                        <bibl>Watts.</bibl>\n                    </cit>\n                </sense>\n            </entry>\n        </body>\n    </text>\n</TEI>"
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 3
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Saving the output"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "If you'd like to save the output of the XSLT Debugger menu, ctrl-click or right-click anywhere in the Output Pane and select \"Save as.\""
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Later in the course, we'll learn how to create and use XSLT transformation scenarios, which will allow you to apply transformations on selected files from the main editor, i.e. without launching the XSLT Debugger Perspective."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "You should use the XSLT Debugger Perspective when experimenting with and writing your XSTL stylesheets, but not necessarily to perform regular transformations in your projects."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 3
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Takeaways"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "In the previous exercise, we've successfully corrected bad TEI in a dictionary entry by creating different elements in the output from the ones that were used in the input file, and by moving some content to a different part of the XML tree. In doing so, we have also dealt with some fundamental XSLT concepts like templates and instructions."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Let's review in one place the most fundamental things we've learned so far. Do "
+					},
+					{
+						"type": "text",
+						"text": "not",
+						"marks": [
+							{
+								"type": "italic"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " skip this section. We'll be consolidating the things we've covered so far, but also expanding some of them in preparation for the rest of this course."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 4
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Template order doesn't matter"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Ok, let's be honest: we didn't speak about this explicitly. But this is still important to understand."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Did you notice in our full stylesheet how we placed the template to change the "
+					},
+					{
+						"type": "text",
+						"text": "<title>",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " element in the "
+					},
+					{
+						"type": "text",
+						"text": "<teiHeader>",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " at the bottom of the stylesheet even though the "
+					},
+					{
+						"type": "text",
+						"text": "<teiHeader>",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " is, as every TEI nerd knows, always at the top of the TEI file? This means that the order in which we write our templates does not have to follow the order in which the nodes appear in our XML input file. Why is that?"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Each template rule in an XSLT stylesheet describes how a particular element type or other construct should be processed, but the order in which we write those templates is irrelevant. The XSLT processor "
+					},
+					{
+						"type": "text",
+						"text": "will",
+						"marks": [
+							{
+								"type": "italic"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " start from the top of your XML document, but it will take into consideration "
+					},
+					{
+						"type": "text",
+						"text": "all",
+						"marks": [
+							{
+								"type": "italic"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " of your templates as it traverses down the XML document and always apply the most specific one to the node it's currently processing."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "This is why XSLT is considered to be a "
+					},
+					{
+						"type": "text",
+						"text": "declarative",
+						"marks": [
+							{
+								"type": "italic"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " language: it makes it possible to specify what output should be produced when particular patterns occur in the input, as opposed to "
+					},
+					{
+						"type": "text",
+						"text": "procedural",
+						"marks": [
+							{
+								"type": "italic"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " programming languages, which are built to say what tasks are to be performed in what order."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 4
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Know your context node"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "The matched node in your template will always be your "
+					},
+					{
+						"type": "text",
+						"text": "context node",
+						"marks": [
+							{
+								"type": "italic"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ". This means that all the XPath expressions you write inside your template will be relative to that same "
+					},
+					{
+						"type": "text",
+						"text": "context node",
+						"marks": [
+							{
+								"type": "italic"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ". If your template matches on "
+					},
+					{
+						"type": "text",
+						"text": "<entry>",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ", then using the current-node ("
+					},
+					{
+						"type": "text",
+						"text": ".",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ") within the template will refer to the same "
+					},
+					{
+						"type": "text",
+						"text": "<entry>",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " node; "
+					},
+					{
+						"type": "text",
+						"text": "./@xml:id",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " will select the "
+					},
+					{
+						"type": "text",
+						"text": "@xml:id",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " attribute of the "
+					},
+					{
+						"type": "text",
+						"text": "<entry>",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " node; and "
+					},
+					{
+						"type": "text",
+						"text": "./descendant::node()",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " will select each and every descendant of the "
+					},
+					{
+						"type": "text",
+						"text": "<entry>",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " node."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "In XSLT, context is everything. You have to be aware of your context so that you can write XPath expressions relative to that context."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 4
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Know your XPath"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "We said this at the beginning, but we have to say it one more time. You can't do XSLT without XPath. Once you get the hang of the basics of XSLT, your most challenging tasks will often come down to expressing what you need in XPath and not losing your bearings in the input XML tree."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 4
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Appreciate "
+					},
+					{
+						"type": "text",
+						"text": "<xsl:mode on-no-match=\"shallow-copy\"/>",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "In most contexts, you should use -- and learn to love -- your shallow copy instruction. Even when converting to different formats, like HTML for example, it's useful to have shallow copying for unmatched nodes: they will not be valid HTML, but they will show you, the clever human behind the lazy XSLT, that your templates haven't covered all the transformations that are necessary."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "When should you _not",
+						"marks": [
+							{
+								"type": "italic"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " use the shallow copy instruction?_ For instance, if you are writing an XSLT to _extract_ rather than "
+					},
+					{
+						"type": "text",
+						"text": "transform",
+						"marks": [
+							{
+								"type": "italic"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " your lexical data, copying everything by default will make no sense. Later in this course, we'll show you, for instance, how to create a lemma list out of your dictionary and what "
+					},
+					{
+						"type": "text",
+						"text": "<xsl:mode>",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " to use in those cases."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Note: "
+					},
+					{
+						"type": "text",
+						"text": "<xsl:mode>",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " works in XSLT 3.0 only. In previous versions, one needed a more complex identity template to express the same construct. So make sure you are using XSLT 3.0."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 4
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Know your "
+					},
+					{
+						"type": "text",
+						"text": "<xsl:apply-templates>",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Do not forget to apply your templates! "
+					},
+					{
+						"type": "text",
+						"text": "<xsl:mode>",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " will tell your processor what to do on unmatched nodes. But with each template you'll be matching certain nodes. In some cases, when you are absolutely certain that those nodes contain text only, you'll be able to select "
+					},
+					{
+						"type": "text",
+						"text": "text()",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " from them and be done with them. But in most cases, you will want to "
+					},
+					{
+						"type": "text",
+						"text": "<apply-templates>",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " from within the matched node, either by telling the processor to keep processing the contents of the node, or telling the processor to select a different node and to process their contents from within the matched template."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 4
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Know your "
+					},
+					{
+						"type": "text",
+						"text": "<xsl:value-of>",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "<xsl:value-of>",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " will, as the name suggest, extract the value of the selected node. You will always need to explicitly say what node you're talking about: "
+					},
+					{
+						"type": "text",
+						"text": "@select",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " attribute is mandatory."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "You can extract values from elements and attributes."
+					},
+					{
+						"type": "text",
+						"text": "<xsl:value-of select=\"./form/@type\">",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " will extract the value of the attribute "
+					},
+					{
+						"type": "text",
+						"text": "@type",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " from the "
+					},
+					{
+						"type": "text",
+						"text": "<form>",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " element which is the child of the context node. "
+					},
+					{
+						"type": "text",
+						"text": "<xsl:value-of select=\"./form[@type='lemma']\">",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " will select the value of the "
+					},
+					{
+						"type": "text",
+						"text": "<form type='\"lemma\">",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " which is the child of the context node."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "But beware of mixed and nested content!",
+						"marks": [
+							{
+								"type": "italic"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " "
+					},
+					{
+						"type": "text",
+						"text": "<xsl:value-of>",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " will always extract the value of the selected element, but not its children or descendats. In other words, "
+					},
+					{
+						"type": "text",
+						"text": "<xsl:value-of>",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " is not recursive."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "If your XML contains something like this:"
+					}
+				]
+			},
+			{
+				"type": "codeBlock",
+				"attrs": {
+					"language": "xml"
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "<form type=\"lemma\">\n    <orth>oopsy daisy</orth>\n</form>"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "and you write a template like this:"
+					}
+				]
+			},
+			{
+				"type": "codeBlock",
+				"attrs": {
+					"language": "xml"
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "<xsl:template match=\"form\">\n    <xsl:value-of select=\".\" />\n</xsl:template>"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Your template will not extract any real value because your "
+					},
+					{
+						"type": "text",
+						"text": "<form>",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " element is simply a container for the "
+					},
+					{
+						"type": "text",
+						"text": "<orth>",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ", and only "
+					},
+					{
+						"type": "text",
+						"text": "<orth>",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " contains a value that can be extracted."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 4
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Tell your "
+					},
+					{
+						"type": "text",
+						"text": "<xsl:copy>",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " from "
+					},
+					{
+						"type": "text",
+						"text": "<xsl:copy-of>",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Ok, XSLT gods were not very creative here when naming the two copying instructions. They sound very similar, but you really need to distinguish one from the other. Let's see."
+					}
+				]
+			},
+			{
+				"type": "table",
+				"content": [
+					{
+						"type": "tableRow",
+						"content": [
+							{
+								"type": "tableHeader",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "<xsl:copy>",
+												"marks": [
+													{
+														"type": "code"
+													}
+												]
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableHeader",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "<xsl:copy-of>",
+												"marks": [
+													{
+														"type": "code"
+													}
+												]
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "tableRow",
+						"content": [
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "shallow copy"
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "deep copy"
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "tableRow",
+						"content": [
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "copies the context node only, no attributes or descendants"
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "copies the selected node with all its attributes and descendants"
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "tableRow",
+						"content": [
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "can't have a "
+											},
+											{
+												"type": "text",
+												"text": "@select",
+												"marks": [
+													{
+														"type": "code"
+													}
+												]
+											},
+											{
+												"type": "text",
+												"text": " attribute"
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "must have a "
+											},
+											{
+												"type": "text",
+												"text": "@select",
+												"marks": [
+													{
+														"type": "code"
+													}
+												]
+											},
+											{
+												"type": "text",
+												"text": " attribute"
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "tableRow",
+						"content": [
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "can have children itself, because it copies an empty element from the input document that can then be filled with content"
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "can't possibly have children, because it copies an element with all of its content"
+											}
+										]
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "So, in a nutshell:"
+					}
+				]
+			},
+			{
+				"type": "orderedList",
+				"attrs": {
+					"start": 1
+				},
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "use "
+									},
+									{
+										"type": "text",
+										"text": "<xsl:copy>",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " when you want to copy the context node and have other plans for its children; and"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "use "
+									},
+									{
+										"type": "text",
+										"text": "<xsl:copy-of>",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " when you want to copy the XPath-selected nodes "
+									},
+									{
+										"type": "text",
+										"text": "and",
+										"marks": [
+											{
+												"type": "italic"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " their children, recursively."
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "TODO: Quizz"
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Processing dictionary data"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "In the rest of this course, we'll look at some concrete solutions to typical issues when dealing with lexicographic data. For the sake of simplicity, we'll be looking at issues in individual templates and their outputs. Do not expect full-blown XSLT stylesheets. Based on what you have learned in the first half of this course, you should be able to put things together on your own."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 3
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Dealing with elements"
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 4
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Intercepting the root element"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "If your goal is to create HMTL out of your XML data, you will need to intercept the root element, i.e. wrap all of your data in some HTML tags."
+					}
+				]
+			},
+			{
+				"type": "codeBlock",
+				"attrs": {
+					"language": "xml"
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "<xsl:template match=\"/\">\n    <html>\n        <body>\n            <xsl:apply-templates />\n        </body>\n    </html>\n</xsl:template>"
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 4
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Making elements bold or italic in HTML"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "When you're working on creating a HTML representation of your data, you will often want to add some styling to your elements. Traditionally, lemmas are bold:"
+					}
+				]
+			},
+			{
+				"type": "codeBlock",
+				"attrs": {
+					"language": "xml"
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "<xsl:template match=\"form[@type='lemma']/orth\">\n    <b>\n        <xsl:apply-templates />\n    </b>\n</xsl:template>"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "and often examples are set in italics:"
+					}
+				]
+			},
+			{
+				"type": "codeBlock",
+				"attrs": {
+					"language": "xml"
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "<xsl:template match=\"cit[@type='example']/quote\">\n    <i>\n        <xsl:apply-templates />\n    </i>\n</xsl:template>"
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 4
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Putting square brackets around pronuncation"
+					}
+				]
+			},
+			{
+				"type": "codeBlock",
+				"attrs": {
+					"language": "xml"
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "<xsl:template match=\"pron\">\n    <xsl:text>[</xsl:text>\n    <xsl:apply-templates />\n    <xsl:text>]</xsl:text>\n</xsl:template>"
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 3
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Dealing with attributes"
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 4
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Numbering senses"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "In TEI, one usually nubmers "
+					},
+					{
+						"type": "text",
+						"text": "<sense>",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " elements using the "
+					},
+					{
+						"type": "text",
+						"text": "@n",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " attribute. The following template will automatically number all senses."
+					}
+				]
+			},
+			{
+				"type": "codeBlock",
+				"attrs": {
+					"language": "xml"
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "<xsl:template match=\"sense\">\n    <xsl:copy>\n        <!-- copy all attributes except @n -->\n        <xsl:copy-of select=\"@* except @n\" />\n        <!-- create a new attribute @n -->\n        <xsl:attribute name=\"n\">\n            <xsl:value-of select=\"count(preceding-sibling::sense)+1\" />\n        </xsl:attribute>\n        <xsl:apply-templates />\n    </xsl:copy>\n</xsl:template>"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "What if our dictionary had both senses "
+					},
+					{
+						"type": "text",
+						"text": "and",
+						"marks": [
+							{
+								"type": "italic"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " subsenses, and if we wanted to number them like this: "
+					},
+					{
+						"type": "text",
+						"text": "1",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ", "
+					},
+					{
+						"type": "text",
+						"text": "1.1",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ", "
+					},
+					{
+						"type": "text",
+						"text": "1.2",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ", "
+					},
+					{
+						"type": "text",
+						"text": "2",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ", "
+					},
+					{
+						"type": "text",
+						"text": "2.1",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ", "
+					},
+					{
+						"type": "text",
+						"text": "2.2",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " etc."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Here, our approach will be very similar to the one we did above, except we'll have to create two separate templates, one for senses and one for subsenses (which in TEI will be expressed as nested senses.)"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "So, starting with this kind of XML:"
+					}
+				]
+			},
+			{
+				"type": "codeBlock",
+				"attrs": {
+					"language": "xml"
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "<entry>\n    <sense>\n        <sense />\n        <sense />\n        <sense />\n    </sense>\n    <sense>\n        <sense />\n        <sense />\n    </sense>\n</entry>"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "and applying these templates:"
+					}
+				]
+			},
+			{
+				"type": "codeBlock",
+				"attrs": {
+					"language": "xml"
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "<xsl:template match=\"sense[not(parent::sense)]\">\n    <xsl:copy>\n        <xsl:copy-of select=\"@*\"></xsl:copy-of>\n        <xsl:attribute name=\"n\">\n            <xsl:value-of select=\"count(preceding-sibling::sense)+1\"/>\n        </xsl:attribute>\n        <xsl:apply-templates/>\n    </xsl:copy>\n</xsl:template>\n\n<xsl:template match=\"sense[parent::sense]\">\n    <xsl:copy>\n        <xsl:copy-of select=\"@*\"></xsl:copy-of>\n        <xsl:attribute name=\"n\">\n            <!-- recalculate the sense number of the parent sense -->\n            <xsl:value-of select=\"count(parent::sense/preceding-sibling::sense)+1\"/>\n            <xsl:text>.</xsl:text>\n            <xsl:value-of select=\"count(preceding-sibling::sense)+1\"/>\n        </xsl:attribute>\n    </xsl:copy>\n</xsl:template>"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "will produce this output:"
+					}
+				]
+			},
+			{
+				"type": "codeBlock",
+				"attrs": {
+					"language": "xml"
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "<entry>\n    <sense n=\"1\">\n        <sense n=\"1.1\" />\n        <sense n=\"1.2\" />\n        <sense n=\"1.3\" />\n    </sense>\n    <sense n=\"2\">\n        <sense n=\"2.1\" />\n        <sense n=\"2.2\" />\n    </sense>\n</entry>"
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 4
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Generating unique xml:ids"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Let's say you have a TEI-endoced dictionary and you're moving to TEI Lex-0. TEI Lex-0 is more strict than plain TEI and one of the strict requirements in the latter is that both entries and senses need to have unique "
+					},
+					{
+						"type": "text",
+						"text": "xml:id",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " attributes."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "For this, you could use the "
+					},
+					{
+						"type": "text",
+						"text": "generate-id()",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " function, which returns a string value that uniquely identifies a specified node. If you omit the node-set parameter in the function, it defaults to the current node."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Starting with this XML:"
+					}
+				]
+			},
+			{
+				"type": "codeBlock",
+				"attrs": {
+					"language": "xml"
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "<entry>\n    <sense>\n        <sense></sense>\n        <sense></sense>\n        <sense></sense>\n    </sense>\n    <sense>\n        <sense></sense>\n        <sense></sense>\n    </sense>\n</entry>\n<entry>\n    <sense/>\n    <sense>\n        <sense></sense>\n        <sense></sense>\n    </sense>\n</entry>"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "and applying these templates:"
+					}
+				]
+			},
+			{
+				"type": "codeBlock",
+				"attrs": {
+					"language": "xml"
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "<xsl:template match=\"entry\">\n    <xsl:copy>\n        <xsl:copy-of select=\"@*\"></xsl:copy-of>\n        <xsl:attribute name=\"xml:id\">\n            <xsl:value-of select=\"generate-id(.)\"/>\n        </xsl:attribute>\n        <xsl:apply-templates></xsl:apply-templates>\n    </xsl:copy>\n</xsl:template>\n\n<xsl:template match=\"sense\">\n    <xsl:copy>\n        <xsl:copy-of select=\"@*\"></xsl:copy-of>\n        <xsl:attribute name=\"xml:id\">\n            <xsl:value-of select=\"generate-id()\"/>\n        </xsl:attribute>\n        <xsl:apply-templates></xsl:apply-templates>\n    </xsl:copy>\n</xsl:template>"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "will produce this output:"
+					}
+				]
+			},
+			{
+				"type": "codeBlock",
+				"attrs": {
+					"language": "xml"
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "<entry xml:id=\"d1e30\">\n    <sense xml:id=\"d1e32\">\n        <sense xml:id=\"d1e34\"/>\n        <sense xml:id=\"d1e36\"/>\n        <sense xml:id=\"d1e38\"/>\n    </sense>\n    <sense xml:id=\"d1e41\">\n        <sense xml:id=\"d1e43\"/>\n        <sense xml:id=\"d1e45\"/>\n    </sense>\n</entry>\n<entry xml:id=\"d1e49\">\n    <sense xml:id=\"d1e51\"/>\n    <sense xml:id=\"d1e53\">\n        <sense xml:id=\"d1e55\"/>\n        <sense xml:id=\"d1e57\"/>\n    </sense>\n</entry>"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Note that "
+					},
+					{
+						"type": "text",
+						"text": "<xsl:value-of select=\"generate-id(.)\"/",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " and "
+					},
+					{
+						"type": "text",
+						"text": "<xsl:value-of select=\"generate-id()\"/",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " are functionally the same, because by default the function "
+					},
+					{
+						"type": "text",
+						"text": "generate-id()/",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " will generate the id for the current node."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 3
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Counting dictionary components"
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 4
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Countring entries"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "If you'd like to know how many entries your dictionary contains, you could use the XSLT "
+					},
+					{
+						"type": "text",
+						"text": "count()",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " funciton."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Starting with this XML:"
+					}
+				]
+			},
+			{
+				"type": "codeBlock",
+				"attrs": {
+					"language": "xml"
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "<entry>\n    <sense>\n        <sense></sense>\n        <sense></sense>\n        <sense></sense>\n    </sense>\n    <sense>\n        <sense></sense>\n        <sense></sense>\n    </sense>\n</entry>\n<entry>\n    <sense/>\n    <sense>\n        <sense></sense>\n        <sense></sense>\n    </sense>\n</entry>\n<entry>\n    <sense></sense>\n</entry>"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "and applying these templates:"
+					}
+				]
+			},
+			{
+				"type": "codeBlock",
+				"attrs": {
+					"language": "xml"
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "<xsl:template match=\"/\">\n    <xsl:text>Total number of entries: </xsl:text>\n    <xsl:value-of select=\"count(//entry)\" />\n    <xsl:text>&#xa;</xsl:text>\n    <xsl:text>Total number of first-level senses: </xsl:text>\n    <xsl:value-of select=\"count(//sense[not(parent::sense)])\" />\n    <xsl:text>&#xa;</xsl:text>\n    <xsl:text>Total number of second-level senses: </xsl:text>\n    <xsl:value-of select=\"count(//sense[parent::sense])\" />\n</xsl:template>"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "will produce this result:"
+					}
+				]
+			},
+			{
+				"type": "codeBlock",
+				"attrs": {
+					"language": null
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Total number of entries: 3\nTotal number of first-level senses: 5\nTotal number of second-level senses: 7"
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "What next"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Learning a new programming language is difficult. XSLT is a complex language, and it takes a lot of practice and working with real dictioanry data to become profficient in it."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "As you continue to learn and use XSLT in real-life scenarios, make sure to:"
+					}
+				]
+			},
+			{
+				"type": "orderedList",
+				"attrs": {
+					"start": 1
+				},
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "know your source XML well;"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "understand the output form you're trying to convert to; and"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "test your XPATH expressions before you start applying them in XSLT."
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "The above pieces of advice may sound as obvious, but they will be worth following nonetheless. You need to know the structure of your original dictionary data so that you can write templates that correctly identify and select the parts of the dictionary that you want to convert. You also need to be certain what kind of output you want to create and in order to write a successful information. And, finally: if your transformation requires complex XPATH expressions, make sure you test them in oXygen (the way we did in the XPATH course here on DARIAH-Campus) before including them in your templates. That way you can be sure that your templates will select the nodes that you need."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "This course will continue to be updated."
+					}
+				]
+			}
+		]
+	},
+	"translations": [],
+	"dariah-national-consortia": [],
+	"dariah-working-groups": [],
+	"doi": "https://hdl.handle.net/21.11159/0195cc28-a24a-767b-adb8-ad88fb44e010",
+	"draft": true
+}

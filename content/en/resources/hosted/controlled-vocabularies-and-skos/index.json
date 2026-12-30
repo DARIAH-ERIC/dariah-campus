@@ -1,0 +1,4324 @@
+{
+	"title": "Controlled Vocabularies and SKOS",
+	"locale": "en",
+	"publication-date": "2020-03-23",
+	"version": "1.1.0",
+	"authors": [
+		"zaytseva-ksenia"
+	],
+	"editors": [
+		"durco-matej",
+		"wissik-tanja"
+	],
+	"contributors": [
+		"durco-matej"
+	],
+	"tags": [
+		"skos",
+		"controlled-vocabularies",
+		"semantic-web",
+		"information-architecture",
+		"metadata"
+	],
+	"sources": [
+		"dariah"
+	],
+	"license": "cc-by-4.0",
+	"table-of-contents": true,
+	"summary": {
+		"content": "Thesauri, taxonomies and other forms of controlled vocabularies represent a conceptual backbone of the research, playing an ever-increasing role in various aspects of the data management process.  These resources are indispensable to determine common understanding allowing to systematically categorize and enrich research data in a consistent manner, as well as foster the data interoperability and integration among projects and web applications."
+	},
+	"content-type": "training-module",
+	"content": {
+		"type": "doc",
+		"content": [
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "About this module"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "This learning resource is presented in two formats: a video screencast, which you can view below; or the full text module which continues below the video. Both the video and the module cover the basics of controlled vocabularies and the SKOS Standard, and can be used alongside one another, or each used independently. The full text module, though, contains an additional section about SKOS-XL, and a quiz for testing your SKOS knowledge."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 3
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Watch the video"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "This screencast was recorded for the Spring School LiSeH 2021, and presents much of the same material as in the full module below, with some omissions."
+					}
+				]
+			},
+			{
+				"type": "videoCard",
+				"attrs": {
+					"title": "Controlled Vocabularies and SKOS",
+					"subtitle": "Click here to view",
+					"provider": "youtube",
+					"id": "DUlfC8NL0Bs",
+					"image": "controlled-vocabularies-and-skos-cv-and-skos-title-image"
+				}
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Introduction"
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 3
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "What are Controlled Vocabularies?"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Controlled vocabularies are knowledge organization systems that contain (optionally) structured set of concepts/terms for organizing and classifying data in order to ensure its future access and retrieval. The concepts/terms are data descriptors related to each other via explicit relationships (hierarchical or associative). These data descriptors are used to distinguish and define the characteristics of knowledge resources in a specific domain. Using controlled vocabularies the resources can be queried, retrieved, analysed and linked to other relevant information objects."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Patricia Harpring [^1] introduced the following definition of controlled vocabulary (CV):"
+					}
+				]
+			},
+			{
+				"type": "blockquote",
+				"content": [
+					{
+						"type": "paragraph",
+						"content": [
+							{
+								"type": "text",
+								"text": "\"A controlled vocabulary is an organized arrangement of words and phrases used to index content and/or to retrieve content through browsing or searching. It typically includes preferred and variant terms and has a defined scope or describes a specific domain.\" (Harpring, P., 2010)"
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "There are many different types of controlled vocabularies, the most common among them are:"
+					}
+				]
+			},
+			{
+				"type": "bulletList",
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Thesaurus - a type of controlled vocabulary used in information systems that organizes concepts in hierarchical and/or associative relationships and provides their semantic definitions"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Classification schema - a system that based primarily on classifying things or concepts into groups or classes with a detailed explanation of those classification methods"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Subject heading list - a list of terms describing subjects in information system"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Taxonomy - a system that organizes things and concepts in groups based on their common characteristics and/or differences"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Terminology - a list of terms used to describe concepts in a certain domain"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Glossary - an alphabetical list of terms with their explanation used in a specific context"
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Diagram 1.",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " below shows how controlled vocabularies are embedded in architecture of an information system (the example is derived from "
+					},
+					{
+						"type": "text",
+						"text": "DEFC controlled vocabulary",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://vocabs.acdh.oeaw.ac.at/defc_thesaurus/en/"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": "). In this example, the Archeological site is a Universal abstract class, whereas Athens is an instance of Archaeological site class and a Particular that represents the exact and real archaeological site studied and described in the system. Athens can be of one or many types that are defined in a controlled vocabulary, for example, it can be a type of 'Hillside'."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "inlineImage",
+						"attrs": {
+							"image": "controlled-vocabularies-and-skos-cv-and-skos-model-diagram-1"
+						}
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Controlled vocabularies (CVs) are prominently used in many domains of research and industry:"
+					}
+				]
+			},
+			{
+				"type": "bulletList",
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "On the Web, vocabularies are often used in building the information architecture for websites, data repositories, information systems, thereby providing terms for indexing and retrieval of information objects."
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "CVs are widely used in biology for classification of living organisms (e.g. taxonomies of living organisms, classifications of cross-species anatomical entities)."
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Public health and medicine have CVs in various forms (terminologies, thesauri, ontologies) for defining categorizations and classifications for biomedical investigations, diseases, symptoms, medical errors, etc."
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "International organizations actively use CVs to standardize terms and translations in international affairs. The most notable examples are the United Nations terminologies that are translated into six main languages of the UN to eliminate ambiguity in terms used in international communication."
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "GLAM (Galleries/Libraries/Archives/Museums) have used CVs for a very long time to describe their objects and resources, build catalogues and information systems."
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "The fields of Computer Science as data mining, knowledge extraction, or conversation AI use CVs to classify entities and objects in text or speech recognition (Named Entity Recognition and Named Entity Disambiguation, e.g. CVs used to categorize intent in conversation with a robot)."
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Thereby the CVs are used :"
+					}
+				]
+			},
+			{
+				"type": "bulletList",
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "to organize large volumes of data (group, categorize)"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "to ensure future retrieval/search functionality"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "to simplify user experience and navigation on the website"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "to have a common understanding of used terms (reduce the ambiguity of words)"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "for data interoperability and dataset integration (contributing to Open Data and Open Science)"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "to facilitate an exploration process in information systems"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "as a base for recommendation systems"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "in question-answering systems"
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 3
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Role of CVs in Semantic web"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "The main idea of Semantic Web is to enrich data with its semantics/meaning that not only humans but also machines could use, interpret and infer new knowledge from. CVs provide and document data semantics."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Tim Berners-Lee in his fundamental paper \"The Semantic Web\" (2001) says that on the Semantic Web \"information is given well-defined meaning\" [^2]. CVs are one of the tools used for this mission."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "W3C developed specifications and standards to support the usage of CVs in the context of the Semantic Web in order to express knowledge in a machine-readable format that can be used by computer applications to interpret it. SKOS (Simple Knowledge Organization System) is a standard schema to represent CVs using "
+					},
+					{
+						"type": "text",
+						"text": "Resource Description Framework (RDF)",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://www.w3.org/RDF/"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ", which is a standard model for data exchange on the Web. Usage of RDF for CVs representation allows metadata to be shared and retrieved across different applications."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 3
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "CVs in a Digital Humanities context"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "The field of Digital Humanities (DH) deals with the production of digital objects which could be data resources (e.g. 3D models, TEI [^3] documents, data visualizations) as well as with the production of metadata for real-world objects (e.g. archaeological finds, historical manuscripts). In both cases, it involves the creation of digital assets. CVs are used to describe, group and distinguish these resources."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Why CVs are important in DH projects?",
+						"marks": [
+							{
+								"type": "italic"
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "DH data is highly interpretational and often observational. To a certain extent and in certain DH disciplines (e.g. literary studies) it is shaped by a researcher's worldview and opinion. This makes it more difficult to standardize and develop a common understanding of the used terminology. Nevertheless, CVs are an attempt to make the conceptualizations explicit and thus understandable to recipients."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Moreover, Digital Humanities is one of the domains that has adopted Open Data and Open Science initiatives actively in recent years. This makes it even more crucial to design and publish CVs and link them to external authoritative reference resource to allow data interoperability and linking with data from other DH projects."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Approaches to CVs interoperability",
+						"marks": [
+							{
+								"type": "italic"
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "There are different approaches to how CVs can be reused or made interoperable with each other in order to facilitate data integration."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Diagram 2.",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " below shows how different projects use one controlled vocabulary to describe their data. Both projects' data can be queried with terms from this vocabulary. This is probably the best-case scenario that can happen because it ensures full data interoperability."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "inlineImage",
+						"attrs": {
+							"image": "controlled-vocabularies-and-skos-diagram-2"
+						}
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Another approach on "
+					},
+					{
+						"type": "text",
+						"text": "Diagram 3.",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " shows how different projects use their own project-specific controlled vocabularies. The vocabularies are linked to each other through established relationships among concepts in both of them. Therefore we can refer to data in Project 1 using matching concepts from the controlled vocabulary of Project 2. The linking happens on a level of a concept description when the statement is encoded that the concept is exact/related/close match (etc.) to a concept from another CV or from a large semantic network, e.g. "
+					},
+					{
+						"type": "text",
+						"text": "Dbpedia",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://wiki.dbpedia.org/"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": "."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "inlineImage",
+						"attrs": {
+							"image": "controlled-vocabularies-and-skos-diagram-3"
+						}
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "There are also meta-vocabularies developed with a primary goal to be a high-level overarching vocabulary for more domain-specific CVs. Therefore making it easier to connect local CVs and establish relationships among them through common meta-level concepts. Backbone Thesaurus [^4] is one of the examples in the DH domain that has as its purpose to allow interdisciplinary CVs development and integration."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "inlineImage",
+						"attrs": {
+							"image": "controlled-vocabularies-and-skos-bbt"
+						}
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "SKOS Standard"
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 3
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "About SKOS"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "SKOS is a Simple Knowledge Organization System, a common data model for sharing and linking knowledge organization systems via the Web [^5]."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "SKOS is based on RDF and is a machine-readable format and can be exchanged between software applications and published on the Web."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Informative guide "
+					},
+					{
+						"type": "text",
+						"text": "SKOS Primer",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://www.w3.org/TR/skos-primer/"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " ."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Normative guide "
+					},
+					{
+						"type": "text",
+						"text": "SKOS Reference",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://www.w3.org/TR/skos-reference/"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " intended for users who have a good understanding of Semantic Web technology, especially RDF and OWL "
+					},
+					{
+						"type": "text",
+						"text": "SKOS Reference",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://www.w3.org/TR/skos-reference/"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " ."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 3
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "SKOS Basics"
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 4
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Concept"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "The central element of SKOS is a Concept."
+					}
+				]
+			},
+			{
+				"type": "blockquote",
+				"content": [
+					{
+						"type": "paragraph",
+						"content": [
+							{
+								"type": "text",
+								"text": "\"Concepts exist in the mind as abstract entities which are independent of the terms used to label them.\" "
+							},
+							{
+								"type": "text",
+								"text": "SKOS Primer",
+								"marks": [
+									{
+										"type": "link",
+										"attrs": {
+											"href": "https://www.w3.org/TR/skos-primer/"
+										}
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "To create a Concept one needs to create a Uniform Resource Identifier (URI) and assign this URI with rdf:type skos:Concept. This is how it is done in RDF syntax:"
+					}
+				]
+			},
+			{
+				"type": "codeBlock",
+				"attrs": {
+					"language": "turtle"
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "@prefix skos: <http://www.w3.org/2004/02/skos/core#> .\n@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .\n@prefix ex: <http://www.example.com/> .\n\nex:cat rdf:type skos:Concept."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 4
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Labels"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "The Concept is defined by a label in natural language. SKOS provides three properties to attach labels to a concept:"
+					}
+				]
+			},
+			{
+				"type": "bulletList",
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "skos:prefLabel - preferred label for a concept, only one unique preferred label per language is allowed;"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "skos:altLabel - alternative labels for a concept, e.g. synonyms, abbreviations and acronyms (can be many);"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "skos:hiddenLabel - misspellings and other variants, this label is accessible for text indexing by applications but not visible for the user."
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "codeBlock",
+				"attrs": {
+					"language": "turtle"
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "@prefix skos: <http://www.w3.org/2004/02/skos/core#> .\n@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .\n@prefix ex: <http://www.example.com/> .\n\nex:cat rdf:type skos:Concept;\n    skos:prefLabel \"cat\"@en;\n    skos:prefLabel \"Katze\"@de;\n    skos:altLabel \"kitten\"@en;\n    skos:hiddenLabel \"katze\"@de."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 4
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Semantic relationships"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "There are two types of relationships between concepts that can be established in a vocabulary:"
+					}
+				]
+			},
+			{
+				"type": "bulletList",
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Hierarchical via properties skos:broader, skos:narrower"
+									}
+								]
+							},
+							{
+								"type": "bulletList",
+								"content": [
+									{
+										"type": "listItem",
+										"content": [
+											{
+												"type": "paragraph",
+												"content": [
+													{
+														"type": "text",
+														"text": "SKOS model doesn't state that broader & narrower are transitive, but it also doesn't imply that these properties are intransitive ("
+													},
+													{
+														"type": "text",
+														"text": "Note on transitivity: the relationship is transitive if concept A is related to concept B. Concept B is related to concept C. That implies that concept A is related to concept C.",
+														"marks": [
+															{
+																"type": "italic"
+															}
+														]
+													},
+													{
+														"type": "text",
+														"text": ")"
+													}
+												]
+											}
+										]
+									},
+									{
+										"type": "listItem",
+										"content": [
+											{
+												"type": "paragraph",
+												"content": [
+													{
+														"type": "text",
+														"text": "For explicit transitivity use skos:broaderTransitive and skos:narrowerTransitive"
+													}
+												]
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Associative via property skos:related"
+									}
+								]
+							},
+							{
+								"type": "bulletList",
+								"content": [
+									{
+										"type": "listItem",
+										"content": [
+											{
+												"type": "paragraph",
+												"content": [
+													{
+														"type": "text",
+														"text": "is not defined as a transitive property"
+													}
+												]
+											}
+										]
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Important to not mix hierarchical and associative relationships: if two concepts are in broader/narrower relationships between each other then they are explicitly in hierarchical relationships, therefore, don't need to be related via skos:related property. Similarly, if two concepts are related via skos:related property we can infer that they are related in some other distinct hierarchical relationships (e.g. a concept representing a tangible object is related to a concept describing a method that uses that object)."
+					}
+				]
+			},
+			{
+				"type": "codeBlock",
+				"attrs": {
+					"language": "turtle"
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "@prefix skos: <http://www.w3.org/2004/02/skos/core#> .\n@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .\n@prefix ex: <http://www.example.com/> .\n\nex:cat rdf:type skos:Concept;\n  skos:prefLabel \"cat\"@en;\n  skos:prefLabel \"Katze\"@de;\n  skos:altLabel \"kitten\"@en;\n  skos:narrower ex:wildcat.\n\nex:wildcat rdf:type skos:Concept;\n  skos:prefLabel \"wildcat\"@en;\n  skos:broader ex:cat."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 4
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Documenting concepts"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "SKOS defines properties to add human-readable documentation about concept. It is strongly recommended to add documentation properties for each concept."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "The following properties can be used:"
+					}
+				]
+			},
+			{
+				"type": "bulletList",
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "skos:note - general documentation purposes"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "skos:scopeNote - partial information about the intended meaning of a concept"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "skos:definition - complete explanation of the intended meaning of a concept"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "skos:example - example of the use of a concept"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "skos:historyNote - significant changes to the meaning or the form of a concept"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "skos:editorialNote - administrative information for editors"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "skos:changeNote - changes for the purposes of administration and maintenance"
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "codeBlock",
+				"attrs": {
+					"language": "turtle"
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "@prefix skos: <http://www.w3.org/2004/02/skos/core#> .\n@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .\n@prefix ex: <http://www.example.com/> .\n\nex:cat rdf:type skos:Concept;\n  skos:prefLabel \"cat\"@en;\n  skos:prefLabel \"Katze\"@de;\n  skos:altLabel \"kitten\"@en;\n  skos:hiddenLabel \"katze\"@de;\n  skos:definition \"A small carnivorous mammal with soft fur, a short snout, and retractable claws.\"@en;\n  skos:editorialNote \"Review this term after merge.\"@en;\n  skos:changeNote \"Added hidden label.\"@en."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 4
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Concept Scheme"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "As mentioned above, CV forms a schema of data descriptors. Therefore SKOS introduces a Concept Scheme class to express the notion of CV itself. Concepts are compiled in one Concept Scheme with an explicitly defined scope."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "The following statements define the purpose and usage of Concept Scheme class:"
+					}
+				]
+			},
+			{
+				"type": "bulletList",
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "skos:ConceptScheme is a class for representing a controlled vocabulary."
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Concepts have to be linked to ConceptScheme via skos:inScheme property."
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "skos:hasTopConcept is used to define entry points of a hierarchy."
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Metadata about Concept Scheme can be expressed using Dublin Core properties such as dct:creator, dct:contributor, dct: title, dct:rightHolder ..."
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "codeBlock",
+				"attrs": {
+					"language": "turtle"
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "@prefix skos: <http://www.w3.org/2004/02/skos/core#> .\n@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .\n@prefix ex: <http://www.example.com/> .\n@prefix dct: <http://purl.org/dc/terms/> .\n\n\nex:animalsVocabulary rdf:type skos:ConceptScheme;\n  dct:title \"Animals Vocabulary\"@en;\n  skos:hasTopConcept ex:animals.\n\nex:animals rdf:type skos:Concept;\n  skos:prefLabel \"animals\"@en;\n  skos:prefLabel \"Tiere\"@de;\n  skos:inScheme ex:animalsVocabulary;\n  skos:topConceptOf ex:animalsVocabulary."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 4
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Grouping concepts within one vocabulary"
+					}
+				]
+			},
+			{
+				"type": "bulletList",
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "SKOS provides a class of Collection for the purposes of grouping concepts based on their shared characteristics."
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Class skos:Collection/skos:OrderedCollection is used to group concepts into meaningful collections within Concept Scheme."
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Concepts are added to Collection via skos:member or skos:memberList property."
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "codeBlock",
+				"attrs": {
+					"language": "turtle"
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "@prefix skos: <http://www.w3.org/2004/02/skos/core#> .\n@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .\n@prefix ex: <http://www.example.com/> .\n\nex:wildCatsInEurope rdf:type skos:Collection;\n  skos:prefLabel \"Wild cats in Europe\"@en;\n  skos:member ex:europeanWildcat;\n  skos:member ex:eurasianLynx;\n  skos:member ex:iberianLynx.\n\nex:europeanWildcat rdf:type skos:Concept;\n  skos:prefLabel \"European wildcat\"@en.\n\nex:eurasianLynx rdf:type skos:Concept;\n  skos:prefLabel \"Eurasian lynx\"@en.\n\nex:iberianLynx rdf:type skos:Concept;\n  skos:prefLabel \"Iberian lynx\"@en."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 3
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Advanced SKOS"
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 4
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Mapping concepts to external vocabularies and Linked Open Data (LOD) resources"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Concepts can be semantically reconciled to concepts in different Concept Schemes (=vocabularies) or LOD resources on the Web for the purposes of data interoperability and integration."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "SKOS provides the following properties to link concepts with external resources:"
+					}
+				]
+			},
+			{
+				"type": "bulletList",
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "skos:exactMatch - the local term is an exact match to a term in an external vocabulary"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "skos:closeMatch - not exact but close match to a term in an external vocabulary"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "skos:broadMatch - the local term has a broader match in an external vocabulary"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "skos:narrowMatch - the local term has a narrower term in an external vocabulary"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "skos:relatedMatch - the related term in an external vocabulary"
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "codeBlock",
+				"attrs": {
+					"language": "turtle"
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "@prefix skos: <http://www.w3.org/2004/02/skos/core#> .\n@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .\n@prefix ex: <http://www.example.com/> .\n\nex:europeanWildcat rdf:type skos:Concept;\n    skos:prefLabel \"European wildcat\"@en;\n    skos:exactMatch <https://www.wikidata.org/wiki/Q148833>;\n    skos:broadMatch <https://www.wikidata.org/wiki/Q43576>."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 3
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "SKOS-XL"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Sometimes it is required to describe relationships among lexical labels representing concepts. For this SKOS provides an extension SKOS-XL - "
+					},
+					{
+						"type": "text",
+						"text": "SKOS eXtension for Labels",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://www.w3.org/TR/skos-reference/skos-xl.html"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " - to identify, describe and link lexical labels."
+					}
+				]
+			},
+			{
+				"type": "bulletList",
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Each label is defined as skosxl:Label class and assigned a URI"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "The lexical form is stored via skosxl:literalForm property"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Labels relations are expressed via skosxl:labelRelation"
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "codeBlock",
+				"attrs": {
+					"language": "turtle"
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "@prefix skos: <http://www.w3.org/2004/02/skos/core#> .\n@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .\n@prefix ex: <http://www.example.com/> .\n@prefix skosxl: <http://www.w3.org/2008/05/skos-xl#> .\n\nex:europeanWildcat rdf:type skos:Concept;\n  skosxl:prefLabel ex:europeanWildcatLabel1;\n  skosxl:altLabel ex:europeanWildcatLabel2.\n\nex:europeanWildcatLabel1 rdf:type skosxl:Label;\n  skosxl:literalForm \"European wildcat\"@en.\n\nex:europeanWildcatLabel2 rdf:type skosxl:Label;\n  skosxl:literalForm \"Felis silvestris\"@la.\n\nex:europeanWildcatLabel1 skosxl:labelRelation ex:europeanWildcatLabel2."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 3
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "SKOS Quiz"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Test your knowledge of the SKOS standard with the quiz. The correct answers are at the end of the learning resource."
+					}
+				]
+			},
+			{
+				"type": "quiz",
+				"attrs": {
+					"questions": [
+						{
+							"id": "question-1",
+							"type": "choice",
+							"data": {
+								"variant": "multiple",
+								"question": {
+									"type": "doc",
+									"content": [
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "Select all triples with ",
+													"marks": [
+														{
+															"type": "bold"
+														}
+													]
+												},
+												{
+													"type": "text",
+													"text": "correct",
+													"marks": [
+														{
+															"type": "bold"
+														},
+														{
+															"type": "italic"
+														}
+													]
+												},
+												{
+													"type": "text",
+													"text": " RDF syntax.",
+													"marks": [
+														{
+															"type": "bold"
+														}
+													]
+												},
+												{
+													"type": "text",
+													"text": " "
+												},
+												{
+													"type": "text",
+													"text": "Please, assume the following prefixes for all options:",
+													"marks": [
+														{
+															"type": "italic"
+														}
+													]
+												}
+											]
+										},
+										{
+											"type": "codeBlock",
+											"attrs": {
+												"language": "turtle"
+											},
+											"content": [
+												{
+													"type": "text",
+													"text": "@prefix skos: <http://www.w3.org/2004/02/skos/core#> .\n@prefix ex: <http://www.example.org/cats#> .\n@prefix wikidata: <http://www.wikidata.org/entity/> ."
+												}
+											]
+										}
+									]
+								},
+								"answers": [
+									{
+										"kind": "incorrect",
+										"label": {
+											"type": "doc",
+											"content": [
+												{
+													"type": "paragraph",
+													"content": [
+														{
+															"type": "text",
+															"text": "ex:europeanWildcat a skos Concept; skos prefLabel \"European wildcat\"@en.",
+															"marks": [
+																{
+																	"type": "code"
+																}
+															]
+														}
+													]
+												}
+											]
+										}
+									},
+									{
+										"kind": "incorrect",
+										"label": {
+											"type": "doc",
+											"content": [
+												{
+													"type": "paragraph",
+													"content": [
+														{
+															"type": "text",
+															"text": "ex:europeanWildcat rdf:type skos:Concept; skos:preflabel \"European wildcat\"@en.",
+															"marks": [
+																{
+																	"type": "code"
+																}
+															]
+														}
+													]
+												}
+											]
+										}
+									},
+									{
+										"kind": "correct",
+										"label": {
+											"type": "doc",
+											"content": [
+												{
+													"type": "paragraph",
+													"content": [
+														{
+															"type": "text",
+															"text": "ex:europeanWildcat a skos:Concept; skos:prefLabel \"European wildcat\"@en.",
+															"marks": [
+																{
+																	"type": "code"
+																}
+															]
+														}
+													]
+												}
+											]
+										}
+									},
+									{
+										"kind": "incorrect",
+										"label": {
+											"type": "doc",
+											"content": [
+												{
+													"type": "paragraph",
+													"content": [
+														{
+															"type": "text",
+															"text": "ex:europeanWildcat rdf:type skos:Concept, skos:preflabel \"European wildcat\"@en.",
+															"marks": [
+																{
+																	"type": "code"
+																}
+															]
+														}
+													]
+												}
+											]
+										}
+									}
+								]
+							}
+						},
+						{
+							"id": "question-2",
+							"type": "choice",
+							"data": {
+								"variant": "multiple",
+								"question": {
+									"type": "doc",
+									"content": [
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "Select all ",
+													"marks": [
+														{
+															"type": "bold"
+														}
+													]
+												},
+												{
+													"type": "text",
+													"text": "correct",
+													"marks": [
+														{
+															"type": "bold"
+														},
+														{
+															"type": "italic"
+														}
+													]
+												},
+												{
+													"type": "text",
+													"text": " SKOS records.",
+													"marks": [
+														{
+															"type": "bold"
+														}
+													]
+												},
+												{
+													"type": "text",
+													"text": " "
+												},
+												{
+													"type": "text",
+													"text": "Please, assume the following prefixes for all options:",
+													"marks": [
+														{
+															"type": "italic"
+														}
+													]
+												}
+											]
+										},
+										{
+											"type": "codeBlock",
+											"attrs": {
+												"language": "turtle"
+											},
+											"content": [
+												{
+													"type": "text",
+													"text": "@prefix skos: <http://www.w3.org/2004/02/skos/core#> .\n@prefix ex: <http://www.example.org/cats#> .\n@prefix wikidata: <http://www.wikidata.org/entity/> ."
+												}
+											]
+										}
+									]
+								},
+								"answers": [
+									{
+										"kind": "incorrect",
+										"label": {
+											"type": "doc",
+											"content": [
+												{
+													"type": "paragraph",
+													"content": [
+														{
+															"type": "text",
+															"text": "ex:eurasianLynx a skos:Concept; skos:prefLabel \"Eurasian lynx\"@en; skos:prefLabel \"Lynx\"@en.",
+															"marks": [
+																{
+																	"type": "code"
+																}
+															]
+														}
+													]
+												}
+											]
+										}
+									},
+									{
+										"kind": "correct",
+										"label": {
+											"type": "doc",
+											"content": [
+												{
+													"type": "paragraph",
+													"content": [
+														{
+															"type": "text",
+															"text": "ex:eurasianLynx a skos:Concept; skos:prefLabel \"Eurasian lynx\"@en; skos:prefLabel \"Eurasischer Luchs\"@de.",
+															"marks": [
+																{
+																	"type": "code"
+																}
+															]
+														}
+													]
+												}
+											]
+										}
+									},
+									{
+										"kind": "correct",
+										"label": {
+											"type": "doc",
+											"content": [
+												{
+													"type": "paragraph",
+													"content": [
+														{
+															"type": "text",
+															"text": "ex:eurasianLynx a skos:Concept; skos:prefLabel \"Eurasian lynx\"@en; skos:altLabel \"Lynx\"@en.",
+															"marks": [
+																{
+																	"type": "code"
+																}
+															]
+														}
+													]
+												}
+											]
+										}
+									},
+									{
+										"kind": "incorrect",
+										"label": {
+											"type": "doc",
+											"content": [
+												{
+													"type": "paragraph",
+													"content": [
+														{
+															"type": "text",
+															"text": "ex:eurasianLynx a skos:Concept; skos:prefLabel \"Eurasian lynx\"@en; skos:prefLabel \"Eurasischer Luchs\"@en.",
+															"marks": [
+																{
+																	"type": "code"
+																}
+															]
+														}
+													]
+												}
+											]
+										}
+									}
+								]
+							}
+						},
+						{
+							"id": "question-3",
+							"type": "choice",
+							"data": {
+								"variant": "multiple",
+								"question": {
+									"type": "doc",
+									"content": [
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "Select all ",
+													"marks": [
+														{
+															"type": "bold"
+														}
+													]
+												},
+												{
+													"type": "text",
+													"text": "incorrect",
+													"marks": [
+														{
+															"type": "bold"
+														},
+														{
+															"type": "italic"
+														}
+													]
+												},
+												{
+													"type": "text",
+													"text": " SKOS records.",
+													"marks": [
+														{
+															"type": "bold"
+														}
+													]
+												},
+												{
+													"type": "text",
+													"text": " "
+												},
+												{
+													"type": "text",
+													"text": "Please, assume the following prefixes for all options:",
+													"marks": [
+														{
+															"type": "italic"
+														}
+													]
+												}
+											]
+										},
+										{
+											"type": "codeBlock",
+											"attrs": {
+												"language": "turtle"
+											},
+											"content": [
+												{
+													"type": "text",
+													"text": "@prefix skos: <http://www.w3.org/2004/02/skos/core#> .\n@prefix ex: <http://www.example.org/cats#> .\n@prefix wikidata: <http://www.wikidata.org/entity/> ."
+												}
+											]
+										}
+									]
+								},
+								"answers": [
+									{
+										"kind": "correct",
+										"label": {
+											"type": "doc",
+											"content": [
+												{
+													"type": "paragraph",
+													"content": [
+														{
+															"type": "text",
+															"text": "ex:europeanWildcat a skos:Concept; skos:exactMatch ex:eurasianLynx.",
+															"marks": [
+																{
+																	"type": "code"
+																}
+															]
+														}
+													]
+												}
+											]
+										}
+									},
+									{
+										"kind": "incorrect",
+										"label": {
+											"type": "doc",
+											"content": [
+												{
+													"type": "paragraph",
+													"content": [
+														{
+															"type": "text",
+															"text": "ex:europeanWildcat a skos:Concept; skos:exactMatch wikidata:Q148833.",
+															"marks": [
+																{
+																	"type": "code"
+																}
+															]
+														}
+													]
+												}
+											]
+										}
+									},
+									{
+										"kind": "correct",
+										"label": {
+											"type": "doc",
+											"content": [
+												{
+													"type": "paragraph",
+													"content": [
+														{
+															"type": "text",
+															"text": "ex:europeanWildcat a skos:Concept; skos:broader ex:wildcat; skos:broadMatch ex:wildcat.",
+															"marks": [
+																{
+																	"type": "code"
+																}
+															]
+														}
+													]
+												}
+											]
+										}
+									},
+									{
+										"kind": "incorrect",
+										"label": {
+											"type": "doc",
+											"content": [
+												{
+													"type": "paragraph",
+													"content": [
+														{
+															"type": "text",
+															"text": "ex:europeanWildcat a skos:Concept; skos:broader ex:wildcat; skos:broadMatch wikidata:Q43576.",
+															"marks": [
+																{
+																	"type": "code"
+																}
+															]
+														}
+													]
+												}
+											]
+										}
+									}
+								]
+							}
+						},
+						{
+							"id": "question-4",
+							"type": "choice",
+							"data": {
+								"variant": "multiple",
+								"question": {
+									"type": "doc",
+									"content": [
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "Select all ",
+													"marks": [
+														{
+															"type": "bold"
+														}
+													]
+												},
+												{
+													"type": "text",
+													"text": "incorrect",
+													"marks": [
+														{
+															"type": "bold"
+														},
+														{
+															"type": "italic"
+														}
+													]
+												},
+												{
+													"type": "text",
+													"text": " statements.",
+													"marks": [
+														{
+															"type": "bold"
+														}
+													]
+												}
+											]
+										}
+									]
+								},
+								"answers": [
+									{
+										"kind": "correct",
+										"label": {
+											"type": "doc",
+											"content": [
+												{
+													"type": "paragraph",
+													"content": [
+														{
+															"type": "text",
+															"text": "Concept can be a top Concept of Concept Scheme and have a broader Concept in this Concept Scheme."
+														}
+													]
+												}
+											]
+										}
+									},
+									{
+										"kind": "correct",
+										"label": {
+											"type": "doc",
+											"content": [
+												{
+													"type": "paragraph",
+													"content": [
+														{
+															"type": "text",
+															"text": "Concept can have several preferred labels in one language."
+														}
+													]
+												}
+											]
+										}
+									},
+									{
+										"kind": "correct",
+										"label": {
+											"type": "doc",
+											"content": [
+												{
+													"type": "paragraph",
+													"content": [
+														{
+															"type": "text",
+															"text": "Concept can be broader and narrower of another Concept at the same time."
+														}
+													]
+												}
+											]
+										}
+									},
+									{
+										"kind": "incorrect",
+										"label": {
+											"type": "doc",
+											"content": [
+												{
+													"type": "paragraph",
+													"content": [
+														{
+															"type": "text",
+															"text": "Concept can have several alternative labels in one language."
+														}
+													]
+												}
+											]
+										}
+									}
+								]
+							}
+						},
+						{
+							"id": "question-5",
+							"type": "choice",
+							"data": {
+								"variant": "multiple",
+								"question": {
+									"type": "doc",
+									"content": [
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "Select all ",
+													"marks": [
+														{
+															"type": "bold"
+														}
+													]
+												},
+												{
+													"type": "text",
+													"text": "correct",
+													"marks": [
+														{
+															"type": "bold"
+														},
+														{
+															"type": "italic"
+														}
+													]
+												},
+												{
+													"type": "text",
+													"text": " statements.",
+													"marks": [
+														{
+															"type": "bold"
+														}
+													]
+												}
+											]
+										}
+									]
+								},
+								"answers": [
+									{
+										"kind": "correct",
+										"label": {
+											"type": "doc",
+											"content": [
+												{
+													"type": "paragraph",
+													"content": [
+														{
+															"type": "text",
+															"text": "Concept can't have more than one preferred label in one language."
+														}
+													]
+												}
+											]
+										}
+									},
+									{
+										"kind": "incorrect",
+										"label": {
+											"type": "doc",
+											"content": [
+												{
+													"type": "paragraph",
+													"content": [
+														{
+															"type": "text",
+															"text": "It is recommended to create a new Concept for each synonym of a term."
+														}
+													]
+												}
+											]
+										}
+									},
+									{
+										"kind": "correct",
+										"label": {
+											"type": "doc",
+											"content": [
+												{
+													"type": "paragraph",
+													"content": [
+														{
+															"type": "text",
+															"text": "Concept can have a broader matching concept in another Concept Scheme and can be linked to it."
+														}
+													]
+												}
+											]
+										}
+									},
+									{
+										"kind": "correct",
+										"label": {
+											"type": "doc",
+											"content": [
+												{
+													"type": "paragraph",
+													"content": [
+														{
+															"type": "text",
+															"text": "Concept can have many matching Concepts in external Concept Schemas."
+														}
+													]
+												}
+											]
+										}
+									}
+								]
+							}
+						}
+					]
+				}
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "SKOS vocabulary quality"
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 3
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "SKOS checklist"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "The future retrieval and search functionality will directly depend on the quality of CV, therefore, it is important to follow W3C recommendations for SKOS and check a vocabulary against the most common errors before using it in an application or publishing on the Web. The most common reasons for errors and bad practices are the following:"
+					}
+				]
+			},
+			{
+				"type": "orderedList",
+				"attrs": {
+					"start": 1
+				},
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Omitted or invalid language tags (e.g.: skos:prefLabel \"stone\"@english)"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Label conflicts (e.g. two concepts have the same preferred lexical label in a given language when they belong to the same concept scheme)"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Orphan concepts (e.g. concepts without any associative or hierarchical relationships)"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Undocumented concepts (concept should have one of the documentary notes)"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Valueless associative relations"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Omitted top concepts => no starting points of the concept hierarchy"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Top concept having broader concepts"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Creating a new concept for each synonym"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Ambiguous label for a concept"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Flat data (no hierarchy and associative relationships among concepts)"
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "The above material is derived from the following work:",
+						"marks": [
+							{
+								"type": "italic"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " Mader, Christian, Bernhard Haslhofer, and Antoine Isaac. \"Finding quality issues in SKOS vocabularies.\" In International Conference on Theory and Practice of Digital Libraries, pp. 222-233. Springer, Berlin, Heidelberg, 2012."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Task: Model Music styles vocabulary"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "There are many styles used to categorize music. Consider the following styles: pop music, alternative rock, electronic music, punk rock, techno, rock, heavy metal."
+					}
+				]
+			},
+			{
+				"type": "orderedList",
+				"attrs": {
+					"start": 1
+				},
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Structure/draw your own vocabulary called \"Music styles\""
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Model this vocabulary in a SKOS record:"
+									}
+								]
+							},
+							{
+								"type": "bulletList",
+								"content": [
+									{
+										"type": "listItem",
+										"content": [
+											{
+												"type": "paragraph",
+												"content": [
+													{
+														"type": "text",
+														"text": "model in RDF turtle format"
+													}
+												]
+											}
+										]
+									},
+									{
+										"type": "listItem",
+										"content": [
+											{
+												"type": "paragraph",
+												"content": [
+													{
+														"type": "text",
+														"text": "add at least one documentary note for each concept"
+													}
+												]
+											}
+										]
+									},
+									{
+										"type": "listItem",
+										"content": [
+											{
+												"type": "paragraph",
+												"content": [
+													{
+														"type": "text",
+														"text": "add labels in other languages"
+													}
+												]
+											}
+										]
+									},
+									{
+										"type": "listItem",
+										"content": [
+											{
+												"type": "paragraph",
+												"content": [
+													{
+														"type": "text",
+														"text": "feel free to add more music styles"
+													}
+												]
+											}
+										]
+									},
+									{
+										"type": "listItem",
+										"content": [
+											{
+												"type": "paragraph",
+												"content": [
+													{
+														"type": "text",
+														"text": "establish relationships to external LOD resources (dbpedia, wikidata)"
+													}
+												]
+											}
+										]
+									},
+									{
+										"type": "listItem",
+										"content": [
+											{
+												"type": "paragraph",
+												"content": [
+													{
+														"type": "text",
+														"text": "save file in .ttl format"
+													}
+												]
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Visualize \"Music styles\" using web tool "
+									},
+									{
+										"type": "text",
+										"text": "SKOS play",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "http://labs.sparna.fr/skos-play/upload"
+												}
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": ". Try out different visualization types."
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Controlled vocabulary as a backbone of information architecture"
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 3
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "CV in data management web application"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Controlled vocabularies provide data descriptors for future data retrieval. This directly impacts search and data discovery. A CV is a building block in database design and is a part of information architecture in the user interface. The following examples show how one CV is used in different parts of the web application. The following examples are taken from "
+					},
+					{
+						"type": "text",
+						"text": "Iron-Age-Danube",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://www.iron-age-danube.eu/"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " project's data management system."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Picture 1. Visualization of IAD Thesaurus [^6]"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "inlineImage",
+						"attrs": {
+							"image": "controlled-vocabularies-and-skos-iad-thesaurus-visualization"
+						}
+					}
+				]
+			},
+			{
+				"type": "bulletList",
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Database values: CVs are closed lists in the user interface represented as dropdown lists when creating or annotating a record."
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Picture 2. CV in data curation interface"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "inlineImage",
+						"attrs": {
+							"image": "controlled-vocabularies-and-skos-cv-in-curation-interface"
+						}
+					}
+				]
+			},
+			{
+				"type": "bulletList",
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Context information: when exploring data it is important to provide a user with an explanation of used terms in the interface."
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Picture 3. CV in user interface"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "inlineImage",
+						"attrs": {
+							"image": "controlled-vocabularies-and-skos-cv-popup-in-userinterface"
+						}
+					}
+				]
+			},
+			{
+				"type": "bulletList",
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Faceted search is based on CVs: dropdowns and autocompletes"
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Picture 4. CV in faceted search interface"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "inlineImage",
+						"attrs": {
+							"image": "controlled-vocabularies-and-skos-cv-in-search-interface-01"
+						}
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Picture 5. CV in faceted search interface"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "inlineImage",
+						"attrs": {
+							"image": "controlled-vocabularies-and-skos-cv-in-search-interface-02"
+						}
+					}
+				]
+			},
+			{
+				"type": "bulletList",
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "CVs are building blocks of Linked Open Data and used for connecting distributed datasets via concepts persistent URIs. Each concept has a unique stable and resolvable URI that can be reused by other projects to refer to this concept. The reference can be done by using directly URI or by retrieving a URI using the API of a vocabulary repository."
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Picture 6. IAD Thesaurus in Vocabs repository"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "inlineImage",
+						"attrs": {
+							"image": "controlled-vocabularies-and-skos-vocabs-iad"
+						}
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Open source tools for vocabulary management"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Creating a vocabulary is a lengthy and time-consuming process. Usually, it involves the conceptual thinking stage. In addition, the vocabulary refinement stage can last until the end of the project."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Vocabulary can be integrated into a project's software at a database architecture level or retrieved via API from the third-party applications. There are different open source tools available for managing controlled vocabularies."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 3
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Editing and browsing"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "SKOS editors are tools for creating SKOS vocabulary in a user-friendly interface:"
+					}
+				]
+			},
+			{
+				"type": "bulletList",
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "iQvoc",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "http://iqvoc.net/"
+												}
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "VocBench",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "http://vocbench.uniroma2.it/"
+												}
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "TemaTres",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "https://www.vocabularyserver.com/"
+												}
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Themas",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "https://github.com/isl/THEMAS/"
+												}
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Vocabs editor",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "https://vocabseditor.acdh.oeaw.ac.at/"
+												}
+											}
+										]
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Most of the tools allow SKOS data import and export."
+					}
+				]
+			},
+			{
+				"type": "bulletList",
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "OpenRefine",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "https://openrefine.org/"
+												}
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " with "
+									},
+									{
+										"type": "text",
+										"text": "RDF extension",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "https://github.com/stkenny/grefine-rdf-extension"
+												}
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Karma",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "https://usc-isi-i2.github.io/karma/"
+												}
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "SKOS play",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "http://labs.sparna.fr/skos-play/"
+												}
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "SKOS files can also be programmed, for example, using Python "
+									},
+									{
+										"type": "text",
+										"text": "rdflib",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "https://rdflib.readthedocs.io/"
+												}
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " package - a package to work with RDF data"
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "SKOSMOS",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "http://skosmos.org/"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " is a vocabulary repository and browser which queries data via a SPARQL endpoint and provides a REST API to allow for linked data."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 3
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Validation"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Validation tools are very important to detect any inconsistencies in SKOS structure and syntax."
+					}
+				]
+			},
+			{
+				"type": "bulletList",
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Skosify",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "https://github.com/NatLibFi/Skosify"
+												}
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " - corrects errors and adds missing symmetric statements; it can be used as a command line tool or python library."
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "SKOS Testing tool",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "http://labs.sparna.fr/skos-testing-tool/"
+												}
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " - provides a validation report on the quality of submitted SKOS file; based on qSKOS."
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 3
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Visualization"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "SKOS Play ",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "http://labs.sparna.fr/skos-play/"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": "- renders and visualizes SKOS vocabularies (alphabetical index, hierarchical tree, interactive tree/square/circle visualization, autocomplete form)."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "ACDH-CH Vocabs services"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "The "
+					},
+					{
+						"type": "text",
+						"text": "Austrian Centre for Digital Humanities and Cultural Heritage (ACDH-CH)",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://www.oeaw.ac.at/acdh/"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " provides a suite of services for collaborative creation, maintenance and sharing of vocabularies of any kind. Some services adapt existing open source tools to the needs of users and some are developed at the ACDH-CH."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "ACDH-CH vocabs contains four major services covering different aspects of vocabulary usage:"
+					}
+				]
+			},
+			{
+				"type": "orderedList",
+				"attrs": {
+					"start": 1
+				},
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Vocabs repository",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "https://vocabs.acdh.oeaw.ac.at/en/"
+												}
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " is a service based on the open source tool "
+									},
+									{
+										"type": "text",
+										"text": "SKOSMOS",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "https://skosmos.org/"
+												}
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " to allow publication, reuse and retrieval of controlled vocabularies. It provides an API endpoint in order to integrate vocabulary terms in web applications."
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Vocabs editor",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "https://vocabs.acdh.oeaw.ac.at/en/about#editor"
+												}
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " is a web-based tool for collaborative development of small and medium-sized controlled vocabularies. The editor follows the SKOS data model for the main elements of vocabulary. The Dublin core schema is used to capture the metadata (such as date created, date modified, creator, contributor, source and other) about each element. Each concept scheme, as well as each individual concept, can be downloaded in RDF/XML and Turtle format. The user management system allows a user to share a concept scheme that she/he created with other users (called 'curators') to create new concepts, edit and delete concepts and collections within this concept scheme. Each user can find a summary of their latest activity on the user's page. The tool also provides an API to retrieve the data."
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Vocabs SPARQL",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "https://vocabs-sparql.acdh.oeaw.ac.at/"
+												}
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " is an interface for querying vocabularies triple store with SPARQL queries. It is developed on top of "
+									},
+									{
+										"type": "text",
+										"text": "Jena Fuseki",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "https://jena.apache.org/documentation/fuseki2/"
+												}
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " triple store and uses a "
+									},
+									{
+										"type": "text",
+										"text": "YASGUI",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "https://triply.cc/docs/yasgui"
+												}
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " interface to access the endpoint."
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Vocabs Visualize is a data visualization service developed to show the relationships between concepts in multiple vocabularies and see how the represented topics are connected."
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Controlled Vocabularies in Digital Humanities domain"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Various domains controlled vocabularies registry - "
+					},
+					{
+						"type": "text",
+						"text": "BARTOC",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://bartoc.org/en"
+								}
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Category: General",
+						"marks": [
+							{
+								"type": "italic"
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "bulletList",
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "GEMET - General Multilingual Environmental Thesaurus",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "http://www.eionet.europa.eu/gemet/en/themes/"
+												}
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "UNESCO Thesaurus",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "http://skos.um.es/unescothes/CS000/html"
+												}
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "EuroVoc",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "http://eurovoc.europa.eu/drupal/?q=navigation&cl=en"
+												}
+											}
+										]
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Category: Meta-thesauri",
+						"marks": [
+							{
+								"type": "italic"
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "bulletList",
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Backbone Thesaurus",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "https://vocabs.acdh.oeaw.ac.at/bbt/en/"
+												}
+											}
+										]
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Category: Resource type",
+						"marks": [
+							{
+								"type": "italic"
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "bulletList",
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Controlled Vocabulary for Resource Type Genres",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "http://vocabularies.coar-repositories.org/documentation/resource_types/"
+												}
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Thesaurus for Graphic Materials",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "http://www.loc.gov/pictures/collection/tgm/"
+												}
+											}
+										]
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Category: Digital Humanities",
+						"marks": [
+							{
+								"type": "italic"
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "bulletList",
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "TaDiRAH - Taxonomy of Digital Research Activities in the Humanities",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "http://tadirah.dariah.eu/vocab/"
+												}
+											}
+										]
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Category: Geosciences",
+						"marks": [
+							{
+								"type": "italic"
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "bulletList",
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "GBA Thesaurus",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "http://resource.geolba.ac.at/"
+												}
+											}
+										]
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Category: Cultural Heritage",
+						"marks": [
+							{
+								"type": "italic"
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "bulletList",
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "The Forum on Information Standards in Heritage (FISH) Linked Data Vocabularies for Cultural Heritage",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "http://www.heritagedata.org/blog/vocabularies-provided/"
+												}
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Getty Art & Architecture Thesaurus",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "http://www.getty.edu/research/tools/vocabularies/aat/index.html"
+												}
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Travel digital thesaurus",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "https://vocabs.acdh.oeaw.ac.at/traveldigital_thesaurus/en/"
+												}
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Iconclass",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "http://www.iconclass.nl/home"
+												}
+											}
+										]
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Category: Archaeology",
+						"marks": [
+							{
+								"type": "italic"
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "bulletList",
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Archaeological Objects Thesaurus Scotland",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "http://vocabulary.locloud.eu/Archeological_Objects/index.php"
+												}
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "iDAI.vocab",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "http://thesauri.dainst.org"
+												}
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "DEFC Thesaurus",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "https://vocabs.acdh.oeaw.ac.at/defc_thesaurus/en/"
+												}
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Iron-Age-Danube Thesaurus",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "https://vocabs.acdh.oeaw.ac.at/iad_thesaurus/en/"
+												}
+											}
+										]
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Acknowledgement"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "The creation of this learning material was supported by the Visegrad Fund Project \"Training Digital Scholars: Knowledge Exchange between V4 and Austria\" under the International Visegrad Fund's Grant No. 21820079."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "[^1]: Harpring, Patricia. Introduction to controlled vocabularies: terminology for art, architecture, and other cultural works. Getty Publications, 2010."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "[^2]: Berners-Lee, Tim, James Hendler, and Ora Lassila. \"The semantic web.\" Scientific american 284, no. 5 (2001): 28-37."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "[^3]: "
+					},
+					{
+						"type": "text",
+						"text": "DariahTeach: Text encoding and the Text Encoding Initiative",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://teach.dariah.eu/course/view.php?id=23"
+								}
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "[^4]: "
+					},
+					{
+						"type": "text",
+						"text": "Backbone Thesaurus",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://www.backbonethesaurus.eu/"
+								}
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "[^5]: "
+					},
+					{
+						"type": "text",
+						"text": "Alistair Miles, Sean Bechhofer. SKOS Reference, W3C Recommendation 18 August 2009",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://www.w3.org/TR/skos-reference/"
+								}
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "[^6]: "
+					},
+					{
+						"type": "text",
+						"text": "IAD Thesaurus",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://vocabs.acdh.oeaw.ac.at/iad_thesaurus/en/"
+								}
+							}
+						]
+					}
+				]
+			}
+		]
+	},
+	"translations": [],
+	"dariah-national-consortia": [],
+	"dariah-working-groups": [],
+	"doi": "https://hdl.handle.net/21.11159/019595c5-11fa-7123-835a-783727ceee5a"
+}

@@ -1,0 +1,269 @@
+{
+	"title": "Regression Analysis with Scikit-Learn (part 1 - Linear)",
+	"locale": "en",
+	"publication-date": "2023-12-21",
+	"version": "1.0.0",
+	"authors": [
+		"lavin-matthew-j"
+	],
+	"editors": [
+		"baker-james"
+	],
+	"contributors": [],
+	"tags": [
+		"data-visualisation"
+	],
+	"sources": [
+		"programming-historian"
+	],
+	"featured-image": "regression-analysis-with-scikit-learn-part-1-linear-featured-image",
+	"license": "cc-by-4.0",
+	"table-of-contents": false,
+	"summary": {
+		"content": "This lesson is the first of a two-part lesson focusing on an indispensable set of data analysis methods, logistic and linear regression. It provides an overview of linear regression and walks through running both algorithms in Python (using Scikit-learn). The lesson also discusses interpreting the results of a regression model and some common pitfalls to avoid."
+	},
+	"content-type": "training-module",
+	"remote": {
+		"publication-date": "2022-07-13",
+		"url": "https://doi.org/10.46430/phen0099",
+		"publisher": "ProgHist Ltd"
+	},
+	"content": {
+		"type": "doc",
+		"content": [
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "This lesson is the first of two that focus on an indispensable set of data analysis methods, linear and logistic regression. Linear regression represents how one (or more) quantitative measures relate to, or predict, some other quantitative measure. A computational historian, for example, might use linear regression analysis to do the following:"
+					}
+				]
+			},
+			{
+				"type": "bulletList",
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Assess how access to rail transportation affected population density and urbanization in the American Midwest between 1850 and 18601"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Interrogate the ostensible link between periods of drought and the stability of nomadic societies"
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Logistic and linear regression are perhaps the most widely used methods in quantitative analysis, including (but not limited to) computational history. They remain popular in part because:"
+					}
+				]
+			},
+			{
+				"type": "bulletList",
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "They are extremely versatile, as the above examples suggest"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Their performance can be evaluated with easy-to-understand metrics"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "The underlying mechanics of model predictions are accessible to human interpretation (in contrast to many 'black box' models)"
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Reviewed by:"
+					}
+				]
+			},
+			{
+				"type": "bulletList",
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Thomas Jurczyk"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Rennie C Mapp"
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Learning outcomes"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "After completing this lesson, you will be able to:"
+					}
+				]
+			},
+			{
+				"type": "bulletList",
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Run linear regression algorithms in Python using the Scikit-learn library"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Validate models and assess their performance"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Interpret the results given by linear regression models"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Know which common pitfalls to avoid when conducting regression analysis"
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "externalResource",
+				"attrs": {
+					"title": "Interested in learning more?",
+					"subtitle": "Check out this lesson on Programming Historian's website",
+					"url": "https://doi.org/10.46430/phen0099"
+				}
+			}
+		]
+	},
+	"translations": [],
+	"dariah-national-consortia": [],
+	"dariah-working-groups": []
+}

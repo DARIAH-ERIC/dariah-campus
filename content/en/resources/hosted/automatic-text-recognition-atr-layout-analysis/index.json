@@ -1,0 +1,2119 @@
+{
+	"title": "Automatic Text Recognition (ATR) - Layout Analysis",
+	"locale": "en",
+	"publication-date": "2025-01-29",
+	"version": "1.0.0",
+	"authors": [
+		"chague-alix",
+		"scheithauer-hugo"
+	],
+	"editors": [
+		"baillot-anne",
+		"koenig-mareike"
+	],
+	"contributors": [],
+	"tags": [
+		"editing-tools",
+		"automatic-text-recognition",
+		"machine-learning"
+	],
+	"sources": [
+		"dariah"
+	],
+	"license": "cc-by-4.0",
+	"table-of-contents": false,
+	"summary": {
+		"title": "Automatic Text Recognition (ATR) - Layout Analysis",
+		"content": "Discover the subtleties of region and line segmentation and learn about the purpose of layout analysis for Automatic Text Recognition!"
+	},
+	"content-type": "training-module",
+	"content": {
+		"type": "doc",
+		"content": [
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "This session presents all the steps need for layout analysis, especially region or line segmentation, use of controlled vocabularies and choice of an output format. It also provides guidance in the choice of a specific solution depending on the project's shape and purpose."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "This is the English version of this training module. The video is available with English, French and German subtitles."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Si vous souhaitez accéder à la version française du module, rendez-vous "
+					},
+					{
+						"type": "text",
+						"text": "ici",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://harmoniseatr.hypotheses.org/3487"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": "."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Die deutsche Version der u.s. Lerneinheit ist "
+					},
+					{
+						"type": "text",
+						"text": "hier",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://harmoniseatr.hypotheses.org/2450"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " verfügbar."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Learning Outcomes"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "After completing this resource, learners will be able to:"
+					}
+				]
+			},
+			{
+				"type": "bulletList",
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "understand the parameters relevant to layout analysis"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "proceed to segmenting lines or regions"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "evaluate the usefulness of layout analysis for their ATR project"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "choose between a manual and an automatic annotation process"
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "video",
+				"attrs": {
+					"provider": "youtube",
+					"id": "KQMy6uiXE-8"
+				}
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "1. What is layout analysis?"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Layout analysis refers to two processes: identifying the structure of a document, and localizing the lines of text. You can also find it referred to under the expressions segmentation, zoning, document analysis, or optical layout analysis."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Layout analysis is a computer vision task wherein we generate a series of x and y coordinates corresponding to regions or lines drawn on the image. Sometimes, they are associated with a specific \"label\", demonstrating a distinction between different types of regions or lines."
+					}
+				]
+			},
+			{
+				"type": "figure",
+				"attrs": {
+					"image": "automatic-text-recognition-atr-layout-analysis-image",
+					"caption": {
+						"type": "doc",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "The x and y coordinates locate a point on an image. Together, these points define lines and polygons corresponding to zones on the image where some information needs to be extracted."
+									}
+								]
+							}
+						]
+					},
+					"alignment": "stretch",
+					"disableLightbox": false
+				}
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Layout analysis can also include the computation of the reading order of the lines. For example, if you have a page with two columns of text, you may want to read the first column from top to bottom, followed by the second one from top to bottom. A bad reading order would move from the first line of the first column to the first line of the second column, then going back to the second line of the first column, etc."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "2. How does region segmentation work?"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Let us see first how region segmentation works. The components to identify in segmentation can include text blocks, images, tables, columns, headings, footers, etc. The goal is to segment the document into meaningful regions that can be further processed or analysed."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Let us take an example: we have below a poem called \"Le Pont Mirabeau,\" written by Guillaume Apollinaire at the beginning of the 20th century, whose manuscript is kept at the French National Library. We segmented and labeled all of the zones that feature semantic components with the help of an annotation software. The layout is relatively simple and we have drawn bounding boxes around the page numbers (in blue), the title (purple), and the stanzas (green). All of these elements are now annotated as text regions and have a label that corresponds to their function."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Detected bounding boxes are usually rectangular (i.e. "
+					},
+					{
+						"type": "text",
+						"text": "YOLO models",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://github.com/ultralytics/ultralytics"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ") or polygonal (i.e. "
+					},
+					{
+						"type": "text",
+						"text": "Kraken",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://github.com/mittagessen/kraken"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " segmentation models)."
+					}
+				]
+			},
+			{
+				"type": "figure",
+				"attrs": {
+					"image": "automatic-text-recognition-atr-layout-analysis-image-2",
+					"caption": {
+						"type": "doc",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Layout annotation with eScriptorium."
+									}
+								]
+							}
+						]
+					},
+					"alignment": "stretch",
+					"disableLightbox": false
+				}
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "3. What is a text line?"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "To understand how text line recognition works, we need to explain what is a text line in the context of Layout Anaysis. Inside segmented zones, there are lines of text. In most cases, when you segment a text line, two elements are extracted at once:"
+					}
+				]
+			},
+			{
+				"type": "bulletList",
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "A "
+									},
+									{
+										"type": "text",
+										"text": "baseline or a topline",
+										"marks": [
+											{
+												"type": "bold"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " (red), which defines a virtual line, passing through at least two points, on which the text is written or from which it is hanging;"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "A "
+									},
+									{
+										"type": "text",
+										"text": "mask",
+										"marks": [
+											{
+												"type": "bold"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " (purple), which is a polygon (sometimes a rectangle), defined by at least three points, and which delimits the area of pixels containing the text of the line. The mask is usually automatically calculated by the automatic text recognition (ATR)automatic text recognition (ATR) system based on the baseline or topline coordinates."
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "figure",
+				"attrs": {
+					"image": "automatic-text-recognition-atr-layout-analysis-baseline",
+					"caption": {
+						"type": "doc",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "A text line corresponding to the poem's title, its baseline (red), and mask (purple)."
+									}
+								]
+							}
+						]
+					},
+					"alignment": "stretch",
+					"disableLightbox": false
+				}
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "4. How does line segmentation work?"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "When we perform line segmentation, we want to precisely detect text in an image, which is crucial as most of the current state of the art ATR machine learning models rely on correctly extracting text lines before transcribing them."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "There are two approaches:"
+					}
+				]
+			},
+			{
+				"type": "bulletList",
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "A baseline (or topline) is drawn either manually or automatically before the software calculates the corresponding polygon."
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Or, a bounding box is drawn either manually or automatically around the line of text, meaning we only have a rectangular mask, without necessarily having a baseline."
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "5. What must be annotated and what must not?"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "How you decide to segment your images depends on your editorial and scientific goals."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "If we return to our example,we could have decided to segment all the verses in Apollinaire's poem inside the different stanzas. We also voluntarily omitted elements that could have been segmented and labeled, namely the printed folio numbers, and the number written by hand in red. For the purposes of this tutorial, we have chosen to remain at the macrostructural level."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "6. Do you have to choose between region and line segmentation?"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "These two processes are not mutually exclusive, nor do they need to be performed simultaneously. Many segmentation models can do both at once, some are trained to do only one. In fact, if you want to simply perform automatic text recognition, identifying the regions on the document is completely optional while detecting text lines is mandatory for most transcription software. Therefore, segmenting the text document –before transcribing it– is the usual workflow performed by most ATR systems. However, keep in mind that this is a field that is evolving  quickly and segmentation-free systems, for instance, already exist, see Coquenet, Chatelain, and Paquet (2023)."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "7. Are there controlled vocabularies to label regions and lines?"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "An ontology can be envisioned as a predetermined list of standardized terms or phrases used to describe and categorize data. Every segmented zone can be annotated using a controlled vocabulary. It ensures that your data is:"
+					}
+				]
+			},
+			{
+				"type": "bulletList",
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Consistent: everyone working on a document use the same terms to describe text zones,"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Searchable: searching and retrieving specific information is made easier with annotated documents,"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Interoperable: as the annotation is standardized, data sharing is facilitated,"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Reusable: ontology enables you to mutualise annotated data."
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "We recommend using the SegmOnto ontology, which is a controlled vocabulary to \"describe the content of books or manuscripts pages, in order to homogenize the data required by layout analyser.\" See: "
+					},
+					{
+						"type": "text",
+						"text": "https://segmonto.github.io/",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://segmonto.github.io/"
+								}
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Using the vocabulary offered by the SegmOnto ontology, you can standardize your labels when annotating the layout of your documents."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "8. Why do we need Layout Analysis?"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "To understand why we need Layout Analysis, we need to distinguish between two things:"
+					}
+				]
+			},
+			{
+				"type": "bulletList",
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "the necessity of Layout Analysis for text recognition in particular, and"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "its usefulness to process the results of text recognition."
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Indeed, ATR only generates the transcription, while the Layout Analysis provides us with more information to understand the structure of the resulting text. It can be very useful in reconstructing paragraphs, identifying the titles, etc."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "9. Why do we need Layout Analysis for ATR in particular?"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "First and foremost, as we said earlier, text line segmentation is mandatory in most ATR systems. Without a good text line segmentation, transcription performances won't be sufficient because lines will be missed, read in the wrong order or broken down into several lines."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Remember however, that recent advances in ATR have led to the creation of segmentation-free text recognition as well as text recognition performed at greater levels than lines, such as paragraphs or even whole pages."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "10. How is it useful for downstream tasks?"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Text region annotations are useful in the context of digitization and creating digital editions. It allows information extraction and document understanding."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Raw text, as opposed to structured text, presents limitations for extracting and processing the information it contains. Without finely-structured content, we provide the machine with a degraded version of the document we want to process. We thereby limit its ability to reproduce the information extraction that we, as humans, would be capable of. Without spatial and logical information, the content becomes nothing more than a continuous text without hierarchy, especially when we are dealing with highly structured content such as glossed texts, tables, dictionaries, etc. Extracting the structure allows us to retain the semantic meaning embedded in the layout."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Layout Analysis is mandatory to get to the text level, but also to the page level and document level. It allows us to get information about the document itself, namely, for downstream tasks like:"
+					}
+				]
+			},
+			{
+				"type": "bulletList",
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "facilitating the navigation inside a transcribed document,"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "reducing the scope of queries,"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "ignoring sections,"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "plugging different tools to process these regions depending on the content of the regions (i.e. applying information extraction tool in target zones), or"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "simply to represent the logical structure of a document."
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "11. What software has been designed for performing Layout Analysis?"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Layout Analysis is often included in expert ATR software like "
+					},
+					{
+						"type": "text",
+						"text": "eScriptorium",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://escriptorium.inria.fr/"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " or "
+					},
+					{
+						"type": "text",
+						"text": "Transkribus",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://www.transkribus.org/en"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ". But there are also tools designed only for Layout Analysis, such as "
+					},
+					{
+						"type": "text",
+						"text": "dhsegment",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://github.com/dhlab-epfl/dhSegment"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " and "
+					},
+					{
+						"type": "text",
+						"text": "LAREX",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://github.com/OCR4all/LAREX"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ". Additionally, there are environments designed for any type of image annotation, including layout analysis, such as "
+					},
+					{
+						"type": "text",
+						"text": "Label Studio",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://labelstud.io/"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " or "
+					},
+					{
+						"type": "text",
+						"text": "Roboflow",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://roboflow.com/"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": "."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Annotation analysis can be done manually by drawing bounding boxes and text lines, or by using machine learning models trained to do that task."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "12. What are the technologies used by Layout Analysis software?"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "A segmentation model can learn how to segment text lines and regions, and how to label them according to an ontology of line types and region types, while manually annotating the training data."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "There are usually four methods with which you can perform automatic layout analysis:"
+					}
+				]
+			},
+			{
+				"type": "bulletList",
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "with convolutional neural networks,"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "with transformers,"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "with object detection models,"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "with heuristics or rule-based methods."
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "13. How do we save the results of Layout Analysis?"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Annotations are stored using specific XML standards such as PAGE XML and ALTO XML (the Analyzed Layout and Text Object (ALTO) 4.2 schema specifications is accessible at "
+					},
+					{
+						"type": "text",
+						"text": "https://www.loc.gov/standards/alto/news.html#4-2-released",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://www.loc.gov/standards/alto/news.html#4-2-released"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ") and PAGE XML ("
+					},
+					{
+						"type": "text",
+						"text": "Pletschacher and Antonacopoulos 2010",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://www.zotero.org/google-docs/?1RptgO"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": "). These two XML formats have their own schemas that intend to store the details of the layout of segmented documents in combination with the text resulting from automatic recognition. They work at the image level. Annotation files are automatically generated by ATR software."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Let's take a closer look at the ALTO XML format with the annotations we made earlier."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Here, we have a whole text zone represented in the ALTO format: the title of the poem. First, we have the "
+					},
+					{
+						"type": "text",
+						"text": "<textBlock>",
+						"marks": [
+							{
+								"type": "bold"
+							},
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " element, with various attributes. The first three ones are indications on its position in the image. It also has an ID attribute, and a TAGREFS attribute. The latter is important because it is where its label is stored. Labels are indicated in the "
+					},
+					{
+						"type": "text",
+						"text": "<Tags>",
+						"marks": [
+							{
+								"type": "bold"
+							},
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " element:"
+					}
+				]
+			},
+			{
+				"type": "figure",
+				"attrs": {
+					"image": "automatic-text-recognition-atr-layout-analysis-pasted-image-0",
+					"caption": {
+						"type": "doc",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "ALTO: Labels are indicated in the "
+									},
+									{
+										"type": "text",
+										"text": "<Tags>",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " element"
+									}
+								]
+							}
+						]
+					},
+					"alignment": "stretch",
+					"disableLightbox": false
+				}
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "The TitlePageZone label has the ID BT5041. The value of the TAGREFS attribute has the same ID, which means that the "
+					},
+					{
+						"type": "text",
+						"text": "<textBlock>",
+						"marks": [
+							{
+								"type": "bold"
+							},
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " is indeed, the title page zone."
+					}
+				]
+			},
+			{
+				"type": "figure",
+				"attrs": {
+					"image": "automatic-text-recognition-atr-layout-analysis-alto-2",
+					"caption": {
+						"type": "doc",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "ALTO-tagging title page zone"
+									}
+								]
+							}
+						]
+					},
+					"alignment": "stretch",
+					"disableLightbox": false
+				}
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Then, we have the "
+					},
+					{
+						"type": "text",
+						"text": "<Shape>",
+						"marks": [
+							{
+								"type": "bold"
+							},
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " element corresponding to the annotated text zone. Then, we have the text line itself, here after it has been transcribed. First, the "
+					},
+					{
+						"type": "text",
+						"text": "<TextLine>",
+						"marks": [
+							{
+								"type": "bold"
+							},
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " element captures all coordinate information, in addition to giving an ID to the baseline. Then we find again the "
+					},
+					{
+						"type": "text",
+						"text": "<Shape>",
+						"marks": [
+							{
+								"type": "bold"
+							},
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " element, which now corresponds to the coordinates of the mask of the baseline. Then, we have the "
+					},
+					{
+						"type": "text",
+						"text": "<String>",
+						"marks": [
+							{
+								"type": "bold"
+							},
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " element, which contains attributes related to the coordinates of the baseline, and its content obtained after transcription, with the CONTENT attribute."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Let's now take a closer look at the PAGE XML format:"
+					}
+				]
+			},
+			{
+				"type": "figure",
+				"attrs": {
+					"image": "automatic-text-recognition-atr-layout-analysis-alto-3",
+					"caption": {
+						"type": "doc",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "PAGE XML: tagging regions"
+									}
+								]
+							}
+						]
+					},
+					"alignment": "stretch",
+					"disableLightbox": false
+				}
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Here, a "
+					},
+					{
+						"type": "text",
+						"text": "<TextRegion>",
+						"marks": [
+							{
+								"type": "bold"
+							},
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " element stores the text region label and an ID. Then, the "
+					},
+					{
+						"type": "text",
+						"text": "<Coords>",
+						"marks": [
+							{
+								"type": "bold"
+							},
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " element nested inside it gives information on the bounding box coordinates. Then, we have the "
+					},
+					{
+						"type": "text",
+						"text": "<TextLine>",
+						"marks": [
+							{
+								"type": "bold"
+							},
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " element, which stores a "
+					},
+					{
+						"type": "text",
+						"text": "<Coord>",
+						"marks": [
+							{
+								"type": "bold"
+							},
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " element as well, corresponding to the mask of the baseline, and a "
+					},
+					{
+						"type": "text",
+						"text": "<Baseline>",
+						"marks": [
+							{
+								"type": "bold"
+							},
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " element, which is the baseline itself. The "
+					},
+					{
+						"type": "text",
+						"text": "<TextEquiv>",
+						"marks": [
+							{
+								"type": "bold"
+							},
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " element is used for storing the text node obtained after transcription."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "It is up to you to choose the format you prefer working with, but beware that ALTO XML is more widely used compared to PAGE XML. These two formats follow the rule of the XML language (elements tree, tags, attributes). Even TEI can be used to store layout information ("
+					},
+					{
+						"type": "text",
+						"text": "Scheithauer, Chagué, and Romary 2022",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://www.zotero.org/google-docs/?oxGLd6"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": "), so choose the format that is best suited to your end goals (creating datasets, digital editions, etc.)."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "14. Let's summarize that in a flowchart!"
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 3
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Manual annotation"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Step 1: You have a corpus you need to segment before transcribing."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Step 2: You import your corpus into an ATR software."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Step 3: Your corpus is small and can be annotated manually."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Step 4, option 1: You don't need to annotate the text regions"
+					}
+				]
+			},
+			{
+				"type": "orderedList",
+				"attrs": {
+					"start": 1
+				},
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "You annotate the text lines"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Decide on the ontology you will use to label text regions"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Label your text lines"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "You transcribe the text lines"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "And you can then export you data in ALTO XML or PAGE XML"
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Step 4, option 2: You want to annotate the text regions"
+					}
+				]
+			},
+			{
+				"type": "orderedList",
+				"attrs": {
+					"start": 1
+				},
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "You annotate the text regions and the text lines"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Decide on the ontology you will use to label text regions"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Label your text lines and your text regions"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "You transcribe the text lines"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "And you can then export your data in ALTO XML or PAGE XML"
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 3
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Automatic annotation"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Step 1: You have a corpus you need to segment before transcribing."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Step 2: You import your corpus into an ATR software."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Step 3: Your corpus is too voluminous, you can use a model to annotate it"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Step 4, option 1: You don't need to annotate the text regions"
+					}
+				]
+			},
+			{
+				"type": "orderedList",
+				"attrs": {
+					"start": 1
+				},
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "You can use a segmentation model to segment the text lines"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Decide on the ontology you will use to label text regions"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "If the segmented text lines are not good enough, you can correct them and re-train a new model with them as training data"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Label your text lines and retrain a model with labeling examples so that the model learn to classify the text lines and the text regions"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Then, you can transcribe the segmented text lines"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "And you can export them in ALTO XML or PAGE XML"
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Step 4, option 2: You want to annotate the text regions:"
+					}
+				]
+			},
+			{
+				"type": "orderedList",
+				"attrs": {
+					"start": 1
+				},
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "You can use a segmentation model to segment the text lines and the text regions"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "If the segmented text lines and/or text regions are not good enough, you can correct the data and train a new model with it"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Label your text lines and retrain a model with labeling examples so that the model learn to classify the text lines and the text regions"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Then, you can transcribe the segmented text lines"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "And you can export them in ALTO XML or PAGE XML"
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Conclusion"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Layout analysis includes a series of steps which can be conducted either manually or automatically. Other decisions to be made in the process include the choice of a work environment and output format. This resource provides guidance in all these regards, facilitating the implementation of advanced Automatic Text Recognition features."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 3
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "The \"Automatic Text Recognition Made Easy\" curriculum"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "This module is part of a wider "
+					},
+					{
+						"type": "text",
+						"text": "'Automatic Text Recognition Made Easy' Curriculum",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "entry:curricula/automatic-text-recognition-made-easy"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ". You may also wish to visit the next module in this curriculum, "
+					},
+					{
+						"type": "text",
+						"text": "Automatic Text Recognition (ATR) - Text Recognition and Post-ATR Correction",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "entry:resources-hosted/automatic-text-recognition-atr-text-recognition-and-post-atr-correction"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": "."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Cited References"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Coquenet, Denis, Clément Chatelain, and Thierry Paquet. 2023. \"DAN: A Segmentation-Free Document Attention Network for Handwritten Document Recognition.\" IEEE Transactions on Pattern Analysis and Machine Intelligence 1–17. doi: 10.1109/TPAMI.2023.3235826."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Pletschacher, Stefan, and Apostolos Antonacopoulos. 2010. \"The PAGE (Page Analysis and Ground-Truth Elements) Format Framework.\" Pp. 257–60 in 2010 20th International Conference on Pattern Recognition. Istanbul, Turkey: IEEE."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Scheithauer, Hugo, Alix Chagué, and Laurent Romary. 2022. \"Which TEI Representation for the Output of Automatic Transcriptions and Their Metadata? An Illustrated Proposition."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Image reference"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Guillaume Apollinaire, Le Pont Mirabeau, ca. 1912, Bibliothèque nationale de France (BnF). "
+					},
+					{
+						"type": "text",
+						"text": "https://gallica.bnf.fr/ark:/12148/btv1b525056707/f33/",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://gallica.bnf.fr/ark:/12148/btv1b525056707/f33/"
+								}
+							}
+						]
+					}
+				]
+			}
+		]
+	},
+	"translations": [],
+	"dariah-national-consortia": [],
+	"dariah-working-groups": [],
+	"doi": "https://hdl.handle.net/21.11159/019595c5-1062-769a-aa81-caaa9ae837b7"
+}

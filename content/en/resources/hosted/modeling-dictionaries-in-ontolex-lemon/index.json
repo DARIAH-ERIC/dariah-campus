@@ -1,0 +1,2149 @@
+{
+	"title": "Modeling Dictionaries in OntoLex-Lemon",
+	"locale": "en",
+	"publication-date": "2022-01-02",
+	"version": "1.0.0",
+	"authors": [
+		"mc-crae-john",
+		"khan-fahad"
+	],
+	"editors": [],
+	"contributors": [],
+	"tags": [
+		"lexicography"
+	],
+	"sources": [
+		"dariah"
+	],
+	"license": "cc-by-4.0",
+	"table-of-contents": true,
+	"summary": {
+		"content": "This course describes the OntoLex-Lemon model, a recent standard for the representation of lexical information on the Web as linked data."
+	},
+	"content-type": "training-module",
+	"content": {
+		"type": "doc",
+		"content": [
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "This course describes the OntoLex-Lemon model, a recent standard for the representation of lexical information on the Web as linked data. In addition to providing a basic introduction to linked data and the Resource Description Framework (RDF), the course will cover the core model of OntoLex and how to represent basic lexical information. Additional modules of the OntoLex module for the description of syntax, term decomposition, variation & translation, metadata, lexicography, morphology and corpus information will also be described. At the end of the course, students should be able to express lexicons as linked data using the model."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Learning Outcomes"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Upon completion of this course, students will be able to"
+					}
+				]
+			},
+			{
+				"type": "bulletList",
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Understand how lexical data can be represented as linked data"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Describe the benefits of linked data for lexicography"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Use the OntoLex-Lemon module to model lexical information"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Design a schema based on OntoLex-Lemon to represent a specific lexical resource"
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Introduction"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "OntoLex-lemon is a vocabulary developed by the "
+					},
+					{
+						"type": "text",
+						"text": "OntoLex Community Group",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://www.w3.org/community/ontolex/"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " of the W3C for the representation of dictionaries as "
+					},
+					{
+						"type": "text",
+						"text": "RDF",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://www.w3.org/RDF/"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " data. The model has a modular architecture which means that you can select the modules which are relevant to your specific data. The original design goals of the model were also focused on the development of lexical information for ontologies, however modules have been developed to represent all kinds of lexical resources. This course assumes some familiarity with RDF, in particular in the Turtle syntax, for those unfamiliar with this we suggest that you look at the primer here: "
+					},
+					{
+						"type": "text",
+						"text": "https://www.w3.org/2007/02/turtle/primer/",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://www.w3.org/2007/02/turtle/primer/"
+								}
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 3
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "History of the model"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "inlineImage",
+						"attrs": {
+							"image": "modeling-dictionaries-in-ontolex-lemon-introduction-to-the-ontolex-lemon-model"
+						}
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "The model has been developed over a long period and originates with three models that were developed independently, the "
+					},
+					{
+						"type": "text",
+						"text": "LingInfo",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "http://lrec.elra.info/proceedings/lrec2006/workshops/W14/Ontolex06.pdf#page=32"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " model developed by Paul Buitelaar, the "
+					},
+					{
+						"type": "text",
+						"text": "LexOnto",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.73.1056&rep=rep1&type=pdf"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " model developed by Philipp Cimiano and the"
+					},
+					{
+						"type": "text",
+						"text": " Linguistic Information Repository (LIR) ",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/BBB120E33DBD895791136BDB61A8A228/S1351324910000082a.pdf/enriching-ontologies-with-multilingual-information.pdf"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": "developed by Elena Montiel and colleagues. Realising the common overlap of these models, these researchers came together to develop first the "
+					},
+					{
+						"type": "text",
+						"text": "LexInfo",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://lexinfo.net/"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " model and the "
+					},
+					{
+						"type": "text",
+						"text": "lemon",
+						"marks": [
+							{
+								"type": "italic"
+							},
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://lemon-model.net/"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " (Lexicon Model for Ontologies) models. The model was then opened to a wider community by means of the founding of the community group, which developed the first version of the model, with the final specification being released in 2016 and a further module focused on representing lexicographic resources was released in 2019."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 3
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Model Requirements"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "When the OntoLex-lemon model was first developed the following requirements were seen as key goals of the model"
+					}
+				]
+			},
+			{
+				"type": "orderedList",
+				"attrs": {
+					"start": 1
+				},
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "OWL and RDF Model:",
+										"marks": [
+											{
+												"type": "bold"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " The goal of the model was to develop a model for the Semantic Web, built on the standards developed by the W3C. As such, the model can take advantage of the powerful formalisms for the representation of knowledge graphs, including the use of URIs to ensure global uniqueness of identifiers, and the powerful reasoning facilities provided by OWL"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Multilingualism:",
+										"marks": [
+											{
+												"type": "bold"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " The second key requirement was that the model should aim to support lexicography in all languages and in particular we wanted to avoid making any specific restrictions such as the number of part-of-speech values or specific issues like gender, which may be difficult to apply to other languages."
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Semantics by Reference:",
+										"marks": [
+											{
+												"type": "bold"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " Meaning in this model should be represented by means of reference to ontologies, ensuring the representation methods from knowledge graphs, in particular OWL, can be used to represent the semantics. As such, this means that senses in an OntoLex-lemon model are defined by the elements in the ontology they refer to."
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Openness:",
+										"marks": [
+											{
+												"type": "bold"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " The OntoLex-lemon model is an open model in several senses. Firstly, it is free both in the sense that there are no finanical costs associated with any documentation of the model (free as in 'free beer') but also free to be extended and worked with (free as in 'free speech'). Further, the community group is open to anyone and all discussions on mailing lists are openly available on the web."
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Reuse standards:",
+										"marks": [
+											{
+												"type": "bold"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " The model should wherever possible reuse vocabulary and modelling from standards in order to avoid reinventing the wheel. In particular, we are reusing models such as OWL, RDF, SKOS, Dublin Core, the Lexical Markup Framework (LMF) and the Terminological Markup Framework."
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Motivation"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "The OntoLex-lemon model was introduced due to the observation that ontologies contain very little information about how words are represented in natural language. The basic model of OWL allows for a linguistic label to be added to a ontology entity with a language tag given by the BCP-74 standard, for example we can describe the concept "
+					},
+					{
+						"type": "text",
+						"text": "Q315",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://www.wikidata.org/wiki/Q315"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " in the Wikidata as follows:"
+					}
+				]
+			},
+			{
+				"type": "codeBlock",
+				"attrs": {
+					"language": "turtle"
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "<https://www.wikidata.org/wiki/Q315> rdfs:label \"language\"@en ,\n  \"Sprache\"@de, \"teanga\"@ga, \"言語\"@ja ."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "However, this representation is very limited and does not cover how the label is used in real language. For example, the Irish term \"teanga\" may appear in a very different form such as in \"Cuairt Liteartha do "
+					},
+					{
+						"type": "text",
+						"text": "Theangacha",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " Mionlaigh san Eoraip\" (Literary tour of minority languages in Europe), which would be very difficult to identify from the lemma alone, and other key information such as readings of the Japanese lemma cannot easily be represented."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Another issue is the large number of synonyms that exist for many terms both in language and in ontologies. For example, the term \"edema\" is a medical condition that can be represented by many identifiers for example Q152234 in Wikidata, D00487 in the Medical Subject Headings (MeSH), C0013604 in the Unified Medical Language System (UMLS) and R60.9 in the International Classification of Diseases (ICD). Moreover, we may have several terms that can be used to refer to this, including the irregular plural form \"edemata\" and alternative terms such as \"dropsy\". Linking all of these together could be very complex as shown in the image below:"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "inlineImage",
+						"attrs": {
+							"image": "modeling-dictionaries-in-ontolex-lemon-edema-messy"
+						}
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Instead, it makes sense to introduce an element between the lexical forms and the knowledge graph elements, which we can term a lexical entry. In this way we can simplify the modelling and group related forms such as \"edema\" and \"edemata\":"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "inlineImage",
+						"attrs": {
+							"image": "modeling-dictionaries-in-ontolex-lemon-introduction-to-the-ontolex-lemon-model-2"
+						}
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 3
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Lexical Entries"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Lexical entries are the core part of a dictionary model, however the exact definition of a lexical entry often varies between different dictionaries. As OntoLex-lemon aims to be a model that can support natural language processing applications, we need a clear definition of what constitutes a lexical entry. The definition given in the specification is:"
+					}
+				]
+			},
+			{
+				"type": "blockquote",
+				"content": [
+					{
+						"type": "paragraph",
+						"content": [
+							{
+								"type": "text",
+								"text": "A lexical entry represents a unit of analysis of the lexicon that consists of a set of forms that are grammatically related and a set of base meanings that are associated with these forms. Thus, a lexical entry is a word, multiword expression or affix with a single part-of-speech, morphological pattern, etymology and set of senses."
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "For example, the following distinctions are made in an OntoLex-lemon model:"
+					}
+				]
+			},
+			{
+				"type": "bulletList",
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "All inflected forms of a word, e.g., "
+									},
+									{
+										"type": "text",
+										"text": "work",
+										"marks": [
+											{
+												"type": "bold"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " and "
+									},
+									{
+										"type": "text",
+										"text": "works",
+										"marks": [
+											{
+												"type": "bold"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": ", are part of the same lexical entry."
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Derived forms such as "
+									},
+									{
+										"type": "text",
+										"text": "worker",
+										"marks": [
+											{
+												"type": "bold"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " are different lexical entries to the base form ("
+									},
+									{
+										"type": "text",
+										"text": "work",
+										"marks": [
+											{
+												"type": "bold"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": ")."
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Words of different part-of-speech are different lexical entries (such as work as a "
+									},
+									{
+										"type": "text",
+										"text": "verb",
+										"marks": [
+											{
+												"type": "bold"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " and a "
+									},
+									{
+										"type": "text",
+										"text": "noun",
+										"marks": [
+											{
+												"type": "bold"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": ")"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Words that have the same written lemma or different morphology are different entries. For example, "
+									},
+									{
+										"type": "text",
+										"text": "lead",
+										"marks": [
+											{
+												"type": "bold"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " can be read as /lɛd/ or /liːd/ and should be different lexical entries. Similarly, the German noun "
+									},
+									{
+										"type": "text",
+										"text": "Band",
+										"marks": [
+											{
+												"type": "bold"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " should be different lexical entries for the neuter noun with plural "
+									},
+									{
+										"type": "text",
+										"text": "Bänder",
+										"marks": [
+											{
+												"type": "bold"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " (meaning 'ribbon') and the feminine noun with plural "
+									},
+									{
+										"type": "text",
+										"text": "Bands",
+										"marks": [
+											{
+												"type": "bold"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " (the loan word from English meaning a musical group). In this case both gender and plurals are reasons to seperate the entries."
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Homographs are modelled as different lexical entries even if they have no difference in pronunciation, morphology or syntax. For example, "
+									},
+									{
+										"type": "text",
+										"text": "bank",
+										"marks": [
+											{
+												"type": "bold"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " (meaning financial institute and derived from the Italian 'banca') is a distinct entry to "
+									},
+									{
+										"type": "text",
+										"text": "bank",
+										"marks": [
+											{
+												"type": "bold"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " (meaning side of a river and derived from the Old English 'hōbanca'). These words are homographs as they have a different etymology."
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 3
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Lexical Forms"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "In RDF, it is not possible to describe properties of a string directly. Instead if we wish to provide descriptions of a form, for example saying that "
+					},
+					{
+						"type": "text",
+						"text": "edemata",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " is a plural form, it is necessary to introduce an identifier for the form that can be described as in the diagram below."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "inlineImage",
+						"attrs": {
+							"image": "modeling-dictionaries-in-ontolex-lemon-introduction-to-the-ontolex-lemon-model-3"
+						}
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 3
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Lexical Senses"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Similarly, there are often reasons to be able to describe the connection between a lexical entry and a knowledge graph. As such, it is necessary to introduce a named element between the meaning of the word and its lexical entry. We call this element a "
+					},
+					{
+						"type": "text",
+						"text": "lexical sense",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ", although it should be noted that this term is specific in meaning to this model. A lexical sense is used for properties that are dependent on "
+					},
+					{
+						"type": "text",
+						"text": "both",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " a specific meaning and a specific word. For example, definitions are typically given on the knowledge graph elements as they can be shared between synonyms, where as usage examples are typically attached to the lexical sense as they show the usage of a particular word with a particular meaning. In the example, below we indicate that 'dropsy' is an antiquated term for the disease. This cannot be marked in the knowledge graph as other terms for the disease are not antiquated, nor can it be marked on the lexical entry as the term is still in use for other diseases (e.g., a disease of fish)."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "inlineImage",
+						"attrs": {
+							"image": "modeling-dictionaries-in-ontolex-lemon-introduction-to-the-ontolex-lemon-model-4"
+						}
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "The OntoLex-lemon Model"
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 3
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "The core model"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "inlineImage",
+						"attrs": {
+							"image": "modeling-dictionaries-in-ontolex-lemon-lemon-ontolex-core"
+						}
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "The core model describes how we can represent lexical entries relative to ontologies. For example a simple modelling of a lexical entry for the word "
+					},
+					{
+						"type": "text",
+						"text": "cat",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " would be as follows:"
+					}
+				]
+			},
+			{
+				"type": "codeBlock",
+				"attrs": {
+					"language": "turtle"
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "@prefix ontolex: <http://www.w3.org/ns/lemon/ontolex#> .\n@prefix skos: <http://www.w3.org/2004/02/skos/core#> .\n\n<#cat> a ontolex:Word ;\n\n  ontolex:canonicalForm [\n     ontolex:writtenRep \"cat\"@en ] ;\n\n  ontolex:denotes <https://www.wikidata.org/wiki/Q146> ."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "We first give the relevant prefixes including the URL for the core model which is "
+					},
+					{
+						"type": "text",
+						"text": "http://www.w3.org/ns/lemon/ontolex#",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ". We then describe our entry as a word with a lemma and a reference to an ontology entity, in this case Wikidata's "
+					},
+					{
+						"type": "text",
+						"text": "Q146",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://www.wikidata.org/wiki/Q146"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " (house cat). Note that we use the "
+					},
+					{
+						"type": "text",
+						"text": "denotes",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " property to link the entry directly to the knowledge graph entity and thus we do not have any lexical sense in this modelling."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "In the case that we are modelling a dictionary that is not connected to an ontology, we can instead use lexical concepts to capture the meaning of a word. In this case the property used to connect the lexical entry to the lexical concept is "
+					},
+					{
+						"type": "text",
+						"text": "evokes",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": "."
+					}
+				]
+			},
+			{
+				"type": "codeBlock",
+				"attrs": {
+					"language": "turtle"
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "@prefix ontolex: <http://www.w3.org/ns/lemon/ontolex#> .\n@prefix skos: <http://www.w3.org/2004/02/skos/core#> .\n\n<#cat> a ontolex:Word ;\n\n  ontolex:canonicalForm [\n     ontolex:writtenRep \"cat\"@en ] ;\n\n  ontolex:evokes [ a ontolex:LexicalConcept ;\n    skos:definition \"A four-legged, furry animal\"@en ] ."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "We can now add some more specific grammatical information to this entry. For this we will use the LexInfo ontology, which is maintained by the OntoLex community and is aligned with the model."
+					}
+				]
+			},
+			{
+				"type": "codeBlock",
+				"attrs": {
+					"language": "turtle"
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "@prefix ontolex: <http://www.w3.org/ns/lemon/ontolex#> .\n@prefix skos: <http://www.w3.org/2004/02/skos/core#> .\n@prefix lexinfo: <http://www.lexinfo.net/ontology/2.0/lexinfo#> .\n\n<#cat> a ontolex:Word ;\n  lexinfo:partOfSpeech lexinfo:noun\n\n  ontolex:canonicalForm [\n     ontolex:writtenRep \"cat\"@en ;\n     lexinfo:number lexinfo:singular ] ;\n\n  ontolex:otherForm [\n     ontolex:writtenRep \"cats\"@en ;\n     lexinfo:number lexinfo:plural ] ;\n\n  ontolex:denotes <https://www.wikidata.org/wiki/Q146> ."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "We have now added an inflected ('other') form and we can add properties from LexInfo to describe the forms as a singular and plural form."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "For most models, we also require lexical senses in order to capture some properties. For example, we can model the terms "
+					},
+					{
+						"type": "text",
+						"text": "bulrush",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " and "
+					},
+					{
+						"type": "text",
+						"text": "cattail",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " as referring to the same concept in the ontology, a plant of genus "
+					},
+					{
+						"type": "text",
+						"text": "Typha",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ", as follows:"
+					}
+				]
+			},
+			{
+				"type": "codeBlock",
+				"attrs": {
+					"language": "turtle"
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "@prefix ontolex: <http://www.w3.org/ns/lemon/ontolex#> .\n@prefix dbpedia: <http://dbpedia.org/resource/> .\n@prefix dbo: <http://dbpedia.org/ontology/> .\n\n<#bulrush> a ontolex:Word ;\n  ontolex:sense [\n    ontolex:reference dbpedia:Typha ;\n    ontolex:usage [ rdf:value \"British English\" ] ] ;\n  ontolex:denotes dbpedia:Typha .\n\n<#cattail> a ontolex:Word ;\n  ontolex:sense [\n    ontolex:reference dbpedia:Typha ;\n    ontolex:usage [ rdf:value \"American English\" ] ] ;\n  ontolex:denotes dbpedia:Typha ."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Note we can specify the usage of these terms, as British or American English, using the "
+					},
+					{
+						"type": "text",
+						"text": "usage",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " property. We also link to the concept of Typha using both the "
+					},
+					{
+						"type": "text",
+						"text": "denotes",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " property and the chain of two properties "
+					},
+					{
+						"type": "text",
+						"text": "sense",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " and "
+					},
+					{
+						"type": "text",
+						"text": "reference",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ". These are equivalent and most resources will use only one of these options."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 3
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Syntax and Semantics"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "inlineImage",
+						"attrs": {
+							"image": "modeling-dictionaries-in-ontolex-lemon-lemon-syntax-and-semantics"
+						}
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "The synsem (syntax and semantics) module allows us to represent the syntax of entries and how this maps to structures in our knowledge graphs. This is primarily done by the creation of "
+					},
+					{
+						"type": "text",
+						"text": "SyntaticFrame",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": "s. For example, we can model "
+					},
+					{
+						"type": "text",
+						"text": "know",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " as a transitive verb as follows:"
+					}
+				]
+			},
+			{
+				"type": "codeBlock",
+				"attrs": {
+					"language": "turtle"
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "@prefix ontolex: <http://www.w3.org/ns/lemon/ontolex#> .\n@prefix synsem: <http://www.w3.org/ns/lemon/synsem#> .\n@prefix lexinfo: <http://www.lexinfo.net/ontology/2.0/lexinfo#> .\n\n<#know> a ontolex:Word ;\n  synsem:synBehavior <#know/transitive> .\n\n<#know/transitive> a synsem:SyntacticFrame ;\n  lexinfo:subject <#know/subject> ;\n  lexinfo:directObject <#know/directObject> ."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "In this example we say that "
+					},
+					{
+						"type": "text",
+						"text": "know",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " is associated with a frame with a (syntactic) subject and direct object. We may want to link this to the knowledge graph by associating it with a property such as "
+					},
+					{
+						"type": "text",
+						"text": "foaf:knows",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ". Properties in knowledge graphs have a subject (source) value and an object (target) value, so we may say that "
+					},
+					{
+						"type": "text",
+						"text": "John_McCrae foaf:knows Fahad_Khan",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ". It is not necessarily the case that the knowledge graph subject corresponds to the syntactic subject, so we need to make this explicit with a mapping object as follows:"
+					}
+				]
+			},
+			{
+				"type": "codeBlock",
+				"attrs": {
+					"language": "turtle"
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "@prefix ontolex: <http://www.w3.org/ns/lemon/ontolex#> .\n@prefix synsem: <http://www.w3.org/ns/lemon/synsem#> .\n@prefix lexinfo: <http://www.lexinfo.net/ontology/2.0/lexinfo#> .\n@prefix foaf: <http://xmlns.com/foaf/0.1/>.\n@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .\n\n<#know> a ontolex:Word ;\n  ontolex:sense <#know/sense> ;\n  synsem:synBehavior <#know/transitive> .\n\n<#know/sense> a ontolex:LexicalSense , synsem:OntoMap ;\n  synsem:ontoMap <#know/sense> ;\n  ontolex:reference foaf:knows ;\n  synsem:subjOfProp <#know/subject> ;\n  synsem:objOfProp <#know/directObject> .\n\nfoaf:knows a rdf:Property ;\n  rdfs:domain foaf:Person ;\n  rdfs:range foaf:Person ."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "In this case the frame can also act as ontology mapping and is typed as being an "
+					},
+					{
+						"type": "text",
+						"text": "OntoMap",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ", which is a common design pattern. We can also use ontological information on the knowledge graph, such as that "
+					},
+					{
+						"type": "text",
+						"text": "foaf:knows",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " relates two "
+					},
+					{
+						"type": "text",
+						"text": "Person",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": "s to model selectional preferences."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 3
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Decomposition"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "inlineImage",
+						"attrs": {
+							"image": "modeling-dictionaries-in-ontolex-lemon-lemon-decomposition"
+						}
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "The decomposition module is used to represent how multiword or compound expressions are composed of single word terms. There are two main ways of doing this: either simply by means of the subterm property which relates two lexical entries, or by the means of constituents which can capture the order and specific properties of the decomposition."
+					}
+				]
+			},
+			{
+				"type": "codeBlock",
+				"attrs": {
+					"language": "turtle"
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "@prefix ontolex: <http://www.w3.org/ns/lemon/ontolex#> .\n@prefix decomp: <http://www.w3.org/ns/lemon/decomp#> .\n\n<#summer_school> a ontolex:MultiWordExpression ;\n  decomp:subterm <#summer>, <#school> .\n\n<#école_d'été> a ontolex:MultiWordExpression ;\n  decomp:constituent <#école_d'été/école> ,\n                     <#école_d'été/de> ,\n                     <#école_d'été/été> ;\n  rdf:_1 <#école_d'été/école> ;\n  rdf:_2 <#école_d'été/de> ;\n  rdf:_3 <#école_d'été/été> ;\n\n<#école_d'été/de> a decomp:Component ;\n  decomp:correspondsTo <#de> ;\n  lexinfo:lexTermType lexinfo:contraction ."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "In the above example, we see that the English term "
+					},
+					{
+						"type": "text",
+						"text": "summer school",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " is indicated as being composed of the words "
+					},
+					{
+						"type": "text",
+						"text": "summer",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " and "
+					},
+					{
+						"type": "text",
+						"text": "school",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " by means of the "
+					},
+					{
+						"type": "text",
+						"text": "subterm",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " property. For the French example "
+					},
+					{
+						"type": "text",
+						"text": "école d'été",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ", we go for a more complex representation capturing the order of the words and creating identifiers including "
+					},
+					{
+						"type": "text",
+						"text": "<#école_d'été/de>",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ", which indicate the usage of the word "
+					},
+					{
+						"type": "text",
+						"text": "de",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " within the multiword expression and allow us to indicate properties, in this case that the word is in a contracted form."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 3
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Variation and Translation"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "inlineImage",
+						"attrs": {
+							"image": "modeling-dictionaries-in-ontolex-lemon-lemon-variation-and-translation"
+						}
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "The variation and translation module allows us to model how lexical entries and other elements of the lexical model are related. Relations between entries can include WordNet-style relationships such synonymy and antonymy, but also morphological relations such as derived or inflected forms. Translation is seen as a special case of relationships between elements in particular between elements from different languages."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "inlineImage",
+						"attrs": {
+							"image": "modeling-dictionaries-in-ontolex-lemon-introduction-to-the-ontolex-lemon-model-5"
+						}
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Translation can be modelled in four different ways in this module:"
+					}
+				]
+			},
+			{
+				"type": "orderedList",
+				"attrs": {
+					"start": 1
+				},
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Shared reference",
+										"marks": [
+											{
+												"type": "bold"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": ": this simplest way to model translation involves no extra work. Knowledge graphs are by their nature multilingual and so two terms in different languages referring to the same concept are by definition translations."
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Translation",
+										"marks": [
+											{
+												"type": "bold"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": ": the standard method for representing translation is to add the translation link between two senses. This preferred as it captures that translation is a relationship between words that depends on meaning."
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Reified Translation:",
+										"marks": [
+											{
+												"type": "bold"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " in addition, the model allows a named "
+									},
+									{
+										"type": "text",
+										"text": "Translation",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " object to be introduced that can be further described with properties, for example the provenance of a translation."
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Translatable As:",
+										"marks": [
+											{
+												"type": "bold"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " the model also has a special property "
+									},
+									{
+										"type": "text",
+										"text": "translatableAs",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " which links entries. This may be useful for terminological resources or other models where there are very few senses. It says that implicitly there is a translation between senses of these entries, but not which senses are actually translations."
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 3
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Linguistic Metadata"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "inlineImage",
+						"attrs": {
+							"image": "modeling-dictionaries-in-ontolex-lemon-lemon-lime-metadata"
+						}
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "The LiMe (Linguistic Metadata) module allows us to represent information about the contents of an OntoLex-lemon model. This includes information about the number of entries, senses and the ratio between the number of senses and entries as well as information about the languages used. This module aims to simplify the process of finding lexicons that are suitable for a range of applications and can be used alongside existing metadata schema such as Dublin Core."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 3
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Lexicography"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "inlineImage",
+						"attrs": {
+							"image": "modeling-dictionaries-in-ontolex-lemon-ontolex-lexicography-module-v-5"
+						}
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "The lexicography module was introduced in 2019 to improve the modelling of lexicographic resources in OntoLex-lemon. First, it introduced the "
+					},
+					{
+						"type": "text",
+						"text": "Entry",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " class which generalises the "
+					},
+					{
+						"type": "text",
+						"text": "LexicalEntry",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " class by allowing it contain homographs and entries of multiple part-of-speech or gender. For example, we can model the entry "
+					},
+					{
+						"type": "text",
+						"text": "animal",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " consisting of two lexical entries "
+					},
+					{
+						"type": "text",
+						"text": "animal_n",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " and "
+					},
+					{
+						"type": "text",
+						"text": "animal_adj",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " as follows:"
+					}
+				]
+			},
+			{
+				"type": "codeBlock",
+				"attrs": {
+					"language": "turtle"
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "@prefix ontolex: <http://www.w3.org/ns/lemon/ontolex#> .\n@prefix lime: <http://www.w3.org/ns/lemon/lime#> .\n@prefix lexicog: <http://www.w3.org/ns/lemon/lexicog#> .\n@prefix dc: <http://purl.org/dc/elements/1.1/> .\n\n<#myDictionary> a lexicog:LexicographicResource ;\n  dc:language \"en\" ;\n  lexicog:entry <#animalEntry> .\n\n<#animalEntry> a lexicog:Entry .\n\n<#myLexicon> a lime:Lexicon;\n  lime:language \"en\" ;\n  lime:entry <#animal_n>, <#animal_adj> .\n\n<#animal_n> a ontolex:LexicalEntry .\n<#animal_adj> a ontolex:LexicalEntry ."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Entries in the lexicography module can also capture the structure of an entry including subsenses. For example, a dictionary entry containing structure such as the entry below for "
+					},
+					{
+						"type": "text",
+						"text": "fish",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " may be captured using "
+					},
+					{
+						"type": "text",
+						"text": "LexicographicComponent",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": "s."
+					}
+				]
+			},
+			{
+				"type": "blockquote",
+				"content": [
+					{
+						"type": "paragraph",
+						"content": [
+							{
+								"type": "text",
+								"text": "fish (noun)",
+								"marks": [
+									{
+										"type": "bold"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "orderedList",
+						"attrs": {
+							"start": 1
+						},
+						"content": [
+							{
+								"type": "listItem",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "An invertebrate marine animal with gills"
+											}
+										]
+									},
+									{
+										"type": "orderedList",
+										"attrs": {
+											"start": 1
+										},
+										"content": [
+											{
+												"type": "listItem",
+												"content": [
+													{
+														"type": "paragraph",
+														"content": [
+															{
+																"type": "text",
+																"text": "The meat of this animal"
+															}
+														]
+													}
+												]
+											},
+											{
+												"type": "listItem",
+												"content": [
+													{
+														"type": "paragraph",
+														"content": [
+															{
+																"type": "text",
+																"text": "Any invertebrate animal living in water"
+															}
+														]
+													}
+												]
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "listItem",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "A fishing trip"
+											}
+										]
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "This may be modelled as follows:"
+					}
+				]
+			},
+			{
+				"type": "codeBlock",
+				"attrs": {
+					"language": "turtle"
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "@prefix ontolex: <http://www.w3.org/ns/lemon/ontolex#> .\n@prefix lexicog: <http://www.w3.org/ns/lemon/lexicog#> .\n@prefix skos: <http://www.w3.org/2004/02/skos/core#> .\n\n<#fishEntry> a lexicog:Entry ;\n  rdfs:member <#fishSubsense1>, <#fishSubsense2> .\n\n<#fishSubsense1> a lexicog:LexicographicComponent ;\n  lexicog:describes <#fishSense1> ;\n  lexicog:subComponent <#fishSubsense1.1> , <#fishSubsense1.2> .\n\n<#fishSubsense1.1> a lexicog:LexicographicComponent ;\n  lexicog:describes <#fishSense2> .\n\n<#fishSubsense1.2> a lexicog:LexicographicComponent ;\n  lexicog:describes <#fishSense3> .\n\n<#fishSubsense2> a lexicog:LexicographicComponent ;\n  lexicog:describes <#fishSense4> .\n\n<#fish> a ontolex:LexicalEntry ;\n  ontolex:sense <#fishSense1> , <#fishSense2> , <#fishSense3> , <#fishSense4> .\n\n<#fishSense1> a ontolex:LexicalSense ;\n  ontolex:isLexicalizedSenseOf [\n    skos:definition \"An invertebrate marine animal with gills\"@en ].\n\n<#fishSense2> a ontolex:LexicalSense ;\n  ontolex:isLexicalizedSenseOf [\n    skos:definition \"The meat of invertebrate marine animal with gills\"@en ].\n\n<#fishSense3> a ontolex:LexicalSense ;\n  ontolex:isLexicalizedSenseOf [\n    skos:definition \"Any invertebrate animal living in water\"@en ].\n\n<#fishSense4> a ontolex:LexicalSense ;\n  ontolex:isLexicalizedSenseOf [\n    skos:definition \"A fishing trip\"@en ]."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Note that here we have a flat sense structure using the core elements as described above and the a hierarchy of lexicographic components capturing the structure of the sense"
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Further Reading"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "The OntoLex-lemon specification gives further examples of usage of the model:"
+					}
+				]
+			},
+			{
+				"type": "bulletList",
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "https://www.w3.org/2016/05/ontolex/",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "https://www.w3.org/2016/05/ontolex/"
+												}
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "https://www.w3.org/2019/09/lexicog/",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "https://www.w3.org/2019/09/lexicog/"
+												}
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " (Lexicography module)"
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "You are very welcome to join the community group at the link below:"
+					}
+				]
+			},
+			{
+				"type": "bulletList",
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "http://www.w3.org/community/ontolex",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "http://www.w3.org/community/ontolex"
+												}
+											}
+										]
+									}
+								]
+							}
+						]
+					}
+				]
+			}
+		]
+	},
+	"translations": [],
+	"dariah-national-consortia": [],
+	"dariah-working-groups": [],
+	"doi": "https://hdl.handle.net/21.11159/019595c5-1f7c-753c-bfca-94a611a76caa"
+}

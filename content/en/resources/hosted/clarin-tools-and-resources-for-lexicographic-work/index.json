@@ -1,0 +1,3799 @@
+{
+	"title": "CLARIN Tools and Resources for Lexicographic Work",
+	"locale": "en",
+	"publication-date": "2022-01-02",
+	"version": "1.0.1",
+	"authors": [
+		"frontini-francesca",
+		"bellandi-andrea",
+		"quochi-valeria",
+		"monachini-monica",
+		"moerth-karlheinz",
+		"zhanial-susanne",
+		"durco-matej",
+		"woldrich-anna"
+	],
+	"editors": [],
+	"contributors": [],
+	"tags": [
+		"lexicography"
+	],
+	"sources": [
+		"dariah"
+	],
+	"license": "cc-by-4.0",
+	"table-of-contents": true,
+	"summary": {
+		"content": "This course will present an overview of resources available from CLARIN that may be useful for the lexicographer; we refer to  lexical datasets but also to textual resources such as corpora, as well as tools."
+	},
+	"content-type": "training-module",
+	"content": {
+		"type": "doc",
+		"content": [
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "This course introduces lexicographers to the CLARIN Research Infrastructure and highlights language resources and tools useful for lexicographic practices. The course consists of two parts. In Part 1, you will learn about CLARIN, its technical and knowledge infrastructure, and about how to deposit and find lexical resources in CLARIN. In Part 2, you will become acquainted with CLARIN tools that can be used to create lexical resources."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Target audience"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Linguists, professional lexicographers, students and graduates in related disciplines, lecturers teaching lexicography."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Learning Outcomes"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Upon completion of this course, students will be able to"
+					}
+				]
+			},
+			{
+				"type": "bulletList",
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "appreciate importance of FAIR and Open data and the role of research infrastructures to ensure that lexical data is correctly preserved"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "deposit their lexical resource on a CLARIN DSPACE type of repository (such as ILC4CLARIN), with the appropriate metadata, understand the versioning of resources, cite their resource appropriately"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "search for and locate existing lexical resource within the CLARIN infrastructure (VLO, Resource Families)"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "create a simple lexical resource by means of LexO, a collaborative editor of OntoLex-Lemon resources"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "build a simple lexical resource (in TEI) with the "
+									},
+									{
+										"type": "text",
+										"text": "<TEI>enricher",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "https://howto.acdh.oeaw.ac.at/en/resources/creating-lexical-resources-with-tei-enricher"
+												}
+											}
+										]
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Prerequisites"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "This course requires basic knowledge of Lexicography, which can be acquired from the "
+					},
+					{
+						"type": "text",
+						"text": "Introduction to Dictionaries",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "entry:resources-hosted/introduction-to-dictionaries"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " and the "
+					},
+					{
+						"type": "text",
+						"text": "Introduction to Corpus-Based Lexicographic Practice",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "entry:resources-hosted/introduction-to-corpus-based-lexicographic-practice"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " courses. In addition to this, we recommend doing the course "
+					},
+					{
+						"type": "text",
+						"text": "Modeling Dictionaries in OntoLex-Lemon",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "entry:resources-hosted/modeling-dictionaries-in-ontolex-lemon"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " before starting Part 2 of this course. If you are interested in learning more about the topics of Part 1 of this course, we suggest continuing with "
+					},
+					{
+						"type": "text",
+						"text": "Lexicography in the Age of Open Data",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "entry:resources-hosted/lexicography-in-the-age-of-open-data"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " and "
+					},
+					{
+						"type": "text",
+						"text": "Standards for Representing Lexical Data: An Overview",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "entry:resources-hosted/standards-for-representing-lexicographic-data-an-overview"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": "."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "The CLARIN infrastructure"
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 3
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "What is CLARIN"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "CLARIN stands for \"Common Language Resources and Technology Infrastructure\". It is a research infrastructure that embodies the long-term vision of making the language resources and tools from all over Europe accessible online. It is organised as a distributed network of centres, offering resources, services and domain specific knowledge."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Currently, CLARIN provides easy and sustainable access to digital language data (in written, spoken, or multimodal form) for scholars in the social sciences and humanities, and beyond. CLARIN also offers advanced tools to discover, explore, exploit, annotate, analyse or combine such data sets. CLARIN provides "
+					},
+					{
+						"type": "text",
+						"text": "several services",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://www.clarin.eu/content/services"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ", such as access to language data and "
+					},
+					{
+						"type": "text",
+						"text": "tools to analyze data",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://www.clarin.eu/content/language-resource-switchboard"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ", and "
+					},
+					{
+						"type": "text",
+						"text": "offers a research data depositing service",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://www.clarin.eu/node/3773"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ", as well as direct access to "
+					},
+					{
+						"type": "text",
+						"text": "knowledge about relevant topics",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://www.clarin.eu/node/4061"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " related to (research on and with) language resources."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Exercises:"
+					}
+				]
+			},
+			{
+				"type": "bulletList",
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "To learn more, see the CLARIN website, and in particular the "
+									},
+									{
+										"type": "text",
+										"text": "About",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "https://www.clarin.eu/content/about-clarin"
+												}
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " section."
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "For a short intro, see "
+									},
+									{
+										"type": "text",
+										"text": "CLARIN 101",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "https://www.youtube.com/watch?v=XS-bo2rLTsg&list=PLlKmS5dTMgw2XgWNuzQtGn_twUm-SHIL9&index=1"
+												}
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " - a 3 minutes intro into CLARIN"
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "From the legal point of view, CLARIN is an "
+					},
+					{
+						"type": "text",
+						"text": "ERIC",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://ec.europa.eu/info/research-and-innovation/strategy/strategy-2020-2024/our-digital-future/european-research-infrastructures/eric_en"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ", a European Research Infrastructure Consortium. Member countries contribute to the ERIC financially and in kind, for instance by hosting one of the over 60 CLARIN centres."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "inlineImage",
+						"attrs": {
+							"image": "clarin-tools-and-resources-for-lexicographic-work-clarin-map-europe-2021-10-0"
+						}
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "See also this "
+					},
+					{
+						"type": "text",
+						"text": "Overview of CLARIN Centers",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://www.clarin.eu/content/overview-clarin-centres"
+								}
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Researchers from member countries have access to a number of services and opportunities, which will be explored in this course."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Exercise",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ":"
+					}
+				]
+			},
+			{
+				"type": "bulletList",
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Search the CLARIN portal to find out whether your country is part of CLARIN, who is the National Coordinator, whether there are CLARIN centres near you."
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 3
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Technical Infrastructure"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Before beginning, please watch the following video:"
+					}
+				]
+			},
+			{
+				"type": "video",
+				"attrs": {
+					"provider": "youtube",
+					"id": "YvZ9Y_uyr7M"
+				}
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "CLARIN is organised as a networked federation of "
+					},
+					{
+						"type": "text",
+						"text": "centres",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://www.clarin.eu/content/clarin-centres"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " located in various countries: language data repositories, service centres and knowledge centres, with single sign-on access for all members of the academic community in all participating countries."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Tools and data from different centres are interoperable, so that data collections can be combined and tools from different sources can be chained to perform complex operations to support researchers in their work."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Interoperability is achieved by central services, accessible from the CLARIN portal, which allow one to discover and use resources made available and hosted by the various centres."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "The "
+					},
+					{
+						"type": "text",
+						"text": "Virtual Language Observatory - VLO",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://www.clarin.eu/content/virtual-language-observatory-vlo"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " provides a means of exploring language resources and tools. Its aim is to provide an easy to use interface, allowing for a uniform search and discovery process for a large number of resources from a wide variety of domains. Facets make it easy to explore and access available resources."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "The VLO searches for metadata only. To enable researchers to search for specific patterns across collections of data, CLARIN developed "
+					},
+					{
+						"type": "text",
+						"text": "Content Search",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://www.clarin.eu/content/content-search"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ", a search engine that connects to the local data collections that are available in the centres. The data itself stays at the centre where it is hosted – therefore the underlying technique is called federated content search. The search engine summarizes and displays what is available. An easy next step is to go to the centre's specialised search interface to perform a more sophisticated query."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Finally, the "
+					},
+					{
+						"type": "text",
+						"text": "Language Resource Switchboard",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://www.clarin.eu/content/language-resource-switchboard"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " is a tool that helps you to find a matching language processing web application for your data. After uploading a file or entering a URL, you can select which task to perform. The Switchboard will then provide you with a list of available CLARIN tools to analyze the input. Crucially, the Switchboard can also be activated from data found from the VLO."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Exercises:"
+					}
+				]
+			},
+			{
+				"type": "bulletList",
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Explore the VLO (later we will see how to search for lexical resources in the VLO) and the Content Search"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Try to upload a short text in your language on to the "
+									},
+									{
+										"type": "text",
+										"text": "Switchboard",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "https://switchboard.clarin.eu/"
+												}
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": ", to see what resources are available"
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 3
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Knowledge Infrastructure"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "The mission of the CLARIN Knowledge Infrastructure (KI) is to ensure that the knowledge and expertise available within CLARIN do not exist as a fragmented collection of unconnected bits and pieces, but are made accessible in an organized way to the CLARIN community and to the Social Sciences and Humanities research community at large. We will not go into the details of the "
+					},
+					{
+						"type": "text",
+						"text": "CLARIN Knowledge Infrastructure",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://www.clarin.eu/content/knowledge-infrastructure"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ". For more information see the relevant section of the CLARIN portal, but just provide the elements that are more relevant for the purposes of this course."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "CLARIN Knowledge Centres",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://www.clarin.eu/content/knowledge-centres"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " (abbreviated K-centres) are a cornerstone of the CLARIN knowledge infrastructure. K-centres are institutions that have agreed to share their knowledge and expertise on one or more aspects of the domain covered by the CLARIN infrastructure. They all have a helpdesk that will respond to requests within 2 working days. Some offer on-line courses, some offer best-practice documents, some offer guidance in getting access to and using data and tools, some are willing to host receivers of CLARIN mobility grants, and there are many more models in which the expertise is offered and shared."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Another important source of information on Language Resources is the "
+					},
+					{
+						"type": "text",
+						"text": "Resource Families initiative",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://www.clarin.eu/resource-families"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ". The aim of the CLARIN Resource Families initiative is to provide a user-friendly overview per data type of the available language resources in the CLARIN infrastructure aimed at the needs of researchers from digital humanities, social sciences and human language technologies. The overviews are meant to facilitate comparative research and the listings are sorted by language."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "In addition, CLARIN offers an extensive collection of "
+					},
+					{
+						"type": "text",
+						"text": "Video Lectures",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "http://videolectures.net/clarin/"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": "."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Other useful CLARIN initiatives are:"
+					}
+				]
+			},
+			{
+				"type": "bulletList",
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "The "
+									},
+									{
+										"type": "text",
+										"text": "Digital Humanities Course Registry",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "https://dhcr.clarin-dariah.eu/info"
+												}
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " is a curated platform that provides an overview of the growing range of teaching activities in the field of digital humanities worldwide. It is maintained as a joint effort of two European research infrastructures: CLARIN-ERIC and DARIAH-EU."
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "The "
+									},
+									{
+										"type": "text",
+										"text": "Standard Committee (SC) ",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "https://www.clarin.eu/governance/standards-committee"
+												}
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": "and a "
+									},
+									{
+										"type": "text",
+										"text": "Committee for Legal and Ethical Issues (CLIC)",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "https://www.clarin.eu/governance/legal-issues-committee"
+												}
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": ", which provide advice and guidance in their respective areas of competence."
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Finally CLARIN has developed a number of "
+					},
+					{
+						"type": "text",
+						"text": "funding and support instruments",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://www.clarin.eu/content/funding-opportunities"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " which are meant to address strategic priorities that require cross-country collaboration, exchange of expertise, training or mobility."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "If you have a new project, and are looking for information and expertise on a specific topic "
+					},
+					{
+						"type": "text",
+						"text": "remember",
+						"marks": [
+							{
+								"type": "italic"
+							},
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " that "
+					},
+					{
+						"type": "text",
+						"text": "all researchers",
+						"marks": [
+							{
+								"type": "italic"
+							},
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " from CLARIN member and observer countries can:"
+					}
+				]
+			},
+			{
+				"type": "bulletList",
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "contact a K-centre to ask for relevant information"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "apply for a mobility grant to visit a centre"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "avail themselves of other support instruments, for instance to organise events"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "get in touch with the SC and CLIC representatives for information on standards and legal issues - notice that members of the CLARIN standard committee have been involved in the ELEXIS project and have extensive expertise on lexical resources."
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "finally, get in touch with your CLARIN National Coordinator and national centres"
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Use the CLARIN KI to find useful information for your lexicography project or training"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Exercises"
+					}
+				]
+			},
+			{
+				"type": "bulletList",
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Use the "
+									},
+									{
+										"type": "text",
+										"text": "keyword based search",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "https://vonweber.nl/cgi/kcentres_search.cgi"
+												}
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " to find information on K-centres with expertise in your area"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Search for online courses from your country in the "
+									},
+									{
+										"type": "text",
+										"text": "DH course registry",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "https://dhcr.clarin-dariah.eu/info"
+												}
+											}
+										]
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 3
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "CLARIN and FAIR, Open Data"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "The "
+					},
+					{
+						"type": "text",
+						"text": "FAIR data principles",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://www.force11.org/group/fairgroup/fairprinciples"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " state that language resources, like all research data, have to be Findable, Accessible, Interoperable, Reusable. Even though CLARIN has been in existence for a longer period than the FAIR data principles themselves, the core values of CLARIN – facilitating the reuse of language data and tools for research – align very closely with FAIR. CLARIN was a FAIR case 'avant la lettre'."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Exercise:"
+					}
+				]
+			},
+			{
+				"type": "bulletList",
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Read on the CLARIN portal",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "https://www.clarin.eu/fair"
+												}
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " how the CLARIN services can help you make your Lexical resources and other Language Resources FAIR"
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "In particular, CLARIN deposit services are crucial to adhere to good principles of "
+					},
+					{
+						"type": "text",
+						"text": "Open Science",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://ec.europa.eu/info/research-and-innovation/strategy/strategy-2020-2024/our-digital-future/open-science_en"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": "."
+					}
+				]
+			},
+			{
+				"type": "bulletList",
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Many CLARIN centres are "
+									},
+									{
+										"type": "text",
+										"text": "certified",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "https://www.clarin.eu/content/certified-centres"
+												}
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": ", thus ensuring long term preservation of data and the adherence to shared data curation practices"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "The "
+									},
+									{
+										"type": "text",
+										"text": "CLARIN Service Provider Federation ",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "https://www.clarin.eu/content/federated-identity"
+												}
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": "allows users to access protected data stored on a CLARIN centre with Single Sign On, that is with your institutional login"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Moreover, CLARIN centres will advise you on the best choice of "
+									},
+									{
+										"type": "text",
+										"text": "license",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "https://www.clarin.eu/content/licenses-and-clarin-categories"
+												}
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " for your data, to ensure maximum visibility and will help you to make your data as open as possible."
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Remember",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ", while institutional repositories can be very useful to keep all of your scientific production in one place, depositing in disciplinary repositories such as clarin centres is recommended to ensure the visibility of your data to the most relevant communities. In the case of CLARIN, the visibility to the broader DH community is ensured by the VLO."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Finally, the adherence to Open Science principles is now more and more a requirement for funded projects, especially at the European Level. A "
+					},
+					{
+						"type": "text",
+						"text": "Data Management Plan",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://www.eosc-hub.eu/deliverable/d16-data-management-plan"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " (DMP), that is to say a document that specifies how research data will be collected, processed, monitored and catalogued during the project lifetime - is required for Horizon Europe projects too."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Exercises:"
+					}
+				]
+			},
+			{
+				"type": "bulletList",
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Read on the CLARIN portal",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "https://www.clarin.eu/content/support-eu-funded-projects"
+												}
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " how CLARIN can help you with your project and DMP"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Learn more about FAIR data and Open Science in the course \"Lexicography in the Age of Open Data\" TODO: ADD LINK (Toma)"
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 3
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Searching for resources and information in the CLARIN infrastructure"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "We have seen that the CLARIN "
+					},
+					{
+						"type": "text",
+						"text": "VLO",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://vlo.clarin.eu/"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " is a sort of meta catalogue that gives access to all resources from the various centres. Metadata from repositories in the CLARIN network are harvested on a weekly basis, so when a new resource is deposited in one of them, it will become almost immediately visible from the VLO. Note that different centres use different but interoperable metadata profiles."
+					}
+				]
+			},
+			{
+				"type": "bulletList",
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "You can find out more about metadata and CLARIN on the "
+									},
+									{
+										"type": "text",
+										"text": "website",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "https://www.clarin.eu/faq-page/275"
+												}
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": "."
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Let us see now how to make a search on the VLO, and more specifically how to find how many digitised dictionaries are present and in which languages and formats:"
+					}
+				]
+			},
+			{
+				"type": "bulletList",
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "First of all, go to the "
+									},
+									{
+										"type": "text",
+										"text": "VLO",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "https://vlo.clarin.eu/"
+												}
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " home page and click on the button \"Take a quick tour\". You will be guided through all of the main search functions"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Then go back to the home page, click \"See all records\" to activate the faceted search"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "First run a free text query for \"French dictionary\", you can see that results are not very precise. Sometimes you obtain bilingual resources or even resources that are not in French"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "With a "
+									},
+									{
+										"type": "text",
+										"text": "faceted search",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "https://vlo.clarin.eu/search"
+												}
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " you can be more precise. Try first to select "
+									},
+									{
+										"type": "text",
+										"text": "ResourceType = Dictionary",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "https://vlo.clarin.eu/search?15&fq=resourceClass:Dictionary&fqType=resourceClass:or"
+												}
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": ". Only a few resources appear. Why? Because many of the resources from the previous search are not classified as \"Dictionary\", but as \"Lexical Resources\". Now try "
+									},
+									{
+										"type": "text",
+										"text": "ResourceType = lexicalResource",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "https://vlo.clarin.eu/search?15&fq=resourceClass:lexicalResource&fqType=resourceClass:or"
+												}
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": "."
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "You can combine various resource types in one query. Such as ResourceType = "
+									},
+									{
+										"type": "text",
+										"text": "lexicalResource+LexicalResource+Dictionary",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "https://vlo.clarin.eu/?2&fq=resourceClass:lexicalResource&fq=resourceClass:Lexical+resource&fq=resourceClass:Dictionary&fqType=resourceClass:or"
+												}
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "However, the concept of Lexical Resource is broader than that of Dictionary, so your search will yield resources such as worlists, WordNets, etc. Try to add the free text search now, to"
+									},
+									{
+										"type": "text",
+										"text": " filter only those resources that are called \"Dictionary\"",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "https://vlo.clarin.eu/?2&fq=resourceClass:lexicalResource&fq=resourceClass:Lexical+resource&fq=resourceClass:Dictionary&fqType=resourceClass:or&q=dictionary"
+												}
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "You can now use the Language facet to explore all the languages for which a dictionary is present in CLARIN"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Select for instance the "
+									},
+									{
+										"type": "text",
+										"text": "Concise Dictionary of Latvian",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "https://vlo.clarin.eu/record/https_58__47__47_hdl.handle.net_47_11372_47_LRT-476_64_format_61_cmdi?19&count=304&docId=https_58__47__47_hdl.handle.net_47_11372_47_LRT-476_64_format_61_cmdi&fq=resourceClass:lexicalResource&fq=resourceClass:Lexical+resource&fq=resourceClass:Dictionary&fqType=resourceClass:or&index=31&q=dictionary"
+												}
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": ", access the "
+									},
+									{
+										"type": "text",
+										"text": "resource",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "http://www.tezaurs.lv/lvv/"
+												}
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " or go to the "
+									},
+									{
+										"type": "text",
+										"text": "landing page",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "https://lindat.mff.cuni.cz/repository/xmlui/handle/11372/LRT-476"
+												}
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " on the Lindat repository; you can see that in this case the record does not contain a downloadable file. The resource can only be accessed online"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Select now the"
+									},
+									{
+										"type": "text",
+										"text": " LMF Contemporary Arabic dictionary",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "https://vlo.clarin.eu/record/https_58__47__47_hdl.handle.net_47_11372_47_LRT-1944_64_format_61_cmdi?26&q=Dictionary&fqType=resourceClass:or&fq=resourceClass:Dictionary&fq=resourceClass:lexicalResource&fq=resourceClass:Lexical+resource&fqType=languageCode:or&fq=languageCode:code:ara&index=2&count=35"
+												}
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": ", also hosted by Lindat. By accessing the "
+									},
+									{
+										"type": "text",
+										"text": "landing page",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "http://hdl.handle.net/11372/LRT-1944"
+												}
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": ", you will find the downloadable file at the bottom of the record. As stated in the description, the format is XML, following the "
+									},
+									{
+										"type": "text",
+										"text": "LMF standard",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "https://www.iso.org/obp/ui/#iso:std:iso:24613:ed-1:v1:en"
+												}
+											}
+										]
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Explore further:"
+					}
+				]
+			},
+			{
+				"type": "bulletList",
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Check how many other resources are available in XML format"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Which language has more dictionaries in the VLO after English? Where do these resources come from? Use the button \"Show more facets\" to explore different values of the \"Data Provider\" facet"
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Corpora and concordancers can also be useful resources for lexicographers. The VLO allows you to search for this type of resource too. You can follow a similar strategy as the one described above. Searching for Finnish corpora you will find for instance the \""
+					},
+					{
+						"type": "text",
+						"text": "Corpus of Finnish Magazines and Newspapers from the 1990s and 2000s, Version 2",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "http://urn.fi/urn:nbn:fi:lb-201711241"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": "\", which is made available by Fin-CLARIN via the "
+					},
+					{
+						"type": "text",
+						"text": "Korp",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://korp.csc.fi/"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " interface."
+					}
+				]
+			},
+			{
+				"type": "bulletList",
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Explore the aforementioned corpus and many others from Korp"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "A lot more concordancers are available within CLARIN, and many of them are accessible from the Content Search. Explore the "
+									},
+									{
+										"type": "text",
+										"text": "collocations of \"affaire/Affaire\" in German and French corpora",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "https://contentsearch.clarin.eu/?&query=affaire#"
+												}
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": "."
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "As these exercises have shown us, the VLO gives access to a large number of resources. Faceted searches allow expert users to refine their criteria and run very specific queries. It may be a bit difficult to get a quick overview of a given type of resource. For this reason, the "
+					},
+					{
+						"type": "text",
+						"text": "Resource Families project",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://www.clarin.eu/resource-families"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " was launched. It collects resources from CLARIN centres and also other relevant resources by type; additional metadata are added and the resulting lists are collected in easy to explore pre-compiled lists."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Currently overviews are available of 12 corpora families, 5 families of lexical resources, and 4 tool families."
+					}
+				]
+			},
+			{
+				"type": "bulletList",
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Check the Resource Family \""
+									},
+									{
+										"type": "text",
+										"text": "Dictionaries",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "https://www.clarin.eu/resource-families/dictionaries"
+												}
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": "\". Do you find all the resources that were retrieved from the previous VLO queries?"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Which dictionaries can be accessed online and which also downloaded?"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Some resources are integrated in fully fledged lexicographic environments. Explore for instance the "
+									},
+									{
+										"type": "text",
+										"text": "Digital Dictionary of the German Language (DWDS)",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "https://www.dwds.de/"
+												}
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": "'s web page."
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "The CLARIN knowledge infrastructure also contains useful information on lexicographic tools and resources."
+					}
+				]
+			},
+			{
+				"type": "bulletList",
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "You can use the"
+									},
+									{
+										"type": "text",
+										"text": " K-centres search function",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "https://vonweber.nl/cgi/kcentres_search.cgi"
+												}
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " and type in \"Dictionaries\", to find all the k-centres with lexicographic expertise"
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Finally, you can also explore the "
+					},
+					{
+						"type": "text",
+						"text": "Tour De CLARIN",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://www.clarin.eu/Tour-de-CLARIN"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ", an initiative that aims to periodically highlight prominent resources, tools, research outcomes, events from a particular CLARIN national consortium or centre."
+					}
+				]
+			},
+			{
+				"type": "bulletList",
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Open the pdf for volume 1 and search for \"Dictionaries\". What do you find?"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "What is the \"Viennese Lexicographic Editor\" ?"
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 3
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Depositing Services"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "As we have seen, in order to fully adhere to the principles of Open Science, your data must be deposited in a certified repository. To help researchers to store their resources (e.g. corpora, lexica, audio and video recordings, annotations, grammars, etc.) in a sustainable way, many of the CLARIN centres offer a depositing service. They are willing to store the resources in their repository and assist with the technical and organisational details. This has a wide range of advantages:"
+					}
+				]
+			},
+			{
+				"type": "bulletList",
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Long-term archiving: a storage guarantee can be given for a long period (up to 50 years in some cases)"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Resources can be cited easily with a "
+									},
+									{
+										"type": "text",
+										"text": "persistent identifier",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "https://www.clarin.eu/content/persistent-identifiers"
+												}
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " (PID)"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "The resources and their metadata will be integrated into the infrastructure, making it possible to search them efficiently."
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Password-protected resources can be made available via institutional login."
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Once resources are integrated in the CLARIN infrastructure, they can be analyzed and enriched more easily with various linguistic tools (e.g. automated part-of-speech tagging, phonetic alignment or audio/video analysis)."
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Here is what you have to do to deposit your lexical resource on a CLARIN repository. This step-by-step guide is imagined for a small project. For larger projects please contact the CLARIN centre beforehand."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Find your repository",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " from the list of certified "
+					},
+					{
+						"type": "text",
+						"text": "CLARIN depositing services",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://www.clarin.eu/content/depositing-services"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": "."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Check",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " on the repository's web page whether you have the right to deposit and what are the resources. For instance, the CLARIN Slovenia repository ("
+					},
+					{
+						"type": "text",
+						"text": "CLARIN.SI",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://www.clarin.si/repository"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ") contains a statement with the conditions and terms of use. It also contains an explanation of "
+					},
+					{
+						"type": "text",
+						"text": "why the CLARIN.SI repository is a good choice",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://www.clarin.si/repository/xmlui/page/faq#why-should-i-submit-my-data-into-your-repository"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": "."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Is the data in the right format?",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " Your lexical resource should be deposited in a standard format (TODO link with \"Standards for Representing Lexical Data: An Overview\"), and provided with the correct documentation. Some repositories only accept some types of language resources, or some standards. For instance the French CLARIN centre "
+					},
+					{
+						"type": "text",
+						"text": "Ortolang",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://www.ortolang.fr/information/presentation"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " recommends XML, TEI, LMF, MAF and SYNAF."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Choice of license",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ". CLARIN repositories can provide help in the choice of the license; they will respect your choice of license but will encourage you to choose an open one if possible. You can also use the "
+					},
+					{
+						"type": "text",
+						"text": "CLARIN license calculator",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://www.clarin.eu/content/clarin-license-category-calculator"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": "."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "How to deposit. Various CLARIN repositories use different software, for this reason there is not a single guide to depositing data. However, many CLARIN centres use "
+					},
+					{
+						"type": "text",
+						"text": "CLARIN DSpace",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://github.com/ufal/clarin-dspace"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ". Depositing in any such centre is very easy to do."
+					}
+				]
+			},
+			{
+				"type": "bulletList",
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Read the excellent deposit "
+									},
+									{
+										"type": "text",
+										"text": "tutorial",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "https://www.clarin.si/repository/xmlui/page/deposit"
+												}
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " on the CLARIN Slovenia repository; other centres using CLARIN dspace have similar pages ("
+									},
+									{
+										"type": "text",
+										"text": "see the Italian one",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "https://dspace-clarin-it.ilc.cnr.it/repository/xmlui/page/deposit"
+												}
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": ")"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Explore the way in which various types of lexical resources are deposited and described on the "
+									},
+									{
+										"type": "text",
+										"text": "ILC4CLARIN repository",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "https://dspace-clarin-it.ilc.cnr.it/repository/xmlui/discover?filtertype=type&filter_relational_operator=equals&filter=lexicalConceptualResource"
+												}
+											}
+										]
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Once the lexical resource is deposited on the repository, it will become searchable via the VLO as well, usually in a few days."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Citation",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ": you should note down the PID (CLARIN uses "
+					},
+					{
+						"type": "text",
+						"text": "handles",
+						"marks": [
+							{
+								"type": "italic"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ") that your resource has been assigned, and use it to cite the resource in your papers, CV, and professional website. You should encourage others to use the preferred citation form including the PID. By doing so, you can track citations of your data, for instance by searching on Google Scholar."
+					}
+				]
+			},
+			{
+				"type": "bulletList",
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Check the citations of resources from the "
+									},
+									{
+										"type": "text",
+										"text": "Lithuanian repository",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "https://clarin.vdu.lt/xmlui/"
+												}
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": ", by running a "
+									},
+									{
+										"type": "text",
+										"text": "Google Scholar query",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "https://scholar.google.com/scholar?start=20&q=%2220.500.11821%22&hl=en&lr=&as_sdt=0,5"
+												}
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " on the repository's prefix."
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "To know more about this topic, watch the recordings of the "
+									},
+									{
+										"type": "text",
+										"text": "SSHOC Workshop: Data Citation in Practice",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "https://www.sshopencloud.eu/events/sshoc-workshop-data-citation-practice"
+												}
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": ". You will also learn about another very useful CLARIN service, the "
+									},
+									{
+										"type": "text",
+										"text": "Virtual Collections Registry",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "https://www.clarin.eu/content/virtual-collections"
+												}
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": "."
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Versioning:",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " check what is the versioning policy of the repository. CLARIN repositories normally operate on a strict versioning policy. Every time you change your data a new version should be submitted, no matter how small the change. Old versions continue to exist, but point to new ones."
+					}
+				]
+			},
+			{
+				"type": "bulletList",
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Check this resource on the Lindat CLARIN repository, which is currently replaced by a "
+									},
+									{
+										"type": "text",
+										"text": "more recent one",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "http://hdl.handle.net/11234/1-3186"
+												}
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": ", as the page shows."
+									}
+								]
+							},
+							{
+								"type": "blockquote",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Hajič, Jan and Hlaváčová, Jaroslava, 2016, MorfFlex CZ 161115, LINDAT/CLARIAH-CZ digital library at the Institute of Formal and Applied Linguistics (ÚFAL), Faculty of Mathematics and Physics, Charles University, "
+											},
+											{
+												"type": "text",
+												"text": "http://hdl.handle.net/11234/1-1834",
+												"marks": [
+													{
+														"type": "link",
+														"attrs": {
+															"href": "http://hdl.handle.net/11234/1-1834"
+														}
+													}
+												]
+											},
+											{
+												"type": "text",
+												"text": "."
+											}
+										]
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Remember.",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " Data can be available in various formats. It is important to learn to distinguish between the information contained in a given lexical resource, and the various formats and modes it is accessible in."
+					}
+				]
+			},
+			{
+				"type": "bulletList",
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Consider the Resource \"Italwordnet\". See in the VLO how it is available in various formats ("
+									},
+									{
+										"type": "text",
+										"text": "query here",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "https://vlo.clarin.eu/?0&q=italwordnet"
+												}
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": "). Then check out the "
+									},
+									{
+										"type": "text",
+										"text": "online browsing interface",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "http://www.ilc.cnr.it/iwndb_php/"
+												}
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": "."
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Only when a lexical resource is downloadable in its source format, so that the user can perform any query on it, can it be considered fully open."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Using CLARIN Tools for lexicography"
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 3
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "LexO-lite: what is and who is it for",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "LexO-lite (simply LexO from now on) is a collaborative web editor for easily building and managing lexical and terminological resources in the context of the Semantic Web. The adoption of Semantic Web technologies and the Linked Data paradigm is driven by the need to ensure the construction of resources that are interoperable, shareable and reusable by the scientific community. LexO's primary objective is to enable lexicographers, scholars and humanists to create a resource ex novo where information can be easily manually curated by humans, that is fundamental for collecting reliable, fine-grained, and explicit information. LexO attempts to make the OntoLex-Lemon model accessible to all those who do not have technical skills, allowing for the adoption of new technological advance in the Semantic Web by Digital Humanities. The tool allows for information to be easily manually curated by humans. LexO is a free and open source project and its source code can be downloaded from "
+					},
+					{
+						"type": "text",
+						"text": "here",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://github.com/andreabellandi/LexO-lite"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": "."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 3
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Installation",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Users can compile and install LexO on their own machine, by following the instructions reported in "
+					},
+					{
+						"type": "text",
+						"text": "here",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://github.com/andreabellandi/LexO-lite/wiki/LexO%E2%80%90lite-Installation-Guide"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ". This implies you will run the most recent version of the LexO code, which will not necessarily be a stable version."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 3
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Current limitations",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "LexO is not a funded project. From the technological point of view, it is based on an open source Java library called OWL-API. However, a solution that implements a persistence strategy based on triple stores is more indicated for medium/large-sized data. For this reason, we called this tool version "
+					},
+					{
+						"type": "text",
+						"text": "LexO-lite",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ". The suffix lite refers to the limited ability to manage small-sized lexica, typically domain terminologies and specialized lexica. A full version of LexO that will be capable of managing large-scale resources in currently in progress. Please notify bugs or issues on the "
+					},
+					{
+						"type": "text",
+						"text": "project github page",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://github.com/andreabellandi/LexO-lite"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": "."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 3
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Tool description",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "The main interface of LexO is depicted in the following figure."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "inlineImage",
+						"attrs": {
+							"image": "clarin-tools-and-resources-for-lexicographic-work-9-f-md518"
+						}
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "The leftmost column contains four tabs and a browsing component with a simple search box where the list of the elements contained in the selected tab is displayed. Specifically, by clicking on the first tab, users can view all the lexical entries of the dictionary, represented by their canonical written form and accompanied by information about the part-of-speech and the language. The second tab provides all the inflected forms listed in alphabetical order. In the case of multilingual resources, lemmas and forms can be filtered by language. The Documentation tab is dedicated to enumerating the texts of the corpus from which terminology is extracted. Finally, the Ontology tab contains the conceptual part of the lexicon. All the information relating to the element selected in the browsing component is visualised in the rightmost column."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "The figure above shows the information displayed when selecting the greek lexical entry "
+					},
+					{
+						"type": "text",
+						"text": "τετράγωνον",
+						"marks": [
+							{
+								"type": "italic"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " ('square' in English): in the red box the main information concerning the lemma, such as grammatical category, gender and number are illustrated; in the blue box you will find the description of the forms occurring in the reference text. The senses are described in the yellow boxes. As far as the Documentation tab is concerned, LexO shows the metadata panel of the selected text; the Ontology tab instead lists the concepts belonging to a reference ontology that would have been previously uploaded."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Since LexO allows users to create resources in a collaborative way, it defines three kinds of user profiles i.e., administrator (edit rights and users management), user (edit rights), viewer (browsing only). The system allows administrators to validate a lexical entry by means of the \"verified\" checkbox in the lemma box, in such a way that it can no longer be modified by users that are not administrators. This functionality makes it possible to implement a sort of revision process, for the final export of the resource in the OntoLex-Lemon model, which can be done by means of the Export button at the bottom of the toolbar. In this way, the resource is ready for publication according to the linked data policies."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "In the following, the functionalities of LexO will be described in detail, by means of suitable video tutorials."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 3
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Video tutorials"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "How to create LexO's users.",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " "
+					},
+					{
+						"type": "text",
+						"text": "Link",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://screencast-o-matic.com/watch/crlrIZV2sp1"
+								}
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "This video shows the management of the users' profiles."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "inlineImage",
+						"attrs": {
+							"image": "clarin-tools-and-resources-for-lexicographic-work-pg-x79z-x"
+						}
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "How to create lexicon languages.",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " "
+					},
+					{
+						"type": "text",
+						"text": "Link",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://screencast-o-matic.com/watch/crlrICV2s53"
+								}
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "This video shows the languages creation process."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "inlineImage",
+						"attrs": {
+							"image": "clarin-tools-and-resources-for-lexicographic-work-2-petnm-c"
+						}
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "How to edit a lexical entry, referring to the OntoLex-Lemon ",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": "core",
+						"marks": [
+							{
+								"type": "bold"
+							},
+							{
+								"type": "italic"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " module.",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " "
+					},
+					{
+						"type": "text",
+						"text": "Link",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://screencast-o-matic.com/watch/crlrbkV2M2F"
+								}
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "This video shows the management of the core module "
+					},
+					{
+						"type": "inlineImage",
+						"attrs": {
+							"image": "clarin-tools-and-resources-for-lexicographic-work-y4il8-au"
+						}
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "How to edit a lexical entry, referring to the OntoLex-Lemon ",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": "vartrans",
+						"marks": [
+							{
+								"type": "bold"
+							},
+							{
+								"type": "italic"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " module.",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " "
+					},
+					{
+						"type": "text",
+						"text": "Link",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://"
+								}
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "The following video shows the management of the variation and translation module"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "inlineImage",
+						"attrs": {
+							"image": "clarin-tools-and-resources-for-lexicographic-work-evhql-y7"
+						}
+					},
+					{
+						"type": "text",
+						"text": " "
+					},
+					{
+						"type": "inlineImage",
+						"attrs": {
+							"image": "clarin-tools-and-resources-for-lexicographic-work-y-fnn-qr4"
+						}
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "How to edit a lexical entry, referring to the OntoLex-Lemon ",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": "synsem",
+						"marks": [
+							{
+								"type": "bold"
+							},
+							{
+								"type": "italic"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " module.",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " "
+					},
+					{
+						"type": "text",
+						"text": "Link",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://"
+								}
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "The video shows the management of the syntax and semantics module"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "inlineImage",
+						"attrs": {
+							"image": "clarin-tools-and-resources-for-lexicographic-work-e-g-mh-ssx"
+						}
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "How to describe the semantics of a lexical entry.",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " "
+					},
+					{
+						"type": "text",
+						"text": "Link",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://"
+								}
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "The video shows how to refer a lexical entry to an external ontology"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "inlineImage",
+						"attrs": {
+							"image": "clarin-tools-and-resources-for-lexicographic-work-z-cp-kge-r"
+						}
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "inlineImage",
+						"attrs": {
+							"image": "clarin-tools-and-resources-for-lexicographic-work-x-te29ze"
+						}
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "The lexical entry dictionary view.",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " "
+					},
+					{
+						"type": "text",
+						"text": "Link",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://"
+								}
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "The video shows the dictionary-like view of LexO"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "inlineImage",
+						"attrs": {
+							"image": "clarin-tools-and-resources-for-lexicographic-work-em-ghu-9v"
+						}
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 3
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "<TEI>enricher"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "A tool for quickly creating a dictionary in accordance with the Guidelines of the Text Encoding Initiative (TEI), ideally in the Lex-0 flavour."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "See the tutorial "
+					},
+					{
+						"type": "text",
+						"text": "here",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://howto.acdh.oeaw.ac.at/en/resources/creating-lexical-resources-with-tei-enricher"
+								}
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "References"
+					}
+				]
+			},
+			{
+				"type": "bulletList",
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Andrea Bellandi (2021). LexO: An Open-source System for Managing OntoLex-Lemon Resources. "
+									},
+									{
+										"type": "text",
+										"text": "Language Resources & Evaluation",
+										"marks": [
+											{
+												"type": "italic"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": ". "
+									},
+									{
+										"type": "text",
+										"text": "https://doi.org/10.1007/s10579-021-09546-4",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "https://doi.org/10.1007/s10579-021-09546-4"
+												}
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": "."
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Andrea Bellandi, Emiliano Giovannetti, Simone Marchi, Silvia Piccini, Flavia Sciolette (2021). Fostering the Collaborative Creation of Linguistic Linked Open Data with LexO, an Open Source Editor of Multilingual Lexicons and Terminologies. "
+									},
+									{
+										"type": "text",
+										"text": "Associazione per L'informatica Umanistica, Book of abstract",
+										"marks": [
+											{
+												"type": "italic"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": ". "
+									},
+									{
+										"type": "text",
+										"text": "http://amsacta.unibo.it/6712/1/AIUCD2021_BOA-versione3A.pdf",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "http://amsacta.unibo.it/6712/1/AIUCD2021_BOA-versione3A.pdf"
+												}
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Andrea Bellandi, Monica Monachini and Fahad Khan (2019). LexO: Where Lexicography Meets the Semantic Web. "
+									},
+									{
+										"type": "text",
+										"text": "Tour de CLARIN volume 2",
+										"marks": [
+											{
+												"type": "italic"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": ". "
+									},
+									{
+										"type": "text",
+										"text": "https://www.clarin.eu/blog/clarin-it-presents-lexo-where-lexicography-meets-semantic-web",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "https://www.clarin.eu/blog/clarin-it-presents-lexo-where-lexicography-meets-semantic-web"
+												}
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Franciska de Jong, Bente Maegaard, Darja Fišer, Dieter Van Uytvanck & Andreas Witt (2020). Interoperability in an Infrastructure Enabling Multidisciplinary Research: The case of CLARIN. In Proceedings LREC 2020, 12th International Conference on Language Resources and Evaluation, ELRA. "
+									},
+									{
+										"type": "text",
+										"text": "https://www.aclweb.org/anthology/2020.lrec-1.417/",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "https://www.aclweb.org/anthology/2020.lrec-1.417/"
+												}
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Monachini, Monica, e Francesca Frontini. CLARIN, l'infrastruttura europea delle risorse linguistiche per le scienze umane e sociali e il suo network italiano CLARIN-IT. IJCoL - Italian Journal of Computational Linguistics, Special Issue on NLP and Digital Humanities, 2, n. 2 (2016): 11–30. "
+									},
+									{
+										"type": "text",
+										"text": "https://doi.org/10.4000/ijcol.387",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "https://doi.org/10.4000/ijcol.387"
+												}
+											}
+										]
+									}
+								]
+							}
+						]
+					}
+				]
+			}
+		]
+	},
+	"translations": [],
+	"dariah-national-consortia": [],
+	"dariah-working-groups": [],
+	"doi": "https://hdl.handle.net/21.11159/019595c5-1190-762d-9ec8-13ebbf77c908"
+}

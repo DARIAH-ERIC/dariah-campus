@@ -1,0 +1,3448 @@
+{
+	"title": "Git Version Control via Command Line",
+	"locale": "en",
+	"publication-date": "2024-12-18",
+	"version": "1.0.0",
+	"authors": [
+		"siam-omar"
+	],
+	"editors": [],
+	"contributors": [],
+	"tags": [
+		"data-management",
+		"git"
+	],
+	"sources": [
+		"acdh"
+	],
+	"license": "cc-by-4.0",
+	"table-of-contents": false,
+	"summary": {
+		"content": "This article introduces the main concepts in Git and basic Git commands that can be used from the command line. Understanding these commands will help you with using Git in a code editor, the Git desktop and other options, like GitHub online."
+	},
+	"content-type": "training-module",
+	"content": {
+		"type": "doc",
+		"content": [
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Introduction"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "This post introduces the main concepts in Git and basic Git commands that can be used from the command line. Understanding these commands will help you with using Git in a code editor, the Git desktop and other options, like GitHub online."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Learning Outcomes"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "After completing this learning resource, you will:"
+					}
+				]
+			},
+			{
+				"type": "bulletList",
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "be familiar with Git terminology"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "be familiar with the Git workflow"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "be able to install Git"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "understand essential Git commands"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "be able to use Git commands in the terminal / command line"
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Version Control and Tracking Changes"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Git",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": "'s main purpose is to track changes in files and folders of a project, either for yourself or when working collaboratively in a team. It works best when used with "
+					},
+					{
+						"type": "text",
+						"text": "plaintext file formats",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " such as "
+					},
+					{
+						"type": "text",
+						"text": "source code, XML/TEI documents",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " or "
+					},
+					{
+						"type": "text",
+						"text": "Markdown content",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ". While Git will happily store "
+					},
+					{
+						"type": "text",
+						"text": "images",
+						"marks": [
+							{
+								"type": "italic"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ", "
+					},
+					{
+						"type": "text",
+						"text": "audio files",
+						"marks": [
+							{
+								"type": "italic"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ", or "
+					},
+					{
+						"type": "text",
+						"text": ".doc",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " and "
+					},
+					{
+						"type": "text",
+						"text": ".pdf",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " documents, it is not able to help you with changes in documents in so-called binary formats."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Git",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "bulletList",
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "solves the problem of keeping versions of text documents in sync among sometimes thousands of collaborators working on a software product"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "it helps integrate changes by multiple collaborators and also solves situations where two people edit the same part of a document"
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Git can record which changes, to which documents, have been made when, and by whom. It allows to keep a detailed revision history of a project, because it can save snapshots of a project at specific points in time, allowing to review them any time in the future."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Version control allows to save different versions of content, restores previous versions, and compares different versions. This is especially beneficial when working with multiple documents, and when working in teams (potentially working on the same document)."
+					}
+				]
+			},
+			{
+				"type": "figure",
+				"attrs": {
+					"image": "git-version-control-via-command-line-branches",
+					"caption": {
+						"type": "doc",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Git's version control works with branches."
+									}
+								]
+							}
+						]
+					},
+					"alignment": "stretch",
+					"disableLightbox": false
+				}
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Git allows to create separate branches for changes to any document. For example, in the image above, the document is represented by the "
+					},
+					{
+						"type": "text",
+						"text": "main branch",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ". When a change should be created, a copy, the branch \"feature A\" is "
+					},
+					{
+						"type": "text",
+						"text": "pulled",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " from the main branch. Once the change is made, the feature branch is ready to transfer back into the main branch. Similarly, we can "
+					},
+					{
+						"type": "text",
+						"text": "fetch",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " a branch \"feature B\" and create another change. When changes have been "
+					},
+					{
+						"type": "text",
+						"text": "committed",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ", it can be "
+					},
+					{
+						"type": "text",
+						"text": "pushed",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " back into the main branch, too. Git version control features allow to trace those changes and consider them before they are "
+					},
+					{
+						"type": "text",
+						"text": "merged",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " into the main branch."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "The paragraph above features "
+					},
+					{
+						"type": "text",
+						"text": "terminology",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " (in bold) that will become essential commands that enable us to work with Git."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 3
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Official Terminology: Working Area, Staging Area, Repository"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "This diagram is a great summary of how content moves in Git, between the \"working area\", which is simply the files and folders in a project as they exist on your computer, the \"staging area\", which we can call a \"holding zone\", and the \"repository\", which are the permanently recorded commit snapshots."
+					}
+				]
+			},
+			{
+				"type": "figure",
+				"attrs": {
+					"image": "git-version-control-via-command-line-git-terminology",
+					"caption": {
+						"type": "doc",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Git workflow"
+									}
+								]
+							}
+						]
+					},
+					"alignment": "stretch",
+					"disableLightbox": false
+				}
+			},
+			{
+				"type": "bulletList",
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Working area:",
+										"marks": [
+											{
+												"type": "bold"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " This is where you manipulate your files. For example, you can make changes to the text in an MDX document. The working area usually resides on your local machine."
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Staging area:",
+										"marks": [
+											{
+												"type": "bold"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " This \"holding zone\" allows to "
+									},
+									{
+										"type": "text",
+										"text": "stage",
+										"marks": [
+											{
+												"type": "bold"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " changes in your documents, and "
+									},
+									{
+										"type": "text",
+										"text": "commit",
+										"marks": [
+											{
+												"type": "bold"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " those changes once you are comfortable, and "
+									},
+									{
+										"type": "text",
+										"text": "push",
+										"marks": [
+											{
+												"type": "bold"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " these changes to your repository."
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Repository:",
+										"marks": [
+											{
+												"type": "bold"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " A repository is a central location where the data, files and documents are stored and managed. You can be the sole user of a repository or you can be a collaborator in a team."
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Let's look at how change tracking with Git works in practice, in a local project on your computer (no network connection required). We'll walk through how to work with Git in the terminal, because that is where Git was originally meant to be used, and because it helps to understand what is actually going on. This involves learning a handful of Git commands, and while that might seem intimidating at first, you'll see that it becomes second-nature with a bit of practice very quickly."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "However, if you prefer to work with Git via a "
+					},
+					{
+						"type": "text",
+						"text": "graphical user interface (GUI)",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ", take a look at the bonus section at the end of this introduction, which lists some popular editor or operating system integrations."
+					}
+				]
+			},
+			{
+				"type": "callout",
+				"attrs": {
+					"kind": "note",
+					"content": {
+						"type": "doc",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "The commands you learn for working in a local project also apply for working collaboratively. Working in the terminal helps to understand what is going on behind the scenes."
+									}
+								]
+							}
+						]
+					}
+				}
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Installing Git"
+					}
+				]
+			},
+			{
+				"type": "callout",
+				"attrs": {
+					"kind": "tip",
+					"title": "Don't be afraid of the command line interface (CLI)",
+					"content": {
+						"type": "doc",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Many users, particularly Windows users, depend on using Graphical User Interfaces (GUI) in their daily lives and work schedules. GUIs have tabs, menus and windows that you can click on. GUIs are perceived as more user-friendly because they graphically represent the actions you take when you interact with the machine in front of you."
+									}
+								]
+							},
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "The command line interface (CLI) relies on text input. The user needs to know syntax and commands to use it. So instead of clicking on symbols, you type what you would like your machine to do. To open the command line, search for "
+									},
+									{
+										"type": "text",
+										"text": "terminal",
+										"marks": [
+											{
+												"type": "italic"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " or "
+									},
+									{
+										"type": "text",
+										"text": "command prompt",
+										"marks": [
+											{
+												"type": "italic"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": ". When you open your CLI, it will look something like this:"
+									}
+								]
+							},
+							{
+								"type": "codeBlock",
+								"attrs": {
+									"language": "bash"
+								},
+								"content": [
+									{
+										"type": "text",
+										"text": "C:\\Users\\user_name>path_to_your_directory"
+									}
+								]
+							},
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "When using a Mac, you will see the "
+									},
+									{
+										"type": "text",
+										"text": "$",
+										"marks": [
+											{
+												"type": "bold"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " character instead of "
+									},
+									{
+										"type": "text",
+										"text": ">",
+										"marks": [
+											{
+												"type": "bold"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": "."
+									}
+								]
+							},
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Here's an example for a basic command to use in your CLI: to navigate to a directory, type "
+									},
+									{
+										"type": "text",
+										"text": "cd",
+										"marks": [
+											{
+												"type": "bold"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " and the directory name. Now you can navigate down the directory hierarchy. To go back up, type "
+									},
+									{
+										"type": "text",
+										"text": "cd..",
+										"marks": [
+											{
+												"type": "bold"
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "codeBlock",
+								"attrs": {
+									"language": "bash"
+								},
+								"content": [
+									{
+										"type": "text",
+										"text": "C:\\Users\\user_name>cd path_to_your_directory\nC:\\Users\\user_name\\path_to_your_directory> cd a_small_folder\nC:\\Users\\user_name\\path_to_your_directory\\a_small_folder> cd ..\nC:\\Users\\user_name\\path_to_your directory> cd ..\nC:\\Users\\user_name>"
+									}
+								]
+							},
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "There are multiple tutorials available that help you to familiarize yourself with the command line."
+									}
+								]
+							}
+						]
+					}
+				}
+			},
+			{
+				"type": "callout",
+				"attrs": {
+					"kind": "note",
+					"title": "Git for Windows, Mac, Linux",
+					"content": {
+						"type": "doc",
+						"content": [
+							{
+								"type": "tabs",
+								"attrs": {
+									"tabs": [
+										{
+											"title": "Windows",
+											"content": {
+												"type": "doc",
+												"content": [
+													{
+														"type": "paragraph",
+														"content": [
+															{
+																"type": "text",
+																"text": "If you haven't yet installed Git on your Windows computer, follow the instructions on "
+															},
+															{
+																"type": "text",
+																"text": "https://git-scm.com/downloads",
+																"marks": [
+																	{
+																		"type": "link",
+																		"attrs": {
+																			"href": "https://git-scm.com/downloads"
+																		}
+																	}
+																]
+															},
+															{
+																"type": "text",
+																"text": ", or "
+															},
+															{
+																"type": "text",
+																"text": "https://gitforwindows.org/",
+																"marks": [
+																	{
+																		"type": "link",
+																		"attrs": {
+																			"href": "https://gitforwindows.org/"
+																		}
+																	}
+																]
+															},
+															{
+																"type": "text",
+																"text": "."
+															}
+														]
+													},
+													{
+														"type": "paragraph",
+														"content": [
+															{
+																"type": "text",
+																"text": "You should also provide some initial configuration. The setup program runs as administrator as well as normal user. In general hit next and don't change anything as most options are only relevant for advanced usage."
+															}
+														]
+													},
+													{
+														"type": "paragraph",
+														"content": [
+															{
+																"type": "text",
+																"text": "One exception might be the editor",
+																"marks": [
+																	{
+																		"type": "link",
+																		"attrs": {
+																			"href": "https://git-intro-wboe.acdh-dev.oeaw.ac.at/simple_windows_editors"
+																		}
+																	}
+																]
+															},
+															{
+																"type": "text",
+																"text": ". But if you follow this howto, its use is not essential."
+															}
+														]
+													},
+													{
+														"type": "heading",
+														"attrs": {
+															"level": 3
+														},
+														"content": [
+															{
+																"type": "text",
+																"text": "Editors with Git-Support"
+															}
+														]
+													},
+													{
+														"type": "paragraph",
+														"content": [
+															{
+																"type": "text",
+																"text": "In order to have an editor that supports us when working with Git version control, we would suggest you to use "
+															},
+															{
+																"type": "text",
+																"text": "Visual Studio Code.",
+																"marks": [
+																	{
+																		"type": "link",
+																		"attrs": {
+																			"href": "https://code.visualstudio.com/"
+																		}
+																	}
+																]
+															},
+															{
+																"type": "text",
+																"text": " Just download the suggested stable build and install it."
+															}
+														]
+													},
+													{
+														"type": "paragraph",
+														"content": [
+															{
+																"type": "text",
+																"text": "We would suggest you to let the setup program add an icon on your desktop. You can of course just search the start menu for (Visual Studio)Code."
+															}
+														]
+													},
+													{
+														"type": "paragraph",
+														"content": [
+															{
+																"type": "text",
+																"text": "Note that other specialized editors also support managing Git repositories themselves. One notable example would be OxygenXML."
+															}
+														]
+													}
+												]
+											}
+										},
+										{
+											"title": "Mac",
+											"content": {
+												"type": "doc",
+												"content": [
+													{
+														"type": "paragraph",
+														"content": [
+															{
+																"type": "text",
+																"text": "There are several ways to install Git on MacOS. Depending on your needs and your familiarity with the command line we suggest one of the following two ways:"
+															}
+														]
+													},
+													{
+														"type": "heading",
+														"attrs": {
+															"level": 3
+														},
+														"content": [
+															{
+																"type": "text",
+																"text": "1. Using the Git Bundled with XCode Command Line Tools"
+															}
+														]
+													},
+													{
+														"type": "paragraph",
+														"content": [
+															{
+																"type": "text",
+																"text": "Apple ships an older version of Git with some add on tools for their MacOS. To get this Git version you only have to"
+															}
+														]
+													},
+													{
+														"type": "bulletList",
+														"content": [
+															{
+																"type": "listItem",
+																"content": [
+																	{
+																		"type": "paragraph",
+																		"content": [
+																			{
+																				"type": "text",
+																				"text": "open a \"terminal\" (type \"terminal\" in Spotlight search, start the respective app)"
+																			}
+																		]
+																	}
+																]
+															},
+															{
+																"type": "listItem",
+																"content": [
+																	{
+																		"type": "paragraph",
+																		"content": [
+																			{
+																				"type": "text",
+																				"text": "type "
+																			},
+																			{
+																				"type": "text",
+																				"text": "git",
+																				"marks": [
+																					{
+																						"type": "code"
+																					}
+																				]
+																			},
+																			{
+																				"type": "text",
+																				"text": " and press enter and try to run Git"
+																			}
+																		]
+																	}
+																]
+															}
+														]
+													},
+													{
+														"type": "paragraph",
+														"content": [
+															{
+																"type": "text",
+																"text": "Doing this will tell MacOS to get a few more programs from the internet. The bundle is called \"Xcode Command Line Tools\". So if this already happened for some reason you are ready. If not, you have to go through a few dialogs and after about 10 minutes everything is installed."
+															}
+														]
+													},
+													{
+														"type": "heading",
+														"attrs": {
+															"level": 3
+														},
+														"content": [
+															{
+																"type": "text",
+																"text": "2. Using an Installation Package"
+															}
+														]
+													},
+													{
+														"type": "paragraph",
+														"content": [
+															{
+																"type": "text",
+																"text": "The easiest way to install Git on a Mac is to use an installer-package provided by Tim Harper. However"
+															}
+														]
+													},
+													{
+														"type": "bulletList",
+														"content": [
+															{
+																"type": "listItem",
+																"content": [
+																	{
+																		"type": "paragraph",
+																		"content": [
+																			{
+																				"type": "text",
+																				"text": "it will not give you the latest version of Git"
+																			}
+																		]
+																	}
+																]
+															},
+															{
+																"type": "listItem",
+																"content": [
+																	{
+																		"type": "paragraph",
+																		"content": [
+																			{
+																				"type": "text",
+																				"text": "it will be harder to update"
+																			}
+																		]
+																	}
+																]
+															},
+															{
+																"type": "listItem",
+																"content": [
+																	{
+																		"type": "paragraph",
+																		"content": [
+																			{
+																				"type": "text",
+																				"text": "it will complain that the software might be risky (which is highly unlikely)"
+																			}
+																		]
+																	}
+																]
+															}
+														]
+													},
+													{
+														"type": "paragraph",
+														"content": [
+															{
+																"type": "text",
+																"text": "If these three downsides do not matter to your workflow, here is a step by step guide:"
+															}
+														]
+													},
+													{
+														"type": "orderedList",
+														"attrs": {
+															"start": 1
+														},
+														"content": [
+															{
+																"type": "listItem",
+																"content": [
+																	{
+																		"type": "paragraph",
+																		"content": [
+																			{
+																				"type": "text",
+																				"text": "Download the installer package at "
+																			},
+																			{
+																				"type": "text",
+																				"text": "https://sourceforge.net/projects/git-osx-installer/",
+																				"marks": [
+																					{
+																						"type": "link",
+																						"attrs": {
+																							"href": "https://sourceforge.net/projects/git-osx-installer/"
+																						}
+																					}
+																				]
+																			},
+																			{
+																				"type": "text",
+																				"text": "."
+																			}
+																		]
+																	}
+																]
+															},
+															{
+																"type": "listItem",
+																"content": [
+																	{
+																		"type": "paragraph",
+																		"content": [
+																			{
+																				"type": "text",
+																				"text": "Open the downloaded "
+																			},
+																			{
+																				"type": "text",
+																				"text": ".dmg file and run the file with the ending",
+																				"marks": [
+																					{
+																						"type": "italic"
+																					}
+																				]
+																			},
+																			{
+																				"type": "text",
+																				"text": " .pkg. "
+																			},
+																			{
+																				"type": "inlineImage",
+																				"attrs": {
+																					"image": "git-version-control-via-command-line-macos-installerpackage"
+																				}
+																			}
+																		]
+																	}
+																]
+															},
+															{
+																"type": "listItem",
+																"content": [
+																	{
+																		"type": "paragraph",
+																		"content": [
+																			{
+																				"type": "text",
+																				"text": "MacOS is likely to give you a warning, because it does not initially trust sourceforge.com as a source, as it is not a \"verified developer\". "
+																			},
+																			{
+																				"type": "inlineImage",
+																				"attrs": {
+																					"image": "git-version-control-via-command-line-macos-warning"
+																				}
+																			},
+																			{
+																				"type": "text",
+																				"text": " If this happens, please press ok and go to your \"System Settings\" - Security - General. "
+																			},
+																			{
+																				"type": "inlineImage",
+																				"attrs": {
+																					"image": "git-version-control-via-command-line-macos-securitysettings"
+																				}
+																			},
+																			{
+																				"type": "text",
+																				"text": " There you will see at the bottom of the window a button that should prompt \"open anyways\" to be able to open and run the *.pkg. Also prompt \"open\" at the following warning and the installer-package will start."
+																			}
+																		]
+																	}
+																]
+															},
+															{
+																"type": "listItem",
+																"content": [
+																	{
+																		"type": "paragraph",
+																		"content": [
+																			{
+																				"type": "text",
+																				"text": "Please follow the instructions in the standard installation dialogue to install Git."
+																			}
+																		]
+																	}
+																]
+															}
+														]
+													},
+													{
+														"type": "paragraph",
+														"content": [
+															{
+																"type": "inlineImage",
+																"attrs": {
+																	"image": "git-version-control-via-command-line-macos-installationdialogue"
+																}
+															}
+														]
+													},
+													{
+														"type": "heading",
+														"attrs": {
+															"level": 3
+														},
+														"content": [
+															{
+																"type": "text",
+																"text": "3. Using Homebrew"
+															}
+														]
+													},
+													{
+														"type": "paragraph",
+														"content": [
+															{
+																"type": "text",
+																"text": "If you are not afraid of the command line, you can use the package manager \"Homebrew\" to install the latest version of Git."
+															}
+														]
+													},
+													{
+														"type": "heading",
+														"attrs": {
+															"level": 4
+														},
+														"content": [
+															{
+																"type": "text",
+																"text": "Installing Homebrew"
+															}
+														]
+													},
+													{
+														"type": "paragraph",
+														"content": [
+															{
+																"type": "text",
+																"text": "If you do not have Homebrew installed yet, please paste the following line into your MacOS Terminal: "
+															},
+															{
+																"type": "text",
+																"text": "/bin/bash -c \"$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)\".",
+																"marks": [
+																	{
+																		"type": "code"
+																	}
+																]
+															}
+														]
+													},
+													{
+														"type": "paragraph",
+														"content": [
+															{
+																"type": "text",
+																"text": "By pressing enter and starting the script the installation procedure will run in the terminal. At each step the installer will pause and let you confirm, before it continues."
+															}
+														]
+													},
+													{
+														"type": "heading",
+														"attrs": {
+															"level": 4
+														},
+														"content": [
+															{
+																"type": "text",
+																"text": "Installing Git Using Homebrew"
+															}
+														]
+													},
+													{
+														"type": "paragraph",
+														"content": [
+															{
+																"type": "text",
+																"text": "After having installed Homebrew, please paste the following into your MacOS terminal: "
+															},
+															{
+																"type": "text",
+																"text": "$ brew install git",
+																"marks": [
+																	{
+																		"type": "code"
+																	}
+																]
+															},
+															{
+																"type": "text",
+																"text": ". This prompt will run the Git-installation."
+															}
+														]
+													},
+													{
+														"type": "heading",
+														"attrs": {
+															"level": 3
+														},
+														"content": [
+															{
+																"type": "text",
+																"text": "Editors with Git-Support"
+															}
+														]
+													},
+													{
+														"type": "paragraph",
+														"content": [
+															{
+																"type": "text",
+																"text": "To have an editor that supports us when working with Git version control, we would suggest you to use "
+															},
+															{
+																"type": "text",
+																"text": "Visual Studio Code",
+																"marks": [
+																	{
+																		"type": "link",
+																		"attrs": {
+																			"href": "https://code.visualstudio.com/"
+																		}
+																	}
+																]
+															},
+															{
+																"type": "text",
+																"text": ". Just download the suggested stable build and install it."
+															}
+														]
+													},
+													{
+														"type": "paragraph",
+														"content": [
+															{
+																"type": "text",
+																"text": "Note that other specialized editors also support managing Git repositories themselves. One notable example would be OxygenXML."
+															}
+														]
+													}
+												]
+											}
+										},
+										{
+											"title": "Linux",
+											"content": {
+												"type": "doc",
+												"content": [
+													{
+														"type": "paragraph",
+														"content": [
+															{
+																"type": "text",
+																"text": "If you haven't yet installed Git on your computer, follow the instructions on "
+															},
+															{
+																"type": "text",
+																"text": "https://git-scm.com/ Download for Linux and Unix",
+																"marks": [
+																	{
+																		"type": "link",
+																		"attrs": {
+																			"href": "https://git-scm.com/download/linux"
+																		}
+																	}
+																]
+															},
+															{
+																"type": "text",
+																"text": "."
+															}
+														]
+													},
+													{
+														"type": "paragraph",
+														"content": [
+															{
+																"type": "text",
+																"text": "Git is part of every Linux Distribution nowadays and you install it using the usual package management tools (like "
+															},
+															{
+																"type": "text",
+																"text": "apt",
+																"marks": [
+																	{
+																		"type": "code"
+																	}
+																]
+															},
+															{
+																"type": "text",
+																"text": ", "
+															},
+															{
+																"type": "text",
+																"text": "dnf",
+																"marks": [
+																	{
+																		"type": "code"
+																	}
+																]
+															},
+															{
+																"type": "text",
+																"text": ", "
+															},
+															{
+																"type": "text",
+																"text": "pacman",
+																"marks": [
+																	{
+																		"type": "code"
+																	}
+																]
+															},
+															{
+																"type": "text",
+																"text": ", "
+															},
+															{
+																"type": "text",
+																"text": "yum",
+																"marks": [
+																	{
+																		"type": "code"
+																	}
+																]
+															},
+															{
+																"type": "text",
+																"text": ", "
+															},
+															{
+																"type": "text",
+																"text": "zypper",
+																"marks": [
+																	{
+																		"type": "code"
+																	}
+																]
+															},
+															{
+																"type": "text",
+																"text": " etc.)."
+															}
+														]
+													},
+													{
+														"type": "heading",
+														"attrs": {
+															"level": 3
+														},
+														"content": [
+															{
+																"type": "text",
+																"text": "Editors with Git-Support"
+															}
+														]
+													},
+													{
+														"type": "paragraph",
+														"content": [
+															{
+																"type": "text",
+																"text": "To have an editor that supports us when working with Git version control we would suggest you to use "
+															},
+															{
+																"type": "text",
+																"text": "Visual Studio Code",
+																"marks": [
+																	{
+																		"type": "link",
+																		"attrs": {
+																			"href": "https://code.visualstudio.com/"
+																		}
+																	}
+																]
+															},
+															{
+																"type": "text",
+																"text": ". Just download the suggested stable build and install it."
+															}
+														]
+													},
+													{
+														"type": "paragraph",
+														"content": [
+															{
+																"type": "text",
+																"text": "Note that other specialized editors also support managing Git repositories themselves. One notable example would be OxygenXML."
+															}
+														]
+													},
+													{
+														"type": "heading",
+														"attrs": {
+															"level": 2
+														},
+														"content": [
+															{
+																"type": "text",
+																"text": "Save your Username and Password, so Type It Only Once"
+															}
+														]
+													},
+													{
+														"type": "paragraph",
+														"content": [
+															{
+																"type": "text",
+																"text": "You also should make sure the "
+															},
+															{
+																"type": "text",
+																"text": "git-credential-libsecret",
+																"marks": [
+																	{
+																		"type": "code"
+																	}
+																]
+															},
+															{
+																"type": "text",
+																"text": " package is installed. This package exists on fedora based distributions. On Ubuntu and debian you need to execute these commands in a terminal:"
+															}
+														]
+													},
+													{
+														"type": "codeBlock",
+														"attrs": {
+															"language": "bash"
+														},
+														"content": [
+															{
+																"type": "text",
+																"text": "sudo apt-get install build-essential libsecret-1-0 libsecret-1-dev\ncd /usr/share/doc/git/contrib/credential/libsecret\nsudo make\nsudo git config --system credential.helper /usr/share/doc/git/contrib/credential/libsecret/git-credential-libsecret"
+															}
+														]
+													}
+												]
+											}
+										}
+									]
+								}
+							}
+						]
+					}
+				}
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Initialize a Git Project in Your Terminal"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "First, we need to tell Git that it should start to manage a project directory and keep an eye on changes to documents there. On a "
+					},
+					{
+						"type": "text",
+						"text": "Windows",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " PC, run the program "
+					},
+					{
+						"type": "text",
+						"text": "git shell",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " "
+					},
+					{
+						"type": "text",
+						"text": "(Git Bash)",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ", on "
+					},
+					{
+						"type": "text",
+						"text": "Mac",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " or "
+					},
+					{
+						"type": "text",
+						"text": "Linux",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " use the terminal of your choice. Navigate to the folder which contains the data you want to version (usually done by typing "
+					},
+					{
+						"type": "text",
+						"text": "cd {folder-name}",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ", e.g. "
+					},
+					{
+						"type": "text",
+						"text": "cd Documents",
+						"marks": [
+							{
+								"type": "italic"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": "), and afterwards type:"
+					}
+				]
+			},
+			{
+				"type": "codeBlock",
+				"attrs": {
+					"language": "bash"
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "git init"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "This will initially set up Git's internal bookkeeping metadata, which is stored in a hidden .Git folder. Git will respond with:"
+					}
+				]
+			},
+			{
+				"type": "figure",
+				"attrs": {
+					"image": "git-version-control-via-command-line-git-initialise-empty-gitrepo",
+					"caption": {
+						"type": "doc",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Initialize an empty Git repository on your local machine."
+									}
+								]
+							}
+						]
+					},
+					"alignment": "stretch",
+					"disableLightbox": false
+				}
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Let's also create some new content. In a real research project this would mean editing or adding an XML/TEI document or similar. To demonstrate the mechanics we'll keep it basic here and use the terminal to create a simple text file. When you want to create a text file via the command line: The text in \"\", following "
+					},
+					{
+						"type": "text",
+						"text": "echo",
+						"marks": [
+							{
+								"type": "italic"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ", is the content of the text file which you specify with \"filename.txt\", txt being a text file extension."
+					}
+				]
+			},
+			{
+				"type": "codeBlock",
+				"attrs": {
+					"language": "bash"
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "echo \"This is my text document.\" > my-document.txt"
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 3
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Check Status"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "We can always check what Git knows about the state of our project with:"
+					}
+				]
+			},
+			{
+				"type": "codeBlock",
+				"attrs": {
+					"language": "bash"
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "git status"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Note that Git informs us that changes have been made to a file called "
+					},
+					{
+						"type": "text",
+						"text": "my-document.txt",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ", but that file is currently \"untracked\", which means it is not currently managed by Git's versioning. Git also tells us that, in order to tell it to keep track of changes to that file, we should \"use "
+					},
+					{
+						"type": "text",
+						"text": "git add",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " to track\". Generally, if you find yourself in situations where you're unsure how to proceed, "
+					},
+					{
+						"type": "text",
+						"text": "git status",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " will most of the time show helpful hints. It's probably the Git command you'll be using most often."
+					}
+				]
+			},
+			{
+				"type": "figure",
+				"attrs": {
+					"image": "git-version-control-via-command-line-add-file-status",
+					"caption": {
+						"type": "doc",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "In the image you can see that a text file was created and that the status was checked. There are no commits yet, but some changes are already staged, others yet untracked."
+									}
+								]
+							}
+						]
+					},
+					"alignment": "stretch",
+					"disableLightbox": false
+				}
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Mark Content Changes to be Included in the Version History"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Let's follow the advice and use "
+					},
+					{
+						"type": "text",
+						"text": "git add",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " to tell Git to keep an eye on changes to the newly created document "
+					},
+					{
+						"type": "text",
+						"text": "my-document.txt",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ":"
+					}
+				]
+			},
+			{
+				"type": "codeBlock",
+				"attrs": {
+					"language": "bash"
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "git add my-document.txt"
+					}
+				]
+			},
+			{
+				"type": "callout",
+				"attrs": {
+					"kind": "note",
+					"title": "Adding multiple files",
+					"content": {
+						"type": "doc",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "To add multiple files, it is possible to list them individually:"
+									}
+								]
+							},
+							{
+								"type": "codeBlock",
+								"attrs": {
+									"language": "bash"
+								},
+								"content": [
+									{
+										"type": "text",
+										"text": "git add first-document.txt second-document.txt"
+									}
+								]
+							},
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Or, to include "
+									},
+									{
+										"type": "text",
+										"text": "all",
+										"marks": [
+											{
+												"type": "italic"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " changes to the project:"
+									}
+								]
+							},
+							{
+								"type": "codeBlock",
+								"attrs": {
+									"language": "bash"
+								},
+								"content": [
+									{
+										"type": "text",
+										"text": "git add -A"
+									}
+								]
+							}
+						]
+					}
+				}
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Note that "
+					},
+					{
+						"type": "text",
+						"text": "git add",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " does not automatically "
+					},
+					{
+						"type": "text",
+						"text": "commit",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " the changes, but places them in the "
+					},
+					{
+						"type": "text",
+						"text": "staging area",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": "."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 3
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Bundle Changes into Meaningful Chunks"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Including content changes in Git's version history involves a two-step process. First, we put changes in the \"holding zone\" or "
+					},
+					{
+						"type": "text",
+						"text": "\"staging area\"",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ". We can continue adding related changes to other documents, or additional newly created documents. This allows "
+					},
+					{
+						"type": "text",
+						"text": "creating semantically meaningful units of changes",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": "."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "When all related changes have been added to the \"holding area\", we can save them together as a version history snapshot, with a message that briefly describes the changes so it is easy to find them later when viewing the version history."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "These units are called "
+					},
+					{
+						"type": "text",
+						"text": "\"commits\"",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ", and "
+					},
+					{
+						"type": "text",
+						"text": "\"committing\"",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " means permanently recording a snapshot of contents at a specific point in time, with a message describing the change:"
+					}
+				]
+			},
+			{
+				"type": "codeBlock",
+				"attrs": {
+					"language": "bash"
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "git commit -m \"Add test document\""
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Every project snapshot we commit to history should include a semantically meaningful set of changes, and this may involve edits to different documents. "
+					},
+					{
+						"type": "text",
+						"text": "git add",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " allows to granularly choose which changes to which files should be part of the next snapshot, while "
+					},
+					{
+						"type": "text",
+						"text": "git commit",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " will label that set of changes, and actually save a new snapshot."
+					}
+				]
+			},
+			{
+				"type": "callout",
+				"attrs": {
+					"kind": "note",
+					"title": "Commit messages",
+					"content": {
+						"type": "doc",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Commit messages are usually written in imperative language. For example it is customary to say \"Change document title\", not \"Changed document title\". Nevertheless, it's perfectly fine to agree on different project-specific conventions, just try to be consistent."
+									}
+								]
+							},
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "When in a hurry, it's tempting to write non-descriptive commit messages like \"Added changes\". Try to come up with something that describes the change, you'll thank yourself later!"
+									}
+								]
+							}
+						]
+					}
+				}
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 3
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "View history of changes"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Getting into the habit of assigning descriptive commit messages is especially helpful when viewing the history of changes. Git will print a changelog with:"
+					}
+				]
+			},
+			{
+				"type": "codeBlock",
+				"attrs": {
+					"language": "bash"
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "git log --oneline"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Note that we have one entry in our version history, and that Git has assigned the commit message we have provided, as well as an "
+					},
+					{
+						"type": "text",
+						"text": "internal identifier",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " to that entry. That identifier consists of 40 alphanumeric characters, but usually the first few characters are enough to uniquely address a commit in a project."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Below, you see a sample information message that your terminal returns. It includes the identifier, shows where the changes happened and the commit message:"
+					}
+				]
+			},
+			{
+				"type": "codeBlock",
+				"attrs": {
+					"language": "bash"
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "7f733ac (HEAD -> main) Add test document"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "If you type "
+					},
+					{
+						"type": "text",
+						"text": "git log",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " instead, more detailed information will be displayed, including the individual add that are bundled in your commit (if you have any) and the longer internal identifier."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 3
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "View Individual Snapshot"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Git will display the exact changes which were made in a commit snapshot with:"
+					}
+				]
+			},
+			{
+				"type": "codeBlock",
+				"attrs": {
+					"language": "bash"
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "git show 7f733ac"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "That last bit is the unique identifier which is assigned to every commit in Git's version history. We've seen above how we can figure out these ids from inspecting the changelog displayed with "
+					},
+					{
+						"type": "text",
+						"text": "git log",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ". Note that when you have followed the steps in this introduction on your own computer, the unique identifier you see will be different from the one above. This is because identifiers are calculated from filename and content, author, commit message, and commit date."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 3
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Compare Two Snapshots"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "It is also possible to show changes between two specific commit snapshots. Let's first add another change, so there are actually two separate entries in our commit history (again, how creating and editing a document on the terminal works is unimportant here, but the two-step process of creating a snapshot with "
+					},
+					{
+						"type": "text",
+						"text": "git add",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " and "
+					},
+					{
+						"type": "text",
+						"text": "git commit",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " should already be familiar):"
+					}
+				]
+			},
+			{
+				"type": "codeBlock",
+				"attrs": {
+					"language": "bash"
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "echo \"This is another document.\" > another-document.txt # creates a new document\nsed -i s/text/test/ my-document.txt # changes \"text\" to \"test\" in `my-document.txt`\ngit add -A\ngit commit -m \"Add new document and change initial document\""
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "To list the difference between two commit snapshots, we'll first find out their respective unique identifiers, and then tell Git to compare those:"
+					}
+				]
+			},
+			{
+				"type": "codeBlock",
+				"attrs": {
+					"language": "bash"
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "git log --oneline\ngit diff 7f733ac ab9b27f"
+					}
+				]
+			},
+			{
+				"type": "callout",
+				"attrs": {
+					"kind": "note",
+					"title": "Diffing not-yet-committed work",
+					"content": {
+						"type": "doc",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "To compare working directory to staging area:"
+									}
+								]
+							},
+							{
+								"type": "codeBlock",
+								"attrs": {
+									"language": "bash"
+								},
+								"content": [
+									{
+										"type": "text",
+										"text": "git diff"
+									}
+								]
+							},
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "To compare staging area to repository, i.e. last commit to next commit:"
+									}
+								]
+							},
+							{
+								"type": "codeBlock",
+								"attrs": {
+									"language": "bash"
+								},
+								"content": [
+									{
+										"type": "text",
+										"text": "git diff --staged"
+									}
+								]
+							}
+						]
+					}
+				}
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "The format in which the changes are displayed can be a bit hard to read in the terminal, especially for larger changesets, so it's best to view them in a real text editor."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 3
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Time Travel"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Alternatively, Git allows to \"time travel\" to a specific point in a project's history. You can inspect how each document looked like at that point in time, without losing any subsequent changes:"
+					}
+				]
+			},
+			{
+				"type": "codeBlock",
+				"attrs": {
+					"language": "bash"
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "git checkout 7f733ac"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Once you're done looking around, don't forget to return to the present! The easiest way is with:"
+					}
+				]
+			},
+			{
+				"type": "codeBlock",
+				"attrs": {
+					"language": "bash"
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "git checkout main"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "The "
+					},
+					{
+						"type": "text",
+						"text": "main",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " identifier is just a shortcut way to refer to the default timeline (it's actually the default "
+					},
+					{
+						"type": "text",
+						"text": "branch",
+						"marks": [
+							{
+								"type": "italic"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " of the timeline, because there can be multiple parallel timelines 🤯. Branches were mentioned in the beginning and we'll have a look at these branches in the post about "
+					},
+					{
+						"type": "text",
+						"text": "keeping repositories in sync",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "entry:resources-hosted/git-collaboration#keeping-repositories-in-sync-fetch-pull-push"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": "."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 3
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Undo Changes"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Finally, Git also allows to undo changes. Even though Git forces us to be very intentional about which changes end up in the changelog (we needed to go through the two-step "
+					},
+					{
+						"type": "text",
+						"text": "git add",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " and "
+					},
+					{
+						"type": "text",
+						"text": "git commit",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " process after all), sometimes you'll still want to discard some of them."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "There are three possible ways to do this."
+					}
+				]
+			},
+			{
+				"type": "codeBlock",
+				"attrs": {
+					"language": "bash"
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "git revert ab9b27f"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Reverting a commit will keep that snapshot in the version history, and create a "
+					},
+					{
+						"type": "text",
+						"text": "new",
+						"marks": [
+							{
+								"type": "italic"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " snapshot with the changes removed. This is useful when you want to keep a record of the initial changes, and the fact that they have been reverted."
+					}
+				]
+			},
+			{
+				"type": "codeBlock",
+				"attrs": {
+					"language": "bash"
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "git reset 7f733ac"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Resetting history allows to \"rewind the clock\" to a specific point im time (addressed via unique identifier), without losing the changes that have been made to documents in subsequent changes. It's mostly useful as a way to \"rewrite\" history."
+					}
+				]
+			},
+			{
+				"type": "codeBlock",
+				"attrs": {
+					"language": "bash"
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "git reset --hard 7f733ac"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "The most brute-force way to undo changes is with a \"hard reset\". Be aware that this will not only \"rewind the clock\" to a specific commit, but nuke any changes that have been made in the project since that point in time. Those changes will be lost."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Lastly, if you only want to quickly change the "
+					},
+					{
+						"type": "text",
+						"text": "message",
+						"marks": [
+							{
+								"type": "italic"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " of the last commit, for example because you made a typo, you can:"
+					}
+				]
+			},
+			{
+				"type": "codeBlock",
+				"attrs": {
+					"language": "bash"
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "git commit --amend"
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Quiz"
+					}
+				]
+			},
+			{
+				"type": "quiz",
+				"attrs": {
+					"questions": [
+						{
+							"id": "question-1",
+							"type": "choice",
+							"data": {
+								"variant": "multiple",
+								"question": {
+									"type": "doc",
+									"content": [
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "Which commands move changes to the \"waiting area\"?"
+												}
+											]
+										}
+									]
+								},
+								"answers": [
+									{
+										"kind": "correct",
+										"label": {
+											"type": "doc",
+											"content": [
+												{
+													"type": "paragraph",
+													"content": [
+														{
+															"type": "text",
+															"text": "git stage",
+															"marks": [
+																{
+																	"type": "code"
+																}
+															]
+														}
+													]
+												}
+											]
+										}
+									},
+									{
+										"kind": "correct",
+										"label": {
+											"type": "doc",
+											"content": [
+												{
+													"type": "paragraph",
+													"content": [
+														{
+															"type": "text",
+															"text": "git add",
+															"marks": [
+																{
+																	"type": "code"
+																}
+															]
+														}
+													]
+												}
+											]
+										}
+									},
+									{
+										"kind": "incorrect",
+										"label": {
+											"type": "doc",
+											"content": [
+												{
+													"type": "paragraph",
+													"content": [
+														{
+															"type": "text",
+															"text": "git commit",
+															"marks": [
+																{
+																	"type": "code"
+																}
+															]
+														}
+													]
+												}
+											]
+										}
+									}
+								],
+								"successMessage": {
+									"type": "doc",
+									"content": [
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "Correct!"
+												}
+											]
+										}
+									]
+								},
+								"errorMessage": {
+									"type": "doc",
+									"content": [
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "Try again. Officially, the \"waiting area\" is called \"staging area\"."
+												}
+											]
+										}
+									]
+								}
+							}
+						},
+						{
+							"id": "question-2",
+							"type": "choice",
+							"data": {
+								"variant": "multiple",
+								"question": {
+									"type": "doc",
+									"content": [
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "Select all correct statements."
+												}
+											]
+										}
+									]
+								},
+								"answers": [
+									{
+										"kind": "correct",
+										"label": {
+											"type": "doc",
+											"content": [
+												{
+													"type": "paragraph",
+													"content": [
+														{
+															"type": "text",
+															"text": "Git commits are snapshots of the status of document or file at a specific point in time."
+														}
+													]
+												}
+											]
+										}
+									},
+									{
+										"kind": "correct",
+										"label": {
+											"type": "doc",
+											"content": [
+												{
+													"type": "paragraph",
+													"content": [
+														{
+															"type": "text",
+															"text": "git reset --hard \"commit id\"",
+															"marks": [
+																{
+																	"type": "code"
+																}
+															]
+														},
+														{
+															"type": "text",
+															"text": " will remove all changes that have been created in a project after the commit which you pass to the command."
+														}
+													]
+												}
+											]
+										}
+									},
+									{
+										"kind": "correct",
+										"label": {
+											"type": "doc",
+											"content": [
+												{
+													"type": "paragraph",
+													"content": [
+														{
+															"type": "text",
+															"text": "You can add various changes and then bundle them into one meaningful commit."
+														}
+													]
+												}
+											]
+										}
+									}
+								],
+								"successMessage": {
+									"type": "doc",
+									"content": [
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "Exactly, all of the above are correct."
+												}
+											]
+										}
+									]
+								},
+								"errorMessage": {
+									"type": "doc",
+									"content": [
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "Try again"
+												}
+											]
+										}
+									]
+								}
+							}
+						}
+					]
+				}
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Training Task"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "First, install "
+					},
+					{
+						"type": "text",
+						"text": "git",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " if you need to do so on your machine."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Second, create a new directory in your home directory (often the C://) called \"Howto-Git\"."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Use the terminal or the Git shell and navigate to this directory on the command line."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Run the "
+					},
+					{
+						"type": "text",
+						"text": "git init",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " command."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Create a new document called "
+					},
+					{
+						"type": "text",
+						"text": "teapot.txt",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " with this text (you could also do this outside the command line):"
+					}
+				]
+			},
+			{
+				"type": "codeBlock",
+				"attrs": {
+					"language": "text"
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "- I'm a little teapot Short and stout Here is my handle Here is my spout."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Save the document and check its status."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Add the "
+					},
+					{
+						"type": "text",
+						"text": "teapot.txt",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " document."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Create a second document called "
+					},
+					{
+						"type": "text",
+						"text": "teapot2.txt",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " with this text (you could also create the document outside the command line):"
+					}
+				]
+			},
+			{
+				"type": "codeBlock",
+				"attrs": {
+					"language": "text"
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "- When I get all steamed up Hear me shout 'Tip me over and pour me out!'."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "(Note that you used single quotation marks because the double ones are already used in the command to create the document, if you do it from the command line.)"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Add the "
+					},
+					{
+						"type": "text",
+						"text": "teapot.txt",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " document."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Commit both documents with the following commit-message: \"add teapot lyrics\"."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Run "
+					},
+					{
+						"type": "text",
+						"text": "git status",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " to check if your commit has worked."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Run "
+					},
+					{
+						"type": "text",
+						"text": "git log",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " to see the identifier and the commit message."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Conclusion"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Git is an essential tool for version control, enabling efficient collaboration and tracking changes in projects, especially those involving text-based files. By mastering basic Git commands, you can manage project versions, track revisions, and synchronise work among multiple contributors. Understanding these foundational concepts and workflows will not only help in maintaining a clean project history but also improve team collaboration, whether you're working from the command line, GitHub, or a desktop interface. Embracing Git as part of your workflow helps you to manage projects confidently, restore previous versions, and merge contributions seamlessly."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "End note"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "This resource was originally published to the ACDH-CH 'HowTo' internal training platform on 5th November 2023.  The publication date of this present resource reflects the date it was migrated to DARIAH-Campus."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Links"
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 3
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Cheatsheets"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Git commands Github: "
+					},
+					{
+						"type": "text",
+						"text": "https://education.github.com/git-cheat-sheet-education.pdf",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://education.github.com/git-cheat-sheet-education.pdf"
+								}
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Git commands Gitlab: "
+					},
+					{
+						"type": "text",
+						"text": "https://about.gitlab.com/images/press/git-cheat-sheet.pdf",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://about.gitlab.com/images/press/git-cheat-sheet.pdf"
+								}
+							}
+						]
+					}
+				]
+			}
+		]
+	},
+	"translations": [],
+	"dariah-national-consortia": [
+		"at"
+	],
+	"dariah-working-groups": [],
+	"doi": "https://hdl.handle.net/21.11159/019595c5-18bb-7102-95cc-48b2ae375f7c"
+}
