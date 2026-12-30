@@ -1,11 +1,11 @@
 import { PageLoader } from "@acdh-oeaw/cms/admin/components";
 import { loadDashboard } from "@acdh-oeaw/cms/admin/pages";
-import { getSession } from "@acdh-oeaw/cms/next";
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { type ReactNode, Suspense } from "react";
 
 import { Dashboard } from "#/app/(admin)/admin/_components/dashboard.tsx";
+import { getAdminSession } from "#/app/(admin)/admin/_lib/get-admin-session.ts";
 import { brand, navigation } from "#/lib/cms/navigation.ts";
 import { cms } from "#/lib/cms/server.ts";
 
@@ -23,7 +23,7 @@ export default function DashboardPage(): ReactNode {
 }
 
 async function DashboardContent(): Promise<ReactNode> {
-	const session = await getSession(cms);
+	const session = await getAdminSession();
 	const page = await loadDashboard(cms, session);
 
 	if (page.type === "redirect") {

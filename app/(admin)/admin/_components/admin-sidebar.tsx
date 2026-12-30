@@ -4,6 +4,7 @@ import { LogOutIcon, MenuIcon, XIcon } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { type ReactNode, useState } from "react";
 
+import { AdminLink } from "#/app/(admin)/admin/_components/admin-link.tsx";
 import type { AdminNavigationSection } from "#/lib/cms/navigation.ts";
 
 interface AdminSidebarProps {
@@ -12,10 +13,6 @@ interface AdminSidebarProps {
 	userName: string;
 }
 
-/**
- * Uses `<a>` instead of the `Link` component on purpose: the editor only warns about unsaved changes when leaving the
- * document.
- */
 export function AdminSidebar(props: Readonly<AdminSidebarProps>): ReactNode {
 	const { brand, sections, userName } = props;
 
@@ -26,17 +23,24 @@ export function AdminSidebar(props: Readonly<AdminSidebarProps>): ReactNode {
 		return href === "/admin" ? pathname === href : pathname === href || pathname.startsWith(`${href}/`);
 	}
 
+	const [previousPathname, setPreviousPathname] = useState(pathname);
+
+	/** The sidebar stays when navigating, so the menu on small screens has to be closed. */
+	if (pathname !== previousPathname) {
+		setPreviousPathname(pathname);
+		setIsOpen(false);
+	}
+
 	const Icon = isOpen ? XIcon : MenuIcon;
 
 	return (
 		<div className="sticky z-30 flex flex-col border-border bg-sidebar text-sidebar-fg inset-bs-0 max-md:border-be md:block-dvh md:inline-64 md:shrink-0 md:border-e">
 			<div className="flex shrink-0 items-center justify-between px-5 block-14">
-				{/* oxlint-disable-next-line @next/next/no-html-link-for-pages */}
-				<a className="flex items-center gap-2.5 rounded-sm text-sm font-semibold" href="/admin">
+				<AdminLink className="flex items-center gap-2.5 rounded-sm text-sm font-semibold" href="/admin">
 					{/* oxlint-disable-next-line @next/next/no-img-element */}
 					<img alt="" className="block-5 inline-5" src={brand.logo} />
 					{brand.name}
-				</a>
+				</AdminLink>
 				<button
 					aria-controls="admin-navigation"
 					aria-expanded={isOpen}
@@ -106,13 +110,13 @@ function SidebarItem(props: Readonly<SidebarItemProps>): ReactNode {
 
 	return (
 		<li>
-			<a
+			<AdminLink
 				aria-current={isCurrent ? "page" : undefined}
 				className="relative flex items-center rounded-md px-3 text-sm text-muted-fg transition block-8 before:absolute before:rounded-full before:bg-primary before:opacity-0 before:inset-y-1.5 before:-inset-s-1.5 before:inline-1 hover:bg-sidebar-accent hover:text-fg aria-[current=page]:bg-sidebar-accent aria-[current=page]:font-semibold aria-[current=page]:text-fg aria-[current=page]:before:opacity-100"
 				href={href}
 			>
 				<span className="truncate">{label}</span>
-			</a>
+			</AdminLink>
 		</li>
 	);
 }
