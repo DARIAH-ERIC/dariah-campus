@@ -400,8 +400,8 @@ const questions = {
 					label: "Hotspot",
 					fields: {
 						label: requiredText("Label", "Identifies the hotspot to screen-reader users, and titles its content."),
-						x: percentage("Horizontal position (%)", { description: "From the image's left edge." }),
-						y: percentage("Vertical position (%)", { description: "From the image's top edge." }),
+						x: percentage("Horizontal position (%)", { defaultValue: 50, description: "From the image's left edge." }),
+						y: percentage("Vertical position (%)", { defaultValue: 50, description: "From the image's top edge." }),
 						content: text("Content"),
 					},
 				}),

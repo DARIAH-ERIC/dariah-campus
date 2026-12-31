@@ -42,9 +42,9 @@ const doi = optional(
 	readOnly(fields.text({ label: "PID (readonly)", description: "Automatically assigned Handle PID." })),
 );
 
-const publicationDate = fields.date({ label: "Publication date" });
+const publicationDate = f.withDefaultValue(fields.date({ label: "Publication date" }), f.today);
 
-const version = fields.text({ label: "Version" });
+const version = f.withDefaultValue(fields.text({ label: "Version" }), () => "1.0.0");
 
 const estimatedEffort = f.optionalText(
 	"Estimated effort",

@@ -25,6 +25,23 @@ export function notEmpty(): v.GenericPipeItem<any, any> {
 	return v.check((value: ReadonlyArray<unknown>) => value.length > 0, "Required.");
 }
 
+/**
+ * What a field starts with in new entries. The cms only has an option for this for some kinds of fields.
+ *
+ * @see https://github.com/acdh-oeaw/cms/issues/109
+ */
+export function withDefaultValue<TField extends Field>(
+	field: TField,
+	getDefaultValue: () => v.InferOutput<TField["schema"]>,
+): TField {
+	return { ...field, defaultValue: getDefaultValue };
+}
+
+/** In the format of date fields, i.e. `yyyy-mm-dd`. */
+export function today(): string {
+	return new Date().toISOString().slice(0, 10);
+}
+
 export const slugPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
 export function requiredText(label: string, description?: string) {
@@ -50,10 +67,13 @@ export function optionalUrlSegment(label: string, description?: string) {
 	);
 }
 
-export function percentage(label: string, params: { description?: string; min?: number } = {}) {
-	const { description, min = 0 } = params;
+export function percentage(label: string, params: { defaultValue?: number; description?: string; min?: number } = {}) {
+	const { defaultValue = 0, description, min = 0 } = params;
 
-	return fields.number({ label, description, validation: [v.minValue(min), v.maxValue(100)] });
+	return withDefaultValue(
+		fields.number({ label, description, validation: [v.minValue(min), v.maxValue(100)] }),
+		() => defaultValue,
+	);
 }
 
 /** Overrides the description in the media library, which is what images use by default. */
