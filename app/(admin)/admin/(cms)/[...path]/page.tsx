@@ -11,7 +11,7 @@ const CmsPage = createAdminPage(cms, { brand, EntryEditor });
 
 type AdminPageProps = Parameters<typeof CmsPage>[0];
 
-/** All pages of the cms, except the dashboard. */
+/** All pages of the cms, except the dashboard, and the sign-in page. */
 export default function AdminPage(props: Readonly<AdminPageProps>): ReactNode {
 	return (
 		<Suspense fallback={<PageLoader />}>

@@ -2,7 +2,7 @@
 
 import { LogOutIcon, MenuIcon, XIcon } from "lucide-react";
 import { usePathname } from "next/navigation";
-import { type ReactNode, useState } from "react";
+import { type ReactNode, Suspense, useState } from "react";
 
 import { AdminLink } from "#/app/(admin)/admin/_components/admin-link.tsx";
 import type { AdminNavigationSection } from "#/lib/cms/navigation.ts";
@@ -10,13 +10,31 @@ import type { AdminNavigationSection } from "#/lib/cms/navigation.ts";
 interface AdminSidebarProps {
 	brand: { name: string; logo: string };
 	sections: Array<AdminNavigationSection>;
-	userName: string;
+	userName: ReactNode;
 }
 
+/** The path is not known when prerendering, so the current page is only highlighted afterwards. */
 export function AdminSidebar(props: Readonly<AdminSidebarProps>): ReactNode {
-	const { brand, sections, userName } = props;
+	return (
+		<Suspense fallback={<Sidebar {...props} pathname="" />}>
+			<CurrentSidebar {...props} />
+		</Suspense>
+	);
+}
 
+function CurrentSidebar(props: Readonly<AdminSidebarProps>): ReactNode {
 	const pathname = usePathname();
+
+	return <Sidebar {...props} pathname={pathname} />;
+}
+
+interface SidebarProps extends AdminSidebarProps {
+	pathname: string;
+}
+
+function Sidebar(props: Readonly<SidebarProps>): ReactNode {
+	const { brand, pathname, sections, userName } = props;
+
 	const [isOpen, setIsOpen] = useState(false);
 
 	function isCurrent(href: string): boolean {

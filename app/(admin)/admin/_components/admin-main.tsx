@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname, useRouter } from "next/navigation";
-import { type MouseEvent, type ReactNode, useEffect, useRef } from "react";
+import { type MouseEvent, type ReactNode, Suspense, useEffect, useRef } from "react";
 
 import { hasUnsavedChanges } from "#/app/(admin)/admin/_lib/has-unsaved-changes.ts";
 
@@ -39,10 +39,8 @@ function isEditor(pathname: string): boolean {
 	return /^\/admin\/(?:collections\/[^/]+\/.+|media\/.+|singletons\/.+)$/.test(pathname);
 }
 
-/** The views of the cms use `<a>`, i.e. would reload the whole document, including the sidebar. */
-export function AdminMain(props: Readonly<AdminMainProps>): ReactNode {
-	const { children } = props;
-
+/** Separate from `AdminMain`, because the path is not known when prerendering, and must not keep the page waiting. */
+function HistoryNavigationHandler(): ReactNode {
 	const pathname = usePathname();
 	const router = useRouter();
 	const isHistoryNavigationRef = useRef(false);
@@ -87,6 +85,15 @@ export function AdminMain(props: Readonly<AdminMainProps>): ReactNode {
 		isHistoryNavigationRef.current = false;
 	}, [pathname, router]);
 
+	return null;
+}
+
+/** The views of the cms use `<a>`, i.e. would reload the whole document, including the sidebar. */
+export function AdminMain(props: Readonly<AdminMainProps>): ReactNode {
+	const { children } = props;
+
+	const router = useRouter();
+
 	return (
 		// oxlint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-noninteractive-element-interactions
 		<main
@@ -101,6 +108,9 @@ export function AdminMain(props: Readonly<AdminMainProps>): ReactNode {
 				}
 			}}
 		>
+			<Suspense>
+				<HistoryNavigationHandler />
+			</Suspense>
 			<div className="mx-auto max-inline-5xl">{children}</div>
 		</main>
 	);
