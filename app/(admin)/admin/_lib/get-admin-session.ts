@@ -1,8 +1,10 @@
 import "server-nodejs-only";
 
 import { getSession } from "@acdh-oeaw/cms/next";
+import { cookies } from "next/headers";
 import { connection } from "next/server";
 
+import { preloadRefs } from "#/lib/cms/preload-refs.ts";
 import { cms } from "#/lib/cms/server.ts";
 
 /**
@@ -12,6 +14,8 @@ import { cms } from "#/lib/cms/server.ts";
  */
 export async function getAdminSession(): ReturnType<typeof getSession> {
 	await connection();
+
+	void preloadRefs(await cookies());
 
 	return getSession(cms);
 }

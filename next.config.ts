@@ -61,7 +61,7 @@ const config: Config = {
 		"**/*": ["./content/**", "./public/media/**"],
 	},
 	outputFileTracingIncludes: {
-		"**/*": ["./public/assets/fonts/*.ttf"],
+		"**/*": ["./.content/snapshot.json", "./public/assets/fonts/*.ttf"],
 	},
 	partialPrefetching: true,
 	reactCompiler: true,

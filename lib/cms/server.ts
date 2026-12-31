@@ -21,6 +21,8 @@ import { assert } from "@acdh-oeaw/lib";
 
 import { env } from "#/configs/env.config.ts";
 import { type Config, config } from "#/lib/cms/config.ts";
+import { withContentSnapshot } from "#/lib/cms/content-snapshot.ts";
+import { withCachedRefsList } from "#/lib/cms/with-cached-refs-list.ts";
 
 type Layers = Pick<CmsOptions<Config>, "auth" | "storage" | "webhooks">;
 
@@ -69,7 +71,7 @@ function createGitHubLayers(): Layers {
 			},
 		},
 	});
-	const storage = createGitHubStorage({ client, branch });
+	const storage = withCachedRefsList(createGitHubStorage({ client: withContentSnapshot(client), branch }));
 
 	let tokenProvider: ReturnType<typeof createGitHubTokenProvider> | undefined;
 
