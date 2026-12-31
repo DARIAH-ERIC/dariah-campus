@@ -1,7 +1,9 @@
-import type { Draft } from "@acdh-oeaw/cms";
+import type { EntryTarget } from "@acdh-oeaw/cms";
 import { assert } from "@acdh-oeaw/lib";
 import { cache } from "react";
 
+import { getChangesSinceBuild } from "#/lib/cms/get-changes-since-build.ts";
+import { getTargets } from "#/lib/cms/get-targets.ts";
 import { cms } from "#/lib/cms/server.ts";
 import { type ContentClient, createContentClient } from "#/lib/content/client/create-content-client.ts";
 import { type Documents, publishedDocuments } from "#/lib/content/client/documents.ts";
@@ -13,13 +15,14 @@ function hasKey<T extends object>(object: T, key: PropertyKey): key is keyof T {
 }
 
 /**
- * Published content, with drafts instead of the published versions of their entries. Only entries which have a draft
- * are read from the repository, everything else is what the site was built with.
+ * Published content, with drafts instead of the published versions of their entries. Only entries which have a draft,
+ * or were published after the site was built, are read from the repository, everything else is what the site was built
+ * with.
  *
  * Must never be cached, except for the current request.
  */
 export const createPreviewClient = cache(async function createPreviewClient(): Promise<ContentClient> {
-	const drafts = await cms.drafts.list();
+	const [drafts, changes] = await Promise.all([cms.drafts.list(), getChangesSinceBuild()]);
 	const reader = cms.createPreviewReader(drafts);
 
 	const transformer = createEntryTransformer({
@@ -30,8 +33,11 @@ export const createPreviewClient = cache(async function createPreviewClient(): P
 		},
 	});
 
-	/** A draft which cannot be displayed, e.g. because it is incomplete, should not break the preview of all others. */
-	async function getDocument({ target }: Draft): Promise<[name: string, id: string, document: unknown] | null> {
+	/**
+	 * A draft which cannot be displayed, e.g. because it is incomplete, should not break the preview of all others. The
+	 * document is `null` when the entry was deleted.
+	 */
+	async function getDocument(target: EntryTarget): Promise<[name: string, id: string, document: unknown] | null> {
 		try {
 			if (target.kind === "singleton") {
 				const { singleton: name } = target;
@@ -45,7 +51,7 @@ export const createPreviewClient = cache(async function createPreviewClient(): P
 
 				if (hasKey(entryTransforms, name)) {
 					const entry = await reader.entry(name, id);
-					return entry != null ? [name, id, await entryTransforms[name](id, entry.data, transformer)] : null;
+					return [name, id, entry != null ? await entryTransforms[name](id, entry.data, transformer) : null];
 				}
 			}
 		} catch (error) {
@@ -58,15 +64,31 @@ export const createPreviewClient = cache(async function createPreviewClient(): P
 
 	const documents: Record<string, unknown> = { ...publishedDocuments };
 
-	for (const draft of await Promise.all(drafts.map(getDocument))) {
-		if (draft == null) {
+	const targets = new Map(
+		[...getTargets(changes), ...drafts.map((draft) => draft.target)].map((target) => [JSON.stringify(target), target]),
+	);
+
+	for (const entry of await Promise.all(Array.from(targets.values(), getDocument))) {
+		if (entry == null) {
 			continue;
 		}
 
-		const [name, id, document] = draft;
-		const published = documents[name];
+		const [name, id, document] = entry;
 
-		documents[name] = id !== "" ? new Map(published as ReadonlyMap<string, unknown>).set(id, document) : document;
+		if (id === "") {
+			documents[name] = document;
+			continue;
+		}
+
+		const collection = new Map(documents[name] as ReadonlyMap<string, unknown>);
+
+		if (document != null) {
+			collection.set(id, document);
+		} else {
+			collection.delete(id);
+		}
+
+		documents[name] = collection;
 	}
 
 	return createContentClient(documents as Documents);

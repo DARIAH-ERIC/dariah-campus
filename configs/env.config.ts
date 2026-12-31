@@ -71,6 +71,7 @@ const validate = define({
 		TYPESENSE_ADMIN_API_KEY: v.optional(v.pipe(v.string(), v.nonEmpty())),
 		VERCEL_ENV: v.optional(v.pipe(v.string(), v.nonEmpty())),
 		VERCEL_GIT_COMMIT_REF: v.optional(v.pipe(v.string(), v.nonEmpty())),
+		VERCEL_GIT_COMMIT_SHA: v.optional(v.pipe(v.string(), v.nonEmpty())),
 	}),
 });
 
@@ -111,5 +112,6 @@ export const env = validate({
 		TYPESENSE_ADMIN_API_KEY: process.env.TYPESENSE_ADMIN_API_KEY,
 		VERCEL_ENV: process.env.VERCEL_ENV,
 		VERCEL_GIT_COMMIT_REF: process.env.VERCEL_GIT_COMMIT_REF,
+		VERCEL_GIT_COMMIT_SHA: process.env.VERCEL_GIT_COMMIT_SHA,
 	},
 }).unwrap();
