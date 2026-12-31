@@ -4,6 +4,7 @@ import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 
+import { RichText } from "#/components/content/rich-text.tsx";
 import { PageLead } from "#/components/page-lead.tsx";
 import { PageTitle } from "#/components/page-title.tsx";
 import { ResourcesGrid } from "#/components/resources-grid.tsx";
@@ -11,6 +12,15 @@ import { client } from "#/lib/content/client/index.ts";
 import { createClient } from "#/lib/content/create-client.ts";
 
 interface SourcePageProps extends PageProps<"/sources/[id]"> {}
+
+/**
+ * The complete page must be prerendered. This also means that the server waits for pages it does not know, and responds
+ * with status 404, instead of sending the app shell with status 200 first.
+ */
+export const ensureStatic = "navigation";
+
+/** The app shell has no content. Links prefetch the complete page instead, see `components/link.tsx`. */
+export const instant = false;
 
 export async function generateStaticParams(): Promise<Array<Pick<Awaited<SourcePageProps["params"]>, "id">>> {
 	const ids = await client.collections.sources.ids();
@@ -60,7 +70,6 @@ export default async function SourcePage(props: Readonly<SourcePageProps>): Prom
 	}
 
 	const { name } = source.metadata;
-	const Content = source.content;
 
 	const curricula = await Promise.all(
 		source.curricula.map(async (id) => {
@@ -125,7 +134,7 @@ export default async function SourcePage(props: Readonly<SourcePageProps>): Prom
 			<div className="grid gap-y-4">
 				<PageTitle>{name}</PageTitle>
 				<PageLead>
-					<Content />
+					<RichText content={source.content} />
 				</PageLead>
 			</div>
 			{curricula.length > 0 ? (

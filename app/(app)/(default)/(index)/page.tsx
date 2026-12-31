@@ -13,10 +13,11 @@ import {
 	Heading,
 } from "#/app/(app)/(default)/(index)/_components/disclosure.tsx";
 import { VideoCard } from "#/app/(app)/(default)/(index)/_components/video-card.tsx";
+import { RichText } from "#/components/content/rich-text.tsx";
 import { Image } from "#/components/image.tsx";
 import { Link } from "#/components/link.tsx";
 import { SearchForm } from "#/components/search-form.tsx";
-import type { IndexPage as IndexPageContent } from "#/lib/content/client/index-page.ts";
+import type { Documents } from "#/lib/content/client/documents.ts";
 import { createClient } from "#/lib/content/create-client.ts";
 
 export function generateMetadata(): Metadata {
@@ -49,6 +50,8 @@ export default async function IndexPage(): Promise<ReactNode> {
 		</div>
 	);
 }
+
+type IndexPageContent = Documents["index-page"];
 
 interface HeroSectionProps {
 	hero: IndexPageContent;
@@ -180,7 +183,7 @@ function FaqSection(props: Readonly<FaqSectionProps>): ReactNode {
 			<SectionLead>{lead}</SectionLead>
 			<DisclosureGroup className="mx-auto flex max-w-screen-md flex-col gap-y-6 py-6 text-lg inline-full">
 				{faq.map((item, index) => {
-					const { content: Content, title } = item;
+					const { content, title } = item;
 
 					return (
 						<Disclosure key={index} className="group flex flex-col">
@@ -197,7 +200,7 @@ function FaqSection(props: Readonly<FaqSectionProps>): ReactNode {
 								</Button>
 							</Heading>
 							<DisclosurePanel className="prose space-y-1.5 p-6 text-start">
-								<Content />
+								<RichText content={content} />
 							</DisclosurePanel>
 						</Disclosure>
 					);

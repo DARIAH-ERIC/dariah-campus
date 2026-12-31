@@ -4,14 +4,14 @@ import { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
 
 import { Link } from "#/components/link.tsx";
-import type { ContentSection } from "#/lib/content/mdx/with-content-sections.ts";
+import type { RichTextSection } from "#/lib/content/rich-text/types.ts";
 import { getContentSectionHref } from "#/lib/content/utils/get-content-sections.ts";
 
 interface ContentSectionNavigationProps {
 	currentSectionId: string;
 	/** Url of the document, which displays the first section. */
 	href: string;
-	sections: Array<ContentSection>;
+	sections: Array<RichTextSection>;
 }
 
 export function ContentSectionNavigation(props: Readonly<ContentSectionNavigationProps>): ReactNode {

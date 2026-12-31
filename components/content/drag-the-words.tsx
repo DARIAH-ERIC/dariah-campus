@@ -25,7 +25,6 @@ interface Word {
 interface DragTheWordsContextValue {
 	/** Words still in the bank, deduplicated by text so a blank never offers the same word twice. */
 	availableWords: Array<Word>;
-	caseSensitive: boolean;
 	clearBlank: (blankId: number) => void;
 	instantFeedback: boolean;
 	placements: Array<string | null>;
@@ -37,10 +36,7 @@ interface DragTheWordsContextValue {
 
 const DragTheWordsContext = createContext<DragTheWordsContextValue | null>(null);
 
-function isCorrectAnswer(input: string, answer: string, caseSensitive: boolean): boolean {
-	if (caseSensitive) {
-		return input.trim() === answer;
-	}
+function isCorrectAnswer(input: string, answer: string): boolean {
 	return input.trim().toLowerCase() === answer.toLowerCase();
 }
 
@@ -78,35 +74,22 @@ function isWordDrag(event: DragEvent<HTMLElement>): boolean {
 }
 
 interface QuizDragTheWordsProps {
-	/** Injected by the remark plugin - the accepted answer per blank index. */
-	answers?: Array<string>;
-	/** Injected by the remark plugin - total number of blanks. */
-	blankCount?: string;
-	caseSensitive?: boolean;
-	/**
-	 * Decoy words that join the bank but fit no blank, so the exercise cannot be solved by elimination. A list from the
-	 * CMS, or a comma separated string in hand-written MDX.
-	 */
-	distractors?: Array<string> | string;
+	/** The accepted answer per blank. */
+	answers: Array<string>;
+	/** Decoy words that join the bank but fit no blank, so the exercise cannot be solved by elimination. */
+	distractors: Array<string>;
 	/** Mark each blank right or wrong as soon as a word lands in it. */
 	instantFeedback?: boolean;
 	children: ReactNode;
 }
 
 export function QuizDragTheWords(props: Readonly<QuizDragTheWordsProps>): ReactNode {
-	const {
-		answers = [],
-		blankCount: blankCountStr = "0",
-		caseSensitive = false,
-		distractors = [],
-		instantFeedback = false,
-		children,
-	} = props;
+	const { answers, distractors, instantFeedback = false, children } = props;
 
 	const t = useTranslations("content.QuizDragTheWords");
 	const controlsT = useTranslations("content.QuizControls");
 
-	const count = Number(blankCountStr);
+	const count = answers.length;
 	const { isCurrent, setStatus, status } = useQuizContext();
 
 	/** One word per blank, plus decoys, ordered so the two are indistinguishable. */
@@ -114,12 +97,9 @@ export function QuizDragTheWords(props: Readonly<QuizDragTheWordsProps>): ReactN
 		const fromBlanks = answers.map((answer, index) => {
 			return { id: `word-${String(index)}`, text: answer };
 		});
-		const decoys = (typeof distractors === "string" ? distractors.split(",") : distractors)
-			.map((word) => word.trim())
-			.filter(Boolean)
-			.map((text, index) => {
-				return { id: `distractor-${String(index)}`, text };
-			});
+		const decoys = distractors.map((text, index) => {
+			return { id: `distractor-${String(index)}`, text };
+		});
 		// oxlint-disable-next-line unicorn/no-array-sort
 		return [...fromBlanks, ...decoys].sort((a, b) => getSortKey(a.text) - getSortKey(b.text));
 	}, [answers, distractors]);
@@ -148,7 +128,6 @@ export function QuizDragTheWords(props: Readonly<QuizDragTheWordsProps>): ReactN
 
 	const ctx: DragTheWordsContextValue = {
 		availableWords,
-		caseSensitive,
 		clearBlank(blankId) {
 			setPlacements((prev) => {
 				const next = [...prev];
@@ -166,7 +145,7 @@ export function QuizDragTheWords(props: Readonly<QuizDragTheWordsProps>): ReactN
 
 	const correctCount = placements.filter((wordId, i) => {
 		const word = words.find((candidate) => candidate.id === wordId);
-		return word != null && isCorrectAnswer(word.text, answers[i] ?? "", caseSensitive);
+		return word != null && isCorrectAnswer(word.text, answers[i] ?? "");
 	}).length;
 
 	function reset() {
@@ -273,29 +252,26 @@ export function QuizDragTheWords(props: Readonly<QuizDragTheWordsProps>): ReactN
 }
 
 interface DropProps {
-	/** Sequential zero-based index assigned by the remark plugin. */
-	id: string;
-	/** The accepted answer, injected by the remark plugin. */
+	/** The position among the blanks of the exercise, starting at zero. */
+	index: number;
 	answer: string;
 	hint?: string;
 }
 
 export function Drop(props: Readonly<DropProps>): ReactNode {
-	const { id: idStr, answer, hint } = props;
+	const { index: id, answer, hint } = props;
 
-	const id = Number(idStr);
 	const ctx = use(DragTheWordsContext);
 	const t = useTranslations("content.QuizDragTheWords");
 
 	const [isDropTarget, setIsDropTarget] = useState(false);
 
-	/** Outside a QuizDragTheWords, or with a malformed id, fall back to showing the answer. */
-	if (ctx == null || !Number.isInteger(id)) {
+	/** Outside of the exercise, fall back to showing the answer. */
+	if (ctx == null) {
 		return <span className="border-be-2 border-dashed border-neutral-400 px-1">{answer}</span>;
 	}
 
-	const { availableWords, caseSensitive, clearBlank, instantFeedback, placements, putWord, status, touched, words } =
-		ctx;
+	const { availableWords, clearBlank, instantFeedback, placements, putWord, status, touched, words } = ctx;
 
 	const isReadOnly = status === "solved";
 	const placedWord = words.find((word) => word.id === placements[id]);
@@ -306,7 +282,7 @@ export function Drop(props: Readonly<DropProps>): ReactNode {
 		status === "incorrect" ||
 		status === "solved" ||
 		(instantFeedback && (touched[id] ?? false));
-	const isCorrect = placedWord != null && isCorrectAnswer(placedWord.text, answer, caseSensitive);
+	const isCorrect = placedWord != null && isCorrectAnswer(placedWord.text, answer);
 
 	let stateClass = "border-neutral-300 text-neutral-400";
 	if (status === "solved") {

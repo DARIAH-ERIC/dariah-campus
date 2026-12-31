@@ -1,0 +1,2806 @@
+{
+	"title": "DYLEN: Diachronic Dynamics of Lexical Networks",
+	"locale": "en",
+	"publication-date": "2024-09-12",
+	"version": "1.0.0",
+	"authors": [
+		"koenigshofer-elisabeth",
+		"wuensche-katharina"
+	],
+	"editors": [
+		"zotou-elena"
+	],
+	"contributors": [],
+	"tags": [
+		"data-management"
+	],
+	"sources": [
+		"acdh"
+	],
+	"license": "cc-by-4.0",
+	"table-of-contents": true,
+	"summary": {
+		"content": "This post is a quick reference guide to the DYLEN tool, an interactive visualisation tool that the Diachronic Dynamics of Lexical Networks project team created to provide insights into the dynamic lexical changes of Austrian German during the 21st century. It helps lexicographers and linguists to analyse the development of Austrian German lexemes over the course of time. It is an open source tool that can be used free of charge."
+	},
+	"content-type": "training-module",
+	"content": {
+		"type": "doc",
+		"content": [
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Introduction"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "DYLEN",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://dylen-tool.acdh.oeaw.ac.at/"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " is the acronym of the "
+					},
+					{
+						"type": "text",
+						"text": "Diachronic Dynamics of Lexical Networks",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " (Baumann et al. 2019). It is an interactive visualisation tool (Yim et al. 2022) that the Diachronic Dynamics of Lexical Networks project team created to provide insights into the dynamic lexical changes of Austrian German during the 21st century. It helps lexicographers and linguists to analyse the development of Austrian German lexemes over the course of time. It is an open source tool that can be used free of charge."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Learning Outcomes"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "After completing this resource, learners will be able to:"
+					}
+				]
+			},
+			{
+				"type": "bulletList",
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "understand the purpose of DYLEN"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "be able to read a visualisation that was created in DYLEN"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "know how to undertake an ego network analysis with DYLEN"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "generate a general network analysis"
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Diachronic Dynamics of Lexical Networks"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "DYLEN",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://dylen-tool.acdh.oeaw.ac.at/"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " enables lexical network research on large-scale authentic language data that are taken from two Austrian German corpora, the "
+					},
+					{
+						"type": "text",
+						"text": "Austria Media Corpus (amc)",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://amc.acdh.oeaw.ac.at/"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ", (Ransmayr et al. 2017) and "
+					},
+					{
+						"type": "text",
+						"text": "Corpus of Austrian Parliamentary Records (ParlAT)",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://www.oeaw.ac.at/acdh/tools/parlat"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": "."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "DYLEN provides three options:"
+					}
+				]
+			},
+			{
+				"type": "bulletList",
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Ego network,"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "General network (party),"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "General network (speaker),"
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "and 2 additional components:"
+					}
+				]
+			},
+			{
+				"type": "bulletList",
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Node metrics comparison,"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Time series analysis."
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "figure",
+				"attrs": {
+					"image": "introduction-to-diachronic-dynamics-of-lexical-networks-picture1",
+					"caption": {
+						"type": "doc",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Screenshot of the DYLEN user interface."
+									}
+								]
+							}
+						]
+					},
+					"alignment": "stretch",
+					"disableLightbox": false
+				}
+			},
+			{
+				"type": "callout",
+				"attrs": {
+					"kind": "note",
+					"title": "amc and ParlAT",
+					"content": {
+						"type": "doc",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Both corpora provide large-scale language data on Austrian German from the 21st century."
+									}
+								]
+							},
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "The amc is one of the largest German language corpora and reflects the Austrian media landscape almost in its entirety (newspapers, magazines, press releases and some news reel transcripts). It contains about 12 billion tokens and is updated every year. It reflects the Austrian media landscape. You can register for access for linguistic analysis "
+									},
+									{
+										"type": "text",
+										"text": "here",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "https://amc.acdh.oeaw.ac.at/"
+												}
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " and learn more about it in this HowTo."
+									}
+								]
+							},
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "The "
+									},
+									{
+										"type": "text",
+										"text": "ParlAT corpus",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "https://www.oeaw.ac.at/acdh/tools/parlat"
+												}
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " comprises the Austrian parliamentary records and contains around 75 million tokens (Wissik and Pirker 2018). This corpus is expanded over time, too. It is also part of the CLARIN "
+									},
+									{
+										"type": "text",
+										"text": "ParlaMINT project",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "https://www.clarin.eu/parlamint"
+												}
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": "."
+									}
+								]
+							}
+						]
+					}
+				}
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "The following "
+					},
+					{
+						"type": "text",
+						"text": "comic",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://comic.acdh-dev.oeaw.ac.at/howto/comic"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " provides a visual summary of this article and illustrates the key features of the DYLEN tool."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Networks"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Diachronic networks derive from the texts in amc and ParlAT with the help of word Figuredings. In NLP, word Figuredings are representations of words."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "The user interface is very intuitive but every search starts with deciding on either an "
+					},
+					{
+						"type": "text",
+						"text": "ego network",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " or a "
+					},
+					{
+						"type": "text",
+						"text": "general network",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " ("
+					},
+					{
+						"type": "text",
+						"text": "party",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " or "
+					},
+					{
+						"type": "text",
+						"text": "speaker",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": "). In each network type, you can analyse various parameters of a single entity or compare two entities. The first step on your diachronic network journey is to select the network that you would like to generate."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 3
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Ego Network"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Connected words are "
+					},
+					{
+						"type": "text",
+						"text": "semantic neighbours",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " that share some aspects of the "
+					},
+					{
+						"type": "text",
+						"text": "target word",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ". Some can even substitute the target word in a particular context. The ego network visualises the "
+					},
+					{
+						"type": "text",
+						"text": "50",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " most closely related semantic neighbours of a target word. Note that it does not show the target word itself because it would render the visualisation impossible to read. The semantic neighbours are classified as parts of speech (POS), e.g. noun, proper nouns and verbs."
+					}
+				]
+			},
+			{
+				"type": "figure",
+				"attrs": {
+					"image": "introduction-to-diachronic-dynamics-of-lexical-networks-egonetwork-interface",
+					"caption": {
+						"type": "doc",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Ego network of the word \"Geld\" (money), taken from the amc  texts in 1996."
+									}
+								]
+							}
+						]
+					},
+					"alignment": "stretch",
+					"disableLightbox": false
+				}
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 4
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Instructions:"
+					}
+				]
+			},
+			{
+				"type": "figure",
+				"attrs": {
+					"image": "introduction-to-diachronic-dynamics-of-lexical-networks-picture2",
+					"caption": {
+						"type": "doc",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Input field for ego network"
+									}
+								]
+							}
+						]
+					},
+					"alignment": "stretch",
+					"disableLightbox": false
+				}
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "On the input field on the left side bar, you can"
+					}
+				]
+			},
+			{
+				"type": "orderedList",
+				"attrs": {
+					"start": 1
+				},
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "select a corpus (i.e., amc or PARLAT),"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "select a subcorpus (e.g., a specific newspaper),"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "type a target word (e.g., 'Geld'),"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "and finally click "
+									},
+									{
+										"type": "text",
+										"text": "Visualise",
+										"marks": [
+											{
+												"type": "italic"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": "."
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 4
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Understanding the Visualisation"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Once you clicked on visualise, DYLEN will generate your network. Let us stick with our \"Geld\" (money) example."
+					}
+				]
+			},
+			{
+				"type": "figure",
+				"attrs": {
+					"image": "introduction-to-diachronic-dynamics-of-lexical-networks-egonetwork-geld",
+					"caption": {
+						"type": "doc",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "The ego network for \"Geld\" (money)"
+									}
+								]
+							}
+						]
+					},
+					"alignment": "stretch",
+					"disableLightbox": false
+				}
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Above, you see the semantic neighbours represented by nodes that can be dragged further apart to get a better overview. Their size indicates their frequency. The bigger the node, the more commonly it is used in the corpus. You can click on each node to highlight the connections. The colours represent different parts of speech and you can change them to your preference."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 3
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Time Series Analysis"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "The Time Series Analysis allows to compare two words over time; the comparison can be relative to the first year, last year or previous year."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 4
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Metrics and Node Metric Comparison"
+					}
+				]
+			},
+			{
+				"type": "figure",
+				"attrs": {
+					"image": "introduction-to-diachronic-dynamics-of-lexical-networks",
+					"caption": {
+						"type": "doc",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Parallel coordinates options: normalised frequency, degree centrality, betweenness centrality, pagerank, clustering coefficient."
+									}
+								]
+							}
+						]
+					},
+					"alignment": "stretch",
+					"disableLightbox": false
+				}
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "In addition, you can select the metrics for the parallel coordinates with the sliders. These metrics are presented in the parallel coordinates plot. Every graph line represents one word and each vertical axis stands for the value in the respective metric. You can visualise all words or selected words in the node metrics comparison. When you click the lines, you can inspect the values for each metric."
+					}
+				]
+			},
+			{
+				"type": "figure",
+				"attrs": {
+					"image": "introduction-to-diachronic-dynamics-of-lexical-networks-node-metric-comparison",
+					"caption": {
+						"type": "doc",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Lines and fives axes for the words \"verurteilen\", \"Strafe\", \"Haft\", \"Gefängnis\" when analysing an ego network for \"Geldstrafe\" in 1996."
+									}
+								]
+							}
+						]
+					},
+					"alignment": "stretch",
+					"disableLightbox": false
+				}
+			},
+			{
+				"type": "callout",
+				"attrs": {
+					"kind": "note",
+					"title": "What do the metrics mean?",
+					"content": {
+						"type": "doc",
+						"content": [
+							{
+								"type": "heading",
+								"attrs": {
+									"level": 4
+								},
+								"content": [
+									{
+										"type": "text",
+										"text": "Frequency"
+									}
+								]
+							},
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "...represents how often a word occurs."
+									}
+								]
+							},
+							{
+								"type": "heading",
+								"attrs": {
+									"level": 4
+								},
+								"content": [
+									{
+										"type": "text",
+										"text": "Degree Centrality"
+									}
+								]
+							},
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "...represents how connected a word is. It shows the total number of edges linked to a node. In the example, \"Haft\" has a higher degree centrality than \"Strafe\", meaning that it is more strongly connected."
+									}
+								]
+							},
+							{
+								"type": "heading",
+								"attrs": {
+									"level": 4
+								},
+								"content": [
+									{
+										"type": "text",
+										"text": "Betweenness Centrality"
+									}
+								]
+							},
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "...represents the number of shortest paths that pass through that node. It shows how frequently nodes tand between each other. Again, \"Haft\" shows more betweenness centrality than \"Strafe\", meaning that more shorter paths pass through \"Haft\"."
+									}
+								]
+							},
+							{
+								"type": "heading",
+								"attrs": {
+									"level": 4
+								},
+								"content": [
+									{
+										"type": "text",
+										"text": "Pagerank"
+									}
+								]
+							},
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "...represents the notion that a node is as important as the combined importance of its linked nodes."
+									}
+								]
+							},
+							{
+								"type": "heading",
+								"attrs": {
+									"level": 4
+								},
+								"content": [
+									{
+										"type": "text",
+										"text": "Clustering Coefficient"
+									}
+								]
+							},
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "...measures the degree to which nodes in a graph tend to cluster together."
+									}
+								]
+							},
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "The above explanations are taken from the",
+										"marks": [
+											{
+												"type": "italic"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " DYLEN "
+									},
+									{
+										"type": "text",
+										"text": "tool website and can be accessed and read in more detail via the information button in the node metric analysis visualisation.",
+										"marks": [
+											{
+												"type": "italic"
+											}
+										]
+									}
+								]
+							}
+						]
+					}
+				}
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 3
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "General Networks"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "General networks reflect the speeches of a particular politician or a political party. Those networks are larger than ego networks and require more filters that make the visualisation more legible. Under general networks you can explore "
+					},
+					{
+						"type": "text",
+						"text": "frequent lexemes",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " used by particular political parties "
+					},
+					{
+						"type": "text",
+						"text": "(general network (party))",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " or individual politicians "
+					},
+					{
+						"type": "text",
+						"text": "(general network (speaker))",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " in the Austrian Parliament."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 4
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Instructions:"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "On the input field on the left side bar, you can"
+					}
+				]
+			},
+			{
+				"type": "orderedList",
+				"attrs": {
+					"start": 1
+				},
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "select a party,"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "select a speaker (only for general network (speaker)),"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "(optional, but recommended) use the "
+									},
+									{
+										"type": "text",
+										"text": "Node filter",
+										"marks": [
+											{
+												"type": "italic"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " to"
+									}
+								]
+							},
+							{
+								"type": "bulletList",
+								"content": [
+									{
+										"type": "listItem",
+										"content": [
+											{
+												"type": "paragraph",
+												"content": [
+													{
+														"type": "text",
+														"text": "select a metric (e.g. degree centrality)"
+													}
+												]
+											}
+										]
+									},
+									{
+										"type": "listItem",
+										"content": [
+											{
+												"type": "paragraph",
+												"content": [
+													{
+														"type": "text",
+														"text": "adjust the percentage of nodes to be displayed,"
+													}
+												]
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "and finally click "
+									},
+									{
+										"type": "text",
+										"text": "Visualise",
+										"marks": [
+											{
+												"type": "italic"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": "."
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "figure",
+				"attrs": {
+					"image": "introduction-to-diachronic-dynamics-of-lexical-networks-generalnetwork-party",
+					"caption": {
+						"type": "doc",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "General network (party) comparison for SPÖ and ÖVP in 2000. The word \"brauchen\" (need) and its connections are highlighted in the first network visualisation."
+									}
+								]
+							}
+						]
+					},
+					"alignment": "stretch",
+					"disableLightbox": false
+				}
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 3
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Node Metrics Comparison"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "The general network analysis allows for node metric comparison too. You can choose between the same metrics as in the ego network. When you compare two parties or speakers, each component gets a different colour. Also, you can ask DYLEN to return a table for the node metrics with indicating colours (see below)."
+					}
+				]
+			},
+			{
+				"type": "figure",
+				"attrs": {
+					"image": "introduction-to-diachronic-dynamics-of-lexical-networks-generalnetwork-party-2",
+					"caption": {
+						"type": "doc",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "In the table, one can see a table of nodes and the values for the respective metrics."
+									}
+								]
+							}
+						]
+					},
+					"alignment": "stretch",
+					"disableLightbox": false
+				}
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 3
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Time Series Analysis"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "In the general network analysis, the development of speakers or parties can be traced, like the ego network traces individual words. You can visualise your results as a graph on a timeline, or as a table with selected metrics and values. All your options for analysis are explained in more detail on the "
+					},
+					{
+						"type": "text",
+						"text": "DYLEN website",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://dylen-tool.acdh.oeaw.ac.at/"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " in the technical details in the "
+					},
+					{
+						"type": "text",
+						"text": "Time Series Analysis",
+						"marks": [
+							{
+								"type": "italic"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " tab."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 3
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Knowledge Test"
+					}
+				]
+			},
+			{
+				"type": "quiz",
+				"attrs": {
+					"questions": [
+						{
+							"id": "question-1",
+							"type": "choice",
+							"data": {
+								"variant": "single",
+								"question": {
+									"type": "doc",
+									"content": [
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "What research does DYLEN support?"
+												}
+											]
+										}
+									]
+								},
+								"answers": [
+									{
+										"kind": "correct",
+										"label": {
+											"type": "doc",
+											"content": [
+												{
+													"type": "paragraph",
+													"content": [
+														{
+															"type": "text",
+															"text": "insights into the development of Austrian German lexemes over the course of time"
+														}
+													]
+												}
+											]
+										}
+									},
+									{
+										"kind": "incorrect",
+										"label": {
+											"type": "doc",
+											"content": [
+												{
+													"type": "paragraph",
+													"content": [
+														{
+															"type": "text",
+															"text": "lexical changes from high modern German to modern German"
+														}
+													]
+												}
+											]
+										}
+									},
+									{
+										"kind": "incorrect",
+										"label": {
+											"type": "doc",
+											"content": [
+												{
+													"type": "paragraph",
+													"content": [
+														{
+															"type": "text",
+															"text": "statistic analysis of part of speech tagging"
+														}
+													]
+												}
+											]
+										}
+									}
+								],
+								"successMessage": {
+									"type": "doc",
+									"content": [
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "Correct!"
+												}
+											]
+										}
+									]
+								},
+								"errorMessage": {
+									"type": "doc",
+									"content": [
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "Sorry! Have a look at the tool description again."
+												}
+											]
+										}
+									]
+								}
+							}
+						},
+						{
+							"id": "question-2",
+							"type": "choice",
+							"data": {
+								"variant": "multiple",
+								"question": {
+									"type": "doc",
+									"content": [
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "Which corpora feed into DYLEN?"
+												}
+											]
+										}
+									]
+								},
+								"answers": [
+									{
+										"kind": "correct",
+										"label": {
+											"type": "doc",
+											"content": [
+												{
+													"type": "paragraph",
+													"content": [
+														{
+															"type": "text",
+															"text": "Austria Media Corpus (amc)"
+														}
+													]
+												}
+											]
+										}
+									},
+									{
+										"kind": "correct",
+										"label": {
+											"type": "doc",
+											"content": [
+												{
+													"type": "paragraph",
+													"content": [
+														{
+															"type": "text",
+															"text": "Corpus of Austrian Parliamentary Records (ParlAT)"
+														}
+													]
+												}
+											]
+										}
+									},
+									{
+										"kind": "incorrect",
+										"label": {
+											"type": "doc",
+											"content": [
+												{
+													"type": "paragraph",
+													"content": [
+														{
+															"type": "text",
+															"text": "Projekt deutscher Wortschatz, Universität Leipzig"
+														}
+													]
+												}
+											]
+										}
+									},
+									{
+										"kind": "incorrect",
+										"label": {
+											"type": "doc",
+											"content": [
+												{
+													"type": "paragraph",
+													"content": [
+														{
+															"type": "text",
+															"text": "Deutsches Spracharchiv am IDS Mannheim"
+														}
+													]
+												}
+											]
+										}
+									},
+									{
+										"kind": "incorrect",
+										"label": {
+											"type": "doc",
+											"content": [
+												{
+													"type": "paragraph",
+													"content": [
+														{
+															"type": "text",
+															"text": "Korpus Südtirol"
+														}
+													]
+												}
+											]
+										}
+									}
+								],
+								"successMessage": {
+									"type": "doc",
+									"content": [
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "Well done!"
+												}
+											]
+										}
+									]
+								},
+								"errorMessage": {
+									"type": "doc",
+									"content": [
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "Sorry, the answer was incorrect or incomplete."
+												}
+											]
+										}
+									]
+								}
+							}
+						},
+						{
+							"id": "question-3",
+							"type": "choice",
+							"data": {
+								"variant": "single",
+								"question": {
+									"type": "doc",
+									"content": [
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "The data in DYLEN is primarily represented in..."
+												}
+											]
+										}
+									]
+								},
+								"answers": [
+									{
+										"kind": "correct",
+										"label": {
+											"type": "doc",
+											"content": [
+												{
+													"type": "paragraph",
+													"content": [
+														{
+															"type": "text",
+															"text": "network graphs"
+														}
+													]
+												}
+											]
+										}
+									},
+									{
+										"kind": "incorrect",
+										"label": {
+											"type": "doc",
+											"content": [
+												{
+													"type": "paragraph",
+													"content": [
+														{
+															"type": "text",
+															"text": "tables"
+														}
+													]
+												}
+											]
+										}
+									},
+									{
+										"kind": "incorrect",
+										"label": {
+											"type": "doc",
+											"content": [
+												{
+													"type": "paragraph",
+													"content": [
+														{
+															"type": "text",
+															"text": "infographics"
+														}
+													]
+												}
+											]
+										}
+									}
+								],
+								"errorMessage": {
+									"type": "doc",
+									"content": [
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "Correct!"
+												}
+											]
+										},
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "Sorry, the answer was incorrect."
+												}
+											]
+										}
+									]
+								}
+							}
+						},
+						{
+							"id": "question-4",
+							"type": "choice",
+							"data": {
+								"variant": "single",
+								"question": {
+									"type": "doc",
+									"content": [
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "What are semantic neighbours?"
+												}
+											]
+										}
+									]
+								},
+								"answers": [
+									{
+										"kind": "correct",
+										"label": {
+											"type": "doc",
+											"content": [
+												{
+													"type": "paragraph",
+													"content": [
+														{
+															"type": "text",
+															"text": "Connected words that share some aspects of the target word"
+														}
+													]
+												}
+											]
+										}
+									},
+									{
+										"kind": "incorrect",
+										"label": {
+											"type": "doc",
+											"content": [
+												{
+													"type": "paragraph",
+													"content": [
+														{
+															"type": "text",
+															"text": "neighbouring collocations"
+														}
+													]
+												}
+											]
+										}
+									},
+									{
+										"kind": "incorrect",
+										"label": {
+											"type": "doc",
+											"content": [
+												{
+													"type": "paragraph",
+													"content": [
+														{
+															"type": "text",
+															"text": "homonyms that share prepositions"
+														}
+													]
+												}
+											]
+										}
+									}
+								],
+								"successMessage": {
+									"type": "doc",
+									"content": [
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "Correct!"
+												}
+											]
+										}
+									]
+								},
+								"errorMessage": {
+									"type": "doc",
+									"content": [
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "Sorry, the answer was incorrect."
+												}
+											]
+										}
+									]
+								}
+							}
+						},
+						{
+							"id": "question-5",
+							"type": "choice",
+							"data": {
+								"variant": "single",
+								"question": {
+									"type": "doc",
+									"content": [
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "An Ego Network visualises the..."
+												}
+											]
+										}
+									]
+								},
+								"answers": [
+									{
+										"kind": "correct",
+										"label": {
+											"type": "doc",
+											"content": [
+												{
+													"type": "paragraph",
+													"content": [
+														{
+															"type": "text",
+															"text": "50 most closely related semantic neighbours of a target word, but does not show the target word"
+														}
+													]
+												}
+											]
+										}
+									},
+									{
+										"kind": "incorrect",
+										"label": {
+											"type": "doc",
+											"content": [
+												{
+													"type": "paragraph",
+													"content": [
+														{
+															"type": "text",
+															"text": "target word and the two preceeding words across sentence boundaries"
+														}
+													]
+												}
+											]
+										}
+									},
+									{
+										"kind": "incorrect",
+										"label": {
+											"type": "doc",
+											"content": [
+												{
+													"type": "paragraph",
+													"content": [
+														{
+															"type": "text",
+															"text": "lexeme variety of a politician in the Austrian parliament"
+														}
+													]
+												}
+											]
+										}
+									}
+								],
+								"successMessage": {
+									"type": "doc",
+									"content": [
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "Correct!"
+												}
+											]
+										}
+									]
+								},
+								"errorMessage": {
+									"type": "doc",
+									"content": [
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "Sorry, the answer was incorrect."
+												}
+											]
+										}
+									]
+								}
+							}
+						},
+						{
+							"id": "question-6",
+							"type": "choice",
+							"data": {
+								"variant": "single",
+								"question": {
+									"type": "doc",
+									"content": [
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "In a visualisation, the nodes represented"
+												}
+											]
+										}
+									]
+								},
+								"answers": [
+									{
+										"kind": "correct",
+										"label": {
+											"type": "doc",
+											"content": [
+												{
+													"type": "paragraph",
+													"content": [
+														{
+															"type": "text",
+															"text": "semantic neighbours"
+														}
+													]
+												}
+											]
+										}
+									},
+									{
+										"kind": "incorrect",
+										"label": {
+											"type": "doc",
+											"content": [
+												{
+													"type": "paragraph",
+													"content": [
+														{
+															"type": "text",
+															"text": "noun phrases"
+														}
+													]
+												}
+											]
+										}
+									},
+									{
+										"kind": "incorrect",
+										"label": {
+											"type": "doc",
+											"content": [
+												{
+													"type": "paragraph",
+													"content": [
+														{
+															"type": "text",
+															"text": "diachronic variation"
+														}
+													]
+												}
+											]
+										}
+									}
+								],
+								"successMessage": {
+									"type": "doc",
+									"content": [
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "Correct!"
+												}
+											]
+										}
+									]
+								},
+								"errorMessage": {
+									"type": "doc",
+									"content": [
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "Sorry, the answer was incorrect."
+												}
+											]
+										}
+									]
+								}
+							}
+						},
+						{
+							"id": "question-7",
+							"type": "choice",
+							"data": {
+								"variant": "single",
+								"question": {
+									"type": "doc",
+									"content": [
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "The colours in the visualisation represent"
+												}
+											]
+										}
+									]
+								},
+								"answers": [
+									{
+										"kind": "correct",
+										"label": {
+											"type": "doc",
+											"content": [
+												{
+													"type": "paragraph",
+													"content": [
+														{
+															"type": "text",
+															"text": "different parts of speech"
+														}
+													]
+												}
+											]
+										}
+									},
+									{
+										"kind": "incorrect",
+										"label": {
+											"type": "doc",
+											"content": [
+												{
+													"type": "paragraph",
+													"content": [
+														{
+															"type": "text",
+															"text": "semantic neighbours"
+														}
+													]
+												}
+											]
+										}
+									},
+									{
+										"kind": "incorrect",
+										"label": {
+											"type": "doc",
+											"content": [
+												{
+													"type": "paragraph",
+													"content": [
+														{
+															"type": "text",
+															"text": "different political parties"
+														}
+													]
+												}
+											]
+										}
+									},
+									{
+										"kind": "incorrect",
+										"label": {
+											"type": "doc",
+											"content": [
+												{
+													"type": "paragraph",
+													"content": [
+														{
+															"type": "text",
+															"text": "different media outlets"
+														}
+													]
+												}
+											]
+										}
+									}
+								],
+								"successMessage": {
+									"type": "doc",
+									"content": [
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "Correct!"
+												}
+											]
+										}
+									]
+								},
+								"errorMessage": {
+									"type": "doc",
+									"content": [
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "Sorry, the answer was incorrect."
+												}
+											]
+										}
+									]
+								}
+							}
+						},
+						{
+							"id": "question-8",
+							"type": "choice",
+							"data": {
+								"variant": "single",
+								"question": {
+									"type": "doc",
+									"content": [
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "To explore frequent lexemes used by a particular party or politician, you can visualise a"
+												}
+											]
+										}
+									]
+								},
+								"answers": [
+									{
+										"kind": "correct",
+										"label": {
+											"type": "doc",
+											"content": [
+												{
+													"type": "paragraph",
+													"content": [
+														{
+															"type": "text",
+															"text": "general network"
+														}
+													]
+												}
+											]
+										}
+									},
+									{
+										"kind": "incorrect",
+										"label": {
+											"type": "doc",
+											"content": [
+												{
+													"type": "paragraph",
+													"content": [
+														{
+															"type": "text",
+															"text": "ego network"
+														}
+													]
+												}
+											]
+										}
+									},
+									{
+										"kind": "incorrect",
+										"label": {
+											"type": "doc",
+											"content": [
+												{
+													"type": "paragraph",
+													"content": [
+														{
+															"type": "text",
+															"text": "frequency list network"
+														}
+													]
+												}
+											]
+										}
+									}
+								],
+								"successMessage": {
+									"type": "doc",
+									"content": [
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "Correct!"
+												}
+											]
+										}
+									]
+								},
+								"errorMessage": {
+									"type": "doc",
+									"content": [
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "Sorry, the answer was incorrect."
+												}
+											]
+										}
+									]
+								}
+							}
+						},
+						{
+							"id": "question-9",
+							"type": "choice",
+							"data": {
+								"variant": "single",
+								"question": {
+									"type": "doc",
+									"content": [
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "The so-called node metrics comparison is available for ego networks and general networks. How is the comparison visualised?"
+												}
+											]
+										}
+									]
+								},
+								"answers": [
+									{
+										"kind": "correct",
+										"label": {
+											"type": "doc",
+											"content": [
+												{
+													"type": "paragraph",
+													"content": [
+														{
+															"type": "text",
+															"text": "Each component gets a different colour and it's either a network or a table with indicating colours."
+														}
+													]
+												}
+											]
+										}
+									},
+									{
+										"kind": "incorrect",
+										"label": {
+											"type": "doc",
+											"content": [
+												{
+													"type": "paragraph",
+													"content": [
+														{
+															"type": "text",
+															"text": "Each compenent is represent by the largest node in the graph on either side of the visualisation, the connections showing overlaps"
+														}
+													]
+												}
+											]
+										}
+									},
+									{
+										"kind": "incorrect",
+										"label": {
+											"type": "doc",
+											"content": [
+												{
+													"type": "paragraph",
+													"content": [
+														{
+															"type": "text",
+															"text": "Each compenent's metric gets a different colour in a table representation"
+														}
+													]
+												}
+											]
+										}
+									}
+								],
+								"successMessage": {
+									"type": "doc",
+									"content": [
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "Correct!"
+												}
+											]
+										}
+									]
+								},
+								"errorMessage": {
+									"type": "doc",
+									"content": [
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "Sorry, the answer was incorrect."
+												}
+											]
+										}
+									]
+								}
+							}
+						},
+						{
+							"id": "question-10",
+							"type": "choice",
+							"data": {
+								"variant": "single",
+								"question": {
+									"type": "doc",
+									"content": [
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "You can also analyse the ... development of speakers' or parties' language use in a general network"
+												}
+											]
+										}
+									]
+								},
+								"answers": [
+									{
+										"kind": "correct",
+										"label": {
+											"type": "doc",
+											"content": [
+												{
+													"type": "paragraph",
+													"content": [
+														{
+															"type": "text",
+															"text": "diachronic"
+														}
+													]
+												}
+											]
+										}
+									},
+									{
+										"kind": "incorrect",
+										"label": {
+											"type": "doc",
+											"content": [
+												{
+													"type": "paragraph",
+													"content": [
+														{
+															"type": "text",
+															"text": "frequency"
+														}
+													]
+												}
+											]
+										}
+									},
+									{
+										"kind": "incorrect",
+										"label": {
+											"type": "doc",
+											"content": [
+												{
+													"type": "paragraph",
+													"content": [
+														{
+															"type": "text",
+															"text": "semantic change"
+														}
+													]
+												}
+											]
+										}
+									},
+									{
+										"kind": "incorrect",
+										"label": {
+											"type": "doc",
+											"content": [
+												{
+													"type": "paragraph",
+													"content": [
+														{
+															"type": "text",
+															"text": "dialectal varietion"
+														}
+													]
+												}
+											]
+										}
+									}
+								],
+								"successMessage": {
+									"type": "doc",
+									"content": [
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "Correct!"
+												}
+											]
+										}
+									]
+								},
+								"errorMessage": {
+									"type": "doc",
+									"content": [
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "Sorry, the answer was incorrect."
+												}
+											]
+										}
+									]
+								}
+							}
+						}
+					]
+				}
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Practical Understanding and Exercises"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Please use our DYLEN tool integration or open the "
+					},
+					{
+						"type": "text",
+						"text": "tool",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://dylen-tool.acdh.oeaw.ac.at"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " in a new tab to complete the following tasks. If you are on a mobile device, use the hamburger menu in the top right corner to open the Dylen tool's navigation bar including links to \"Ego Network\" etc."
+					}
+				]
+			},
+			{
+				"type": "embed",
+				"attrs": {
+					"src": "https://dylen-tool.acdh.oeaw.ac.at",
+					"caption": {
+						"type": "doc",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "DYLEN"
+									}
+								]
+							}
+						]
+					}
+				}
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Conclusion"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "DYLEN represents a significant advancement in the analysis of dynamic lexical changes in Austrian German throughout the 21st century and offers a sophisticated, interactive visualisation platform that supports in-depth research into the evolving dynamics of language."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "By utilising data from the Austria Media Corpus (amc) and the Corpus of Austrian Parliamentary Records (ParlAT), DYLEN provides valuable insights into how Austrian German lexemes have developed over time. Its open-source nature and user-friendly interface make it an accessible tool for lexicographers and linguists, facilitating both ego network and general network analyses."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "The tool's features, including node metrics comparison and time series analysis, allow researchers to explore linguistic data comprehensively and track lexical trends with precision. As a result, DYLEN not only enhances our understanding of language evolution but also underscores the importance of innovative tools in advancing linguistic research. Its contribution to the field highlights the growing potential of interactive visualisations in studying diachronic language dynamics."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Side Note"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "This post was originally published on 17 February 2023 by the ACDH-CH."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Links"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "About the DYLEN Project",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://dylen.acdh.oeaw.ac.at/about/"
+								}
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "DYLEN Tool",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://dylen-tool.acdh.oeaw.ac.at/"
+								}
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "DYLEN Comic",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://comic.acdh-dev.oeaw.ac.at/howto/comic"
+								}
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "HowTo use the amc and CQL",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "entry:resources-hosted/corpus-query-language-im-austrian-media-corpus"
+								}
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "References"
+					}
+				]
+			},
+			{
+				"type": "bulletList",
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Baumann, Andreas, Julia Neidhardt, and Tanja Wissik. 2019. DYLEN: "
+									},
+									{
+										"type": "text",
+										"text": "Diachronic Dynamics of Lexical Networks",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "https://ceur-ws.org/Vol-2402/#paper5"
+												}
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": ". In "
+									},
+									{
+										"type": "text",
+										"text": "Proceedings of the Poster Session of the 2nd Conference on Language, Data and Knowledge (LDK-PS 2019)",
+										"marks": [
+											{
+												"type": "italic"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": ", ed. Thierry Declerck and John P. McCrae, 2402:24–28. CEUR Workshop Proceedings. Leipzig, Germany: CEUR."
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Ransmayr, Jutta, Karlheinz Mörth and Matej Ďurčo (2017): AMC (Austrian Media Corpus) – Korpusbasierte Forschungen zum österreichischen Deutsch. In Digitale Methoden der Korpusforschung in Österreich (= Veröffentlichungen zur Linguistik und Kommunikationsforschung Nr. 30), Hrsg. C. Resch und W. U. Dressler, 27-38. Wien: Verlag der Österreichischen Akademie der Wissenschaften."
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Wissik, Tanja, and Hannes Pirker. 2018. "
+									},
+									{
+										"type": "text",
+										"text": "ParlAT beta Corpus of Austrian Parliamentary Records",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "https://www.oeaw.ac.at/acdh/tools/parlat"
+												}
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": ". In "
+									},
+									{
+										"type": "text",
+										"text": "LREC2018 Workshop ParlaCLARIN: Creating and Using Parliamentary Corpora In Proceedings of the Eleventh International Conference on Language Resources and Evaluation LREC2018",
+										"marks": [
+											{
+												"type": "italic"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": ", ed. Darja Fišer, Maria Eskevich, and Franciska de Jong. Miyazaki: European Language Resources Association."
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Yim, Seung-bin, Katharina Wünsche, Asil Cetin, Julia Neidhardt, Andreas Baumann, and Tanja Wissik. 2022. "
+									},
+									{
+										"type": "text",
+										"text": "Visualizing Parliamentary Speeches as Networks: the DYLEN Tool",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "https://aclanthology.org/2022.parlaclarin-1.9"
+												}
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": ". In "
+									},
+									{
+										"type": "text",
+										"text": "Proceedings of the Workshop ParlaCLARIN III within the 13th Language Resources and Evaluation Conference",
+										"marks": [
+											{
+												"type": "italic"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": ", ed. Darja Fišer, Maria Eskevich, Jakob Lenardič, and Franciska de Jong, 56–60. Marseille, France: European Language Resources Association."
+									}
+								]
+							}
+						]
+					}
+				]
+			}
+		]
+	},
+	"translations": [],
+	"dariah-national-consortia": [
+		"at"
+	],
+	"dariah-working-groups": [],
+	"doi": "https://hdl.handle.net/21.11159/019595c5-1c98-71b8-886e-b7d294b7e44d"
+}

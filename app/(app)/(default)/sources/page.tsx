@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { getFormatter, getTranslations } from "next-intl/server";
 import type { ReactNode } from "react";
 
+import { RichText } from "#/components/content/rich-text.tsx";
 import { PageLead } from "#/components/page-lead.tsx";
 import { PageTitle } from "#/components/page-title.tsx";
 import { SourcesGrid } from "#/components/sources-grid.tsx";
@@ -27,7 +28,6 @@ export default async function SourcesPage(): Promise<ReactNode> {
 
 	const items = sources.map((source) => {
 		const { image, name } = source.metadata;
-		const Content = source.content;
 
 		const href = `/sources/${source.id}`;
 
@@ -44,7 +44,7 @@ export default async function SourcesPage(): Promise<ReactNode> {
 		return {
 			id: source.id,
 			name,
-			content: <Content />,
+			content: <RichText content={source.content} />,
 			image,
 			href,
 			count: format.list(counts, { type: "unit" }),

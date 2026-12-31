@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 
 import { Citation } from "#/components/citation.tsx";
+import { RichText } from "#/components/content/rich-text.tsx";
 import { CurriculumResourcesList } from "#/components/curriculum-resources-list.tsx";
 import { Curriculum } from "#/components/curriculum.tsx";
 import { EstimatedEffort } from "#/components/estimated-effort.tsx";
@@ -24,6 +25,15 @@ import { createFullUrl } from "#/lib/navigation/create-full-url.ts";
 import { pickRandom } from "#/lib/utils/pick-random.ts";
 
 interface CurriculumPageProps extends PageProps<"/curricula/[id]"> {}
+
+/**
+ * The complete page must be prerendered. This also means that the server waits for pages it does not know, and responds
+ * with status 404, instead of sending the app shell with status 200 first.
+ */
+export const ensureStatic = "navigation";
+
+/** The app shell has no content. Links prefetch the complete page instead, see `components/link.tsx`. */
+export const instant = false;
 
 export async function generateStaticParams(): Promise<Array<Pick<Awaited<CurriculumPageProps["params"]>, "id">>> {
 	const ids = await client.collections.curricula.ids();
@@ -89,10 +99,7 @@ export default async function CurriculumPage(props: Readonly<CurriculumPageProps
 		"supplementary-information": supplementary,
 	} = curriculum.metadata;
 
-	const Content = curriculum.content;
-	const Supplementary = supplementary.content;
-
-	const related = pickRandom(Array.from(curriculum.related), 4);
+	const related = await pickRandom(curriculum.id, Array.from(curriculum.related), 4);
 
 	async function getTranslationMetadata(id: string) {
 		const curriculum = await client.collections.curricula.get(id);
@@ -125,12 +132,8 @@ export default async function CurriculumPage(props: Readonly<CurriculumPageProps
 		}),
 	);
 
-	async function getResource(type: (typeof _sections)[number]["resources"][number]["discriminant"], id: string) {
-		/**
-		 * Resolving `type` inline instead of calling `client.collections.resources.get(id)` so this works with the github
-		 * reader in preview mode.
-		 */
-		switch (type) {
+	async function getResource(collection: (typeof _sections)[number]["resources"][number]["collection"], id: string) {
+		switch (collection) {
 			case "resources-events": {
 				return client.collections.resourcesEvents.get(id);
 			}
@@ -148,14 +151,12 @@ export default async function CurriculumPage(props: Readonly<CurriculumPageProps
 
 	const sections = await Promise.all(
 		_sections.map(async (section, sectionIndex) => {
-			const SectionContent = section.content;
-
 			/** Resource anchors are numbered continuously across sections. */
 			const offset = _sections.slice(0, sectionIndex).reduce((count, section) => count + section.resources.length, 0);
 
 			const resources = await Promise.all(
-				section.resources.map(async ({ value: id, discriminant: type }, index) => {
-					const resource = await getResource(type, id);
+				section.resources.map(async ({ collection, id }, index) => {
+					const resource = await getResource(collection, id);
 					assert(resource, `Missing resource "${id}".`);
 					return {
 						anchor: createCurriculumResourceAnchor(offset + index),
@@ -167,14 +168,14 @@ export default async function CurriculumPage(props: Readonly<CurriculumPageProps
 								return { id, image, name };
 							}),
 						),
-						kind: type,
+						kind: collection,
 						contentType: resource.metadata["content-type"],
 						id: resource.id,
 						href: resource.href,
 						locale: resource.metadata.locale,
 						summary: resource.metadata.summary,
 						title: resource.metadata.title,
-						draft: resource.metadata.draft === true,
+						draft: "draft" in resource.metadata && resource.metadata.draft === true,
 					};
 				}),
 			);
@@ -182,7 +183,7 @@ export default async function CurriculumPage(props: Readonly<CurriculumPageProps
 			return {
 				id: section.id,
 				title: section.title,
-				content: <SectionContent />,
+				content: <RichText content={section.content} />,
 				resources,
 			};
 		}),
@@ -250,7 +251,7 @@ export default async function CurriculumPage(props: Readonly<CurriculumPageProps
 						publicationDate={new Date(publicationDate)}
 						title={title}
 						url={
-							doi ||
+							doi ??
 							String(
 								createFullUrl({
 									baseUrl: env.NEXT_PUBLIC_APP_PRODUCTION_BASE_URL,
@@ -290,12 +291,12 @@ export default async function CurriculumPage(props: Readonly<CurriculumPageProps
 						translations={translations}
 					>
 						<div className="prose">
-							<Content />
+							<RichText content={curriculum.content} />
 						</div>
 					</Curriculum>
 					<div className="mx-auto space-y-10 inline-full max-inline-(--size-content)">
 						<div className="prose">
-							<Supplementary />
+							<RichText content={supplementary} />
 						</div>
 					</div>
 					<RelatedCurriculaList
@@ -322,7 +323,7 @@ export default async function CurriculumPage(props: Readonly<CurriculumPageProps
 							publicationDate={new Date(publicationDate)}
 							title={title}
 							url={
-								doi ||
+								doi ??
 								String(
 									createFullUrl({
 										baseUrl: env.NEXT_PUBLIC_APP_PRODUCTION_BASE_URL,

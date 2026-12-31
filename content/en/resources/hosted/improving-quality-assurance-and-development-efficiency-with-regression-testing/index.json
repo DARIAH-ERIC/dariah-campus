@@ -1,0 +1,1542 @@
+{
+	"title": "Improving Quality Assurance and Development Efficiency with Regression Testing",
+	"locale": "en",
+	"publication-date": "2026-07-21",
+	"version": "1.0.0",
+	"authors": [
+		"krautgartner-barbara"
+	],
+	"editors": [],
+	"contributors": [],
+	"tags": [
+		"software-development",
+		"tei",
+		"xml"
+	],
+	"sources": [
+		"acdh"
+	],
+	"license": "cc-by-4.0",
+	"table-of-contents": true,
+	"summary": {
+		"content": "This resource demonstrates how regression testing can improve quality assurance and boost development efficiency illustrated through the use case of a digital edition."
+	},
+	"content-type": "training-module",
+	"content": {
+		"type": "doc",
+		"content": [
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Introduction"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Developing applications in the field of humanities sometimes means rendering a lot of textual data in accordance with scholarly rules. Digital editions can be particularly challenging. The desired display must comply with a set of sophisticated rules including layout constraints and citation patterns."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "This resource demonstrates how software testing can enhance both development and editorial processes, as shown by the testing workflows introduced in an example edition."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "This resource is intended for readers with basic knowledge of digital editions and working familiarity with TEI and XML, especially developers and project managers."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "If you are new to digital editions, please have a look at the course "
+					},
+					{
+						"type": "text",
+						"text": "Digital Scholarly Editions: Manuscripts, Texts and TEI Encoding",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "entry:resources-external/digital-scholarly-editions-manuscripts-texts-and-tei-encoding"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": "."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "After providing background, the resource explains why testing is useful, introduces screenshot comparison and text comparison tests, describes how results can be shared with data curators, and concludes with practical takeaways."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Learning Outcomes"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "After completing this learning resource, learners should be able to:"
+					}
+				]
+			},
+			{
+				"type": "bulletList",
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Name types of regression tests that are beneficial and appropriate when developing digital editions."
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "List features of a tool like Playwright that are particularly useful for testing text-heavy applications."
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Approach testing in their own development stack."
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Glossary"
+					}
+				]
+			},
+			{
+				"type": "bulletList",
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Regression testing: testing whether changes in code introduced unwanted side effects or have broken previously working functionality"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "XML (eXtensible Markup Language): a markup language for structuring and encoding texts in a machine-readable, tag-based format"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "XSLT (eXtensible Stylesheet Language Transformations): language for transforming XML files into other formats like HTML"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "TEI (Text Encoding Initiative): guidelines for encoding literary and linguistic texts in XML"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "eXist-db: an open source XML database"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "End-to-end (E2E) testing: validating real user workflows across an application"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Playwright: an end-to-end test framework. ("
+									},
+									{
+										"type": "text",
+										"text": "Playwright documentation",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "https://playwright.dev/docs/intro"
+												}
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": ")"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Screenshot tests: automated comparison of rendered output to baseline images through pixel-by-pixel diffing"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "String comparison tests: automated comparison of rendered strings to baseline data"
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "horizontalRule"
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Background"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "In 2021, the Austrian Centre for Digital Humanities published the "
+					},
+					{
+						"type": "text",
+						"text": "digital edition of ",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://kraus1933.ace.oeaw.ac.at"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": "Third Walpurgis Night",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://kraus1933.ace.oeaw.ac.at"
+								}
+							},
+							{
+								"type": "italic"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " by Austrian author and publicist Karl Kraus."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "In the beginning of the project, the "
+					},
+					{
+						"type": "text",
+						"text": "TEI Publisher",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://teipublisher.com/index.html"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": "  – a framework for digital editions based on eXist-db – was chosen to create and publish the edition. In 2024 the migration to a different framework for digital editions – "
+					},
+					{
+						"type": "text",
+						"text": "DSE-Static-Cookiecutter",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://github.com/acdh-oeaw/dse-static-cookiecutter"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " – was decided and tackled."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "The migration process included simplifying certain parts of the codebase which had grown due to ongoing changes in the source data and additional feature requests."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "This resource arose from the challenges of this migration process. As with any migration, developers must ensure that the application looks and behaves as it did before. Changes may introduce regressions; the detection of such changes can be automated by introducing E2E regression tests."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "The edition data consists of XML files following the TEI standard, which are transformed into HTML via XSLT. XML structures can be rather simple and flat, but in the case of digital editions philological requirements can increase the need for more structural complexity (i.e. multiple levels of nesting, varying ancestor-descendant relationships). Exceptions of rules must be handled as well."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "In addition to the migration, the edition is still undergoing editorial revision, which represents a second potential source of regressions, meaning: both the developer who changes code or the editor, who changes data, can cause intentional as well as unwanted changes."
+					}
+				]
+			},
+			{
+				"type": "callout",
+				"attrs": {
+					"kind": "note",
+					"content": {
+						"type": "doc",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "In 2025, the edition was expanded with an "
+									},
+									{
+										"type": "text",
+										"text": "additional transcription",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "https://kraus1933.acdh.oeaw.ac.at/idPb0001.html?mode=off&view=all-columns"
+												}
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " of a different text source that required an increasingly complex rendering. The benefits of introducing tests to this project have become evident by the successful reuse of the test setup during development of this additional publication step."
+									}
+								]
+							}
+						]
+					}
+				}
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Why Test?"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Compared to manual reviewing, automated testing is more time-efficient and enables faster detection of regressions."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "The following section presents two types of tests: screenshot comparison and text matching. These approaches are well suited to automating tasks typically performed by a human reviewer."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "The tool of choice in this example is the "
+					},
+					{
+						"type": "text",
+						"text": "Playwright",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://playwright.dev/"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " framework, which allows running multiple browser interactions and comparing the result to the test data. By using parameterised tests, the development process can be sped up and high test coverage can be achieved. The usefulness of setting up these tests becomes evident when looking at the quantity and quality of the data in the presented use case."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Screenshot Comparison Tests"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Screenshot tests can be considered an automated way of visual inspection by a person. A screenshot of a current version of a website is compared to an earlier version."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "In Playwright "
+					},
+					{
+						"type": "text",
+						"text": "Visual comparisons",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://playwright.dev/docs/test-snapshots"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " provide the ability to take browser screenshots and compare them. Usually the developer would work on a view of his app and run an initial screenshot comparison test — which fails as expected, because there are no screenshots yet — to produce reference screenshots which are then used when rerunning the test."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Running tests generates a test report. This report can come in different formats based on the chosen "
+					},
+					{
+						"type": "text",
+						"text": "reporter",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://playwright.dev/docs/test-reporters"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " in the configuration. By using the "
+					},
+					{
+						"type": "text",
+						"text": "HTML Reporter",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://playwright.dev/docs/test-reporters#html-reporter"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " the results can be easily browsed, which will be shown in the following section."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 3
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Testing the Edition's Main View Containing the Running Text"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "This resource will not go into the specifics of the complex TEI-XML structure of this edition, but here is a list of some criteria the rendering has to meet:"
+					}
+				]
+			},
+			{
+				"type": "bulletList",
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "certain elements should not be rendered at all"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "certain elements should be rendered at a different position"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "for certain elements different fonts, text formatting and spacing properties must be applied"
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Additionally, the migration process includes simplifying certain parts of the codebase which has grown due to ongoing changes in the source data and additional feature requests. Here, simplifying means using more concise XSLT and CSS rules to reduce complexity and improve maintainability."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Page 18",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://karl-kraus.github.io/wpn-static/absatz_18.html"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " of the edition gives a good example of the complexity that has to be dealt with."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Since changing the XSLT or CSS rules may affect multiple pages of the edition, efficient testing is therefore necessary. To test all pages the same test logic is reused by parameterising the URL path as well as the screenshot path, thereby generating 65 tests. "
+					},
+					{
+						"type": "hardBreak"
+					},
+					{
+						"type": "hardBreak"
+					},
+					{
+						"type": "text",
+						"text": "In this migration scenario the initial set of screenshots is taken from the legacy app, by using its URL in the first test run. "
+					},
+					{
+						"type": "hardBreak"
+					},
+					{
+						"type": "hardBreak"
+					},
+					{
+						"type": "text",
+						"text": "The screenshots in this setup must meet two important criteria:"
+					}
+				]
+			},
+			{
+				"type": "bulletList",
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Only capture the running text of the edition. The test should not care about or fail because of differences in components like menus or side panels. This would be different test cases."
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Capture the full vertical scrollable content, not only the part currently visible in the viewport."
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Have a look at the "
+					},
+					{
+						"type": "text",
+						"text": "screenshot for page 18",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://raw.githubusercontent.com/karl-kraus/wpn-static/6c5706fb67901100307ed4e665630a9ae0c0c088/e2e/specs/edition_view.spec.ts-snapshots/snapshot-absatz-18-chromium-linux.png"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " in the project repository."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "As mentioned Playwright provides an interactive interface for browsing test results via the HTML Reporter. After running the tests two result views are available. The first view displays all completed tests (failed and passed) in list form (65 tests for 65 pages). From the list view, the detail view of a test can be accessed. If a test failed, this detail view contains handy sub-views, including a side-by-side comparison as well as a \"slider\":"
+					}
+				]
+			},
+			{
+				"type": "video",
+				"attrs": {
+					"provider": "vimeo",
+					"id": "1129159679"
+				}
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Introducing and automating screenshot comparison avoids the necessity of a human curator rechecking the same view after every data or code change, speeding up editorial and development workflow. Tools like Playwright detect pixel-level differences instantly, catching visual regressions faster and more reliably than the human eye, which can easily overlook subtle changes."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Developers should scope each screenshot to only the page region under test. Irrelevant sections (e.g., header, menu, footer) must be excluded; otherwise, a small change outside the target area can cause the test to fail even though the actual subject remains unchanged."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Text Comparison Tests"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Text comparison tests (text matching) can be regarded as an automated form of proofreading. A rendered string is compared to a baseline string. Next to the main edition text, the interface shows annotation metadata (person, intertexts, comments) inside a sidebar-like element. For this metadata, the content's correctness is more important than its visual styling – for example, displaying the correct birth date of a person matters more than whether the text appears in italics."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Because the edition contains a large amount of metadata, storing baseline strings is much lighter and faster than saving screenshots of small parts of the screen."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 3
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Testing the Edition's Detail Views Containing Metadata"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "References to metadata as of November 2024 (beginning of migration):"
+					}
+				]
+			},
+			{
+				"type": "bulletList",
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "persons, person groups: 899"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "intertexts: 1950"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "comments: 766"
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "The metadata is displayed next to the main text in the edition view in two different modes or views: a short info view and a detail view."
+					}
+				]
+			},
+			{
+				"type": "figure",
+				"attrs": {
+					"image": "improving-quality-assurance-and-development-efficiency-with-regression-testing",
+					"caption": {
+						"type": "doc",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Figure 1. Karl Kraus 1933: Dritte Walpurgisnacht — Edition view with short info"
+									}
+								]
+							}
+						]
+					},
+					"alignment": "stretch",
+					"disableLightbox": false
+				}
+			},
+			{
+				"type": "figure",
+				"attrs": {
+					"image": "improving-quality-assurance-and-development-efficiency-with-regression-testing-2",
+					"caption": {
+						"type": "doc",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Figure 2. Karl Kraus 1933: Dritte Walpurgisnacht — Edition view with expanded detail info"
+									}
+								]
+							}
+						]
+					},
+					"alignment": "stretch",
+					"disableLightbox": false
+				}
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "For each of these annotations at least one short info view and one detail info view is needed. In some cases an annotation contains multiple references."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "During the first phase of the project, a significant amount of time was invested in defining and refining the rule set for rendering prosopographic and bibliographic data, as well as proofreading the final outcome."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "To ensure consistency throughout the migration process text comparison tests were set up. The pre-migration version of the application generates most of the data necessary for the mentioned views during its build process. This means that the data needed for the tests neither has to be gathered by repeatedly requesting the running application (pre-migration app) during testing nor by scraping single views or APIs. Rather, the generated build files could be reused as test data."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "A single test that checks the correctness of a short info"
+					}
+				]
+			},
+			{
+				"type": "orderedList",
+				"attrs": {
+					"start": 1
+				},
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "navigates to a page of the edition"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "looks up the HTML element that contains the info"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "compares its text content to the expected text"
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Considering the number of annotations in the edition the most efficient way is to reuse the approach of rerunning parameterised tests. It is up to the developer or test manager which structure makes the most sense for a project. To maintain a better overview the test data is provided in smaller chunks: one JSON file per edition page."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "For each page the script"
+					}
+				]
+			},
+			{
+				"type": "orderedList",
+				"attrs": {
+					"start": 1
+				},
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "iterates through the test data objects"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "sets the parameters"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "executes the test."
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Automating string comparison avoids the necessity of a human curator rechecking the same text after every data or code change, speeding up editorial and development workflow. By baselining the expected metadata strings and parameterising the tests, we achieve high coverage with minimal maintenance."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Developers and editors should be aware of potential \"false negatives\". For example, tests may fail because of insignificant whitespace differences. Trimming and collapsing whitespace before the comparison usually prevents these failures."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Sharing the Tests and Test Results with Data Curators"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Data curators may introduce changes to the markup that affect the expected rendering of the edition. Types of possible changes:"
+					}
+				]
+			},
+			{
+				"type": "bulletList",
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "adding new markup"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "changing existing markup"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "removing existing markup"
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "The TEI-XML for the edition is hosted in a separate repository from the application code. During deployment of the application the edition data is fetched from the data repository. The deployment of the application is triggered in two ways:"
+					}
+				]
+			},
+			{
+				"type": "bulletList",
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "a change in the application code is pushed"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "the deployment is triggered manually via the GitHub user interface"
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "The application is built and deployed via "
+					},
+					{
+						"type": "text",
+						"text": "GitHub Actions workflow",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://docs.github.com/en/actions/how-tos/write-workflows"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ". A workflow automates tasks. Besides building and deploying the application, two tasks regarding tests have been added for this project:"
+					}
+				]
+			},
+			{
+				"type": "bulletList",
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "running the tests"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "deploying the test results to another repository"
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "After changing the data in the data repository a data curator can now:"
+					}
+				]
+			},
+			{
+				"type": "bulletList",
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "trigger the workflow that runs the automated tasks"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "preview the changes in the edition"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "investigate side effects of their changes by looking at the test results"
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "This allows data curators to browse the test results without the need for a local development environment."
+					}
+				]
+			},
+			{
+				"type": "callout",
+				"attrs": {
+					"kind": "note",
+					"content": {
+						"type": "doc",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "The repository for the project referenced in this resource is hosted on "
+									},
+									{
+										"type": "text",
+										"text": "GitHub",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "https://github.com/karl-kraus/wpn-static/"
+												}
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": ". Test related files can be found in the e2e directory."
+									}
+								]
+							}
+						]
+					}
+				}
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Conclusion"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Including tests in development processes is not only best practice but becomes ever more important as data volume and complexity increase."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "This resource has illustrated the benefits of software testing by describing testing workflows for the digital edition of "
+					},
+					{
+						"type": "text",
+						"text": "Karl Kraus: Third Walpurgis Night",
+						"marks": [
+							{
+								"type": "italic"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " using the Playwright framework. As shown, different kinds of tests suit different kind of content. The resources focused on two types of tests:"
+					}
+				]
+			},
+			{
+				"type": "bulletList",
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Screenshot comparison tests – automate comparing the appearance of an element on a website before and after a change."
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Text comparison tests – automate proofreading of textual content on a website before and after a change."
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "By reviewing the processes shown above of screenshot comparison and text comparison tests, you should now be able to reflect on the benefits of introducing these tests into your own project, and put them into practice."
+					}
+				]
+			}
+		]
+	},
+	"translations": [],
+	"dariah-national-consortia": [
+		"at"
+	],
+	"dariah-working-groups": [],
+	"doi": "https://hdl.handle.net/21.11159/019f8403-1053-7680-b46b-3f3eebe83ef5"
+}

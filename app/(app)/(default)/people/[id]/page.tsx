@@ -4,6 +4,7 @@ import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 
+import { RichText } from "#/components/content/rich-text.tsx";
 import { Image } from "#/components/image.tsx";
 import { PageTitle } from "#/components/page-title.tsx";
 import { ResourcesGrid } from "#/components/resources-grid.tsx";
@@ -12,6 +13,15 @@ import { client } from "#/lib/content/client/index.ts";
 import { createClient } from "#/lib/content/create-client.ts";
 
 interface PersonPageProps extends PageProps<"/people/[id]"> {}
+
+/**
+ * The complete page must be prerendered. This also means that the server waits for pages it does not know, and responds
+ * with status 404, instead of sending the app shell with status 200 first.
+ */
+export const ensureStatic = "navigation";
+
+/** The app shell has no content. Links prefetch the complete page instead, see `components/link.tsx`. */
+export const instant = false;
 
 export async function generateStaticParams(): Promise<Array<Pick<Awaited<PersonPageProps["params"]>, "id">>> {
 	const ids = await client.collections.people.ids();
@@ -61,7 +71,6 @@ export default async function PersonPage(props: Readonly<PersonPageProps>): Prom
 	}
 
 	const { image, name, social } = person.metadata;
-	const Content = person.content;
 
 	const curricula = await Promise.all(
 		person.curricula.map(async (id) => {
@@ -139,7 +148,7 @@ export default async function PersonPage(props: Readonly<PersonPageProps>): Prom
 			{person.hasContent ? (
 				<div className="mx-auto inline-full max-inline-(--size-content)">
 					<div className="prose">
-						<Content />
+						<RichText content={person.content} />
 					</div>
 				</div>
 			) : null}

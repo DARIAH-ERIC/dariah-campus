@@ -1,0 +1,3530 @@
+{
+	"title": "Modeling Dictionaries in TEI Lex-0",
+	"locale": "en",
+	"publication-date": "2022-01-02",
+	"version": "1.0.0",
+	"authors": [
+		"tasovac-toma"
+	],
+	"editors": [],
+	"contributors": [],
+	"tags": [
+		"lexicography"
+	],
+	"sources": [
+		"dariah"
+	],
+	"license": "cc-by-4.0",
+	"table-of-contents": true,
+	"summary": {
+		"content": "The course will focus on modeling dictionaries using TEI Lex-0, a subset of the community standard TEI (Text Encoding Initiative)."
+	},
+	"content-type": "training-module",
+	"content": {
+		"type": "doc",
+		"content": [
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "The course will focus on modeling dictionaries using TEI Lex-0, a subset of the community standard TEI (Text Encoding Initiative). The course will focus on best-practices and recommendations in view of accuracy, consistency and interoperability of lexicographic data. At the end of this course, the students will become familiar with the underlying principles and the explicit guidelines of TEI Lex-0 by learning how to encode a number of dictionary entries through step-by-step tutorials with the ultimate goal of being able to adopt TEI Lex-0 in their own work."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Learning Outcomes"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Upon completion of this course, students will be able to"
+					}
+				]
+			},
+			{
+				"type": "bulletList",
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "understand the importance of using community-established best practices for encoding dictionaries"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "recognize the differences in scope between TEI and TEI Lex-0"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "efficiently use both TEI and TEI Lex-0 Guidelines"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "encode moderately complex dictionary entries using TEI Lex-0"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "identify channels of communication with TEI and TEI Lex-0 experts"
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "NOTE: we'll do this as a step-by-step course, taking a fairly complex dictionary entry (or a few of them if we can't find one that ticks all the boxes) and then go through the process of encoding in great detail. This will be the main difference from the TEI Lex-0 documentation which goes from issues to examples, this tutorial will go from concrete examples of dictionaries to fully encoded entries."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Introduction: Text Encoding Initiative"
+					}
+				]
+			},
+			{
+				"type": "bulletList",
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Community standard. Not only dictionaries. Bigger picture: digital humanities, textual resources."
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Now that you've learned the basics of XML, we have some good news and some bad news for you. The good news is that you are ready to start marking up your dictionaries. The bad news is that XML on its own is not enough if you want to make sure that your dictionary follows the best practices established in the retrodigitization community."
+					}
+				]
+			},
+			{
+				"type": "figure",
+				"attrs": {
+					"image": "modeling-dictionaries-in-tei-lex-0-ac",
+					"caption": {
+						"type": "doc",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Good news for people who love bad news. CC BY-ND Olivia Mew"
+									}
+								]
+							}
+						]
+					},
+					"alignment": "stretch",
+					"disableLightbox": false
+				}
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "If you are not fundamentally opposed to the art of stretching a metaphor, you could think of XML as a language without words. XML comes with a basic set of grammatical rules on what words should or shouldn't look like, and how you could combine them, but it is up to you to invent the words themselves."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Making up your own words is great if you are planning only to talk to yourself. For instance, you could decide that each dictionary entry should be wrapped in a tag called "
+					},
+					{
+						"type": "text",
+						"text": "<gobbledygook>",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " and each lemma in a tag called "
+					},
+					{
+						"type": "text",
+						"text": "<hullabaloo>",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ". As long as your XML was well-formed, you would be ok. But if you wanted your dictionary to \"talk\" to other dictionaries, you would have to invest a great deal of effort into translation. One person's "
+					},
+					{
+						"type": "text",
+						"text": "<gobbledygook>",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " would be another person's "
+					},
+					{
+						"type": "text",
+						"text": "<smorgasbord>",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": "."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Another question is that of consistency. How do you make sure that your dictionary uses the same encoding rules throughout? We've mentioned before that you can impose certain constraints on your XML structures in terms of where certain elements and attributes go. Wouldn't it be nice if you didn't have to write these rules from scratch every time you started a new dictionary project?"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "By the mid-1980s, academics, librarians and archivists from North America and Europe realized that they needed a common vocabulary and a common ruleset for encoding texts in the humanities. That's how Text Encoding Initiative (TEI) was born."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "The TEI consortium was established in 1987 as an international research project to develop a set of guidelines to \"facilitate the creation, exchange, and integration of textual data in machine-readable form.\" The goal was to create a mechanism that would support the encoding of \"all kinds of texts, in every human language, from every historical or social context.\" A challenging goal!"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "The TEI recommendations are continuously updated and occasionally major releases are published. These major releases are numbered incrementally starting with TEI P1 (in 1990) to the latest release TEI P5 (in 2007). Since, 2011 TEI is also registered as its own media type (RFC 6129)."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "TEI is not a standard in the sense that it is prescribed by the international standardization bodies like ISO or W3C. Since the first draft of the "
+					},
+					{
+						"type": "text",
+						"text": "TEI Guidelines",
+						"marks": [
+							{
+								"type": "italic"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " was released in the 1990s, however, TEI has developed into a community-driven infrastructure and one of the most important "
+					},
+					{
+						"type": "text",
+						"text": "de facto",
+						"marks": [
+							{
+								"type": "italic"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " standards within the humanities. It has been used in the preparation of countless digital editions of literary and dramatic texts, historical documents, manuscripts, corpora "
+					},
+					{
+						"type": "text",
+						"text": "and",
+						"marks": [
+							{
+								"type": "italic"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " dictionaries."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "The first "
+					},
+					{
+						"type": "text",
+						"text": "TEI Guidelines",
+						"marks": [
+							{
+								"type": "italic"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " (P1 to P3) were based on SGML, while the more recent revisions – TEI P4 (June 2002) and TEI P5 (November 2007) – have used XML."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "In the rest of this unit, we will learn how to use "
+					},
+					{
+						"type": "text",
+						"text": "TEI",
+						"marks": [
+							{
+								"type": "italic"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " in general, and how to use it to encode dictionaries, in particular."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Further reading",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "bulletList",
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Lou Burnard, The Evolution of the Text Encoding Initiative: From Research Project to Research Infrastructure, in Journal of the Text Encoding Initiative, 2013, "
+									},
+									{
+										"type": "text",
+										"text": "http://jtei.revues.org/811",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "http://jtei.revues.org/811"
+												}
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Lou Burnard, What is the Text Encoding Initiative, 2014, "
+									},
+									{
+										"type": "text",
+										"text": "http://books.openedition.org/oep/426?lang=en",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "http://books.openedition.org/oep/426?lang=en"
+												}
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Nancy M. Ide and C. M. Sperberg-McQueen, The Text Encoding Initiative: Its History, Goals, and Future Development:"
+									},
+									{
+										"type": "text",
+										"text": "http://www.cs.vassar.edu/~ide/papers/teiHistory.pdf",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "http://www.cs.vassar.edu/~ide/papers/teiHistory.pdf"
+												}
+											}
+										]
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Starting with TEI"
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "In Medias Res"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "We'll start this lesson by converting one part of the XML-encoded entry for "
+					},
+					{
+						"type": "text",
+						"text": "lexicographer",
+						"marks": [
+							{
+								"type": "italic"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " from Johnson's dictionary into TEI."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "This is just to give you a taste of all those wonderful things to come and to give you a little more practice in using oXygen to rename existing elements and attributes or to create new ones. We'll cover different TEI elements in more depth later on."
+					}
+				]
+			},
+			{
+				"type": "orderedList",
+				"attrs": {
+					"start": 1
+				},
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Select File › New from the menu"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Type \"tei\" in the search field"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Double-click on the template called "
+									},
+									{
+										"type": "text",
+										"text": "All",
+										"marks": [
+											{
+												"type": "italic"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " in the TEI5 folder"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Find the element "
+									},
+									{
+										"type": "text",
+										"text": "<title>",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " (which is the child of "
+									},
+									{
+										"type": "text",
+										"text": "<titleStmt>",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": ", which itself is a child of "
+									},
+									{
+										"type": "text",
+										"text": "<fileDesc>",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": ", which is a child of "
+									},
+									{
+										"type": "text",
+										"text": "<teiHeader>",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": ") and give your file an appropriate tile by writing it between the "
+									},
+									{
+										"type": "text",
+										"text": "<title>",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " and "
+									},
+									{
+										"type": "text",
+										"text": "</title>",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Add element "
+									},
+									{
+										"type": "text",
+										"text": "<author>",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " after "
+									},
+									{
+										"type": "text",
+										"text": "</title>",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " and write the name of Samuel Johnson"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Go the extra mile and add the element "
+									},
+									{
+										"type": "text",
+										"text": "<respStmt>",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " after "
+									},
+									{
+										"type": "text",
+										"text": "</author>",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": ", and within it two more elements: "
+									},
+									{
+										"type": "text",
+										"text": "<resp>",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " and "
+									},
+									{
+										"type": "text",
+										"text": "<name>",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": ". As the text value of "
+									},
+									{
+										"type": "text",
+										"text": "<resp>",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " describe your role in the production of this file, and in "
+									},
+									{
+										"type": "text",
+										"text": "<name>",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " state your own name. Since this is just an exercise, you can call yourself whatever you want. Batman. Superman. Queen Victoria."
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Click on the downward pointing arrow next to "
+									},
+									{
+										"type": "text",
+										"text": "<teiHeader>",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " to fold the contents of the teiHeader."
+									}
+								]
+							},
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "inlineImage",
+										"attrs": {
+											"image": "modeling-dictionaries-in-tei-lex-0-ab"
+										}
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Go back to your previously saved XML file and copy everything starting with "
+									},
+									{
+										"type": "text",
+										"text": "<entry>",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " and ending with "
+									},
+									{
+										"type": "text",
+										"text": "</grammar>",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": "; in your current TEI file, delete "
+									},
+									{
+										"type": "text",
+										"text": "<p></p>",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " inside "
+									},
+									{
+										"type": "text",
+										"text": "<body></body>",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " and then paste the copied contents from the old file instead."
+									}
+								]
+							},
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "inlineImage",
+										"attrs": {
+											"image": "modeling-dictionaries-in-tei-lex-0-ae"
+										}
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "if you hover with your mouse over the elements "
+									},
+									{
+										"type": "text",
+										"text": "<lemma>",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " and "
+									},
+									{
+										"type": "text",
+										"text": "<grammar>",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " you will learn that they are \"not allowed anywhere\". That means that TEI doesn't know elements with such names. We'll fix them in due course. But there is another error in this document that you should be able to fix without any knowledge of TEI. Can you think what it is?"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Hover with your mouse over the underlined end tag "
+									},
+									{
+										"type": "text",
+										"text": "</body>",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " to see what error oXygen will report there."
+									}
+								]
+							},
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "inlineImage",
+										"attrs": {
+											"image": "modeling-dictionaries-in-tei-lex-0-be"
+										}
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "When we asked you to copy and paste from your old file, we asked you to copy a fragment of xml which itself was not well-formed: "
+									},
+									{
+										"type": "text",
+										"text": "<entry><lemma normalized='lexicographer'>Lexico'grapher</lemma>. <grammar>n.s.</grammar>",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " is not well-formed because each starting tag in XML must be matched by its end tag. That's why you need to enter "
+									},
+									{
+										"type": "text",
+										"text": "</entry>",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": "in the empty row above "
+									},
+									{
+										"type": "text",
+										"text": "</body>",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": "."
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Now, double-click the element name in "
+									},
+									{
+										"type": "text",
+										"text": "<lemma>",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": "."
+									}
+								]
+							},
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "inlineImage",
+										"attrs": {
+											"image": "modeling-dictionaries-in-tei-lex-0-bc"
+										}
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Change the element name to "
+									},
+									{
+										"type": "text",
+										"text": "<form>",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": "."
+									}
+								]
+							},
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "inlineImage",
+										"attrs": {
+											"image": "modeling-dictionaries-in-tei-lex-0-aa"
+										}
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Select "
+									},
+									{
+										"type": "text",
+										"text": "@normalized",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " and its value, then delete both."
+									}
+								]
+							},
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "inlineImage",
+										"attrs": {
+											"image": "modeling-dictionaries-in-tei-lex-0-bb"
+										}
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Add attribute "
+									},
+									{
+										"type": "text",
+										"text": "@type",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " to "
+									},
+									{
+										"type": "text",
+										"text": "<form>",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " and check out what options are suggested for values."
+									}
+								]
+							},
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "inlineImage",
+										"attrs": {
+											"image": "modeling-dictionaries-in-tei-lex-0-bd"
+										}
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Select attribute value lemma for "
+									},
+									{
+										"type": "text",
+										"text": "@type",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": "."
+									}
+								]
+							},
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "inlineImage",
+										"attrs": {
+											"image": "modeling-dictionaries-in-tei-lex-0-bd"
+										}
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Select the text value of "
+									},
+									{
+										"type": "text",
+										"text": "<form>",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": "."
+									}
+								]
+							},
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "inlineImage",
+										"attrs": {
+											"image": "modeling-dictionaries-in-tei-lex-0-cb"
+										}
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Control-click or right-click the selected word to bring up a contextual menu, then select Refactoring › Surround with Tags."
+									}
+								]
+							},
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "inlineImage",
+										"attrs": {
+											"image": "modeling-dictionaries-in-tei-lex-0-cc"
+										}
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Select orth from the dropdown by scrolling to it, or for a more efficient solution, start typing "
+									},
+									{
+										"type": "text",
+										"text": "o",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " in the field \"Specify the tag\"."
+									}
+								]
+							},
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "inlineImage",
+										"attrs": {
+											"image": "modeling-dictionaries-in-tei-lex-0-bf"
+										}
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Add "
+									},
+									{
+										"type": "text",
+										"text": "@norm",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " to "
+									},
+									{
+										"type": "text",
+										"text": "<orth>",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": "."
+									}
+								]
+							},
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "inlineImage",
+										"attrs": {
+											"image": "modeling-dictionaries-in-tei-lex-0-ba"
+										}
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Type in 'lexicographer' as value of "
+									},
+									{
+										"type": "text",
+										"text": "@norm",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": "."
+									}
+								]
+							},
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "inlineImage",
+										"attrs": {
+											"image": "modeling-dictionaries-in-tei-lex-0-ca"
+										}
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Remember the \"Fromat and Indent\" icon that we introduced in the last unit? Find it and click on it."
+									}
+								]
+							},
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "inlineImage",
+										"attrs": {
+											"image": "modeling-dictionaries-in-tei-lex-0-cd"
+										}
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Finally, replace "
+									},
+									{
+										"type": "text",
+										"text": "<grammar>n.s.</grammar>",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " with "
+									},
+									{
+										"type": "text",
+										"text": "<gramGrp><pos>n.s.</pos></gramGrp>",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": "."
+									}
+								]
+							},
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "inlineImage",
+										"attrs": {
+											"image": "modeling-dictionaries-in-tei-lex-0-ad"
+										}
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Make sure you have saved this file on your computer so that you can get back to it later on."
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Congratulations! Your dictionary entry is beginning to look like it's speaking TEI! If you have followed this exercise, you will have noticed several things:"
+					}
+				]
+			},
+			{
+				"type": "bulletList",
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "your "
+									},
+									{
+										"type": "text",
+										"text": "<form>",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " and "
+									},
+									{
+										"type": "text",
+										"text": "<orth>",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " elements have been accepted as proper TEI because oXygen has not underlined them in red."
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "we still have quite a bit of work to do on the rest of the entry: every element that's underlined in red indicates an error"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "because you selected a TEI template when you started working on this file, oXygen has been trying to help you as much as it can in suggesting possible elements and even possible attribute values"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "the reason why oXygen can do all these things has nothing to do with magic (unfortunately!), but with the regimented world of XML schemas. We've talked briefly about them in Unit 2. A schema is a set of rules that the XML parser uses to validate your document against. The TEI schema tells oXygen: "
+									},
+									{
+										"type": "text",
+										"text": "<lemma>",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " is not a valid TEI element, but "
+									},
+									{
+										"type": "text",
+										"text": "<form type=\"lemma\">",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " is."
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "your TEI document is not both well-formed and valid. Make sure you understand the difference between the two concepts and, if necessary, revisit the corresponding section in Lesson 4 in Unit 2."
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "This completes your baptism by fire in things TEI. On the next page you will learn more about TEI itself and how to discover all those semi-exotic elements that populate the TEI universe."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Fantastic TEI Beasts and Where to Find Them"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "The TEI Guidelines cover some 500 predefined elements organized in modules. A TEI module groups together associated TEI elements such as the TEI elements recommended for the encoding of drama or dictionaries. There are also more general TEI modules which contain 'core' and 'header' elements -- basic elements most likely to be used in all TEI documents."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "The following table contains a list of all TEI modules with links to the chapters of the "
+					},
+					{
+						"type": "text",
+						"text": "TEI Guidelines",
+						"marks": [
+							{
+								"type": "italic"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " where they are defined."
+					}
+				]
+			},
+			{
+				"type": "table",
+				"content": [
+					{
+						"type": "tableRow",
+						"content": [
+							{
+								"type": "tableHeader",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Module name"
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableHeader",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Formal public identifier"
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableHeader",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Corresponding TEI Chapter"
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "tableRow",
+						"content": [
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "analysis"
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Analysis and Interpretation"
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "17 Simple Analytic Mechanisms",
+												"marks": [
+													{
+														"type": "link",
+														"attrs": {
+															"href": "http://www.tei-c.org/release/doc/tei-p5-doc/en/html/AI.html"
+														}
+													}
+												]
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "tableRow",
+						"content": [
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "certainty"
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Certainty and Uncertainty"
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "21 Certainty, Precision, and Responsibility",
+												"marks": [
+													{
+														"type": "link",
+														"attrs": {
+															"href": "http://www.tei-c.org/release/doc/tei-p5-doc/en/html/CE.html"
+														}
+													}
+												]
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "tableRow",
+						"content": [
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "core"
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Common Core"
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "3 Elements Available in All TEI Documents",
+												"marks": [
+													{
+														"type": "link",
+														"attrs": {
+															"href": "http://www.tei-c.org/release/doc/tei-p5-doc/en/html/CO.html"
+														}
+													}
+												]
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "tableRow",
+						"content": [
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "corpus"
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Metadata for Language Corpora"
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "15 Language Corpora",
+												"marks": [
+													{
+														"type": "link",
+														"attrs": {
+															"href": "http://www.tei-c.org/release/doc/tei-p5-doc/en/html/CC.html"
+														}
+													}
+												]
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "tableRow",
+						"content": [
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "dictionaries"
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Print Dictionaries"
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "9 Dictionaries",
+												"marks": [
+													{
+														"type": "link",
+														"attrs": {
+															"href": "http://www.tei-c.org/release/doc/tei-p5-doc/en/html/DI.html"
+														}
+													}
+												]
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "tableRow",
+						"content": [
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "drama"
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Performance Texts"
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "7 Performance Texts",
+												"marks": [
+													{
+														"type": "link",
+														"attrs": {
+															"href": "http://www.tei-c.org/release/doc/tei-p5-doc/en/html/DR.html"
+														}
+													}
+												]
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "tableRow",
+						"content": [
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "figures"
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Tables, Formulae, Figures"
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "14 Tables, Formulæ, Graphics and Notated Music",
+												"marks": [
+													{
+														"type": "link",
+														"attrs": {
+															"href": "http://www.tei-c.org/release/doc/tei-p5-doc/en/html/FT.html"
+														}
+													}
+												]
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "tableRow",
+						"content": [
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "gaiji"
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Character and Glyph Documentation"
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "5 Characters, Glyphs, and Writing Modes",
+												"marks": [
+													{
+														"type": "link",
+														"attrs": {
+															"href": "http://www.tei-c.org/release/doc/tei-p5-doc/en/html/WD.html"
+														}
+													}
+												]
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "tableRow",
+						"content": [
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "header"
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Common Metadata"
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "2 The TEI Header",
+												"marks": [
+													{
+														"type": "link",
+														"attrs": {
+															"href": "http://www.tei-c.org/release/doc/tei-p5-doc/en/html/HD.html"
+														}
+													}
+												]
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "tableRow",
+						"content": [
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "iso-fs"
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Feature Structures"
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "18 Feature Structures",
+												"marks": [
+													{
+														"type": "link",
+														"attrs": {
+															"href": "http://www.tei-c.org/release/doc/tei-p5-doc/en/html/FS.html"
+														}
+													}
+												]
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "tableRow",
+						"content": [
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "linking"
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Linking, Segmentation, and Alignment"
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "16 Linking, Segmentation, and Alignment",
+												"marks": [
+													{
+														"type": "link",
+														"attrs": {
+															"href": "http://www.tei-c.org/release/doc/tei-p5-doc/en/html/SA.html"
+														}
+													}
+												]
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "tableRow",
+						"content": [
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "msdescription"
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Manuscript Description"
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "10 Manuscript Description",
+												"marks": [
+													{
+														"type": "link",
+														"attrs": {
+															"href": "http://www.tei-c.org/release/doc/tei-p5-doc/en/html/MS.html"
+														}
+													}
+												]
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "tableRow",
+						"content": [
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "namesdates"
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Names, Dates, People, and Places"
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "13 Names, Dates, People, and Places",
+												"marks": [
+													{
+														"type": "link",
+														"attrs": {
+															"href": "http://www.tei-c.org/release/doc/tei-p5-doc/en/html/ND.html"
+														}
+													}
+												]
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "tableRow",
+						"content": [
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "nets"
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Graphs, Networks, and Trees"
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "19 Graphs, Networks, and Trees",
+												"marks": [
+													{
+														"type": "link",
+														"attrs": {
+															"href": "http://www.tei-c.org/release/doc/tei-p5-doc/en/html/GD.html"
+														}
+													}
+												]
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "tableRow",
+						"content": [
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "spoken"
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Transcribed Speech"
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "8 Transcriptions of Speech",
+												"marks": [
+													{
+														"type": "link",
+														"attrs": {
+															"href": "http://www.tei-c.org/release/doc/tei-p5-doc/en/html/TS.html"
+														}
+													}
+												]
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "tableRow",
+						"content": [
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "tagdocs"
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Documentation Elements"
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "22 Documentation Elements",
+												"marks": [
+													{
+														"type": "link",
+														"attrs": {
+															"href": "http://www.tei-c.org/release/doc/tei-p5-doc/en/html/TD.html"
+														}
+													}
+												]
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "tableRow",
+						"content": [
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "tei"
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "TEI Infrastructure"
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "1 The TEI Infrastructure",
+												"marks": [
+													{
+														"type": "link",
+														"attrs": {
+															"href": "http://www.tei-c.org/release/doc/tei-p5-doc/en/html/ST.html"
+														}
+													}
+												]
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "tableRow",
+						"content": [
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "textcrit"
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Text Criticism"
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "12 Critical Apparatus",
+												"marks": [
+													{
+														"type": "link",
+														"attrs": {
+															"href": "http://www.tei-c.org/release/doc/tei-p5-doc/en/html/TC.html"
+														}
+													}
+												]
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "tableRow",
+						"content": [
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "textstructure"
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Default Text Structure"
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "4 Default Text Structure",
+												"marks": [
+													{
+														"type": "link",
+														"attrs": {
+															"href": "http://www.tei-c.org/release/doc/tei-p5-doc/en/html/DS.html"
+														}
+													}
+												]
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "tableRow",
+						"content": [
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "transcr"
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Transcription of Primary Sources"
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "11 Representation of Primary Sources",
+												"marks": [
+													{
+														"type": "link",
+														"attrs": {
+															"href": "http://www.tei-c.org/release/doc/tei-p5-doc/en/html/PH.html"
+														}
+													}
+												]
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "tableRow",
+						"content": [
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "verse"
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Verse"
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "6 Verse",
+												"marks": [
+													{
+														"type": "link",
+														"attrs": {
+															"href": "http://www.tei-c.org/release/doc/tei-p5-doc/en/html/VE.html"
+														}
+													}
+												]
+											}
+										]
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "As you can see, "
+					},
+					{
+						"type": "text",
+						"text": "The TEI Guidelines",
+						"marks": [
+							{
+								"type": "italic"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " are themselves quite massive. Finding your way around may be difficult at first. We'll be focusing on Chapter 9: Print Dictionaries, which will make your job somewhat easier."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "As you go through this unit, you should also make sure you read through the Chapter 9 of the Guidelines. We'll be covering it section by section so you won't have to read the whole Chapter in one go."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Sometimes, however, it will be more useful for you to look up the declarations and examples of particular TEI elements, such as "
+					},
+					{
+						"type": "text",
+						"text": "<entry>",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ", "
+					},
+					{
+						"type": "text",
+						"text": "<sense>",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " or "
+					},
+					{
+						"type": "text",
+						"text": "<def>",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ". In those situations, instead of going through the dictionary chapter, it will be easier for you to consult the "
+					},
+					{
+						"type": "text",
+						"text": "Appendix C",
+						"marks": [
+							{
+								"type": "italic"
+							},
+							{
+								"type": "link",
+								"attrs": {
+									"href": "http://www.tei-c.org/release/doc/tei-p5-doc/en/html/REF-ELEMENTS.html"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " of "
+					},
+					{
+						"type": "text",
+						"text": "The Guidelines",
+						"marks": [
+							{
+								"type": "italic"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ", which contains an alphabetic list of all the TEI Elements."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "inlineImage",
+						"attrs": {
+							"image": "modeling-dictionaries-in-tei-lex-0-af"
+						}
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Tips",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "orderedList",
+				"attrs": {
+					"start": 1
+				},
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Create a bookmark in your browser for "
+									},
+									{
+										"type": "text",
+										"text": "http://www.tei-c.org/release/doc/tei-p5-doc/en/html/REF-ELEMENTS.html",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "http://www.tei-c.org/release/doc/tei-p5-doc/en/html/REF-ELEMENTS.html"
+												}
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " and save it with an easy-to-remember name (\"TEI Elements\" or \"TEI Reference\") so that you can easily retrieve it while you are working on your dictionary."
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Use the alphabetic navigation bar in the element reference list to display only elements starting with a given letter."
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Create a different bookmark in your browser for the "
+									},
+									{
+										"type": "text",
+										"text": "Dictionary Chapter",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "http://www.tei-c.org/release/doc/tei-p5-doc/en/html/DI.html"
+												}
+											}
+										]
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Further reading:",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "bulletList",
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Elena Pierazzo, Modelling (Digital) Texts, in Digital Scholarly Editing: Theories, Models and Methods, 2015, "
+									},
+									{
+										"type": "text",
+										"text": "http://hal.univ-grenoble-alpes.fr/hal-01182162",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "http://hal.univ-grenoble-alpes.fr/hal-01182162"
+												}
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Text Encoding Initiative, The TEI Infrastructure, "
+									},
+									{
+										"type": "text",
+										"text": "http://www.tei-c.org/release/doc/tei-p5-doc/en/html/ST.html",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "http://www.tei-c.org/release/doc/tei-p5-doc/en/html/ST.html"
+												}
+											}
+										]
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Is <form type=\"lemma\"> really better than <lemma>?"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "TEI Guidelines",
+						"marks": [
+							{
+								"type": "italic"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " better, we'll see why validating against the TEI schema is an important aspect in the preparation of high-quality digital editions."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "TEI-compliant "
+					},
+					{
+						"type": "text",
+						"text": "<form type=\"lemma\"><orth>...</orth></form>",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " is not necessarily "
+					},
+					{
+						"type": "text",
+						"text": "better",
+						"marks": [
+							{
+								"type": "italic"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " than "
+					},
+					{
+						"type": "text",
+						"text": "<lemma/>",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ": it is certainly more verbose and it is probably not as intuitive for you as the first version of the encoding you did on your own in XML. TEI comes with its own baggage. Some elements may sound strange (what is "
+					},
+					{
+						"type": "text",
+						"text": "<mentioned>",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " doing in my "
+					},
+					{
+						"type": "text",
+						"text": "<etym>",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": "?) and some may drive you crazy ("
+					},
+					{
+						"type": "text",
+						"text": "<cit type=\"example\"><quote>...</quote></cit>",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " sounds ridiculous if you know that without TEI you could simply call it "
+					},
+					{
+						"type": "text",
+						"text": "<example>...</example>",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " or "
+					},
+					{
+						"type": "text",
+						"text": "<quote>...</quote>",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ")."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "The translation of the abstract model of dictionary structure into its TEI XML serialization is a process in which, like in any act of translation, some things may get lost. TEI element names will not always be direct, one-to-one reflections of the lexicographic terms you may be familiar with. This is because the TEI vocabulary is heavily restricted and also influenced by some historical decisions. The fact that some elements of the serialization have names closely corresponding to what we see or imagine or are used to in the abstract dictionary model is more or less a lucky coincidence. It is certainly not the pattern to be expected."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "A lexicographer coming from outside of the TEI universe may occasionally be frustrated with the way things work in TEI. Learning to live with disappointment is an important skill in life. But, all joking aside, TEI is and can only offer a compromise between providing a highly structured format for controlling dictionary content and accounting for the many and varied permutations and combinations that surface forms can take."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "TEI vs. TEI Lex-0"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Community standard. Not only dictionaries. Bigger picture: digital humanities, textual resources."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 3
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "What is TEI Lex-0 and why do we need it?"
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 3
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Markup expressivity vs. interoperability"
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 3
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Navigating TEI and TEI Lex-0 Guidelines"
+					}
+				]
+			},
+			{
+				"type": "bulletList",
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "TODO: screenshots and explanations of how TEI Lex-0 Guidelines are to be used, searched etc."
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 3
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "From data encoding to data enrichment"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Granularity of markup. Making explicit what is implicit vs. enriching existing data. Examples: georeferencing dialectal entries. Knowing where to stop. Limits of automation and costs of manual encoding."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 3
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Where next?"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "This section will point in the direction of other courses in the ELEXIS Curriculum, especially Ontolex Lemon, Mastering oXygen, XPATH and XSLT for Nerds, as well as pointing to ELEXIS tools (for instance: Elexifier)."
+					}
+				]
+			}
+		]
+	},
+	"translations": [],
+	"dariah-national-consortia": [],
+	"dariah-working-groups": [],
+	"doi": "https://hdl.handle.net/21.11159/019595c5-1fb5-734d-be4c-858d1c62688c",
+	"draft": true
+}

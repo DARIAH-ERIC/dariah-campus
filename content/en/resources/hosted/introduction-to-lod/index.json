@@ -1,0 +1,4445 @@
+{
+	"title": "Introduction to Linked Open Data",
+	"locale": "en",
+	"publication-date": "2025-11-19",
+	"version": "1.0.0",
+	"authors": [
+		"wuensche-katharina"
+	],
+	"editors": [],
+	"contributors": [
+		"carloni-massimiliano",
+		"durco-matej",
+		"plank-lukas"
+	],
+	"tags": [
+		"linked-open-data"
+	],
+	"sources": [
+		"acdh",
+		"cls-infra"
+	],
+	"license": "cc-by-4.0",
+	"table-of-contents": true,
+	"summary": {
+		"title": "Introduction to Linked Open Data",
+		"content": "This resource provides an introduction to Linked Open Data and SPARQL. It explains how LOD is used to publish structured data on the web and basic concepts like RDF, ontologies and using URIs. Practical exercises using SPARQL queries and SPARQL endpoints in the SPARQL playground and the CLSCor Catalogue complete the course."
+	},
+	"content-type": "training-module",
+	"content": {
+		"type": "doc",
+		"content": [
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "This resource gives a very short introduction to the basic concepts of the "
+					},
+					{
+						"type": "text",
+						"text": "Semantic Web",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " and "
+					},
+					{
+						"type": "text",
+						"text": "Linked Open Data (LOD)",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ", including a crash course in "
+					},
+					{
+						"type": "text",
+						"text": "SPARQL",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ", a query language for LOD. This will be followed by a hands-on part applying SPARQL on the data in the CLSCor Catalogue."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Learning Outcomes"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "After completing this module, learners will be able to:"
+					}
+				]
+			},
+			{
+				"type": "bulletList",
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Define the principles of Linked Open Data"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Explain the terms "
+									},
+									{
+										"type": "text",
+										"text": "RDF",
+										"marks": [
+											{
+												"type": "italic"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": ", "
+									},
+									{
+										"type": "text",
+										"text": "SPARQL",
+										"marks": [
+											{
+												"type": "italic"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " and "
+									},
+									{
+										"type": "text",
+										"text": "Ontology",
+										"marks": [
+											{
+												"type": "italic"
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Write your own simple SPARQL queries and query the CLSCor Catalogue"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Explain advanced SPARQL functions and federated queries"
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 4
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "About this Material"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "This training material was originally produced for the CLS INFRA Training School in Vienna in June 2024. You can find more information about the project and the training school as well as recordings of the individual sessions in the "
+					},
+					{
+						"type": "text",
+						"text": "ExploreCor event materials",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://campus.dariah.eu/resources/events/explore-cor-using-programmable-corpora-in-computational-literary-studies"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": "."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "The CLSCor Catalogue is one outcome of the EU-funded CLS INFRA project, namely an exploration platform gathering information about literary corpora and applicable tools. The metadata on both corpora and tools was harmonised and mapped to a specifically designed data model which will be addressed later in this article and serves as the base for our upcoming LOD exercises."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Linked Open Data"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Linked Open Data (LOD) refers to a method of ”publishing structured data on the Web”, as explained in the "
+					},
+					{
+						"type": "text",
+						"text": "W3C Wiki",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://www.w3.org/wiki/LinkedData"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ", so that it can be interlinked and become more useful. The concept builds on the principles of the Semantic Web, where data is given meaningful links that allow it to be connected across different domains and platforms. LOD consists of open datasets that are published in a machine-readable format, allowing computers to easily discover and process the data."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "The main principles of LOD include:"
+					}
+				]
+			},
+			{
+				"type": "bulletList",
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Use URIs (Uniform Resource Identifiers):",
+										"marks": [
+											{
+												"type": "bold"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " Every data entity (like a person, place, or object) is identified by a unique URI, which allows anyone to refer to or link to that entity."
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Use HTTP URIs:",
+										"marks": [
+											{
+												"type": "bold"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " By using HTTP URIs, the data can be looked up over the web to get additional information about the entity."
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Provide useful information:",
+										"marks": [
+											{
+												"type": "bold"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " When users look up a URI, it should return meaningful information, usually in formats like RDF (Resource Description Framework; the term will be explained in the upcoming sections)."
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Link to other URIs:",
+										"marks": [
+											{
+												"type": "bold"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " To enable data integration across different datasets, entities should be linked to other relevant entities using their URIs."
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "LOD allows for the creation of a web of interlinked data that facilitates new ways of browsing, querying, and discovering information. The result can be visualised and explored:"
+					}
+				]
+			},
+			{
+				"type": "figure",
+				"attrs": {
+					"image": "introduction-to-lod-lod-cloud",
+					"caption": {
+						"type": "doc",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "This figure represents LOD on the internet, colour-coding different domains and showing their connections. For an interactive version of the cloud, you can visit "
+									},
+									{
+										"type": "text",
+										"text": "https://lod-cloud.net/clouds/lod-cloud.svg",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "https://lod-cloud.net/clouds/lod-cloud.svg"
+												}
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": "."
+									}
+								]
+							}
+						]
+					},
+					"alignment": "center",
+					"disableLightbox": false
+				}
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Resource Description Framework (RDF)"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "RDF (Resource Description Framework)",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://www.w3.org/RDF/"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " is a standard model for representing data in the semantic web. It allows us to describe resources (entities, concepts, or things) using "
+					},
+					{
+						"type": "text",
+						"text": "triples",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ", which consist of a "
+					},
+					{
+						"type": "text",
+						"text": "subject",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ", "
+					},
+					{
+						"type": "text",
+						"text": "predicate",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ", and "
+					},
+					{
+						"type": "text",
+						"text": "object",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": "."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "For instance, a simple triple could be:"
+					}
+				]
+			},
+			{
+				"type": "blockquote",
+				"content": [
+					{
+						"type": "paragraph",
+						"content": [
+							{
+								"type": "text",
+								"text": "William Shakespeare (subject) is the author of (predicate) Hamlet (object)."
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "diagram",
+				"attrs": {
+					"code": "graph LR;\n  accTitle: Most basic triple\n  accDescr: A diagram showing that Shakespeare is the author of Hamlet.\n  Shakespeare-->|is author of| Hamlet;",
+					"link": false
+				}
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Following the principles of the semantic web, the entities within a triple are identified using URIs. In a more formal syntax, namely the Terse RDF Triple Language ("
+					},
+					{
+						"type": "text",
+						"text": "TTL",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " or "
+					},
+					{
+						"type": "text",
+						"text": "Turtle",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " 🐢), the above triple could then look as follows:"
+					}
+				]
+			},
+			{
+				"type": "codeBlock",
+				"attrs": {
+					"language": "turtle"
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "<http://example.org/William_Shakespeare> <http://example.org/is_author_of> <http://example.org/Hamlet> ."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Since the triples in an RDF graph are directed, we read the TTL statements from left to right:  Shakespeare is the author of Hamlet, but Hamlet is not the author of Shakespeare."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Multiple triples can be used to form a "
+					},
+					{
+						"type": "text",
+						"text": "knowledge graph",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " and extend our knowledge base even further, e.g.:"
+					}
+				]
+			},
+			{
+				"type": "diagram",
+				"attrs": {
+					"code": "graph LR;\n  accTitle: Multiple triples forming a graph\n  accDescr: A diagram displaying multiple connected nodes as a knowledge graph.\n  Shakespeare-->|is author of| Hamlet;\n  Shakespeare-->|is author of| Macbeth;\n  Hamlet-->|is set in| Denmark;\n\n  Goethe-->|is author of| Faust;",
+					"link": false
+				}
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "In the above graph, some entities appear in a similar context. \"Shakespeare\" and \"Goethe\" refer to "
+					},
+					{
+						"type": "text",
+						"text": "authors",
+						"marks": [
+							{
+								"type": "italic"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " while \"Hamlet\", \"Macbeth\" and \"Faust\" all refer to "
+					},
+					{
+						"type": "text",
+						"text": "literary work",
+						"marks": [
+							{
+								"type": "italic"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ". These "
+					},
+					{
+						"type": "text",
+						"text": "classes",
+						"marks": [
+							{
+								"type": "italic"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " of nodes within our graph can be used to further formalise its structure by means of an "
+					},
+					{
+						"type": "text",
+						"text": "ontology",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": "."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Ontologies"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Ontologies provide the structured framework that allows us to define the relationships between different concepts in a domain. In the context of the Semantic Web, an ontology is a formal specification of the "
+					},
+					{
+						"type": "text",
+						"text": "classes",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " (types of things), "
+					},
+					{
+						"type": "text",
+						"text": "properties",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " (relationships), and "
+					},
+					{
+						"type": "text",
+						"text": "constraints",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " that describe the data within a specific knowledge domain. Simply put, the ontology describes what kind of things are in our world (classes), how these things relate to one another (properties) and what kinds of relations are (or are not) possible (constraints)."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "By defining these elements, ontologies enable consistency, interoperability, and shared understanding of data across different systems. In our Shakespeare example, an ontology might specify that an author (class) writes (property) a book (class), helping systems understand how these entities are related. The class constraints in the example specify, that any subject of the "
+					},
+					{
+						"type": "text",
+						"text": "<is author of>",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " property is an "
+					},
+					{
+						"type": "text",
+						"text": "<author>",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " and that any object is a "
+					},
+					{
+						"type": "text",
+						"text": "<book>",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " (or "
+					},
+					{
+						"type": "text",
+						"text": "<literary work>",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " in general). They would also allow us to add information on "
+					},
+					{
+						"type": "text",
+						"text": "class hierarchy",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ", e.g. defining that every "
+					},
+					{
+						"type": "text",
+						"text": "<author>",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " is also a "
+					},
+					{
+						"type": "text",
+						"text": "<person>",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ". Through these constraints, ontologies enable us to reason over data and infer new knowledge, making them a powerful tool for organising and connecting complex information in the semantic web. Our basic Shakespeare triple (Shakespeare → is author of → Hamlet) could hence be used to infer that:"
+					}
+				]
+			},
+			{
+				"type": "orderedList",
+				"attrs": {
+					"start": 1
+				},
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Shakespeare is an author."
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Shakespeare is also a person."
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Hamlet is a literary work."
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "SPARQL (SPARQL Protocol and RDF Query Language)"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Once a knowledge graph is filled with triples, one may wonder how to ask it for specific information. This can be done using "
+					},
+					{
+						"type": "text",
+						"text": "SPARQL",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://www.w3.org/TR/rdf-sparql-query/"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ", a query language designed for the Semantic Web. It provides a powerful means of querying RDF datasets, enabling users to retrieve, manipulate, and update data. It is similar in syntax and structure to "
+					},
+					{
+						"type": "text",
+						"text": "SQL",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ", but it is designed specifically for querying RDF datasets."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 3
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Basic Structure of a SPARQL Query"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "SPARQL uses pattern matching to find unknown values in a graph. It allows us to formulate questions like \"Shakespeare is the author of ___\", retrieving all entities in the graph that fill the gap. The placeholder used to indicate the underline is called a "
+					},
+					{
+						"type": "text",
+						"text": "variable",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " and usually starts with a \"?\" while the rest of the name can be chosen freely, e.g. "
+					},
+					{
+						"type": "text",
+						"text": "?work",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ". Using the knowledge graph from before, "
+					},
+					{
+						"type": "text",
+						"text": "?work",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " can stand for both, Hamlet and Macbeth, since we have two matching triples in the graph:"
+					}
+				]
+			},
+			{
+				"type": "diagram",
+				"attrs": {
+					"code": "graph LR;\n  accTitle: Shakespeare is author of Hamlet.\n  accDescr: A diagram showing that Shakespeare is the author of Hamlet.\n  Shakespeare-->|is author of| Hamlet;",
+					"link": false
+				}
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "and"
+					}
+				]
+			},
+			{
+				"type": "diagram",
+				"attrs": {
+					"code": "graph LR;\n  accTitle: Shakespeare is author of Macbeth.\n  accDescr: A diagram showing that Shakespeare is the author of Macbeth.\n  Shakespeare-->|is author of| Macbeth;",
+					"link": false
+				}
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "A very simple SPARQL query only consists of two clauses:"
+					}
+				]
+			},
+			{
+				"type": "bulletList",
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "SELECT",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " clause: Specifies the variables to retrieve."
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "WHERE",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " clause: Contains the pattern to match in the RDF graph."
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "A pseudo query asking for Shakespeare's work could then look like this:"
+					}
+				]
+			},
+			{
+				"type": "codeBlock",
+				"attrs": {
+					"language": "sparql"
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "SELECT ?work\nWHERE {\n    <Shakespeare> <is author of> ?work.\n}"
+					}
+				]
+			},
+			{
+				"type": "callout",
+				"attrs": {
+					"kind": "important",
+					"content": {
+						"type": "doc",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Note that "
+									},
+									{
+										"type": "text",
+										"text": "?work",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " is really just a made-up name; the same query would also work with "
+									},
+									{
+										"type": "text",
+										"text": "?variable",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": ", "
+									},
+									{
+										"type": "text",
+										"text": "?some_work",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": ", or "
+									},
+									{
+										"type": "text",
+										"text": "?x",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " instead."
+									}
+								]
+							}
+						]
+					}
+				}
+			},
+			{
+				"type": "callout",
+				"attrs": {
+					"kind": "tip",
+					"title": "Would You Like to Code Along?",
+					"content": {
+						"type": "doc",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "You can try out the following SPARQL queries yourself using the "
+									},
+									{
+										"type": "text",
+										"text": "SPARQL Playground",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "https://atomgraph.github.io/SPARQL-Playground/"
+												}
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": ". Just paste the following Turtle representation of our demo data into the upper left textbox (\"RDF input\") and enter your SPARQL queries in the textbox in the upper right corner."
+									}
+								]
+							},
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "RDF Input for Our First Queries",
+										"marks": [
+											{
+												"type": "bold"
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "codeBlock",
+								"attrs": {
+									"language": "turtle"
+								},
+								"content": [
+									{
+										"type": "text",
+										"text": "<http://example.org/William_Shakespeare> <http://example.org/is_author_of> <http://example.org/Hamlet> . \n<http://example.org/William_Shakespeare> <http://example.org/is_author_of> <http://example.org/Macbeth> . \n<http://example.org/Hamlet> <http://example.org/location> <http://example.org/Denmark> ."
+									}
+								]
+							},
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "The corresponding graph looks as follows:"
+									}
+								]
+							},
+							{
+								"type": "diagram",
+								"attrs": {
+									"code": "graph LR;\n  accTitle: Multiple triples forming a graph\n  accDescr: A diagram displaying multiple connected nodes as a knowledge graph.\n  s[\"`Shakespeare\n  <sub>Author</sub>\n  `\"]-->|is author of| h[\"`Hamlet\n  <sub>Work</sub>`\"];\n  s-->|is author of| m[\"`Macbeth\n  <sub>Work</sub>`\"];\n  h-->|is set in| l[\"`Denmark\n  <sub>Location</sub>\n  `\"];\n",
+									"link": false
+								}
+							}
+						]
+					}
+				}
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Remember that RDF encourages us to use URIs to identify the entities in our dataset. In order for our query to succeed, we hence have to use the exact same URIs that we used to define our graph:"
+					}
+				]
+			},
+			{
+				"type": "codeBlock",
+				"attrs": {
+					"language": "sparql"
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "SELECT ?work\nWHERE {\n    <http://example.org/William_Shakespeare> <http://example.org/is_author_of> ?work.\n}"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "The long URLs look a bit bulky. We can shorten them by introducing a "
+					},
+					{
+						"type": "text",
+						"text": "PREFIX",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " clause at the beginning of our query:"
+					}
+				]
+			},
+			{
+				"type": "codeBlock",
+				"attrs": {
+					"language": "sparql"
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "PREFIX ex: <http://example.org/>\n\nSELECT ?work\nWHERE {\n    ex:William_Shakespeare ex:is_author_of ?work.\n}"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "The "
+					},
+					{
+						"type": "text",
+						"text": "WHERE",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " clause also allows to define multiple relations in the graphs that have to be fulfilled by the result set. For example, we could query the data for work by Shakespeare that is set in Denmark:"
+					}
+				]
+			},
+			{
+				"type": "codeBlock",
+				"attrs": {
+					"language": "sparql"
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "PREFIX ex: <http://example.org/>\n\nSELECT ?work\nWHERE {\n    ex:William_Shakespeare ex:is_author_of ?work.\n    ?work ex:location ex:Denmark.\n}"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "There are more clauses that can be used within our queries. The complete list, including those we already know, looks as follows:"
+					}
+				]
+			},
+			{
+				"type": "orderedList",
+				"attrs": {
+					"start": 1
+				},
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "PREFIX",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " clause (optional): Shorten the URIs by defining prefixes that replace them in the queries."
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "SELECT",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " clause: Specifies the variables to retrieve."
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "FROM",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " clause (optional): If we have multiple graphs available in our dataset, we can optionally restrict the graph from which to select."
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "WHERE",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " clause: Contains the pattern to match in the RDF graph."
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "FILTER",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " clause: Adds conditions to filter results based on criteria."
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "ORDER BY, GROUP BY, LIMIT, OFFSET, ...",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": ": These clauses can be used to modify and specify your query further (e.g. group results by a particular variable, limit query, etc.)"
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "figure",
+				"attrs": {
+					"image": "introduction-to-lod-anatomy-of-a-query",
+					"alignment": "stretch",
+					"disableLightbox": false
+				}
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "As we learned earlier, SPARQL can not only be used to retrieve ("
+					},
+					{
+						"type": "text",
+						"text": "SELECT",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ") data, but also to update and describe it. There are four types of SPARQL queries:"
+					}
+				]
+			},
+			{
+				"type": "bulletList",
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "SELECT",
+										"marks": [
+											{
+												"type": "bold"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " : returns values based on some query pattern"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "CONSTRUCT",
+										"marks": [
+											{
+												"type": "bold"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " : returns a new graph consisting of new triples. The new graph does not overwrite the current graph but is returned as RDF triples."
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "ASK",
+										"marks": [
+											{
+												"type": "bold"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " : returns a yes/no answer, e.g. do any entities with given property exist"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "DESCRIBE",
+										"marks": [
+											{
+												"type": "bold"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " : provides information about a resource, without explicitly stating the query pattern. The query processor determines the result set."
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 3
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "SPARQL Endpoints"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "All our freshly acquired SPARQL knowledge only becomes useful when we can apply it to real data. This is where "
+					},
+					{
+						"type": "text",
+						"text": "SPARQL endpoints",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " come into play."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "A SPARQL endpoint is a web service that allows users to query an RDF dataset via the SPARQL query language. These endpoints are crucial for querying large and complex datasets, such as those hosted by organizations like "
+					},
+					{
+						"type": "text",
+						"text": "Wikidata",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://query.wikidata.org/"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " or "
+					},
+					{
+						"type": "text",
+						"text": "DBpedia",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://dbpedia.org/sparql"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": "."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Of course, our CLSCor catalogue also offers an endpoint to query the dataset: "
+					},
+					{
+						"type": "text",
+						"text": "https://clscor.io/sparql",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://clscor.acdh.oeaw.ac.at/sparql"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ". We will use this endpoint in the upcoming hands-on section."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Hands-on: Let's SPARQL the CLSCor Catalogue"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "In this part of the course, you will get to practise your new skills on an actual data catalogue."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 3
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Details about CLSCor"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "RDF data is usually stored in databases that are specialised for triples, so-called "
+					},
+					{
+						"type": "text",
+						"text": "triple stores",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ". The data in the CLSCor catalogue is stored in a triple store called "
+					},
+					{
+						"type": "text",
+						"text": "Blazegraph",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://blazegraph.com/"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ". The store is connected to the semantic knowledge platform "
+					},
+					{
+						"type": "text",
+						"text": "Researchspace",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://researchspace.org/"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " that is used to provide a frontend application for our data at "
+					},
+					{
+						"type": "text",
+						"text": "https://clscor.io",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://clscor.io"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": "."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "We will not cover all the details about the ontologies used in the CLSCor catalogue (they can be viewed "
+					},
+					{
+						"type": "text",
+						"text": "here",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://clscor.acdh.oeaw.ac.at/resource/?uri=http%3A%2F%2Fwww.researchspace.org%2Fresource%2Fassets%2FOntologies&semanticSearch=N4IgZiBcDaC6A0IBOBTAzgVwDYBcrAF9EATAQx1LRRzSjkVKwEsBzAOwFsU29JQAVKCAAi5UgDoAsqQCeAIxQhEANXwEiIFklIAHABYBlAMYB7HSgMpSSI3vwhBkEWKmyFSkKr7qCQA"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": "), but only look into single classes that are relevant for now:"
+					}
+				]
+			},
+			{
+				"type": "bulletList",
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "crmcls:X1_Corpus: a corpus within our dataset, e.g. "
+									},
+									{
+										"type": "text",
+										"text": "ELTEC",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "https://clscor.acdh.oeaw.ac.at/resource/?uri=https%3A%2F%2Fclscor.io%2Fentity%2F135083e3e8"
+												}
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "crmcls:X2_Corpus_Document: a document within a corpus, the expression of some literary work, e.g. "
+									},
+									{
+										"type": "text",
+										"text": "The Time Machine",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "https://clscor.acdh.oeaw.ac.at/resource/?uri=https%3A%2F%2Fclscor.io%2Fentity%2F07d8623fb0"
+												}
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "crm:E39_Actor: human actors, mostly "
+									},
+									{
+										"type": "text",
+										"text": "authors",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "https://clscor.acdh.oeaw.ac.at/resource/?uri=app%3AAuthors"
+												}
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " of corpus documents"
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "The triples stating that \"The Time Machine\" is a corpus document within the ELTEC corpus would then look as follows:"
+					}
+				]
+			},
+			{
+				"type": "codeBlock",
+				"attrs": {
+					"language": null
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "# [The Time Machine] [has type] [X2_Corpus_Document]\n<https://clscor.io/entity/07d8623fb0> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://clscor.io/ontologies/CRMcls/X2_Corpus_Document>.\n\n# [ELTEC] [has part] [The Time Machine]\n<https://clscor.io/entity/135083e3e8> <http://www.cidoc-crm.org/cidoc-crm/P148_has_component> <https://clscor.io/entity/07d8623fb0>."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "All "
+					},
+					{
+						"type": "text",
+						"text": "\"incoming and outgoing\"",
+						"marks": [
+							{
+								"type": "italic"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " triples for every entity  are listed in the [Source] tab in detail views of the catalogue, see for example "
+					},
+					{
+						"type": "text",
+						"text": "Theodor Fontane",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://clscor.acdh.oeaw.ac.at/resource/?uri=https%3A%2F%2Fclscor.io%2Fentity%2F62b7c18a8f"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": "."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 3
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Querying the CLSCor Catalogue",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://clscor.acdh-dev.oeaw.ac.at/sparql"
+								}
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "callout",
+				"attrs": {
+					"kind": "tip",
+					"title": "Try it out",
+					"content": {
+						"type": "doc",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "You can code along and try out all queries in this section using the SPARQL interface at "
+									},
+									{
+										"type": "text",
+										"text": "https://clscor.io",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "https://clscor.acdh.oeaw.ac.at/sparql"
+												}
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": ". Feel free to remove the initial content of the query input, including the prefixes - we will fill in all necessary text ourselves."
+									}
+								]
+							}
+						]
+					}
+				}
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Let's send our first SPARQL queries to the CLSCor catalogue. We start with a list of all corpora:"
+					}
+				]
+			},
+			{
+				"type": "codeBlock",
+				"attrs": {
+					"language": "sparql"
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "SELECT ?corpus\nWHERE {\n ?corpus a crmcls:X1_Corpus .\n}"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Note that we are using the prefix "
+					},
+					{
+						"type": "text",
+						"text": "crmcls",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " within the query. The SPARQL interface should be clever enough to infer this prefix automatically and prepends its definition to the query while typing. If not, we can simply add the line manually:"
+					}
+				]
+			},
+			{
+				"type": "codeBlock",
+				"attrs": {
+					"language": "sparql"
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "PREFIX crmcls: <https://clscor.io/ontologies/CRMcls/>"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "The result is a list of URIs, all of which refer to a corpus in the dataset. If we now want to see their labels, i.e. the names of the corpora and documents, we click on the \"Fetch Labels\" button on the right side."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "If we are interested in the corpus documents per corpus, we can query for the property "
+					},
+					{
+						"type": "text",
+						"text": "P148_has_component",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " from corpus to corpus document:"
+					}
+				]
+			},
+			{
+				"type": "codeBlock",
+				"attrs": {
+					"language": "sparql"
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "PREFIX crmcls: <https://clscor.io/ontologies/CRMcls/>\nPREFIX crm: <http://www.cidoc-crm.org/cidoc-crm/>\n\nSELECT ?corpus ?document WHERE {\n  ?corpus a crmcls:X1_Corpus.\n  ?corpus crm:P148_has_component ?document.\n  ?document a crmcls:X2_Corpus_Document.\n}"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "This returns a long list of results, one row for each document along with the corresponding corpus. If we are just interested in the number of documents, we can use the aggregate function "
+					},
+					{
+						"type": "text",
+						"text": "COUNT",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " instead. Note that this also requires us to add a "
+					},
+					{
+						"type": "text",
+						"text": "GROUP BY",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " clause to the end of the query, telling the triple store that we are interested in the number of documents "
+					},
+					{
+						"type": "text",
+						"text": "per corpus",
+						"marks": [
+							{
+								"type": "italic"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": "."
+					}
+				]
+			},
+			{
+				"type": "codeBlock",
+				"attrs": {
+					"language": "sparql"
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "PREFIX crmcls: <https://clscor.io/ontologies/CRMcls/>\nPREFIX crm: <http://www.cidoc-crm.org/cidoc-crm/>\n\nSELECT ?corpus (COUNT(?document) as ?count) WHERE {\n  ?corpus a crmcls:X1_Corpus.\n  ?corpus crm:P148_has_component ?document.\n  ?document a crmcls:X2_Corpus_Document.\n}\nGROUP BY ?corpus"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "We can even sort our results by appending an "
+					},
+					{
+						"type": "text",
+						"text": "ORDER BY",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " clause to the query:"
+					}
+				]
+			},
+			{
+				"type": "codeBlock",
+				"attrs": {
+					"language": "sparql"
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "PREFIX crmcls: <https://clscor.io/ontologies/CRMcls/>\nPREFIX crm: <http://www.cidoc-crm.org/cidoc-crm/>\n\nSELECT ?corpus (COUNT(?document) as ?count) WHERE {\n  ?corpus a crmcls:X1_Corpus.\n  ?corpus crm:P148_has_component ?document.\n  ?document a crmcls:X2_Corpus_Document.\n}\nGROUP BY ?corpus\nORDER BY ?count"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Congratulations! You've just completed your first SPARQL queries in the wild. This might be a good time to pause reading for a moment and play around with your queries a little more before we continue with some advanced functions."
+					}
+				]
+			},
+			{
+				"type": "callout",
+				"attrs": {
+					"kind": "note",
+					"title": "SPARQL Exercise",
+					"content": {
+						"type": "doc",
+						"content": [
+							{
+								"type": "diagram",
+								"attrs": {
+									"code": "graph LR;\n  accTitle: Simplified version of the CLSCor ontology\n  accDescr: A diagram displaying the property paths from X1_Corpus to E39_Actor.\n  crmcls:X1_Corpus-->|crm:P148_has_component| crmcls:X2_Corpus_Document;\n  crmcls:X2_Corpus_Document--> |crm:P148i_is_component_of| crmcls:X1_Corpus\n  crm:E39_Actor-->|crm:P14i_performed| lrm:F28_Expression_Creation;\n  lrm:F28_Expression_Creation-->|crm:P14_carried_out_by| crm:E39_Actor;\n  lrm:F28_Expression_Creation-->|lrm:R17_created| lrm:F2_Expression;\n  lrm:F2_Expression-->|lrm:R17i_was_created_by| lrm:F28_Expression_Creation;\n  lrm:F2_Expression-->|lrm:R4i_is_embodied_in| crmcls:X2_Corpus_Document;\n  crmcls:X2_Corpus_Document-->|lrm:R4_embodies| lrm:F2_Expression;",
+									"link": true
+								}
+							},
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "If you are interested in a little SPARQL exercise, try to retrieve the authors for every corpus document. The diagram above will help you with the required properties and classes."
+									}
+								]
+							},
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "We will use a similar query in the next chapter on advanced SPARQL functions."
+									}
+								]
+							}
+						]
+					}
+				}
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Advanced SPARQL Functions"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Now that we know the basic concepts of SPARQL and have formulated our first successful queries, we are ready for some more advanced functions. We will start with some commonly used functions, e.g. "
+					},
+					{
+						"type": "text",
+						"text": "BIND",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " and "
+					},
+					{
+						"type": "text",
+						"text": "FILTER",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ", followed by concepts that you are less likely to encounter in the wild: query federation and nested queries."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Let's take a look at all the authors in our dataset. They are modeled as E39_Actors. We can hence retrieve them using the following query:"
+					}
+				]
+			},
+			{
+				"type": "codeBlock",
+				"attrs": {
+					"language": "sparql"
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "SELECT ?author WHERE {\n  ?author a crm:E39_Actor.\n}"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "We probably want their labels (i.e., their names), too:"
+					}
+				]
+			},
+			{
+				"type": "codeBlock",
+				"attrs": {
+					"language": "sparql"
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "SELECT ?author ?authorName WHERE {\n  ?author a crm:E39_Actor;\n          rdfs:label ?authorName.\n}"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Not all actors in the dataset are actually authors of corpus documents. You might also find some staff members of our institute in there, since they are mentioned in the metadata of the corpus table. To exclude them, we extend the query to include only actors who created an F2_Expression."
+					}
+				]
+			},
+			{
+				"type": "codeBlock",
+				"attrs": {
+					"language": "sparql"
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "SELECT ?author ?authorName WHERE {\n  ?author a crm:E39_Actor;\n          rdfs:label ?authorName;\n          crm:P14i_performed/lrm:R17_created ?expression.\n  ?expression a lrm:F2_Expression.\n}"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "You might notice the "
+					},
+					{
+						"type": "text",
+						"text": "property path",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " "
+					},
+					{
+						"type": "text",
+						"text": "crm:P14i_performed/lrm:R17_created",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " in the query above. If you take a look at the "
+					},
+					{
+						"type": "text",
+						"text": "knowledge graph",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://clscor.acdh-dev.oeaw.ac.at/resource/?uri=https%3A%2F%2Fclscor.io%2Fentity%2F593f8e88-a"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " from Actor to Expression, you will see that there is actually an F28_Expression_Creation in between. Since we don't need this at the moment, we can skip the node and chain the two properties leading to/from the Expression_Creation."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "If we take a look at the results of our query, you will see that we actually retrieve more than just the authors' names. Their labels include their lifespan and class: "
+					},
+					{
+						"type": "text",
+						"text": "Shakespeare, William (1564-1616) [Actor]",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ". To extract the first and last name from this label, we can use the "
+					},
+					{
+						"type": "text",
+						"text": "REPLACE",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " function in SPARQL and "
+					},
+					{
+						"type": "text",
+						"text": "BIND",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " its result to a new variable:"
+					}
+				]
+			},
+			{
+				"type": "codeBlock",
+				"attrs": {
+					"language": "sparql"
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "SELECT ?author ?nameWithoutParentheses WHERE {\n  ?author a crm:E39_Actor;\n          rdfs:label ?authorName;\n          crm:P14i_performed/lrm:R17_created ?expression.\n  ?expression a lrm:F2_Expression.\n\n  # Remove the brackets and the class name,\n  # bind the result to a new variable called ?nameWithoutClass\n  BIND(REPLACE(?authorName, \" \\\\[.*?\\\\]\", \"\") AS ?nameWithoutClass)\n\n  # Remove the parentheses, the timespan and optional spaces,\n  # bind the result to a new variable called ?nameWithoutParentheses\n  BIND(REPLACE(?nameWithoutClass, \" ?\\\\(.*?\\\\) ?\", \"\") AS ?nameWithoutParentheses)\n}"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "The "
+					},
+					{
+						"type": "text",
+						"text": "REPLACE",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " function uses "
+					},
+					{
+						"type": "text",
+						"text": "regular expressions",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " to match the string that we want to replace. If you need help with Regex, you can find a cheat sheet "
+					},
+					{
+						"type": "text",
+						"text": "here",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://images.datacamp.com/image/upload/v1665049611/Marketing/Blog/Regular_Expressions_Cheat_Sheet.pdf"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " and website that helps you debugging your Regex "
+					},
+					{
+						"type": "text",
+						"text": "here",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://regex101.com/"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": "."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "You can also use regular expressions to "
+					},
+					{
+						"type": "text",
+						"text": "FILTER",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " your results, e.g. all authors starting with the letter A:"
+					}
+				]
+			},
+			{
+				"type": "codeBlock",
+				"attrs": {
+					"language": "sparql"
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "FILTER REGEX(STR(?nameWithoutParentheses), \"^A\")"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Now that we removed all the additional information, let's try to transform the names from \"LastName, FirstName\" to \"FirstName LastName\". We can do this by creating "
+					},
+					{
+						"type": "text",
+						"text": "groups",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " (using parentheses) in a regular expression and rearranging them in our "
+					},
+					{
+						"type": "text",
+						"text": "REPLACE",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " function:"
+					}
+				]
+			},
+			{
+				"type": "codeBlock",
+				"attrs": {
+					"language": "sparql"
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "BIND(REPLACE(?nameWithoutParentheses, \"^(.*?), (.*?)$\", \"$2 $1\") AS ?transformedName)"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Our final query should now look like this:"
+					}
+				]
+			},
+			{
+				"type": "codeBlock",
+				"attrs": {
+					"language": "sparql"
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "SELECT ?author ?authorName ?transformedName WHERE {\n  ?author a crm:E39_Actor;\n          rdfs:label ?authorName;\n          crm:P14i_performed/lrm:R17_created ?expression.\n  ?expression a lrm:F2_Expression.\n\n  # Remove the brackets and the class name,\n  # bind the result to a new variable called ?nameWithoutClass\n  BIND(REPLACE(?authorName, \" \\\\[.*?\\\\]\", \"\") AS ?nameWithoutClass)\n\n  # Remove the parentheses, the timespan and optional spaces,\n  # bind the result to a new variable called ?nameWithoutParentheses\n  BIND(REPLACE(?nameWithoutClass, \" ?\\\\(.*?\\\\) ?\", \"\") AS ?nameWithoutParentheses)\n\n  # Rearrange first name and last name using Regex groups\n  # bind the result to a new variable called ?transformed name\n  BIND(REPLACE(?nameWithoutParentheses, \"^(.*?), (.*?)$\", \"$2 $1\") AS ?transformedName)\n}"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "You can also sort the results by appending "
+					},
+					{
+						"type": "text",
+						"text": "ORDER BY ?variableName",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " to the end of your query. The variable you use for sorting is up to you: "
+					},
+					{
+						"type": "text",
+						"text": "?authorName",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " should sort the results by last name and "
+					},
+					{
+						"type": "text",
+						"text": "?transformedName",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " by first name if everything works properly:"
+					}
+				]
+			},
+			{
+				"type": "codeBlock",
+				"attrs": {
+					"language": "sparql"
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "SELECT ?author ?authorName ?transformedName WHERE {\n  ?author a crm:E39_Actor;\n          rdfs:label ?authorName;\n          crm:P14i_performed/lrm:R17_created ?expression.\n  ?expression a lrm:F2_Expression.\n\n  BIND(REPLACE(?authorName, \" \\\\[.*?\\\\]\", \"\") AS ?nameWithoutClass)\n  BIND(REPLACE(?nameWithoutClass, \" ?\\\\(.*?\\\\) ?\", \"\") AS ?nameWithoutParentheses)\n  BIND(REPLACE(?nameWithoutParentheses, \"^(.*?), (.*?)$\", \"$2 $1\") AS ?transformedName)\n}\nORDER BY ?authorName"
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 3
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Federated Queries - Wikidata Enrichment"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "If you have ever worked with semantic web technologies, "
+					},
+					{
+						"type": "text",
+						"text": "Wikidata",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://www.wikidata.org/"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " is probably familiar to you. It is a huge knowledge base with hundreds of millions of entries - including many authors that are also part of the CLSCor dataset. How nice would it be to link our entities to those in Wikidata?"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Luckily, Wikidata also has a "
+					},
+					{
+						"type": "text",
+						"text": "SPARQL endpoint",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://query.wikidata.org/"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ". Let's see if we can find one of our authors there: William Shakespeare."
+					}
+				]
+			},
+			{
+				"type": "callout",
+				"attrs": {
+					"kind": "important",
+					"title": "Important Note",
+					"content": {
+						"type": "doc",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "The following queries will be executed in the "
+									},
+									{
+										"type": "text",
+										"text": "Wikidata Query Interface",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "https://query.wikidata.org/"
+												}
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " (not the CLSCor interface) unless mentioned otherwise. Wikidata has its own data model, including properties and classes that differ from those in CLSCor. This also affects our SPARQL queries, e.g. when querying for "
+									},
+									{
+										"type": "text",
+										"text": "persons",
+										"marks": [
+											{
+												"type": "italic"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": ", we will now use "
+									},
+									{
+										"type": "text",
+										"text": "wd:Q5",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " instead of "
+									},
+									{
+										"type": "text",
+										"text": "crm:E39_Actor",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": ". Click "
+									},
+									{
+										"type": "text",
+										"text": "here",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "https://www.wikidata.org/wiki/Wikidata:WikiProject_Ontology"
+												}
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " for more details on the Wikidata ontology and "
+									},
+									{
+										"type": "text",
+										"text": "here",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "https://gitlab.clsinfra.io/cls-infra/wp567/clscor/-/blob/main/model/CLSCorDataModel.ttl?ref_type=heads"
+												}
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " for the CLSCor ontology."
+									}
+								]
+							}
+						]
+					}
+				}
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "A naive first approach leads to no results:"
+					}
+				]
+			},
+			{
+				"type": "codeBlock",
+				"attrs": {
+					"language": "sparql"
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "SELECT * WHERE {\n ?subj rdfs:label \"William Shakespeare\".\n}"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Wikidata requires us to define the label's language by appending "
+					},
+					{
+						"type": "text",
+						"text": "@en",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " to the name:"
+					}
+				]
+			},
+			{
+				"type": "codeBlock",
+				"attrs": {
+					"language": "sparql"
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "SELECT * WHERE {\n ?subj rdfs:label \"William Shakespeare\"@en.\n}"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Now we get 44 results, including an "
+					},
+					{
+						"type": "text",
+						"text": "Australian singer",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://www.wikidata.org/wiki/Q6173965"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ", an "
+					},
+					{
+						"type": "text",
+						"text": "American football player",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://www.wikidata.org/wiki/Q8018308"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " and "
+					},
+					{
+						"type": "text",
+						"text": "portraits",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://www.wikidata.org/wiki/Q55008051"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " depicting the author. Let's first restrict the results to "
+					},
+					{
+						"type": "text",
+						"text": "persons",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ". Human beings have the identifier "
+					},
+					{
+						"type": "text",
+						"text": "Q5",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " in Wikidata. The "
+					},
+					{
+						"type": "text",
+						"text": "instance of",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " property is called "
+					},
+					{
+						"type": "text",
+						"text": "P31",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ". Using the following query, we can now limit our result set to 11 human beings called \"William Shakespeare\":"
+					}
+				]
+			},
+			{
+				"type": "codeBlock",
+				"attrs": {
+					"language": "sparql"
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "SELECT * WHERE {\n ?subj rdfs:label \"William Shakespeare\"@en;\n       wdt:P31 wd:Q5.\n}"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Note that we use the prefix "
+					},
+					{
+						"type": "text",
+						"text": "wdt:",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " for properties and "
+					},
+					{
+						"type": "text",
+						"text": "wd:",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " for entities here."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "To find the one among these 11 Shakespeares who is actually an author, we can look for the "
+					},
+					{
+						"type": "text",
+						"text": "occupation",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " (P106) called "
+					},
+					{
+						"type": "text",
+						"text": "\"writer\"",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " (Q36180)."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Looking at the "
+					},
+					{
+						"type": "text",
+						"text": "list of occupations",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://www.wikidata.org/wiki/Q692#P106"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " of our \"target\" Shakespeare, we'll see that there is actually more than one occupation assigned to him. The entry at the top, highlighted in green is "
+					},
+					{
+						"type": "text",
+						"text": "playwright",
+						"marks": [
+							{
+								"type": "italic"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ". This entry has the "
+					},
+					{
+						"type": "text",
+						"text": "preferred rank",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " in Wikidata and will be the only one returned when querying this instance using "
+					},
+					{
+						"type": "text",
+						"text": "wdt:P106",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ". In order to also search the other occupations, we can use a different prefix together with another "
+					},
+					{
+						"type": "text",
+						"text": "property path",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ": "
+					},
+					{
+						"type": "text",
+						"text": "p:P106/ps:P106",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": "."
+					}
+				]
+			},
+			{
+				"type": "codeBlock",
+				"attrs": {
+					"language": "sparql"
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "SELECT * WHERE {\n ?subj rdfs:label \"William Shakespeare\"@en;\n       wdt:P31 wd:Q5;\n       p:P106/ps:P106 wd:Q36180.\n}"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Yay, now there is only one Shakespeare left. That's the one we were looking for. We can now use Wikidata to retrieve additional information about him, e.g. his description:"
+					}
+				]
+			},
+			{
+				"type": "codeBlock",
+				"attrs": {
+					"language": "sparql"
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "SELECT * WHERE {\n ?subj rdfs:label \"William Shakespeare\"@en;\n       wdt:P31 wd:Q5;\n       p:P106/ps:P106 wd:Q36180;\n       schema:description ?description.\n}"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Our result list grows tremendously again. It looks like we got descriptions in a variety of languages. To limit the list to the English description, we can make use of the "
+					},
+					{
+						"type": "text",
+						"text": "wikibase:label",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " Service:"
+					}
+				]
+			},
+			{
+				"type": "codeBlock",
+				"attrs": {
+					"language": "sparql"
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "SELECT * WHERE {\n ?subj rdfs:label \"William Shakespeare\"@en;\n       wdt:P31 wd:Q5;\n       p:P106/ps:P106 wd:Q36180.\n\n  SERVICE wikibase:label {\n      bd:serviceParam wikibase:language \"en\".\n      ?subj schema:description ?description.\n  }\n}"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Now, we should get one result: "
+					},
+					{
+						"type": "text",
+						"text": "English playwright and poet (1564–1616)",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": "."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 4
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Query Federation from our CLSInfra Instance"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "We now know"
+					}
+				]
+			},
+			{
+				"type": "orderedList",
+				"attrs": {
+					"start": 1
+				},
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "how to retrieve and transform the names of all the authors in the CLSCor dataset, and"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "how to query Wikidata for an author's description based on their name."
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "It is finally time to combine these two skills and query wikidata for a description of all the authors in our dataset. To do this, we will write our first "
+					},
+					{
+						"type": "text",
+						"text": "federated query",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": "."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "SPARQL offers a practical functionality named "
+					},
+					{
+						"type": "text",
+						"text": "SERVICE",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " that allows us to send a query to another SPARQL endpoint and use the result within our own query."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Switching back to our "
+					},
+					{
+						"type": "text",
+						"text": "CLSCor SPARQL interface",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://clscor.acdh-dev.oeaw.ac.at/sparql"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ", we paste our Wikidata query from before and wrap it in a "
+					},
+					{
+						"type": "text",
+						"text": "SERVICE",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " call to the Wikidata SPARQL endpoint like so:"
+					}
+				]
+			},
+			{
+				"type": "codeBlock",
+				"attrs": {
+					"language": "sparql"
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "SELECT * WHERE {\n  SERVICE <https://query.wikidata.org/sparql> {\n   SELECT * WHERE {\n     ?subj rdfs:label \"William Shakespeare\"@en;\n           wdt:P31 wd:Q5;\n           p:P106/ps:P106 wd:Q36180.\n\n      SERVICE wikibase:label {\n          bd:serviceParam wikibase:language \"en\".\n          ?subj schema:description ?description.\n      }\n    }\n  }\n}"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "The interface will complain about unknown prefixes, since our system does not know the namespaces used by Wikidata. This can be solved by adding the following list of prefixes to the top of the query:"
+					}
+				]
+			},
+			{
+				"type": "codeBlock",
+				"attrs": {
+					"language": "sparql"
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "PREFIX wd: <http://www.wikidata.org/entity/>\nPREFIX wdt: <http://www.wikidata.org/prop/direct/>\nPREFIX p: <http://www.wikidata.org/prop/>\nPREFIX ps: <http://www.wikidata.org/prop/statement/>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX wikibase: <http://wikiba.se/ontology#>\nPREFIX bd: <http://www.bigdata.com/rdf#>\nPREFIX schema: <http://schema.org/>"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "If everything works correctly, we should get the same list of results as before, when we directly entered the query into the Wikidata interface. Congrats, you just wrote your first "
+					},
+					{
+						"type": "text",
+						"text": "federated query",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": "."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Luckily, Wikidata knows more authors than just William Shakespeare. Let's enrich the list of transformed author names that we retrieved at the beginning with descriptions from Wikidata. We..."
+					}
+				]
+			},
+			{
+				"type": "orderedList",
+				"attrs": {
+					"start": 1
+				},
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "want to retrieve all authors from the CLSCor dataset,"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "transform their names to the format \"FirstName LastName\","
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "forward these names to Wikidata to"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "retrieve a description for the corresponding author."
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "All we have to do is combine the author query"
+					}
+				]
+			},
+			{
+				"type": "codeBlock",
+				"attrs": {
+					"language": "sparql"
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "?author a crm:E39_Actor;\n          rdfs:label ?authorName;\n          crm:P14i_performed/lrm:R17_created ?expression.\n?expression a lrm:F2_Expression.\n\nBIND(REPLACE(?authorName, \" \\\\[.*?\\\\]\", \"\") AS ?nameWithoutClass)\nBIND(REPLACE(?nameWithoutClass, \" ?\\\\(.*?\\\\) ?\", \"\") AS ?nameWithoutParentheses)\nBIND(REPLACE(?nameWithoutParentheses, \"^(.*?), (.*?)$\", \"$2 $1\") AS ?transformedName)"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "with our federation"
+					}
+				]
+			},
+			{
+				"type": "codeBlock",
+				"attrs": {
+					"language": "sparql"
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "SERVICE <https://query.wikidata.org/sparql> {\n  SELECT * WHERE {\n    ?subj rdfs:label \"William Shakespeare\"@en;\n          wdt:P31 wd:Q5;\n          p:P106/ps:P106 wd:Q36180.\n\n    SERVICE wikibase:label {\n        bd:serviceParam wikibase:language \"en\".\n        ?subj schema:description ?description.\n    }\n  }\n}"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "and replace \"William Shakespeare\" with the variable "
+					},
+					{
+						"type": "text",
+						"text": "?transformedName",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ". Right? Almost."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "You might end up with a line like this: "
+					},
+					{
+						"type": "text",
+						"text": "?subj rdfs:label ?transformedName@en;",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " that leads to an error message. We cannot append the @language tag to a variable but have to use another SPARQL function for that: "
+					},
+					{
+						"type": "text",
+						"text": "STRLANG",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ". This allows us to add a language tag of our choice to a string without having to use @. The result can then be bound to a new variable, let's call it "
+					},
+					{
+						"type": "text",
+						"text": "?transformedNameWithLanguage",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ":"
+					}
+				]
+			},
+			{
+				"type": "codeBlock",
+				"attrs": {
+					"language": "sparql"
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "BIND(STRLANG(STR(?transformedName), \"en\") AS ?transformedNameWithLanguage)"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "The whole query now looks like this:"
+					}
+				]
+			},
+			{
+				"type": "codeBlock",
+				"attrs": {
+					"language": "sparql"
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "SELECT * WHERE {\n  ?author a crm:E39_Actor;\n          rdfs:label ?authorName;\n          crm:P14i_performed/lrm:R17_created ?expression.\n  ?expression a lrm:F2_Expression.\n\n  BIND(REPLACE(?authorName, \" \\\\[.*?\\\\]\", \"\") AS ?nameWithoutClass)\n  BIND(REPLACE(?nameWithoutClass, \" ?\\\\(.*?\\\\) ?\", \"\") AS ?nameWithoutParentheses)\n  BIND(REPLACE(?nameWithoutParentheses, \"^(.*?), (.*?)$\", \"$2 $1\") AS ?transformedName)\n  BIND(STRLANG(STR(?transformedName), \"en\") AS ?transformedNameWithLanguage)\n\n  SERVICE <https://query.wikidata.org/sparql> {\n   SELECT * WHERE {\n     ?subj rdfs:label ?transformedNameWithLanguage;\n           wdt:P31 wd:Q5;\n           p:P106/ps:P106 wd:Q36180.\n\n      SERVICE wikibase:label {\n          bd:serviceParam wikibase:language \"en\".\n          ?subj schema:description ?description.\n      }\n    }\n  }\n}"
+					}
+				]
+			},
+			{
+				"type": "callout",
+				"attrs": {
+					"kind": "caution",
+					"content": {
+						"type": "doc",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "The above query will timeout when you execute it. No worries, this is an expected behaviour. The reason for this is that internally, the "
+									},
+									{
+										"type": "text",
+										"text": "SERVICE",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " query is executed "
+									},
+									{
+										"type": "text",
+										"text": "before",
+										"marks": [
+											{
+												"type": "italic"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " anything else. "
+									},
+									{
+										"type": "text",
+										"text": "?transformedNameWithLanguage",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " is not bound at this point which means that Wikidata is retrieving all authors in their database - which is a lot and leads to an internal timeout."
+									}
+								]
+							}
+						]
+					}
+				}
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Fortunately, there is a useful little helper that lets us specify which part of the query to execute first: query nesting."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 4
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Nested Queries"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "SPARQL allows us to wrap queries, i.e. "
+					},
+					{
+						"type": "text",
+						"text": "SELECT … WHERE { … }",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ", inside of other queries. These nested queries (also called \"subqueries\") allow to modularise complex queries into more manageable parts and also provide a means of controlling query execution order. Unification happens from inner to outer query level which means that the innermost query is executed first."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Let's take a look at an example. The following simple toy query features two variables, "
+					},
+					{
+						"type": "text",
+						"text": "?x",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " and "
+					},
+					{
+						"type": "text",
+						"text": "?y",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ":"
+					}
+				]
+			},
+			{
+				"type": "codeBlock",
+				"attrs": {
+					"language": "sparql"
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "SELECT ?x ?y WHERE {\n\n  VALUES ?x {1 2 3}\n\n  #nested query:\n  {\n    SELECT ?y WHERE {\n      VALUES ?y {\"a\" \"b\" \"c\"}\n    }\n  }\n}\n"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "To keep the example short, we directly assign values to these variables using the keyword "
+					},
+					{
+						"type": "text",
+						"text": "VALUES",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " instead of matching a pattern of classes and properties like we did in our previous queries. "
+					},
+					{
+						"type": "text",
+						"text": "VALUES",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " provides a mechanism to add data to a query, in this case it assigns \"a\", \"b\" and \"c\" to the variable "
+					},
+					{
+						"type": "text",
+						"text": "?y",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " and 1, 2 and 3 to the variable "
+					},
+					{
+						"type": "text",
+						"text": "?x",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ". Feel free to try the query in a SPARQL interface of your choice."
+					}
+				]
+			},
+			{
+				"type": "callout",
+				"attrs": {
+					"kind": "note",
+					"title": "Side Note: A Practical Use Case for VALUES",
+					"content": {
+						"type": "doc",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "A cool practical use case for "
+									},
+									{
+										"type": "text",
+										"text": "VALUES",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " is to limit unification for a binding:"
+									}
+								]
+							},
+							{
+								"type": "codeBlock",
+								"attrs": {
+									"language": "sparql"
+								},
+								"content": [
+									{
+										"type": "text",
+										"text": "SELECT *\nWHERE {\n  VALUES ?author {\n    <https://clscor.io/entity/b131343253>\n    <https://clscor.io/entity/3049ca6ae0>\n  }\n  ?author rdfs:label ?label\n}"
+									}
+								]
+							},
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "This statically unifies "
+									},
+									{
+										"type": "text",
+										"text": "?author",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " for the given URIs."
+									}
+								]
+							},
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "The above behavior could also be achieved with membership testing."
+									}
+								]
+							},
+							{
+								"type": "codeBlock",
+								"attrs": {
+									"language": "sparql"
+								},
+								"content": [
+									{
+										"type": "text",
+										"text": "SELECT *\nWHERE {\n ?author rdfs:label ?label\n FILTER (?author IN (\n     <https://clscor.io/entity/b131343253>,\n     <https://clscor.io/entity/3049ca6ae0>\n   )\n )\n}"
+									}
+								]
+							},
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "The containment check version is radically less efficient though, since the processor has to check "
+									},
+									{
+										"type": "text",
+										"text": "every",
+										"marks": [
+											{
+												"type": "italic"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " label in the entire graph and compare it to the entities specified in the filter clause. Reducing the result set quickly is a key technique for writing efficient queries and "
+									},
+									{
+										"type": "text",
+										"text": "VALUES",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " can be a great tool for that."
+									}
+								]
+							}
+						]
+					}
+				}
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "The important part in this example query is the fact that the inner query will be executed first and hence "
+					},
+					{
+						"type": "text",
+						"text": "?y",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " will be bound before "
+					},
+					{
+						"type": "text",
+						"text": "?x",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ". This is exactly what we want to achieve for our federated query!"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Wrapping the upper half of our original query in a subquery allows us to execute this part first and hence binding the variable "
+					},
+					{
+						"type": "text",
+						"text": "?transformedNameWithLanguage",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " before it is forwarded to Wikidata:"
+					}
+				]
+			},
+			{
+				"type": "codeBlock",
+				"attrs": {
+					"language": "sparql"
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "SELECT DISTINCT ?authorName ?transformedName ?description WHERE {\n  # This part is now nested and hence executed first:\n  {\n    SELECT * WHERE {\n      ?author a crm:E39_Actor;\n              rdfs:label ?authorName;\n              crm:P14i_performed/lrm:R17_created ?expression.\n      ?expression a lrm:F2_Expression.\n\n      BIND(REPLACE(?authorName, \" \\\\[.*?\\\\]\", \"\") AS ?nameWithoutClass)\n      BIND(REPLACE(?nameWithoutClass, \" ?\\\\(.*?\\\\) ?\", \"\") AS ?nameWithoutParentheses)\n      BIND(REPLACE(?nameWithoutParentheses, \"^(.*?), (.*?)$\", \"$2 $1\") AS ?transformedName)\n      BIND(STRLANG(STR(?transformedName), \"en\") AS ?transformedNameWithLanguage)\n    }\n  }\n\n  SERVICE <https://query.wikidata.org/sparql> {\n   SELECT * WHERE {\n     ?subj rdfs:label ?transformedNameWithLanguage;\n           wdt:P31 wd:Q5;\n           p:P106/ps:P106 wd:Q36180.\n\n      SERVICE wikibase:label {\n          bd:serviceParam wikibase:language \"en\".\n          ?subj schema:description ?description.\n      }\n    }\n  }\n}"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "The query targeting the local CLSCor instance is nested, which means that the CLSCor result set is generated first and its bindings are then projected to the federated query. As a result, you should see a list of authors in our dataset, their transformed names and the description that was fetched from Wikidata."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Conclusion and Recommended Reading"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Congratulations, you have completed this module on Linked Open Data. You know the principles of LOD, are familiar with RDF and the basic concepts of ontologies and you are able to write your own SPARQL queries - even with query federation to other triple stores!"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "If you want to explore LOD on the internet:"
+					}
+				]
+			},
+			{
+				"type": "bulletList",
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "McCrae, J. P. (2025) LOD cloud diagram. "
+									},
+									{
+										"type": "text",
+										"text": "https://lod-cloud.net/",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "https://lod-cloud.net/"
+												}
+											}
+										]
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "If you are interested in further reading regarding knowledge graphs and the semantic web, we recommend the following books, articles and videos:"
+					}
+				]
+			},
+			{
+				"type": "bulletList",
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Haslhofer, B., Antoine Isaac, A., Simon, R. (2018). Knowledge Graphs in the Libraries and Digital Humanities Domain. ArXiv:1803.03198 [Cs], 1–8. Paper. "
+									},
+									{
+										"type": "text",
+										"text": "https://link.springer.com/rwe/10.1007/978-3-319-63962-8_291-1",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "https://link.springer.com/rwe/10.1007/978-3-319-63962-8_291-1"
+												}
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Hitzler, P. (25 January 2021). A review of the semantic web field. Communications of the ACM 64, Nr. 2: 76–83. Paper. "
+									},
+									{
+										"type": "text",
+										"text": "https://doi.org/10.1145/3397512",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "https://doi.org/10.1145/3397512"
+												}
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Studer, R., Benjamins, V. R., & Fensel, D. (1998). Knowledge engineering: Principles and methods. Data & knowledge engineering, 25(1-2), 161-197. Paper."
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Knowledge Engineering with Semantic Web Technologies by Dr. Harald Sack. Video tutorials. "
+									},
+									{
+										"type": "text",
+										"text": "https://www.youtube.com/playlist?list=PLoOmvuyo5UAcBXlhTti7kzetSsi1PpJGR",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "https://www.youtube.com/playlist?list=PLoOmvuyo5UAcBXlhTti7kzetSsi1PpJGR"
+												}
+											}
+										]
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "For additional information regarding SPARQL and its functionalities, we recommend:"
+					}
+				]
+			},
+			{
+				"type": "bulletList",
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "SPARQL 1.1 Overview. Website. "
+									},
+									{
+										"type": "text",
+										"text": "https://www.w3.org/TR/sparql11-overview/",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "https://www.w3.org/TR/sparql11-overview/"
+												}
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "DuCharme, B. Learning SPARQL. Website. "
+									},
+									{
+										"type": "text",
+										"text": "http://www.learningsparql.com",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "http://www.learningsparql.com"
+												}
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Introducing SPARQL: Querying the Semantic Web. Website. "
+									},
+									{
+										"type": "text",
+										"text": "https://www.xml.com/pub/a/2005/11/16/introducing-sparql-querying-semantic-web-tutorial.html",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "https://www.xml.com/pub/a/2005/11/16/introducing-sparql-querying-semantic-web-tutorial.html"
+												}
+											}
+										]
+									}
+								]
+							}
+						]
+					}
+				]
+			}
+		]
+	},
+	"translations": [],
+	"dariah-national-consortia": [
+		"at"
+	],
+	"dariah-working-groups": [],
+	"doi": "https://hdl.handle.net/21.11159/019a9c7d-d6fa-71be-b2e7-9341de55a98d"
+}

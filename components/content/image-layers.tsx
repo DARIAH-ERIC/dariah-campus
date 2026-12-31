@@ -7,31 +7,27 @@ import { useTranslations } from "next-intl";
 import { type ComponentPropsWithRef, Fragment, type ReactNode, useState } from "react";
 import { Label, Slider, SliderOutput, SliderThumb, SliderTrack } from "react-aria-components";
 
-import { getChildrenElements } from "#/components/content/get-children-elements.ts";
 import { getImageMaxInlineSize } from "#/components/content/get-image-max-inline-size.ts";
 import { Image } from "#/components/image.tsx";
+import type { ResolvedImage } from "#/lib/content/rich-text/resolve-fields.ts";
 
 interface ImageLayersProps {
-	children: ReactNode;
 	label?: string;
+	layers: Array<{ image: ResolvedImage; label?: string }>;
 }
 
 export function ImageLayers(props: Readonly<ImageLayersProps>): ReactNode {
-	const { children, label } = props;
+	const { label, layers } = props;
 
 	const t = useTranslations("content.ImageLayers");
-
-	/** Layers without image are ignored, because the cms allows inserting empty layers. */
-	const layers = getChildrenElements<ImageLayerProps>(children).filter((layer) => isNonEmptyString(layer.props.src));
 
 	const [index, setIndex] = useState(0);
 
 	const maxIndex = Math.max(layers.length - 1, 0);
-	/** The number of layers can change when content is edited in the cms preview. */
 	const currentIndex = Math.min(index, maxIndex);
 
 	function getLayerLabel(layer: (typeof layers)[number] | undefined, index: number): string {
-		const label = layer?.props.label;
+		const label = layer?.label;
 
 		return isNonEmptyString(label) ? label : t("layer-label", { index: String(index + 1) });
 	}
@@ -40,7 +36,7 @@ export function ImageLayers(props: Readonly<ImageLayersProps>): ReactNode {
 		<figure className="my-4 flex flex-col gap-y-4">
 			<div className="not-prose mx-auto grid justify-items-center overflow-hidden rounded-sm border border-neutral-200 inline-fit max-inline-full">
 				{layers.map((layer, index) => {
-					const { alt = "", height, src, width } = layer.props;
+					const { alt, height, src, width } = layer.image;
 
 					const isVisible = index <= currentIndex;
 
@@ -158,18 +154,4 @@ function Button(props: Readonly<ButtonProps>): ReactNode {
 			{children}
 		</button>
 	);
-}
-
-interface ImageLayerProps {
-	alt?: string;
-	/** Maybe added by `with-image-sizes` mdx plugin. */
-	height?: number;
-	label?: string;
-	src: string;
-	/** Maybe added by `with-image-sizes` mdx plugin. */
-	width?: number;
-}
-
-export function ImageLayer(_props: Readonly<ImageLayerProps>): ReactNode {
-	return null;
 }

@@ -1,12 +1,12 @@
 "use client";
 
-import type { TableOfContents as TableOfContentsTree } from "@acdh-oeaw/mdx-lib";
 import cn from "clsx/lite";
 import { TableOfContentsIcon, XIcon } from "lucide-react";
 import { Fragment, type ReactNode } from "react";
 import { Button, Dialog, DialogTrigger, Modal, ModalOverlay } from "react-aria-components";
 
 import { TableOfContents } from "#/components/table-of-contents.tsx";
+import type { TableOfContents as TableOfContentsTree } from "#/lib/content/rich-text/types.ts";
 import type { ContentSectionLink } from "#/lib/content/utils/get-content-sections.ts";
 
 interface FloatingTableOfContentsProps {

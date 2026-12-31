@@ -1,0 +1,2563 @@
+{
+	"title": "Git: VS Code",
+	"locale": "en",
+	"publication-date": "2024-12-18",
+	"version": "1.0.0",
+	"authors": [
+		"siam-omar"
+	],
+	"editors": [],
+	"contributors": [],
+	"tags": [
+		"data-management",
+		"git"
+	],
+	"sources": [
+		"acdh"
+	],
+	"license": "cc-by-4.0",
+	"table-of-contents": false,
+	"summary": {
+		"content": "Getting access to the data on GitLab is different on all three operating systems. This post shows how to use the code editor VS Code with its graphical user interface for working collaboratively in Git with Windows, Mac and Linux."
+	},
+	"content-type": "training-module",
+	"content": {
+		"type": "doc",
+		"content": [
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Introduction"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Getting access to the data on GitLab is different on all three operating systems. This post shows how to use the code editor VS Code with its graphical user interface for working collaboratively in Git with Windows, Mac and Linux."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Learning Outcomes"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "After completing this learning resource, you will be able to:"
+					}
+				]
+			},
+			{
+				"type": "bulletList",
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "use code editor VS Code for working collaboratively in Git with Windows, Mac and Linux"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "track changes in VS Code"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "clone and push a remote repository from the code editor"
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "callout",
+				"attrs": {
+					"kind": "note",
+					"content": {
+						"type": "doc",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Before you can start using a code editor to work with Git repositories, please make sure that you install the following prerequisites:"
+									}
+								]
+							},
+							{
+								"type": "orderedList",
+								"attrs": {
+									"start": 1
+								},
+								"content": [
+									{
+										"type": "listItem",
+										"content": [
+											{
+												"type": "paragraph",
+												"content": [
+													{
+														"type": "text",
+														"text": "Git ("
+													},
+													{
+														"type": "text",
+														"text": "Git for Windows",
+														"marks": [
+															{
+																"type": "link",
+																"attrs": {
+																	"href": "https://gitforwindows.org"
+																}
+															}
+														]
+													},
+													{
+														"type": "text",
+														"text": ", for other OS see the respective documentation)"
+													}
+												]
+											}
+										]
+									},
+									{
+										"type": "listItem",
+										"content": [
+											{
+												"type": "paragraph",
+												"content": [
+													{
+														"type": "text",
+														"text": "Visual Studio Code",
+														"marks": [
+															{
+																"type": "link",
+																"attrs": {
+																	"href": "https://code.visualstudio.com/"
+																}
+															}
+														]
+													}
+												]
+											}
+										]
+									}
+								]
+							}
+						]
+					}
+				}
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Starting our Editor with Add-Ons: Visual Studio Code"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "VS Code is an example for code editors. Using the command line or terminal instead has the same results. However, in a code editor, you can work in a graphical user interface."
+					}
+				]
+			},
+			{
+				"type": "tabs",
+				"attrs": {
+					"tabs": [
+						{
+							"title": "Windows",
+							"content": {
+								"type": "doc",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "inlineImage",
+												"attrs": {
+													"image": "git-vs-code-vscode-first-start-windows"
+												}
+											}
+										]
+									}
+								]
+							}
+						},
+						{
+							"title": "MacOS",
+							"content": {
+								"type": "doc",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "inlineImage",
+												"attrs": {
+													"image": "git-vs-code-vscode-first-start-macos"
+												}
+											}
+										]
+									}
+								]
+							}
+						},
+						{
+							"title": "Linux",
+							"content": {
+								"type": "doc",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "TBD"
+											}
+										]
+									}
+								]
+							}
+						}
+					]
+				}
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 3
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Working with Git in the Editor"
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 4
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Cloning a Repository and Getting Data"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "For example we want to clone "
+					},
+					{
+						"type": "text",
+						"text": "teapot",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " from "
+					},
+					{
+						"type": "text",
+						"text": "https://github.com/acdh-oeaw/howto_trainingmaterials",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://github.com/acdh-oeaw/howto_trainingmaterials"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ". The data at this location, in this repository, is marked as public. So you do not need to log into the Oeaw GitHub, but you need to be logged into your GitHub account that you set up to see the contents."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "On the top right there is a "
+					},
+					{
+						"type": "text",
+						"text": "Clone",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " button which, when clicked, gives you two options "
+					},
+					{
+						"type": "text",
+						"text": "HTTPS",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " and "
+					},
+					{
+						"type": "text",
+						"text": "GitHub CLI",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ". We need the HTTPS option. On the right there is a copy to the clipboard button we can use."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "inlineImage",
+						"attrs": {
+							"image": "git-vs-code-github-clone-repo"
+						}
+					}
+				]
+			},
+			{
+				"type": "callout",
+				"attrs": {
+					"kind": "note",
+					"content": {
+						"type": "doc",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Getting access to the data on "
+									},
+									{
+										"type": "text",
+										"text": "https://github.com/acdh-oeaw",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "https://github.com/acdh-oeaw"
+												}
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " is different on all three operating systems."
+									}
+								]
+							},
+							{
+								"type": "tabs",
+								"attrs": {
+									"tabs": [
+										{
+											"title": "Windows",
+											"content": {
+												"type": "doc",
+												"content": [
+													{
+														"type": "paragraph",
+														"content": [
+															{
+																"type": "text",
+																"text": "You can paste the "
+															},
+															{
+																"type": "text",
+																"text": "https://...",
+																"marks": [
+																	{
+																		"type": "code"
+																	}
+																]
+															},
+															{
+																"type": "text",
+																"text": " of any Git repository from a server in the text field that appears when we click "
+															},
+															{
+																"type": "text",
+																"text": "Clone Git repository...",
+																"marks": [
+																	{
+																		"type": "code"
+																	}
+																]
+															},
+															{
+																"type": "text",
+																"text": " on the start screen of Visual Studio Code."
+															}
+														]
+													},
+													{
+														"type": "paragraph",
+														"content": [
+															{
+																"type": "inlineImage",
+																"attrs": {
+																	"image": "git-vs-code-githubrepo-clone-from-url"
+																}
+															}
+														]
+													},
+													{
+														"type": "paragraph",
+														"content": [
+															{
+																"type": "text",
+																"text": "After you hit enter a dialog appears asking you where to store the contents of the repository locally:"
+															}
+														]
+													},
+													{
+														"type": "paragraph",
+														"content": [
+															{
+																"type": "inlineImage",
+																"attrs": {
+																	"image": "git-vs-code-clone-select-folder-windows"
+																}
+															}
+														]
+													}
+												]
+											}
+										},
+										{
+											"title": "MacOS",
+											"content": {
+												"type": "doc",
+												"content": [
+													{
+														"type": "paragraph",
+														"content": [
+															{
+																"type": "text",
+																"text": "You can paste the "
+															},
+															{
+																"type": "text",
+																"text": "https://...",
+																"marks": [
+																	{
+																		"type": "code"
+																	}
+																]
+															},
+															{
+																"type": "text",
+																"text": " of any Git repository from a server in the text field that appears when we click "
+															},
+															{
+																"type": "text",
+																"text": "Clone Git repository...",
+																"marks": [
+																	{
+																		"type": "code"
+																	}
+																]
+															},
+															{
+																"type": "text",
+																"text": " on the start screen of Visual Studio Code:"
+															}
+														]
+													},
+													{
+														"type": "paragraph",
+														"content": [
+															{
+																"type": "inlineImage",
+																"attrs": {
+																	"image": "git-vs-code-vscode-getting-started-macos"
+																}
+															}
+														]
+													},
+													{
+														"type": "paragraph",
+														"content": [
+															{
+																"type": "text",
+																"text": "On MacOS Visual Studio Code asks us for our username and password when we try to clone the repository the first time."
+															}
+														]
+													},
+													{
+														"type": "paragraph",
+														"content": [
+															{
+																"type": "inlineImage",
+																"attrs": {
+																	"image": "git-vs-code-username-password-macos"
+																}
+															}
+														]
+													},
+													{
+														"type": "paragraph",
+														"content": [
+															{
+																"type": "text",
+																"text": "These are passed to Git and Git saves them in the \"keychain\" which also for example "
+															},
+															{
+																"type": "text",
+																"text": "Safari",
+																"marks": [
+																	{
+																		"type": "italic"
+																	}
+																]
+															},
+															{
+																"type": "text",
+																"text": " uses to save credentials."
+															}
+														]
+													}
+												]
+											}
+										},
+										{
+											"title": "Linux",
+											"content": {
+												"type": "doc",
+												"content": [
+													{
+														"type": "paragraph",
+														"content": [
+															{
+																"type": "text",
+																"text": "On Linux Visual Studio Code asks us for our username and password when we try to clone the repository for the first time."
+															}
+														]
+													},
+													{
+														"type": "paragraph",
+														"content": [
+															{
+																"type": "text",
+																"text": "If git-credential-libsecret is installed the username and password will be stored and Visual Studio Code will not ask us in the future. If it is not installed we have to type the password again next time we interact with the repository on the gilab server."
+															}
+														]
+													}
+												]
+											}
+										}
+									]
+								}
+							}
+						]
+					}
+				}
+			},
+			{
+				"type": "callout",
+				"attrs": {
+					"kind": "tip",
+					"content": {
+						"type": "doc",
+						"content": [
+							{
+								"type": "tabs",
+								"attrs": {
+									"tabs": [
+										{
+											"title": "Public repository",
+											"content": {
+												"type": "doc",
+												"content": [
+													{
+														"type": "paragraph",
+														"content": [
+															{
+																"type": "text",
+																"text": "For our public training materials repository like any other public repository this is all you need to do."
+															}
+														]
+													}
+												]
+											}
+										},
+										{
+											"title": "Private repository",
+											"content": {
+												"type": "doc",
+												"content": [
+													{
+														"type": "tabs",
+														"attrs": {
+															"tabs": [
+																{
+																	"title": "Windows",
+																	"content": {
+																		"type": "doc",
+																		"content": [
+																			{
+																				"type": "paragraph",
+																				"content": [
+																					{
+																						"type": "text",
+																						"text": "If you happen to work with a private GitHub repository you will need to authenticate."
+																					}
+																				]
+																			},
+																			{
+																				"type": "paragraph",
+																				"content": [
+																					{
+																						"type": "text",
+																						"text": "The very first time for each web site like GitLab and GitHub in Windows, a dialog will open that asks us for user name and password."
+																					}
+																				]
+																			},
+																			{
+																				"type": "paragraph",
+																				"content": [
+																					{
+																						"type": "inlineImage",
+																						"attrs": {
+																							"image": "git-vs-code-credentials-dialog-windows"
+																						}
+																					}
+																				]
+																			},
+																			{
+																				"type": "paragraph",
+																				"content": [
+																					{
+																						"type": "text",
+																						"text": "We recommend to "
+																					},
+																					{
+																						"type": "text",
+																						"text": "Sign in with your browser",
+																						"marks": [
+																							{
+																								"type": "code"
+																							}
+																						]
+																					},
+																					{
+																						"type": "text",
+																						"text": ". A browser window will open for you to log in to GitHub. Once you're successfully authenticated, you can close the browser window."
+																					}
+																				]
+																			},
+																			{
+																				"type": "paragraph",
+																				"content": [
+																					{
+																						"type": "inlineImage",
+																						"attrs": {
+																							"image": "git-vs-code-authentication-successful-browser-github"
+																						}
+																					}
+																				]
+																			}
+																		]
+																	}
+																},
+																{
+																	"title": "MacOS",
+																	"content": {
+																		"type": "doc",
+																		"content": [
+																			{
+																				"type": "paragraph",
+																				"content": [
+																					{
+																						"type": "text",
+																						"text": "If you happen to work with a private GitHub repository you will need to authenticate. Visual Studio Code will ask you if you want to sign in with GitHub:"
+																					}
+																				]
+																			},
+																			{
+																				"type": "paragraph",
+																				"content": [
+																					{
+																						"type": "inlineImage",
+																						"attrs": {
+																							"image": "git-vs-code-sign-in-using-github-macos"
+																						}
+																					}
+																				]
+																			},
+																			{
+																				"type": "paragraph",
+																				"content": [
+																					{
+																						"type": "text",
+																						"text": "This will open a dialog screen on GitHub.com:"
+																					}
+																				]
+																			},
+																			{
+																				"type": "paragraph",
+																				"content": [
+																					{
+																						"type": "inlineImage",
+																						"attrs": {
+																							"image": "git-vs-code-github-dialog-authorize"
+																						}
+																					}
+																				]
+																			},
+																			{
+																				"type": "paragraph",
+																				"content": [
+																					{
+																						"type": "text",
+																						"text": "After providing your password the browser asks if it may communicate with Visual Studio Code. Please allow that:"
+																					}
+																				]
+																			},
+																			{
+																				"type": "paragraph",
+																				"content": [
+																					{
+																						"type": "inlineImage",
+																						"attrs": {
+																							"image": "git-vs-code-browser-allow-communicate-with-vscode"
+																						}
+																					}
+																				]
+																			},
+																			{
+																				"type": "paragraph",
+																				"content": [
+																					{
+																						"type": "text",
+																						"text": "And also Visual Studio Code asks if it may accept the message from the browser. Please allow that too:"
+																					}
+																				]
+																			},
+																			{
+																				"type": "paragraph",
+																				"content": [
+																					{
+																						"type": "inlineImage",
+																						"attrs": {
+																							"image": "git-vs-code-vscode-allow-receive-from-browser"
+																						}
+																					}
+																				]
+																			}
+																		]
+																	}
+																}
+															]
+														}
+													}
+												]
+											}
+										}
+									]
+								}
+							}
+						]
+					}
+				}
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "At the end there is a little dialog in the bottom right corner, click open there:"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "inlineImage",
+						"attrs": {
+							"image": "git-vs-code-open-cloned-project"
+						}
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Because Visual Studio Code is a development environment where developers can execute code they just downloaded from somewhere on the internet, Visual Studio Code asks if we trust the current repository. Therefore, choose to \"trust\" the repository that you downloaded from a team you know."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "inlineImage",
+						"attrs": {
+							"image": "git-vs-code-trust-authors-windows"
+						}
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "See our Git collaboration guide to learn more about "
+					},
+					{
+						"type": "text",
+						"text": "cloning a remote repository",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "entry:resources-hosted/git-collaboration#cloning-a-remote-repository"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": "."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 3
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Tracking Changes"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Git is very helpful in tracking changes in a project."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Git can record which changes, to which documents, have been made when, and by whom. It allows to keep a detailed revision history of a project, because it can "
+					},
+					{
+						"type": "text",
+						"text": "save snapshots",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " - the "
+					},
+					{
+						"type": "text",
+						"text": "commits",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " - of a project at specific points in time, thus being open to review any time in the future."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Version control allows to save versions of content, restore previous versions, and compare different versions. This is especially beneficial when working with multiple documents, and when working in teams of more than one (potentially working on the same document)."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Before uploading any changes, you want to track them locally. After cloning the howto_trainingmaterials, let's open the "
+					},
+					{
+						"type": "text",
+						"text": "teapot.txt",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " in Visual Studio Code. This is done while the uppermost icon on the left is selected (the two sheets, files)."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "We want to change something so we replace every "
+					},
+					{
+						"type": "text",
+						"text": "I",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " with "
+					},
+					{
+						"type": "text",
+						"text": "you",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " in the lyrics and add the line "
+					},
+					{
+						"type": "text",
+						"text": "You drink tea every day",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " at the end. Save this file version."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Now we can select the third mode from the top (three connected circles, the graph changes and branches make up in version control)."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "This only lists those files that we changed since we last made our changes permanent, committed (to) them. The "
+					},
+					{
+						"type": "text",
+						"text": "teapot.txt",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " is listed. If we click on it we get the following view:"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "inlineImage",
+						"attrs": {
+							"image": "git-vs-code-review-changes"
+						}
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "If we are not 100% sure about the changes we will now "
+					},
+					{
+						"type": "text",
+						"text": "stage",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ", that is prepare to be "
+					},
+					{
+						"type": "text",
+						"text": "committed",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ", we can open each file and see the differences per line. This might also give us a hint what we did if the last "
+					},
+					{
+						"type": "text",
+						"text": "commit",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " was a while back and we don't remember exactly why we changed the files."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 3
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Mark Content Changes to be Included in the Version History"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Let's tell Git that we are committed to our changes in the document "
+					},
+					{
+						"type": "text",
+						"text": "teapot.txt",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ":"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "inlineImage",
+						"attrs": {
+							"image": "git-vs-code-stage-change"
+						}
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "We put changes in the "
+					},
+					{
+						"type": "text",
+						"text": "staging area",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ", before we commit."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "inlineImage",
+						"attrs": {
+							"image": "git-vs-code-staged-change"
+						}
+					}
+				]
+			},
+			{
+				"type": "callout",
+				"attrs": {
+					"kind": "note",
+					"title": "Adding multiple files",
+					"content": {
+						"type": "doc",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "We can add multiple files by selecting the names as usual using shift or ctrl or command and then hit the "
+									},
+									{
+										"type": "text",
+										"text": "+",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": "."
+									}
+								]
+							}
+						]
+					}
+				}
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "See our Git version control via command line guide to learn more about "
+					},
+					{
+						"type": "text",
+						"text": "adding files",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "entry:resources-hosted/git-version-control-via-command-line#mark-content-changes-to-be-included-in-the-version-history"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": "."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 3
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Bundle Changes into Meaningful Chunks and commit to Them"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Including content changes in Git's version history involves a two-step process. First, related changes are added to create semantically meaningful units of changes. These changes wait in the staging area but it needs an extra step to propagate these changes and feed them into the documents. Keep that in mind."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "When all related changes have been added to the \"staging area\", we can save them together as a current snapshot of our data, a "
+					},
+					{
+						"type": "text",
+						"text": "commit",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ", with a "
+					},
+					{
+						"type": "text",
+						"text": "commit message",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " that briefly describes "
+					},
+					{
+						"type": "text",
+						"text": "why",
+						"marks": [
+							{
+								"type": "italic"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " changes were made. This makes it easier to understand them later when viewing the version history. "
+					},
+					{
+						"type": "text",
+						"text": "Committing",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " means permanently recording a snapshot of contents at a specific point in time. In VS Code you use the "
+					},
+					{
+						"type": "text",
+						"text": "commit",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " button."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "inlineImage",
+						"attrs": {
+							"image": "git-vs-code-commit-message-and-commit-button"
+						}
+					}
+				]
+			},
+			{
+				"type": "callout",
+				"attrs": {
+					"kind": "note",
+					"title": "Commit messages",
+					"content": {
+						"type": "doc",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Whether on the command line or in an editor, choose to write meaningful commit messages. This helps your work process when revisiting your changes."
+									}
+								]
+							}
+						]
+					}
+				}
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 4
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "The Very First Commit Error"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "If you are on a new machine and/or just installed Git you will get an error. Here is how it looks:"
+					}
+				]
+			},
+			{
+				"type": "tabs",
+				"attrs": {
+					"tabs": [
+						{
+							"title": "Windows",
+							"content": {
+								"type": "doc",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "inlineImage",
+												"attrs": {
+													"image": "git-vs-code-first-commit-error-windows"
+												}
+											}
+										]
+									}
+								]
+							}
+						},
+						{
+							"title": "MacOS",
+							"content": {
+								"type": "doc",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "inlineImage",
+												"attrs": {
+													"image": "git-vs-code-first-commit-error-macos"
+												}
+											}
+										]
+									}
+								]
+							}
+						},
+						{
+							"title": "Linux",
+							"content": {
+								"type": "doc",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "TBD"
+											}
+										]
+									}
+								]
+							}
+						}
+					]
+				}
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Whether you use "
+					},
+					{
+						"type": "text",
+						"text": "Learn More",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " or "
+					},
+					{
+						"type": "text",
+						"text": "Open Git log",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ", you will eventually see that Git just wants to know who commits here. We suggest to use "
+					},
+					{
+						"type": "text",
+						"text": "Open Git log",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " which shows a new set of controls at the bottom right."
+					}
+				]
+			},
+			{
+				"type": "callout",
+				"attrs": {
+					"kind": "note",
+					"title": "The tell me who you are - message",
+					"content": {
+						"type": "doc",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "inlineImage",
+										"attrs": {
+											"image": "git-vs-code-scroll-up-to-see-tip"
+										}
+									}
+								]
+							},
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Text for copying:"
+									}
+								]
+							},
+							{
+								"type": "codeBlock",
+								"attrs": {
+									"language": "text"
+								},
+								"content": [
+									{
+										"type": "text",
+										"text": "*** Please tell me who you are.\n\nRun\n\n  git config --global user.email \"you@example.com\"\n  git config --global user.name \"Your Name\"\n\nto set your account's default identity."
+									}
+								]
+							}
+						]
+					}
+				}
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "There is no graphical interface for this one time configuration. You need to copy the two suggested "
+					},
+					{
+						"type": "text",
+						"text": "git config",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " commands and fill in your own details and execute them in a terminal. Create a new text file with "
+					},
+					{
+						"type": "text",
+						"text": "File",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": "->"
+					},
+					{
+						"type": "text",
+						"text": "New text file",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ", copy the above lines starting with "
+					},
+					{
+						"type": "text",
+						"text": "git config",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " and fill in your information. Use the Visual Studio Code tab "
+					},
+					{
+						"type": "text",
+						"text": "Terminal",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " at the bottom. Alternatively you can select \"Terminal\" and \"New Terminal\" from the menu bar."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "inlineImage",
+						"attrs": {
+							"image": "git-vs-code-menu-bar-terminal"
+						}
+					}
+				]
+			},
+			{
+				"type": "callout",
+				"attrs": {
+					"kind": "note",
+					"title": "Unfortunately this differs again between the three operating systems",
+					"content": {
+						"type": "doc",
+						"content": [
+							{
+								"type": "tabs",
+								"attrs": {
+									"tabs": [
+										{
+											"title": "Windows",
+											"content": {
+												"type": "doc",
+												"content": [
+													{
+														"type": "heading",
+														"attrs": {
+															"level": 3
+														},
+														"content": [
+															{
+																"type": "text",
+																"text": "Windows"
+															}
+														]
+													},
+													{
+														"type": "paragraph",
+														"content": [
+															{
+																"type": "text",
+																"text": "Unfortunately when you click on \"Terminal\" now you get a terminal that does not know "
+															},
+															{
+																"type": "text",
+																"text": "git",
+																"marks": [
+																	{
+																		"type": "code"
+																	}
+																]
+															},
+															{
+																"type": "text",
+																"text": " (yet). If you want to set your e-mail and name you need to click on the "
+															},
+															{
+																"type": "text",
+																"text": "V",
+																"marks": [
+																	{
+																		"type": "code"
+																	}
+																]
+															},
+															{
+																"type": "text",
+																"text": " next to the "
+															},
+															{
+																"type": "text",
+																"text": "+",
+																"marks": [
+																	{
+																		"type": "code"
+																	}
+																]
+															},
+															{
+																"type": "text",
+																"text": " next to "
+															},
+															{
+																"type": "text",
+																"text": "powershell",
+																"marks": [
+																	{
+																		"type": "code"
+																	}
+																]
+															},
+															{
+																"type": "text",
+																"text": ". This will open a "
+															},
+															{
+																"type": "text",
+																"text": "Git bash",
+																"marks": [
+																	{
+																		"type": "code"
+																	}
+																]
+															},
+															{
+																"type": "text",
+																"text": "."
+															}
+														]
+													},
+													{
+														"type": "paragraph",
+														"content": [
+															{
+																"type": "inlineImage",
+																"attrs": {
+																	"image": "git-vs-code-windows-open-git-bash"
+																}
+															}
+														]
+													}
+												]
+											}
+										},
+										{
+											"title": "MacOS",
+											"content": {
+												"type": "doc",
+												"content": [
+													{
+														"type": "heading",
+														"attrs": {
+															"level": 3
+														},
+														"content": [
+															{
+																"type": "text",
+																"text": "MacOS"
+															}
+														]
+													},
+													{
+														"type": "paragraph",
+														"content": [
+															{
+																"type": "text",
+																"text": "Only on MacOS as a first time user you are asked to configure your shell a little. You can either skip that or maybe look at the defaults and use them. The keys you need to type are listed."
+															}
+														]
+													},
+													{
+														"type": "paragraph",
+														"content": [
+															{
+																"type": "inlineImage",
+																"attrs": {
+																	"image": "git-vs-code-first-time-terminal-macos"
+																}
+															}
+														]
+													}
+												]
+											}
+										},
+										{
+											"title": "Linux",
+											"content": {
+												"type": "doc",
+												"content": [
+													{
+														"type": "heading",
+														"attrs": {
+															"level": 3
+														},
+														"content": [
+															{
+																"type": "text",
+																"text": "Linux"
+															}
+														]
+													},
+													{
+														"type": "paragraph",
+														"content": [
+															{
+																"type": "text",
+																"text": "This is the only OS where you can just type the two commands."
+															}
+														]
+													}
+												]
+											}
+										}
+									]
+								}
+							}
+						]
+					}
+				}
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "See our Git version control via command line guide to learn more about "
+					},
+					{
+						"type": "text",
+						"text": "bundle changes into meaningful chunks and commit to them",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "entry:resources-hosted/git-version-control-via-command-line#bundle-changes-into-meaningful-chunks"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": "."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 3
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Keeping repositories in sync: fetch, pull, push"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "To get our changes to the server, so other people in our team can fetch them to review or amend them, we now "
+					},
+					{
+						"type": "text",
+						"text": "push",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " what we "
+					},
+					{
+						"type": "text",
+						"text": "committed",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " on our machine to the server."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "inlineImage",
+						"attrs": {
+							"image": "git-vs-code-push"
+						}
+					}
+				]
+			},
+			{
+				"type": "callout",
+				"attrs": {
+					"kind": "note",
+					"content": {
+						"type": "doc",
+						"content": [
+							{
+								"type": "tabs",
+								"attrs": {
+									"tabs": [
+										{
+											"title": "Windows",
+											"content": {
+												"type": "doc",
+												"content": [
+													{
+														"type": "paragraph",
+														"content": [
+															{
+																"type": "text",
+																"text": "When you push your first commit, GitHub will ask you to authenticate."
+															}
+														]
+													},
+													{
+														"type": "paragraph",
+														"content": [
+															{
+																"type": "inlineImage",
+																"attrs": {
+																	"image": "git-vs-code-credentials-dialog-windows"
+																}
+															}
+														]
+													},
+													{
+														"type": "paragraph",
+														"content": [
+															{
+																"type": "text",
+																"text": "We recommend to "
+															},
+															{
+																"type": "text",
+																"text": "Sign in with your browser",
+																"marks": [
+																	{
+																		"type": "code"
+																	}
+																]
+															},
+															{
+																"type": "text",
+																"text": ". A browser window will open for you to log in to GitHub. Once you're successfully authenticated, you can close the browser window."
+															}
+														]
+													},
+													{
+														"type": "paragraph",
+														"content": [
+															{
+																"type": "inlineImage",
+																"attrs": {
+																	"image": "git-vs-code-authentication-successful-browser-github"
+																}
+															}
+														]
+													}
+												]
+											}
+										},
+										{
+											"title": "MacOS",
+											"content": {
+												"type": "doc",
+												"content": [
+													{
+														"type": "paragraph",
+														"content": [
+															{
+																"type": "text",
+																"text": "When you push your first commit, Visual Studio Code will ask you if you want to sign in with GitHub:"
+															}
+														]
+													},
+													{
+														"type": "paragraph",
+														"content": [
+															{
+																"type": "inlineImage",
+																"attrs": {
+																	"image": "git-vs-code-sign-in-using-github-macos"
+																}
+															}
+														]
+													},
+													{
+														"type": "paragraph",
+														"content": [
+															{
+																"type": "text",
+																"text": "This will open a dialog screen on GitHub.com:"
+															}
+														]
+													},
+													{
+														"type": "paragraph",
+														"content": [
+															{
+																"type": "inlineImage",
+																"attrs": {
+																	"image": "git-vs-code-github-dialog-authorize"
+																}
+															}
+														]
+													},
+													{
+														"type": "paragraph",
+														"content": [
+															{
+																"type": "text",
+																"text": "After providing your password the browser asks if it may communicate with Visual Studio Code. Please allow that:"
+															}
+														]
+													},
+													{
+														"type": "paragraph",
+														"content": [
+															{
+																"type": "inlineImage",
+																"attrs": {
+																	"image": "git-vs-code-browser-allow-communicate-with-vscode"
+																}
+															}
+														]
+													},
+													{
+														"type": "paragraph",
+														"content": [
+															{
+																"type": "text",
+																"text": "And also Visual Studio Code asks if it may accept the message from the browser. Please allow that too:"
+															}
+														]
+													},
+													{
+														"type": "paragraph",
+														"content": [
+															{
+																"type": "inlineImage",
+																"attrs": {
+																	"image": "git-vs-code-vscode-allow-receive-from-browser"
+																}
+															}
+														]
+													}
+												]
+											}
+										}
+									]
+								}
+							}
+						]
+					}
+				}
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "The opposite action is to "
+					},
+					{
+						"type": "text",
+						"text": "pull",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " from the server. This means getting all the changes accumulated there and integrating them (merging them with our local changes if any) in the files we see locally."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "If we just want to download all change not integrating them at the same time we "
+					},
+					{
+						"type": "text",
+						"text": "fetch",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " from the server."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 3
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Merging and Conflict Resolution"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "What happens if two people edit the same file? Well it depends:"
+					}
+				]
+			},
+			{
+				"type": "orderedList",
+				"attrs": {
+					"start": 1
+				},
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "If two people edit different lines in the file, then the changes can be "
+									},
+									{
+										"type": "text",
+										"text": "merged",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " automatically. That is a good solution in most cases and it saves a lot of time."
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "If two people edit the same line, then there is a "
+									},
+									{
+										"type": "text",
+										"text": "conflict",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " that needs to be "
+									},
+									{
+										"type": "text",
+										"text": "resolved.",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Conflicts are marked with these distinct lines:"
+					}
+				]
+			},
+			{
+				"type": "codeBlock",
+				"attrs": {
+					"language": "bash"
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "<<<<<<<< ...\nOne change\n--------\nThe other change\n>>>>>>>> ..."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Note that Visual Studio Code provides us with a few controls we can click to resolve the conflict."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "inlineImage",
+						"attrs": {
+							"image": "git-vs-code-conflicting-edits"
+						}
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "We now can decide which is the better change (or use both if applicable). Visual Studio Code shows you different options in a three-way-editor:"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "inlineImage",
+						"attrs": {
+							"image": "git-vs-code-accept-current-change"
+						}
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "And for example, accept the incoming change."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "inlineImage",
+						"attrs": {
+							"image": "git-vs-code-incorporate-incoming-change"
+						}
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "And after resolving "
+					},
+					{
+						"type": "text",
+						"text": "all",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " the conflicts we do a "
+					},
+					{
+						"type": "text",
+						"text": "merge commit",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " (the text is there automatically)."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "inlineImage",
+						"attrs": {
+							"image": "git-vs-code-commit-merge-to-resolve"
+						}
+					}
+				]
+			},
+			{
+				"type": "callout",
+				"attrs": {
+					"kind": "caution",
+					"title": "Resolve all conflicts",
+					"content": {
+						"type": "doc",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Never",
+										"marks": [
+											{
+												"type": "bold"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " commit before resolving all conflicts, removing all conflict markers. You will make the maker lines permanent. They are made like this to break any programming language and XML."
+									}
+								]
+							}
+						]
+					}
+				}
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 3
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Training Task"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Open your code editor. Clone the repository "
+					},
+					{
+						"type": "text",
+						"text": "https://github.com/acdh-oeaw/howto_trainingmaterials",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://github.com/acdh-oeaw/howto_trainingmaterials"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " to your local work station. We used it in the "
+					},
+					{
+						"type": "text",
+						"text": "Git collaboration",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " - resource too."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Inspect the repository by checking its status, and "
+					},
+					{
+						"type": "text",
+						"text": "pull",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " all changes that have been created in the meantime. If you do this exercise on your own, there might be no changes - still, it's best practice to pull regularly."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Navigate to the test-file.mdx and open it. In it, you will find several sentences talking about "
+					},
+					{
+						"type": "text",
+						"text": "a particular breed",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " of dogs. Replace the current breed with another of your choosing and move all those new sentences to the very end of the document. Save your actions and commit them with a meaningful message."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Perform "
+					},
+					{
+						"type": "text",
+						"text": "git push",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": "."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Conclusion"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "VS Code provides a user-friendly interface for collaborating with Git across Windows, Mac, and Linux. By using this code editor, you can easily track changes, clone repositories, and push updates, streamlining the workflow for cross-platform collaboration. This makes managing version control accessible and efficient, enhancing teamwork and productivity in any development environment."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "End note"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "This resource was originally published to the ACDH-CH 'HowTo' internal training platform on 5th November 2023. The publication date of this present resource reflects the date it was migrated to DARIAH-Campus."
+					}
+				]
+			}
+		]
+	},
+	"translations": [],
+	"dariah-national-consortia": [
+		"at"
+	],
+	"dariah-working-groups": [],
+	"doi": "https://hdl.handle.net/21.11159/019595c5-18ef-736f-b04a-eb541c2c7d38"
+}

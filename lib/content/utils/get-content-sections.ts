@@ -1,4 +1,4 @@
-import type { ContentSection } from "#/lib/content/mdx/with-content-sections.ts";
+import type { RichTextSection } from "#/lib/content/rich-text/types.ts";
 
 export interface ContentSectionLink {
 	id: string;
@@ -10,9 +10,9 @@ export interface ContentSectionLink {
  * or hand-edited link still displays the document instead of a not-found page.
  */
 export function getCurrentContentSection(
-	sections: Array<ContentSection>,
+	sections: Array<RichTextSection>,
 	id: string | undefined,
-): ContentSection | null {
+): RichTextSection | null {
 	if (sections.length <= 1) {
 		return null;
 	}
@@ -28,7 +28,7 @@ export function getCurrentContentSection(
  *
  * @see https://github.com/vercel/next.js/issues/92562
  */
-export function getContentSectionHref(href: string, sections: Array<ContentSection>, id: string): string {
+export function getContentSectionHref(href: string, sections: Array<RichTextSection>, id: string): string {
 	if (sections[0]?.id === id) {
 		return href;
 	}
@@ -37,17 +37,17 @@ export function getContentSectionHref(href: string, sections: Array<ContentSecti
 }
 
 /** Urls of all sections except the first, which is displayed at the document url itself. */
-export function getContentSectionHrefs(href: string, sections: Array<ContentSection>): Array<string> {
+export function getContentSectionHrefs(href: string, sections: Array<RichTextSection>): Array<string> {
 	return sections.slice(1).map((section) => getContentSectionHref(href, sections, section.id));
 }
 
 /** Values of the `[section]` route segment, i.e. identifiers of all sections except the first. */
-export function getContentSectionSegments(sections: Array<ContentSection>): Array<string> {
+export function getContentSectionSegments(sections: Array<RichTextSection>): Array<string> {
 	return sections.slice(1).map((section) => section.id);
 }
 
 /** Maps heading identifiers to the section they occur in, so table of contents entries can link across sections. */
-export function getHeadingSections(href: string, sections: Array<ContentSection>): Record<string, ContentSectionLink> {
+export function getHeadingSections(href: string, sections: Array<RichTextSection>): Record<string, ContentSectionLink> {
 	const headingSections: Record<string, ContentSectionLink> = {};
 
 	sections.forEach((section) => {

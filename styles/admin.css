@@ -1,0 +1,46 @@
+/* stylelint-disable color-no-hex */
+
+/**
+ * The cms brings its own styles, so this only adds what is needed for our own components in `app/(admin)`, and sets the
+ * colours and font which editors know from keystatic, which we used before.
+ */
+
+@layer theme, base, components, utilities;
+
+@import "tailwindcss/theme.css" layer(theme);
+@import "@acdh-oeaw/cms/admin/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+
+@source "../app/(admin)";
+
+:root {
+	--palette-primary: #3e63dd;
+	--cms-font-sans: "Inter", -apple-system, blinkmacsystemfont, "Segoe UI", "Roboto", sans-serif;
+	--radius: 0.5rem;
+	--bg: #fff;
+	--fg: #2c2c2c;
+	--card: #fff;
+	--card-fg: #2c2c2c;
+	--muted: #fafafa;
+	--muted-fg: #6e6e6e;
+	--accent: #f5f5f5;
+	--accent-fg: #2c2c2c;
+	--border: #e1e1e1;
+	--input: #cacaca;
+	--sidebar: #fafafa;
+	--sidebar-fg: #2c2c2c;
+	--sidebar-accent: #eaeaea;
+	--sidebar-border: #e1e1e1;
+}
+
+/**
+ * The loader of the cms is animated with `<animateTransform>`, which browsers only start when the document has finished
+ * loading, i.e. when the loader is already gone. The transform on the group disables that animation.
+ */
+[data-slot="loader"] > svg {
+	animation: spin 0.8333s steps(12) infinite;
+}
+
+[data-slot="loader"] > svg > g {
+	transform: rotate(0deg);
+}

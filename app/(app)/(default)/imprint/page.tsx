@@ -2,10 +2,9 @@ import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import type { ReactNode } from "react";
 
+import { RichText } from "#/components/content/rich-text.tsx";
 import { PageTitle } from "#/components/page-title.tsx";
 import { createClient } from "#/lib/content/create-client.ts";
-
-export const revalidate = 2592000; /** 30 days. */
 
 export async function generateMetadata(): Promise<Metadata> {
 	const t = await getTranslations("ImprintPage");
@@ -22,7 +21,7 @@ export default async function ImprintPage(): Promise<ReactNode> {
 
 	const client = await createClient();
 
-	const Content = (await client.singletons.legalNotice.get()).content;
+	const { content } = await client.singletons.legalNotice.get();
 
 	return (
 		<div className="mx-auto grid max-w-screen-lg content-start gap-y-24 px-4 py-8 inline-full xs:px-8 xs:py-16 md:py-24">
@@ -30,7 +29,7 @@ export default async function ImprintPage(): Promise<ReactNode> {
 				<PageTitle>{t("title")}</PageTitle>
 			</div>
 			<div className="prose">
-				<Content />
+				<RichText content={content} />
 			</div>
 		</div>
 	);

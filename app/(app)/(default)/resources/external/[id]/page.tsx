@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { Fragment, type ReactNode } from "react";
 
 import { Citation } from "#/components/citation.tsx";
+import { RichText } from "#/components/content/rich-text.tsx";
 import { CurriculaList } from "#/components/curricula-list.tsx";
 import { FloatingTableOfContents } from "#/components/floating-table-of-contents.tsx";
 import { PeopleList } from "#/components/people-list.tsx";
@@ -26,6 +27,15 @@ import { createFullUrl } from "#/lib/navigation/create-full-url.ts";
 import { pickRandom } from "#/lib/utils/pick-random.ts";
 
 interface ExternalResourcePageProps extends PageProps<"/resources/external/[id]"> {}
+
+/**
+ * The complete page must be prerendered. This also means that the server waits for pages it does not know, and responds
+ * with status 404, instead of sending the app shell with status 200 first.
+ */
+export const ensureStatic = "navigation";
+
+/** The app shell has no content. Links prefetch the complete page instead, see `components/link.tsx`. */
+export const instant = false;
 
 export async function generateStaticParams(): Promise<Array<Pick<Awaited<ExternalResourcePageProps["params"]>, "id">>> {
 	const ids = await client.collections.resourcesExternal.ids();
@@ -133,9 +143,8 @@ export default async function ExternalResourcePage(props: Readonly<ExternalResou
 		"is-translation": isTranslation,
 		version,
 	} = resource.metadata;
-	const Content = resource.content;
 	const tableOfContents = resource.tableOfContents;
-	const related = pickRandom(Array.from(resource.related), 4);
+	const related = await pickRandom(resource.id, Array.from(resource.related), 4);
 
 	async function getTranslationMetadata(id: string) {
 		const resource = await client.collections.resources.get(id);
@@ -309,7 +318,7 @@ export default async function ExternalResourcePage(props: Readonly<ExternalResou
 						translations={translations}
 					>
 						<div className="prose">
-							<Content />
+							<RichText content={resource.content} />
 						</div>
 					</Resource>
 					<div className="mx-auto mbs-12 flex flex-col gap-y-12 border-bs border-neutral-200 pbs-12 text-sm text-neutral-500 inline-full max-inline-(--size-content) xl:hidden">

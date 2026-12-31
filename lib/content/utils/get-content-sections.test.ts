@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest";
 
-import type { ContentSection } from "#/lib/content/mdx/with-content-sections.ts";
+import type { RichTextSection } from "#/lib/content/rich-text/types.ts";
 import { getHeadingSections, resolveContentSectionHref } from "#/lib/content/utils/get-content-sections.ts";
 
-const sections: Array<ContentSection> = [
+const sections: Array<RichTextSection> = [
 	{ id: "section-1", label: "First", headingIds: ["first"] },
 	{ id: "section-2", label: "Second", headingIds: ["second", "überblick"] },
 	{ id: "last", label: "Last", headingIds: ["last-heading"] },

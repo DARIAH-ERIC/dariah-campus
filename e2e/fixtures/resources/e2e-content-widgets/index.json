@@ -1,0 +1,1301 @@
+{
+	"title": "E2E Content Widgets",
+	"locale": "en",
+	"publication-date": "2026-08-20",
+	"version": "1.0.0",
+	"authors": ["siam-omar"],
+	"editors": [],
+	"contributors": [],
+	"tags": ["data-management"],
+	"sources": ["acdh"],
+	"license": "cc-by-4.0",
+	"table-of-contents": false,
+	"summary": {
+		"content": "Fixture resource for the end-to-end test suite. Copied into the content collection by `pnpm run e2e:fixtures:create`, and never committed, so it is not part of any real deployment."
+	},
+	"content-type": "training-module",
+	"content": {
+		"type": "doc",
+		"content": [
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Worksheet"
+					}
+				]
+			},
+			{
+				"type": "worksheet",
+				"attrs": {
+					"title": "Research data plan",
+					"description": {
+						"type": "doc",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Answers stay in this browser. See the "
+									},
+									{
+										"type": "text",
+										"text": "DARIAH website",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "https://www.dariah.eu"
+												}
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " for "
+									},
+									{
+										"type": "text",
+										"text": "more guidance",
+										"marks": [
+											{
+												"type": "bold"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": ":"
+									}
+								]
+							},
+							{
+								"type": "bulletList",
+								"content": [
+									{
+										"type": "listItem",
+										"content": [
+											{
+												"type": "paragraph",
+												"content": [
+													{
+														"type": "text",
+														"text": "Nothing is uploaded anywhere."
+													}
+												]
+											}
+										]
+									},
+									{
+										"type": "listItem",
+										"content": [
+											{
+												"type": "paragraph",
+												"content": [
+													{
+														"type": "text",
+														"text": "You can download the result as a document."
+													}
+												]
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					"sections": [
+						{
+							"title": "Data collection",
+							"description": {
+								"type": "doc",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Describe what you intend to collect."
+											}
+										]
+									}
+								]
+							},
+							"questions": [
+								{
+									"label": "Which data will you collect?",
+									"description": "Include formats and expected volume.",
+									"variant": "long",
+									"placeholder": "For example: interview transcripts"
+								},
+								{
+									"label": "Who owns the data?",
+									"variant": "short"
+								}
+							]
+						},
+						{
+							"title": "Data sharing",
+							"questions": [
+								{
+									"label": "Where will you deposit the data?",
+									"variant": "short"
+								}
+							]
+						}
+					]
+				}
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Worksheet with empty fields"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "The cms saves entries even when a required field was left empty, so an untitled worksheet, untitled sections, a question without a prompt and a section without questions all have to be survivable."
+					}
+				]
+			},
+			{
+				"type": "worksheet",
+				"attrs": {
+					"sections": [
+						{
+							"questions": [
+								{
+									"label": "Which sources did you consult?",
+									"variant": "short"
+								}
+							]
+						},
+						{
+							"questions": [
+								{
+									"label": "What would you do differently?",
+									"variant": "short"
+								}
+							]
+						}
+					]
+				}
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Quiz with an answer error message"
+					}
+				]
+			},
+			{
+				"type": "quiz",
+				"attrs": {
+					"questions": [
+						{
+							"id": "question-1",
+							"type": "choice",
+							"data": {
+								"variant": "multiple",
+								"question": {
+									"type": "doc",
+									"content": [
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "Which of these are version control systems?"
+												}
+											]
+										}
+									]
+								},
+								"answers": [
+									{
+										"kind": "correct",
+										"label": {
+											"type": "doc",
+											"content": [
+												{
+													"type": "paragraph",
+													"content": [
+														{
+															"type": "text",
+															"text": "Git"
+														}
+													]
+												}
+											]
+										}
+									},
+									{
+										"kind": "incorrect",
+										"label": {
+											"type": "doc",
+											"content": [
+												{
+													"type": "paragraph",
+													"content": [
+														{
+															"type": "text",
+															"text": "Markdown"
+														}
+													]
+												}
+											]
+										},
+										"errorMessage": {
+											"type": "doc",
+											"content": [
+												{
+													"type": "paragraph",
+													"content": [
+														{
+															"type": "text",
+															"text": "Markdown is a markup language, not a version control system."
+														}
+													]
+												}
+											]
+										}
+									},
+									{
+										"kind": "incorrect",
+										"label": {
+											"type": "doc",
+											"content": [
+												{
+													"type": "paragraph",
+													"content": [
+														{
+															"type": "text",
+															"text": "Zenodo"
+														}
+													]
+												}
+											]
+										}
+									}
+								]
+							}
+						}
+					]
+				}
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Quiz, fill in the blank"
+					}
+				]
+			},
+			{
+				"type": "quiz",
+				"attrs": {
+					"questions": [
+						{
+							"id": "section-2",
+							"type": "fillInTheBlank",
+							"data": {
+								"text": {
+									"type": "doc",
+									"content": [
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "Git stores every change as a "
+												},
+												{
+													"type": "blank",
+													"attrs": {
+														"answers": ["commit"]
+													}
+												},
+												{
+													"type": "text",
+													"text": ", and a named line of development is called a "
+												},
+												{
+													"type": "blank",
+													"attrs": {
+														"answers": ["branch", "branches"]
+													}
+												},
+												{
+													"type": "text",
+													"text": "."
+												}
+											]
+										}
+									]
+								},
+								"caseSensitive": false,
+								"validateOnBlur": false
+							}
+						}
+					]
+				}
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Quiz, drag the words"
+					}
+				]
+			},
+			{
+				"type": "quiz",
+				"attrs": {
+					"questions": [
+						{
+							"id": "section-3",
+							"type": "dragTheWords",
+							"data": {
+								"text": {
+									"type": "doc",
+									"content": [
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "You publish local changes with "
+												},
+												{
+													"type": "word",
+													"attrs": {
+														"answer": "push"
+													}
+												},
+												{
+													"type": "text",
+													"text": ", and integrate remote changes with "
+												},
+												{
+													"type": "word",
+													"attrs": {
+														"answer": "pull"
+													}
+												},
+												{
+													"type": "text",
+													"text": "."
+												}
+											]
+										}
+									]
+								},
+								"distractors": ["merge", "rebase"],
+								"instantFeedback": false
+							}
+						}
+					]
+				}
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Quiz, image drop zones"
+					}
+				]
+			},
+			{
+				"type": "quiz",
+				"attrs": {
+					"questions": [
+						{
+							"id": "section-4",
+							"type": "imageDropZones",
+							"data": {
+								"question": {
+									"type": "doc",
+									"content": [
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "Drag each description onto the "
+												},
+												{
+													"type": "text",
+													"text": "part of the church",
+													"marks": [
+														{
+															"type": "bold"
+														}
+													]
+												},
+												{
+													"type": "text",
+													"text": " it names."
+												}
+											]
+										}
+									]
+								},
+								"image": "e2e-content-widgets-annotated",
+								"alt": "A plan of a church",
+								"zones": [
+									{
+										"label": "Nave",
+										"items": ["Long central hall"],
+										"shape": "rectangle",
+										"x": 5,
+										"y": 10,
+										"width": 40,
+										"height": 30,
+										"explanation": {
+											"type": "doc",
+											"content": [
+												{
+													"type": "paragraph",
+													"content": [
+														{
+															"type": "text",
+															"text": "The hall the congregation sits in, running the length of the building."
+														}
+													]
+												}
+											]
+										}
+									},
+									{
+										"label": "Apse",
+										"items": ["Semicircular recess", "East end"],
+										"shape": "ellipse",
+										"x": 55,
+										"y": 55,
+										"width": 40,
+										"height": 30
+									}
+								],
+								"distractors": ["Cloister"],
+								"instantFeedback": false
+							}
+						}
+					]
+				}
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Quiz, image drop zones with instant feedback"
+					}
+				]
+			},
+			{
+				"type": "quiz",
+				"attrs": {
+					"questions": [
+						{
+							"id": "section-5",
+							"type": "imageDropZones",
+							"data": {
+								"image": "e2e-content-widgets-annotated",
+								"alt": "A plan of a church",
+								"zones": [
+									{
+										"label": "Primary sources",
+										"items": ["Charter"],
+										"shape": "rectangle",
+										"x": 5,
+										"y": 10,
+										"width": 40,
+										"height": 30
+									},
+									{
+										"label": "Secondary sources",
+										"items": ["Monograph"],
+										"shape": "rectangle",
+										"x": 55,
+										"y": 55,
+										"width": 40,
+										"height": 30
+									}
+								],
+								"distractors": [],
+								"instantFeedback": true
+							}
+						}
+					]
+				}
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Quiz, matching"
+					}
+				]
+			},
+			{
+				"type": "quiz",
+				"attrs": {
+					"questions": [
+						{
+							"id": "section-6",
+							"type": "matching",
+							"data": {
+								"question": {
+									"type": "doc",
+									"content": [
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "Sort each "
+												},
+												{
+													"type": "text",
+													"text": "tool",
+													"marks": [
+														{
+															"type": "bold"
+														}
+													]
+												},
+												{
+													"type": "text",
+													"text": " into its category."
+												}
+											]
+										}
+									]
+								},
+								"zones": [
+									{
+										"label": "Version control",
+										"items": ["Git"],
+										"explanation": {
+											"type": "doc",
+											"content": [
+												{
+													"type": "paragraph",
+													"content": [
+														{
+															"type": "text",
+															"text": "Tracks every change to a set of files."
+														}
+													]
+												}
+											]
+										}
+									},
+									{
+										"label": "Repository hosting",
+										"items": ["GitHub", "GitLab"]
+									}
+								],
+								"distractors": ["Cloister"],
+								"orderedZones": false,
+								"instantFeedback": false
+							}
+						}
+					]
+				}
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Quiz, matching with ordered zones"
+					}
+				]
+			},
+			{
+				"type": "quiz",
+				"attrs": {
+					"questions": [
+						{
+							"id": "section-7",
+							"type": "matching",
+							"data": {
+								"zones": [
+									{
+										"label": "Access the Cloud",
+										"items": ["Single Entry Point"],
+										"explanation": {
+											"type": "doc",
+											"content": [
+												{
+													"type": "paragraph",
+													"content": [
+														{
+															"type": "text",
+															"text": "Everything starts at the single entry point."
+														}
+													]
+												}
+											]
+										}
+									},
+									{
+										"label": "Prepare the collection",
+										"items": ["Collection Ingestion Tool"]
+									},
+									{
+										"label": "Connect to related heritage",
+										"items": ["Knowledge Graph"]
+									}
+								],
+								"distractors": ["Metadata broker"],
+								"orderedZones": true,
+								"instantFeedback": false
+							}
+						}
+					]
+				}
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Quiz, matching with instant feedback"
+					}
+				]
+			},
+			{
+				"type": "quiz",
+				"attrs": {
+					"questions": [
+						{
+							"id": "section-8",
+							"type": "matching",
+							"data": {
+								"zones": [
+									{
+										"label": "Manuscripts",
+										"items": ["Codex"]
+									},
+									{
+										"label": "Printed books",
+										"items": ["Incunable"]
+									}
+								],
+								"distractors": [],
+								"orderedZones": false,
+								"instantFeedback": true
+							}
+						}
+					]
+				}
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Quiz, ordering"
+					}
+				]
+			},
+			{
+				"type": "quiz",
+				"attrs": {
+					"questions": [
+						{
+							"id": "section-9",
+							"type": "ordering",
+							"data": {
+								"question": {
+									"type": "doc",
+									"content": [
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "Put the steps of a "
+												},
+												{
+													"type": "text",
+													"text": "Git workflow",
+													"marks": [
+														{
+															"type": "bold"
+														}
+													]
+												},
+												{
+													"type": "text",
+													"text": " in order."
+												}
+											]
+										}
+									]
+								},
+								"items": [
+									{
+										"label": "Clone the repository",
+										"explanation": {
+											"type": "doc",
+											"content": [
+												{
+													"type": "paragraph",
+													"content": [
+														{
+															"type": "text",
+															"text": "A local copy is the starting point for every change."
+														}
+													]
+												}
+											]
+										}
+									},
+									{
+										"label": "Commit a change"
+									},
+									{
+										"label": "Push to the remote"
+									}
+								],
+								"instantFeedback": false
+							}
+						}
+					]
+				}
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Quiz, ordering with instant feedback"
+					}
+				]
+			},
+			{
+				"type": "quiz",
+				"attrs": {
+					"questions": [
+						{
+							"id": "section-10",
+							"type": "ordering",
+							"data": {
+								"items": [
+									{
+										"label": "Transcribe"
+									},
+									{
+										"label": "Annotate"
+									},
+									{
+										"label": "Publish"
+									}
+								],
+								"instantFeedback": true
+							}
+						}
+					]
+				}
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Carousel"
+					}
+				]
+			},
+			{
+				"type": "carousel",
+				"attrs": {
+					"label": "Fixture slides",
+					"slides": [
+						{
+							"image": "e2e-content-widgets-layer-1",
+							"alt": "First slide",
+							"caption": {
+								"type": "doc",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Caption of the first slide"
+											}
+										]
+									}
+								]
+							}
+						},
+						{
+							"image": "e2e-content-widgets-layer-2",
+							"alt": "Second slide",
+							"caption": {
+								"type": "doc",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Caption of the second slide"
+											}
+										]
+									}
+								]
+							}
+						},
+						{
+							"image": "e2e-content-widgets-layer-3",
+							"alt": "Third slide",
+							"caption": {
+								"type": "doc",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Caption of the third slide"
+											}
+										]
+									}
+								]
+							}
+						}
+					],
+					"loop": false
+				}
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Image layers"
+					}
+				]
+			},
+			{
+				"type": "imageLayers",
+				"attrs": {
+					"label": "Excavation phases",
+					"layers": [
+						{
+							"image": "e2e-content-widgets-layer-1",
+							"alt": "Base layer",
+							"label": "Base"
+						},
+						{
+							"image": "e2e-content-widgets-layer-2",
+							"alt": "Second layer",
+							"label": "Walls"
+						},
+						{
+							"image": "e2e-content-widgets-layer-3",
+							"alt": "Third layer"
+						}
+					]
+				}
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Image comparison slider"
+					}
+				]
+			},
+			{
+				"type": "imageComparisonSlider",
+				"attrs": {
+					"left": "e2e-content-widgets-layer-1",
+					"right": "e2e-content-widgets-layer-3",
+					"orientation": "horizontal",
+					"caption": {
+						"type": "doc",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Before and after conservation"
+									}
+								]
+							}
+						]
+					}
+				}
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Quiz, image hotspots"
+					}
+				]
+			},
+			{
+				"type": "quiz",
+				"attrs": {
+					"questions": [
+						{
+							"id": "section-11",
+							"type": "imageHotspots",
+							"data": {
+								"question": {
+									"type": "doc",
+									"content": [
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "Select each marker to read what that "
+												},
+												{
+													"type": "text",
+													"text": "part of the church",
+													"marks": [
+														{
+															"type": "bold"
+														}
+													]
+												},
+												{
+													"type": "text",
+													"text": " was for."
+												}
+											]
+										}
+									]
+								},
+								"image": "e2e-content-widgets-annotated",
+								"alt": "An annotated plan",
+								"presentation": "inline",
+								"hotspots": [
+									{
+										"label": "Nave",
+										"x": 30,
+										"y": 40,
+										"content": {
+											"type": "doc",
+											"content": [
+												{
+													"type": "paragraph",
+													"content": [
+														{
+															"type": "text",
+															"text": "The central aisle of the building."
+														}
+													]
+												}
+											]
+										}
+									},
+									{
+										"label": "Apse",
+										"x": 70,
+										"y": 60,
+										"content": {
+											"type": "doc",
+											"content": [
+												{
+													"type": "paragraph",
+													"content": [
+														{
+															"type": "text",
+															"text": "The semicircular recess at the east end."
+														}
+													]
+												}
+											]
+										}
+									}
+								]
+							}
+						}
+					]
+				}
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Tabs"
+					}
+				]
+			},
+			{
+				"type": "tabs",
+				"attrs": {
+					"tabs": [
+						{
+							"title": "Command line",
+							"content": {
+								"type": "doc",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Run "
+											},
+											{
+												"type": "text",
+												"text": "git status",
+												"marks": [
+													{
+														"type": "code"
+													}
+												]
+											},
+											{
+												"type": "text",
+												"text": " to see what changed."
+											}
+										]
+									}
+								]
+							}
+						},
+						{
+							"title": "Graphical client",
+							"content": {
+								"type": "doc",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Open the repository and look at the changes pane."
+											}
+										]
+									}
+								]
+							}
+						}
+					]
+				}
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Disclosure"
+					}
+				]
+			},
+			{
+				"type": "disclosure",
+				"attrs": {
+					"title": "Supplementary reading",
+					"content": {
+						"type": "doc",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Hidden until the summary is activated."
+									}
+								]
+							}
+						]
+					}
+				}
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Callout, figure and grid"
+					}
+				]
+			},
+			{
+				"type": "callout",
+				"attrs": {
+					"kind": "tip",
+					"title": "A tip",
+					"content": {
+						"type": "doc",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Callouts carry a title and rich text."
+									}
+								]
+							}
+						]
+					}
+				}
+			},
+			{
+				"type": "figure",
+				"attrs": {
+					"image": "e2e-content-widgets-layer-2",
+					"alt": "A figure",
+					"caption": {
+						"type": "doc",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Caption of the figure"
+									}
+								]
+							}
+						]
+					},
+					"alignment": "stretch",
+					"disableLightbox": false
+				}
+			},
+			{
+				"type": "grid",
+				"attrs": {
+					"layout": "two-columns",
+					"alignment": "stretch",
+					"items": [
+						{
+							"content": {
+								"type": "doc",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Left hand column."
+											}
+										]
+									}
+								]
+							},
+							"alignment": "stretch"
+						},
+						{
+							"content": {
+								"type": "doc",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Right hand column."
+											}
+										]
+									}
+								]
+							},
+							"alignment": "stretch"
+						}
+					]
+				}
+			},
+			{
+				"type": "linkButton",
+				"attrs": {
+					"label": "Visit DARIAH",
+					"url": "https://www.dariah.eu"
+				}
+			}
+		]
+	},
+	"translations": [],
+	"dariah-national-consortia": [],
+	"dariah-working-groups": []
+}

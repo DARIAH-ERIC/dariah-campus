@@ -5,6 +5,19 @@ import { client } from "#/lib/content/client/index.ts";
 
 interface LegacyResourcePageProps extends PageProps<"/resource/[id]"> {}
 
+export const ensureStatic = "navigation";
+
+export const instant = false;
+
+/** Prerendered, because the server can only respond with a redirect status before it starts to stream a page. */
+export async function generateStaticParams(): Promise<Array<Awaited<LegacyResourcePageProps["params"]>>> {
+	const ids = await client.collections.resources.ids();
+
+	return ids.map((id) => {
+		return { id };
+	});
+}
+
 /**
  * Redirects resource urls of a previous version of the website, which did not include the kind of resource (e.g.
  * `/resource/controlled-vocabularies-and-skos`), and are still linked to and known to search engines.

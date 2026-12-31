@@ -6,24 +6,21 @@ import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { type ComponentPropsWithRef, type ReactNode, useCallback, useSyncExternalStore } from "react";
 
-import { getChildrenElements } from "#/components/content/get-children-elements.ts";
 import { getImageMaxInlineSize } from "#/components/content/get-image-max-inline-size.ts";
 import { Image } from "#/components/image.tsx";
+import type { ResolvedImage } from "#/lib/content/rich-text/resolve-fields.ts";
 
 interface CarouselProps {
-	children: ReactNode;
 	label?: string;
 	/** @default false */
 	loop?: boolean;
+	slides: Array<{ caption: ReactNode; image: ResolvedImage }>;
 }
 
 export function Carousel(props: Readonly<CarouselProps>): ReactNode {
-	const { children, label, loop = false } = props;
+	const { label, loop = false, slides } = props;
 
 	const t = useTranslations("content.Carousel");
-
-	/** Slides without image are ignored, because the cms allows inserting empty slides. */
-	const slides = getChildrenElements<CarouselItemProps>(children).filter((slide) => isNonEmptyString(slide.props.src));
 
 	const [carouselRef, api] = useEmblaCarousel({ loop });
 
@@ -64,7 +61,8 @@ export function Carousel(props: Readonly<CarouselProps>): ReactNode {
 			<div ref={carouselRef} className="overflow-hidden">
 				<div className="-ms-4 flex">
 					{slides.map((slide, index) => {
-						const { alt = "", children, height, src, width } = slide.props;
+						const { caption, image } = slide;
+						const { alt, height, src, width } = image;
 
 						return (
 							<div
@@ -86,7 +84,7 @@ export function Carousel(props: Readonly<CarouselProps>): ReactNode {
 										width={width}
 									/>
 
-									<figcaption className="contain-inline-size **:first:mbs-0 **:last:mbe-0">{children}</figcaption>
+									<figcaption className="contain-inline-size **:first:mbs-0 **:last:mbe-0">{caption}</figcaption>
 								</figure>
 							</div>
 						);
@@ -164,18 +162,4 @@ function Button(props: Readonly<ButtonProps>): ReactNode {
 			{children}
 		</button>
 	);
-}
-
-interface CarouselItemProps {
-	alt?: string;
-	children: ReactNode;
-	/** Maybe added by `with-image-sizes` mdx plugin. */
-	height?: number;
-	src: string;
-	/** Maybe added by `with-image-sizes` mdx plugin. */
-	width?: number;
-}
-
-export function CarouselItem(_props: Readonly<CarouselItemProps>): ReactNode {
-	return null;
 }

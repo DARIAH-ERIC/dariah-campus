@@ -1,13 +1,18 @@
 name: Validate content
 
-# The main validation workflow skips pull requests from the cms (`content/*` branches), so content
-# is checked separately here. Only cheap checks, which need neither generated content nor services.
+# The cms publishes directly to the main branch, i.e. without pull request, so content is also checked
+# after it has been published. Only cheap checks, which need neither generated content nor services.
 concurrency:
   group: "${{ github.workflow }}-${{ github.ref }}-validate-content"
   cancel-in-progress: true
 
 on:
   pull_request:
+    branches:
+      - main
+    paths:
+      - "content/**"
+  push:
     branches:
       - main
     paths:
@@ -32,6 +37,9 @@ jobs:
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
+
+      - name: Check content
+        run: pnpm run lint:content:check
 
       - name: Check links
         run: pnpm run lint:links:check

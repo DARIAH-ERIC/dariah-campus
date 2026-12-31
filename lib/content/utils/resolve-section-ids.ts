@@ -1,5 +1,4 @@
-import type { TableOfContents } from "@acdh-oeaw/mdx-lib";
-
+import type { TableOfContents } from "#/lib/content/rich-text/types.ts";
 import { createUniqueId } from "#/lib/content/utils/create-unique-id.ts";
 
 interface ResolvedSectionIds {

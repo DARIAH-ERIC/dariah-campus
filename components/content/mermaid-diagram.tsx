@@ -2,19 +2,18 @@
 
 import { type ReactNode, useEffect, useId, useState } from "react";
 
-import { useDiagramContext } from "#/components/content/diagram.tsx";
-
 interface MermaidDiagramProps {
 	diagram: string;
+	/** Whether to include a link to open the diagram in a separate tab. */
+	link: boolean;
 }
 
 export function MermaidDiagram(props: Readonly<MermaidDiagramProps>): ReactNode {
-	const { diagram } = props;
+	const { diagram, link } = props;
 
 	const id = useId();
 	const [svg, setSvg] = useState("");
 	const [href, setHref] = useState<string | null>(null);
-	const { link } = useDiagramContext();
 
 	useEffect(() => {
 		let isCanceled = false;

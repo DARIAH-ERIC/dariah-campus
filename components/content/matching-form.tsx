@@ -57,10 +57,7 @@ interface QuizMatchingFormProps {
 	zones: Array<MatchingZone>;
 }
 
-/**
- * The interactive half of `QuizMatching`. Collecting the zones and their items out of the children happens in the
- * server component, so components can be identified by comparing `child.type`.
- */
+/** The interactive half of `QuizMatching`. */
 export function QuizMatchingForm(props: Readonly<QuizMatchingFormProps>): ReactNode {
 	const { initialZoneOrder, instantFeedback, items, question, zones } = props;
 

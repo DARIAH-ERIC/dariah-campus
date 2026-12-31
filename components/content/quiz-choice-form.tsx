@@ -25,10 +25,7 @@ interface QuizChoiceFormProps {
 	variant: "multiple" | "single";
 }
 
-/**
- * The interactive half of `QuizChoice`. Splitting the answers out of the rich-text children happens in the server
- * component, so components can be identified by comparing `child.type`.
- */
+/** The interactive half of `QuizChoice`. */
 export function QuizChoiceForm(props: Readonly<QuizChoiceFormProps>): ReactNode {
 	const {
 		answers,

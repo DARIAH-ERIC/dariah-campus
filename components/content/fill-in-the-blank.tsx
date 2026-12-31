@@ -26,21 +26,19 @@ function isCorrectAnswer(input: string, answers: Array<string>, caseSensitive: b
 }
 
 interface QuizFillInTheBlankProps {
-	/** Injected by the remark plugin - correct answers per blank index. */
-	answers?: Array<Array<string>>;
-	/** Injected by the remark plugin - total number of blanks. */
-	blankCount?: string;
+	/** The accepted answers per blank. */
+	answers: Array<Array<string>>;
 	caseSensitive?: boolean;
 	validateOnBlur?: boolean;
 	children: ReactNode;
 }
 
 export function QuizFillInTheBlank(props: Readonly<QuizFillInTheBlankProps>): ReactNode {
-	const { answers, blankCount: blankCountStr = "0", caseSensitive = false, validateOnBlur = false, children } = props;
+	const { answers, caseSensitive = false, validateOnBlur = false, children } = props;
 
 	const t = useTranslations("content.QuizFillInTheBlank");
 	const controlsT = useTranslations("content.QuizControls");
-	const count = Number(blankCountStr);
+	const count = answers.length;
 	const { isCurrent, setStatus, status } = useQuizContext();
 
 	const [inputs, setInputs] = useState<Array<string>>(() => Array.from({ length: count }, () => ""));
@@ -61,7 +59,7 @@ export function QuizFillInTheBlank(props: Readonly<QuizFillInTheBlankProps>): Re
 	};
 
 	const correctCount =
-		(status === "correct" || status === "incorrect") && answers != null
+		status === "correct" || status === "incorrect"
 			? inputs.filter((v, i) => isCorrectAnswer(v, answers[i] ?? [], caseSensitive)).length
 			: null;
 
@@ -92,9 +90,9 @@ export function QuizFillInTheBlank(props: Readonly<QuizFillInTheBlankProps>): Re
 								}
 					}
 					onValidate={() => {
-						const isCorrect =
-							answers != null &&
-							inputs.every((input, index) => isCorrectAnswer(input, answers[index] ?? [], caseSensitive));
+						const isCorrect = inputs.every((input, index) =>
+							isCorrectAnswer(input, answers[index] ?? [], caseSensitive),
+						);
 						setStatus(isCorrect ? "correct" : "incorrect");
 					}}
 					previousButtonLabel={controlsT("previous-question")}
@@ -108,16 +106,15 @@ export function QuizFillInTheBlank(props: Readonly<QuizFillInTheBlankProps>): Re
 }
 
 interface BlankProps {
-	/** Sequential zero-based index assigned by the remark plugin. */
-	id: string;
-	/** Accepted answers - pre-parsed array injected by the remark plugin. */
-	answer: Array<string>;
+	/** The position among the blanks of the exercise, starting at zero. */
+	index: number;
+	/** Accepted answers. The first one is shown as the solution. */
+	answers: Array<string>;
 	hint?: string;
 }
 
 export function Blank(props: Readonly<BlankProps>): ReactNode {
-	const { id: idStr, answer, hint } = props;
-	const id = Number(idStr);
+	const { index: id, answers: answer, hint } = props;
 
 	const ctx = use(FillInTheBlankContext);
 	const t = useTranslations("content.QuizFillInTheBlank");

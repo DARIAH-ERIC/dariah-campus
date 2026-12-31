@@ -23,15 +23,13 @@ const formatters = {
 };
 
 async function loadJsonDir<T extends Record<string, unknown>>(dir: string): Promise<Map<string, T>> {
-	const files = await readdir(dir);
+	const ids = await readdir(dir);
 	const map = new Map<string, T>();
 	await Promise.all(
-		files
-			.filter((f) => f.endsWith(".json"))
-			.map(async (file) => {
-				const raw = await readFile(join(dir, file), "utf-8");
-				map.set(file.slice(0, -5), JSON.parse(raw) as T);
-			}),
+		ids.map(async (id) => {
+			const raw = await readFile(join(dir, id, "index.json"), "utf-8");
+			map.set(id, JSON.parse(raw) as T);
+		}),
 	);
 	return map;
 }
@@ -46,10 +44,10 @@ export async function createMetadata(): Promise<{
 }> {
 	const contentDir = join(process.cwd(), "content", "en");
 
-	const consortiaData = await loadJsonDir<{ "sshoc-marketplace-id": string }>(
+	const consortiaData = await loadJsonDir<{ "sshoc-marketplace-id"?: string }>(
 		join(contentDir, "dariah-national-consortia"),
 	);
-	const workingGroupsData = await loadJsonDir<{ "sshoc-marketplace-id": string }>(
+	const workingGroupsData = await loadJsonDir<{ "sshoc-marketplace-id"?: string }>(
 		join(contentDir, "dariah-working-groups"),
 	);
 
@@ -72,7 +70,7 @@ export async function createMetadata(): Promise<{
 		const person = await client.collections.people.get(id);
 		assert(person, `Missing person "${id}".`);
 		const { name, social } = person.metadata;
-		const orcid = social.find((s) => s.discriminant === "orcid")?.value ?? null;
+		const orcid = social.find((link) => link.kind === "orcid")?.url ?? null;
 		return { id, name, orcid };
 	}
 
@@ -106,7 +104,7 @@ export async function createMetadata(): Promise<{
 				id: item.id,
 				collection: "curriculum",
 				version: item.metadata.version,
-				pid: item.metadata.doi,
+				pid: item.metadata.doi ?? "",
 				title: item.metadata.title,
 				summary: item.metadata.summary,
 				license: item.metadata.license,
@@ -120,7 +118,7 @@ export async function createMetadata(): Promise<{
 				sources: "sources" in item.metadata ? await Promise.all(item.metadata.sources.map(createSource)) : [],
 				resources: item.metadata.sections.flatMap((section) =>
 					section.resources.map((resource) => {
-						return { id: resource.value, collection: resource.discriminant };
+						return { id: resource.id, collection: resource.collection };
 					}),
 				),
 				"dariah-national-consortia": item.metadata["dariah-national-consortia"].map(createNationalConsortium),
@@ -152,7 +150,7 @@ export async function createMetadata(): Promise<{
 					collection: name,
 					kind,
 					version: item.metadata.version,
-					pid: item.metadata.doi,
+					pid: item.metadata.doi ?? "",
 					title: item.metadata.title,
 					summary: item.metadata.summary,
 					license: item.metadata.license,

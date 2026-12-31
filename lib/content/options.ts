@@ -1,5 +1,3 @@
-import { isRTL } from "react-aria-components";
-
 export const calloutKinds = [
 	{ label: "Caution", value: "caution" },
 	{ label: "Important", value: "important" },
@@ -99,10 +97,6 @@ export const inlineLanguages = [
 ] as const;
 
 export type InlineLanguage = (typeof inlineLanguages)[number]["value"];
-
-export function getTextDirection(language: InlineLanguage): "ltr" | "rtl" {
-	return isRTL(language) ? "rtl" : "ltr";
-}
 
 export type LinkKind = (typeof linkKinds)[number]["value"];
 

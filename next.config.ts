@@ -1,3 +1,4 @@
+import { withCms } from "@acdh-oeaw/cms/next/config";
 import type { NextConfig as Config } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
 
@@ -8,6 +9,8 @@ import createNextIntlPlugin from "next-intl/plugin";
  * Relative paths instead of `#/` subpath imports, because `next typegen` does not support
  * `--experimental-next-config-strip-types`, and the transpiled config cannot resolve `#/` imports.
  */
+// oxlint-disable-next-line no-restricted-imports
+import _redirectsDownloads from "./public/redirects-downloads.json" with { type: "json" };
 // oxlint-disable-next-line no-restricted-imports
 import _redirectsIds from "./public/redirects-ids.json" with { type: "json" };
 // oxlint-disable-next-line no-restricted-imports
@@ -27,10 +30,24 @@ const reactAriaLocales = `**/{${reactAriaPackages.join(",")}}/**/??-??.{js,cjs,m
 
 const config: Config = {
 	allowedDevOrigins: ["127.0.0.1"],
-	// cacheComponents: true,
+	cacheLife: {
+		/** Until the next build, which is when published content changes. Keeps pages fully static. */
+		build: { stale: 300, revalidate: Infinity, expire: Infinity },
+	},
 	experimental: {
 		globalNotFound: true,
 		turbopackRustReactCompiler: true,
+	},
+	headers() {
+		const headers: Awaited<ReturnType<NonNullable<Config["headers"]>>> = [
+			{
+				/** Editors can upload svg images, which could contain scripts. */
+				source: "/media/:id/:file(.*\\.svg)",
+				headers: [{ key: "Content-Security-Policy", value: "default-src 'none'; style-src 'unsafe-inline'; sandbox" }],
+			},
+		];
+
+		return Promise.resolve(headers);
 	},
 	logging: {
 		browserToTerminal: true,
@@ -39,15 +56,21 @@ const config: Config = {
 			fullUrl: true,
 		},
 	},
-	outputFileTracingIncludes: {
-		"**/*": ["./public/assets/fonts/*.ttf"],
+	/** The cms reads content from the file system in local development only. */
+	outputFileTracingExcludes: {
+		"**/*": ["./content/**", "./public/media/**"],
 	},
+	outputFileTracingIncludes: {
+		"**/*": ["./.content/snapshot.json", "./public/assets/fonts/*.ttf"],
+	},
+	partialPrefetching: true,
 	reactCompiler: true,
 	redirects() {
 		const redirects: Awaited<ReturnType<NonNullable<Config["redirects"]>>> = [
+			/** The previous cms. */
 			{
-				source: "/admin",
-				destination: "/keystatic",
+				source: "/keystatic/:path*",
+				destination: "/admin",
 				permanent: false,
 			},
 			{
@@ -58,6 +81,8 @@ const config: Config = {
 			/** Locale-prefixed variants (`/en/...`) are handled by the generic redirect below. */
 			..._redirects.redirects,
 			..._redirectsIds.redirects,
+			/** Files were moved to the media library. */
+			..._redirectsDownloads.redirects,
 			/**
 			 * Url schemes of previous versions of the website, which are still linked to, and known to search engines.
 			 * `/resource/:id` (without kind) is handled by `app/(app)/(default)/resource/[id]/page.tsx`, which needs to look
@@ -128,4 +153,5 @@ const plugins: Array<(config: Config) => Config> = [
 	}),
 ];
 
-export default plugins.reduce((config, plugin) => plugin(config), config);
+/** Enables cache components, and allows signing in to the cms without credentials in the local development server. */
+export default withCms(plugins.reduce((config, plugin) => plugin(config), config));

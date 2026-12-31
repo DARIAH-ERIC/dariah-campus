@@ -1,12 +1,12 @@
 "use client";
 
 import { isNonEmptyArray } from "@acdh-oeaw/lib";
-import type { TableOfContents as TableOfContentsTree } from "@acdh-oeaw/mdx-lib";
 import cn from "clsx/lite";
 import { ChevronRightIcon } from "lucide-react";
 import { type ReactNode, useEffect, useRef } from "react";
 
 import { Link } from "#/components/link.tsx";
+import type { TableOfContents as TableOfContentsTree } from "#/lib/content/rich-text/types.ts";
 import type { ContentSectionLink } from "#/lib/content/utils/get-content-sections.ts";
 import { useLabels } from "#/lib/hooks/use-labels.ts";
 import { useTableOfContentsHighlight } from "#/lib/hooks/use-table-of-contents-highlight.ts";

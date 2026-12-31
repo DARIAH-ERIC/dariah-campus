@@ -1,0 +1,644 @@
+{
+	"title": "Automatic Text Recognition (ATR)- Pre-Processing and Image Optimisation",
+	"locale": "en",
+	"publication-date": "2025-01-28",
+	"version": "1.0.0",
+	"authors": [
+		"will-larissa",
+		"souvay-hippolyte"
+	],
+	"editors": [
+		"baillot-anne",
+		"koenig-mareike"
+	],
+	"contributors": [],
+	"tags": [
+		"automatic-text-recognition",
+		"editing-tools",
+		"machine-learning"
+	],
+	"sources": [
+		"dariah"
+	],
+	"license": "cc-by-4.0",
+	"table-of-contents": true,
+	"summary": {
+		"title": "Automatic Text Recognition (ATR)- Pre-Processing and Image Optimisation",
+		"content": "Get ready to improve the quality of your scanned images before moving to the processing phase of your ATR project."
+	},
+	"content-type": "training-module",
+	"content": {
+		"type": "doc",
+		"content": [
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "This tutorial is dedicated to image optimisation as part of pre-processing. It covers the scanning process and what you need to be aware of while engaged in it. It looks at the possible image pre-processing steps such as cropping or dewarping as well as the potential difficulties that can arise in the pre-processing stage."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "This is the English version of this training module. The video is available with English, French and German subtitles."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Si vous souhaitez accéder à la version française du module, rendez-vous "
+					},
+					{
+						"type": "text",
+						"text": "ici",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://harmoniseatr.hypotheses.org/3271"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": "."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Die deutsche Version der u.s. Lerneinheit ist "
+					},
+					{
+						"type": "text",
+						"text": "hier",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://harmoniseatr.hypotheses.org/3742"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " verfügbar."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 3
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Learning outcomes"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "After completing this resource, learners will be able to:"
+					}
+				]
+			},
+			{
+				"type": "bulletList",
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "identify the elements defining the quality of their scanned images"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "improve them if necessary"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "assess if such an improvement phase makes sense for their project"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "get started with a software like GIMP."
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "video",
+				"attrs": {
+					"provider": "youtube",
+					"id": "gndjz2YKQYI"
+				}
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 3
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "1. Digitization Concepts"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "With the help of optical systems such as scanners, cameras or similar devices, a digital image can be created from an analogue original. Certain specifications such as resolution, color space and data format, need to be taken into account to ensure optimal text recognition later on. In many cases, your documents will already be digitised, but if not, there are a few things to keep in mind."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 4
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "1.1. Resolution"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "In digital pictures, everything starts with tiny dots called pixels. The amount of detail in a picture depends on how many of these pixels there are. You can measure this by counting how many pixels make up the length and width of the image. You can then work out how rich and detailed the picture is by looking at how many of these little dots are packed into it. In a nutshell, this means: The more pixels you have, the better the resolution of your image. This pixel count gives you an idea of all the small, detailed parts that make up the whole picture. Resolution is measured in dpi, or dots per inch. Your images for ATR should best have 300 to 400 dpi for an A4 page."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 4
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "1.2. Color Space"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "In general, you can do automatic text recognition regardless of the color space of your images. However, the results will be better with color images compared to black and white or grayscale images. In the past, scanning documents in bitonal (black and white) was a popular way to save memory space on the computer. Nowadays, memory isn't as much of an issue, so we can focus on other aspects."
+					}
+				]
+			},
+			{
+				"type": "figure",
+				"attrs": {
+					"image": "automatic-text-recognition-atr-pre-processing-and-image-optimisation-color-space",
+					"caption": {
+						"type": "doc",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Color Space, by Alix Chagué, CC-BY-SA 2.0"
+									}
+								]
+							}
+						]
+					},
+					"alignment": "stretch",
+					"disableLightbox": false
+				}
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "If you are scanning images yourself, make sure you are scanning in color. It is the most effective way of recognizing things in pictures, such as stamps or strange bleed-through effects, but also the script itself is much more clearer in color than bitonal. Color can also help to make things clearer – boosting contrasts or even flipping colors around can make details stand out. As a rule of thumb, what the human eye can read easier, AI will also read more effectively. Nonetheless, it is important to consider the environmental impact of our calculations. Processing data with lower dimensionality results in reduced energy consumption."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 4
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "1.3. File Format"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "For long-term archiving, formats such as TIFF or JPEG2000 are often recommended or even required by research funders. They are very rich and large file formats. However, for processing image files with ATR, though, formats such as JPG, PNG, or PDF work just fine. If you need to change an image format into another, you can use converters. We recommend "
+					},
+					{
+						"type": "text",
+						"text": "ImageMagick",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://imagemagick.org/index.php"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ", which is open source and free of charge."
+					}
+				]
+			},
+			{
+				"type": "figure",
+				"attrs": {
+					"image": "automatic-text-recognition-atr-pre-processing-and-image-optimisation-bildlarissa",
+					"caption": {
+						"type": "doc",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Image pre-processing – it's not that difficult! Larissa Will optimizing her images. Hippolyte Souvay, CC-BY 4.0"
+									}
+								]
+							}
+						]
+					},
+					"alignment": "stretch",
+					"disableLightbox": false
+				}
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 3
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "2. Image input pre-processing"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "At this point we would like to emphasise that pre-processing is optional and in some cases not necessary at all. If you are lucky, you can start ATR straight away. This is usually the case if you receive your images from a cultural heritage institution. However, if you are faced with double-sided copies or crooked and poorly cropped images, you will have to go through what is called pre-processing. This can include according to needs adjusting brightness and contrast, cropping, splitting, rotating and dewarping. These steps are not always necessary and there is no right order, it depends on your document. Think of them as layers, to be applied as needed, in the required order"
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 4
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "2.1. Cropping and Page Separation"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Cropping a messy image is very important in order to save time later on. You can use any graphic editor to crop. For our example, we will use "
+					},
+					{
+						"type": "text",
+						"text": "GIMP",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://www.gimp.org/downloads/"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ", which is free and very easy to use. Select the crop tool and left-click on one corner of the image. Drag the cropping area to the opposite corner in order to crop the desired area. Press Enter. To separate pages, simply repeat this twice and save each separately."
+					}
+				]
+			},
+			{
+				"type": "figure",
+				"attrs": {
+					"image": "automatic-text-recognition-atr-pre-processing-and-image-optimisation-cropping",
+					"caption": {
+						"type": "doc",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Crop and split with GIMP, Hippolyte Souvay, CC-BY-SA 2.0. Manuscript shown: Bibliothèque nationale de France. Département des Manuscrits, Français 30786 (Carrés de d'Hozier 557)."
+									}
+								]
+							}
+						]
+					},
+					"alignment": "stretch",
+					"disableLightbox": false
+				}
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 4
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "2.2. Page Rotation"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "You can also rotate pages using any graphic editor. We will do this by using GIMP's rotation tool (hold down the Shift and R keys). You can then enter a value in degrees, depending on how you want to rotate your image. Press Enter. And don't forget to save!"
+					}
+				]
+			},
+			{
+				"type": "figure",
+				"attrs": {
+					"image": "automatic-text-recognition-atr-pre-processing-and-image-optimisation-rotation",
+					"caption": {
+						"type": "doc",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Reorienting with GIMP, Hippolyte Souvay, CC-BY-SA 2.0. Manuscript shown: Bibliothèque nationale de France. Département des Manuscrits, Français 30786 (Carrés de d'Hozier 557)."
+									}
+								]
+							}
+						]
+					},
+					"alignment": "stretch",
+					"disableLightbox": false
+				}
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 4
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "2.3. Dewarping"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Dewarping or deskewing is perhaps the most technically demanding pre-processing task. You should only use it when absolutely necessary and avoid it if possible. For easy dewarping, you can also use GIMP, which has a dewarping brush (Press W). You will have to realign the lines in your document manually, which is a lot of work. You can also work with lenses. Go to Filters > Distorts > Lens Distortion and experiment with the settings to get a dewarped page. Of course there are other solutions for correcting image distortion with their own tutorials and HowTos."
+					}
+				]
+			},
+			{
+				"type": "figure",
+				"attrs": {
+					"image": "automatic-text-recognition-atr-pre-processing-and-image-optimisation-dewarping",
+					"caption": {
+						"type": "doc",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Dewarping with GIMP, Hippolyte Souvay, CC-BY-SA 2.0. Manuscript shown: Archives de la Ville et de l'Eurométropole de Strasbourg, VII 1434."
+									}
+								]
+							}
+						]
+					},
+					"alignment": "stretch",
+					"disableLightbox": false
+				}
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 3
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "3. Pros and Cons of Pre-Processing"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Starting with the pros, pre-processing can drastically reduce the amount of time you spend correcting segmentation results. It can also increase your chances of achieving better transcription results, which may ultimately be your main goal."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "On the negative side, pre-processing remains largely optional and can be time consuming. Done incorrectly, pre-processing can also have a negative impact on the results. Certain imperfections in the scan (e.g., low contrasts, translucent pages) can also be learned by the layout or text recognition model. Sometimes training is more effective than pre-processing, which can make it easier to work with a large data set."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 3
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Conclusion"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Ultimately, it comes down to assessing your goals and your means. What quality of results do you require and how much time can you afford to spend on pre-processing? Do you need a perfect transcription for a digital edition or is an approximate text sufficient? It is time consuming, but it might help you save time later on. Especially at the beginning it is a difficult guess."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "If you cannot avoid pre-processing, test the results on a small data set before performing large-scale pre-processing. If you are scanning yourself, follow our instructions to save yourself the trouble of pre-processing. Our advice is to talk to experts and ask for their opinion. You can get help from the "
+					},
+					{
+						"type": "text",
+						"text": "OCR Competence Centre of the University Libraries Tübingen and Mannheim",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://ocr-bw.bib.uni-mannheim.de/"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ", for example."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 3
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "The \"Automatic Text Recognition Made Easy\" curriculum"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "This module is part of a wider "
+					},
+					{
+						"type": "text",
+						"text": "'Automatic Text Recognition Made Easy' Curriculum",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "entry:curricula/automatic-text-recognition-made-easy"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ". You may also wish to visit the next module in this curriculum, "
+					},
+					{
+						"type": "text",
+						"text": "Automatic Text Recognition (ATR) - Layout Analysis",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "entry:resources-hosted/automatic-text-recognition-atr-layout-analysis"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": "."
+					}
+				]
+			}
+		]
+	},
+	"translations": [],
+	"dariah-national-consortia": [],
+	"dariah-working-groups": [],
+	"doi": "https://hdl.handle.net/21.11159/019595c5-1090-773b-aef5-c08ee0e529f4"
+}

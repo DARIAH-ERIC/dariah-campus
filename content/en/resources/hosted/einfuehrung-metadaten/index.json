@@ -1,0 +1,3357 @@
+{
+	"title": "Einführung in Metadaten und Dokumentation",
+	"locale": "de",
+	"publication-date": "2024-09-18",
+	"version": "1.0.0",
+	"authors": [
+		"schopper-daniel"
+	],
+	"editors": [
+		"wiencek-florian"
+	],
+	"contributors": [],
+	"tags": [
+		"data-management"
+	],
+	"sources": [
+		"acdh"
+	],
+	"license": "cc-by-4.0",
+	"table-of-contents": true,
+	"summary": {
+		"content": "Anschließend an die \"Grundlagen des Datenmanagements\" und der praktischen Übung zu Datenmanagement bietet dieser Kurs eine Einführung in das Thema Metadaten. Was sind Metadaten? Aus welchen Komponenten bestehen sie? Und welche Typen von Metadaten können wir unterscheiden?"
+	},
+	"content-type": "training-module",
+	"content": {
+		"type": "doc",
+		"content": [
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Einleitung"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Anschließend an die \"Grundlagen des Datenmanagements\" und der praktischen Übung zu Datenmanagement bietet dieser Kurs eine Einführung in das Thema Metadaten. Was sind Metadaten? Aus welchen Komponenten bestehen sie? Und welche Typen von Metadaten können wir unterscheiden?"
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Lernergebnisse"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Nach Abschluss dieses Kurses werden Lernende in der Lage sein:"
+					}
+				]
+			},
+			{
+				"type": "bulletList",
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "den Nutzen und die Bedeutung von (guten) Metadaten für den Forschungsalltag zu erkennen"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Bestandteile von Metadaten unterscheiden zu können"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Metadaten auf Verlässlichkeit überprüfen zu können"
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "callout",
+				"attrs": {
+					"kind": "tip",
+					"title": "Tipp:",
+					"content": {
+						"type": "doc",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Die Inhalte des Kapitels beruhen auf dem Impulsvortrag \"Dokumentation und Metadaten\" der Tool Gallery 7.2. (17. November 2021) des ACDH-CH, dessen Aufzeichnung (Deutsch) auf Youtube verfügbar ist."
+									}
+								]
+							}
+						]
+					}
+				}
+			},
+			{
+				"type": "video",
+				"attrs": {
+					"provider": "youtube",
+					"id": "gSpzRK7ujp0",
+					"caption": {
+						"type": "doc",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Aufzeichnung des Impulsvortrags von Daniel Schopper zu Dokumentation und Metadaten bei der Tool Gallery 7.2. am 17. November 2021"
+									}
+								]
+							}
+						]
+					}
+				}
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Warum brauchen wir Metadaten?"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Man stelle sich vor: Eine Forscherin arbeitet an einem Projektantrag zu einem Aspekt der lateinischen Grammatik. Als Arbeitsgrundlage benötigt sie ein digitales Corpus von Texten. Naheliegenderweise möchte sie sich nicht die Mühe machen und ein solches Corpus selbst aufbauen, sondern bestehende Texte wiederverwenden.",
+						"marks": [
+							{
+								"type": "italic"
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Sie macht sich daher auf die Suche nach digitalen Ressourcen, die sie für ihr Textcorpus heranziehen kann. Ihre Recherche im Internet ist erfolgreich und sie stößt auf eine interessante Textsammlung, aber beim Versuch, auf den Datensatz zuzugreifen, scheitert sie an einem Login-Formular. Bei einer anderen Ressource hat sie etwas mehr Glück und kann den Datensatz herunterladen. Aber welches Format hat nun diese Datei, die sie auf ihrem Rechner hat, und wie kann sie sie öffnen? In einem dritten Fall kann sie den Datensatz herunterladen und öffnen - aber dann stellt sich die Frage: wie wurden die Daten produziert? Sind sie vollständig? Nach welchen Richtlinien ist die Digitalisierung erfolgt und sind die Daten daher für ihre Forschung überhaupt aussagekräftig? Und nicht zuletzt: Bei der Veröffentlichung der Texte wurde keine Lizenz angegeben – darf sie den Datensatz also überhaupt für ihre Forschung und ggf. Publikation verwenden?",
+						"marks": [
+							{
+								"type": "italic"
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Diese und ähnliche basale Informationen den potentiellen Nutzer*innen zur Verfügung zu stellen ist eine von vielen Aufgaben von Metadaten. Eine vollständige Metadatenbeschreibung eines Datensatzes erlaubt die schnelle Beantwortung von Fragen wie z.B.:"
+					}
+				]
+			},
+			{
+				"type": "bulletList",
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Sind die Daten für mich relevant?"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Darf ich die Daten überhaupt verwenden? Und wenn ja, unter welchen Bedingungen bzw. Einschränkungen?"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Sind die Daten stimmig? Stimmen die Methoden, die zur Datengenerierung verwendet wurden, überein?"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Wie kann ich den Inhalt der Daten lesen und verarbeiten? Und was brauche ich, um ihre Struktur zu verstehen?"
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "quiz",
+				"attrs": {
+					"questions": [
+						{
+							"id": "question-1",
+							"type": "choice",
+							"data": {
+								"variant": "multiple",
+								"question": {
+									"type": "doc",
+									"content": [
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "Übung",
+													"marks": [
+														{
+															"type": "bold"
+														}
+													]
+												}
+											]
+										},
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "Schlüpfen Sie in die Rolle der beschriebenen Forscherin: Sie finden bei Ihrer Internetrecherche heraus, dass einer der Texte, die Sie in ihr Corpus aufnehmen möchten, bereits unter "
+												},
+												{
+													"type": "text",
+													"text": "https://latin.packhum.org/loc/899/1/0#0",
+													"marks": [
+														{
+															"type": "link",
+															"attrs": {
+																"href": "https://latin.packhum.org/loc/899/1/0#0"
+															}
+														}
+													]
+												},
+												{
+													"type": "text",
+													"text": " im Volltext verfügbar ist. Sie sind sich nicht sicher, ob der Text verlässlich ist und machen sich auf die Suche nach Metadaten: Von welcher Quelle wurde der Volltext übernommen? Wer ist dafür verantwortlich? Unter welchen Bedingungen können Sie den Text weiterverarbeiten und in Ihr Corpus integrieren? Wo auf den Seiten des Corpus lassen sich ev. Hinweise dazu finden?"
+												}
+											]
+										}
+									]
+								},
+								"answers": [
+									{
+										"kind": "incorrect",
+										"label": {
+											"type": "doc",
+											"content": [
+												{
+													"type": "paragraph",
+													"content": [
+														{
+															"type": "text",
+															"text": "Der Volltext, auf dem der PHI Latin Texts Corpus basiert, ist nicht mehr vom Urheberrecht geschützt. Daher kann ich den Corpus weiterverarbeiten und in meinen Corpus integrieren."
+														}
+													]
+												}
+											]
+										}
+									},
+									{
+										"kind": "correct",
+										"label": {
+											"type": "doc",
+											"content": [
+												{
+													"type": "paragraph",
+													"content": [
+														{
+															"type": "text",
+															"text": "Ich darf den PHI Latin Texts Corpus nur für persönliche Zwecke verwenden."
+														}
+													]
+												}
+											]
+										}
+									},
+									{
+										"kind": "incorrect",
+										"label": {
+											"type": "doc",
+											"content": [
+												{
+													"type": "paragraph",
+													"content": [
+														{
+															"type": "text",
+															"text": "Eingriffe und Kürzungen der digitalen Edition in den Ursprungstext sind gut nachvollziehbar."
+														}
+													]
+												}
+											]
+										}
+									},
+									{
+										"kind": "correct",
+										"label": {
+											"type": "doc",
+											"content": [
+												{
+													"type": "paragraph",
+													"content": [
+														{
+															"type": "text",
+															"text": "Die Quell-Edition des Volltextes lässt sich herausfinden."
+														}
+													]
+												}
+											]
+										}
+									}
+								],
+								"successMessage": {
+									"type": "doc",
+									"content": [
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "Richtig!",
+													"marks": [
+														{
+															"type": "bold"
+														}
+													]
+												},
+												{
+													"type": "text",
+													"text": " Leider gibt es zu diesem Text bzw. zum gesamten PHI Latin Texts Corpus wenig bis gar keine Metadaten. Auf der Startseite des Corpus "
+												},
+												{
+													"type": "text",
+													"text": "https://latin.packhum.org/",
+													"marks": [
+														{
+															"type": "link",
+															"attrs": {
+																"href": "https://latin.packhum.org/"
+															}
+														}
+													]
+												},
+												{
+													"type": "text",
+													"text": " findet sich ein sehr allgemeiner Hinweis, dass die Verwendung nur für persönliche Zwecke erlaubt ist."
+												}
+											]
+										},
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "Auf der Übersichtsseite der Texte des Autors ("
+												},
+												{
+													"type": "text",
+													"text": "https://latin.packhum.org/author/899",
+													"marks": [
+														{
+															"type": "link",
+															"attrs": {
+																"href": "https://latin.packhum.org/author/899"
+															}
+														}
+													]
+												},
+												{
+													"type": "text",
+													"text": ") findet sich versteckt als \"Pop-Up\" zumindest die Angabe der Edition, von der der Volltext stammt – das Datum legt nahe, dass die ursprüngliche Edition noch vom Urheberrecht geschützt ist und der Text daher nicht verwendet werden kann. Über etwaige Eingriffe oder Kürzungen, die der digitale Volltext in den Text der Ursprungsedition ausweist, ist auf der Seite nichts zu finden."
+												}
+											]
+										}
+									]
+								},
+								"errorMessage": {
+									"type": "doc",
+									"content": [
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "Knapp daneben!",
+													"marks": [
+														{
+															"type": "bold"
+														}
+													]
+												},
+												{
+													"type": "text",
+													"text": " Diese Informationen sind aber in diesem Beispiel auch nur schwer zu finden, denn leider gibt es zu diesem Text bzw. zum gesamten PHI Latin Texts Corpus wenig bis gar keine Metadaten. Auf der Startseite des Corpus "
+												},
+												{
+													"type": "text",
+													"text": "https://latin.packhum.org/",
+													"marks": [
+														{
+															"type": "link",
+															"attrs": {
+																"href": "https://latin.packhum.org/"
+															}
+														}
+													]
+												},
+												{
+													"type": "text",
+													"text": " findet sich ein sehr allgemeiner Hinweis, dass die Verwendung nur für persönliche Zwecke erlaubt ist."
+												}
+											]
+										},
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "Auf der Übersichtsseite der Texte des Autors ("
+												},
+												{
+													"type": "text",
+													"text": "https://latin.packhum.org/author/899",
+													"marks": [
+														{
+															"type": "link",
+															"attrs": {
+																"href": "https://latin.packhum.org/author/899"
+															}
+														}
+													]
+												},
+												{
+													"type": "text",
+													"text": ") findet sich versteckt als \"Pop-Up\" zumindest die Angabe der Edition, von der der Volltext stammt – das Datum legt nahe, dass die ursprüngliche Edition noch vom Urheberrecht geschützt ist und der Text daher nicht verwendet werden kann. Über etwaige Eingriffe oder Kürzungen, die der digitale Volltext in den Text der Ursprungsedition ausweist, ist auf der Seite nichts zu finden."
+												}
+											]
+										}
+									]
+								}
+							}
+						}
+					]
+				}
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Unsere Forscherin hat ihren Antrag schließlich abgeschlossen und mit Erfolg bei einem Fördergeber eingereicht: Das Projekt kann starten! Ihr Textcorpus nimmt Gestalt an und rasch finden sich andere Forscher*innen, die ihre Arbeit wiederverwenden möchten: Nun findet sie sich selbst in der Position, Metadaten zu ihrem Corpus erstellen zu müssen. Außerdem möchte der Fördergeber in einem Data Management Plan Auskunft darüber erhalten, wo die durch seine Mittel finanzierten Ergebnisse archiviert werden: Unsere Forscherin muss sich nun für ein mögliches Forschungsdatenrepositorium entscheiden und darüber informieren, welche Informationen in welchem Format das Respositorium für die Archivierung benötigt.",
+						"marks": [
+							{
+								"type": "italic"
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Fazit:",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " Wir alle sind sowohl "
+					},
+					{
+						"type": "text",
+						"text": "Nutzer*innen",
+						"marks": [
+							{
+								"type": "italic"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " als auch "
+					},
+					{
+						"type": "text",
+						"text": "Produzent*innen",
+						"marks": [
+							{
+								"type": "italic"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " von Metadaten und brauchen für alle Schritte im "
+					},
+					{
+						"type": "text",
+						"text": "Datenlebenszyklus",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "entry:resources-hosted/grundlagen-datenmanagement#b-datenlebenszyklus--datenmanagement"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " grundlegende Kenntnisse, um Daten von anderen Projekten oder anderen Wissenschaftler*innen für unsere Forschung nachnutzen zu können bzw. mit anderen Personen an geteilten Daten zusammenarbeiten zu können."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Selbst zwischen Mitarbeiter*innen ein und desselben Projekts entfalten sich E-Mail-Unterhaltungen mit Fragen wie: \"Wo liegt die letzte Version von Datei X und welche Software brauche ich, um sie öffnen zu können?\" oder \"Darf ich Datei Y aus dem Internet für ... verwenden?\" Auch die "
+					},
+					{
+						"type": "text",
+						"text": "Übung zu den Grundlagen des Datenmanagements",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "entry:resources-hosted/grundlagen-datenmanagement#d-datenmanagement-und-langzeitarchivierung---praktische-übungen"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " hat bereits deutlich gezeigt, weshalb Metadaten wichtig sind: Nur mit Metadaten sind die Daten, die wir in unseren Projekten herstellen, überhaupt verständlich und im Verlauf bzw. am Ende des Projekts auffindbar und wieder- / weiterverwendbar."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Was sind Metadaten? Eine Bestandsaufnahme"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Aber was sind nun eigentlich Metadaten? Versuchen wir zunächst einmal eine Annäherung. Die einfache Antwort, die man häufig liest und die sich mit dem vorangegangen Beispiel deckt, lautet einfach:"
+					}
+				]
+			},
+			{
+				"type": "blockquote",
+				"content": [
+					{
+						"type": "paragraph",
+						"content": [
+							{
+								"type": "text",
+								"text": "Metadaten sind Daten über andere Daten."
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Das ist prinzipiell nicht falsch. Es stellt sich allerdings die Frage, ob diese Definition den Kern in vollem Umfang trifft, gerade wenn wir über geisteswissenschaftliche Metadaten sprechen? Deswegen folgt nun ein kurzer induktiv erstellter Überblick, wo überall Metadaten vorkommen können. Denn \"Metadaten sind überall\"."
+					}
+				]
+			},
+			{
+				"type": "figure",
+				"attrs": {
+					"image": "einfuehrung-metadaten-metadata-computerdata",
+					"caption": {
+						"type": "doc",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Abbildung 1: Metadaten über Dateien in den Eigenschaften einer Datei unter Windows. Bild: Daniel Schopper, CC-BY-4.0"
+									}
+								]
+							}
+						]
+					},
+					"alignment": "stretch",
+					"disableLightbox": false
+				}
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Metadaten gibt es beispielsweise über die Daten auf unserem Computer. Hier haben wir es mit Dateien in einem Dateisystem zu tun. Diese Dateien liegen in bestimmten Ordnern, auf festgelegten physischen Laufwerken. Sie haben eine Größe, verschiedene Datumsangaben, Angaben zu Autor*innen, und sogar beschreibende Angaben wie den Titel, Thema usw. In der Regel beschreiben die Metadaten in unseren Dateisystemen "
+					},
+					{
+						"type": "text",
+						"text": "Eigenschaften der physischen Datei",
+						"marks": [
+							{
+								"type": "italic"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " und ihrer Entstehung bzw. Bearbeitung. Schlagwörter, Inhaltsangaben etc. beziehen sich hingegen auf den Inhalt, die semantische Ebene einer Datei wie z.B. eines Word-Dokuments."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Klar ersichtlich wird auch am obigen Beispiel: Metadaten in Computersystemen sind in aller Regel in \"Feldern\" aufgebaut, die einen Wert besitzen, der aus einem möglichen Wertebereich stammt: Im Feld \"Created\" darf nur eine Datums- und Zeitangabe stehen, in \"Size\" nur eine ganze Zahl, die – je nach Größenordnung – z.B. als Kilobyte, Megabyte oder Gigabyte angezeigt wird."
+					}
+				]
+			},
+			{
+				"type": "figure",
+				"attrs": {
+					"image": "einfuehrung-metadaten-metadata-ansaldi",
+					"caption": {
+						"type": "doc",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Abbildung 2: Metadaten in einem Digitalisat des retrodigitalisierten Nominalkatalogs der Universitätsbibliothek Wien. Bild: Daniel Schopper, CC-BY-4.0"
+									}
+								]
+							}
+						]
+					},
+					"alignment": "stretch",
+					"disableLightbox": false
+				}
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Metadaten begegnen uns aber auch in ganz anderer Form, wie Abbildung 2 zeigt. Hierbei handelt es sich um ein Digitalisat des historischen Nominalkatalogs der Universitätsbibliothek Wien: Bibliotheken gehören zu jenen Institutionen, die sich am längsten mit der Organisation von Metadaten befassen. Einerseits beziehen sich die Angaben darin auf die einzelnen "
+					},
+					{
+						"type": "text",
+						"text": "Exemplare",
+						"marks": [
+							{
+								"type": "italic"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " eines Buches, um sie mithilfe ihrer Signaturen im Speicher auffindbar zu machen. Anderseits aber enthält das Katalogisat auch implizit Informationen über alle gleichartigen Exemplare dieser Publikation: Autor*in, Titel und Publikationsdatum sind keine Eigenschaften eines physischen Objekts, sondern der Abstraktion davon. Darüber hinaus finden wir in der Abbildung auch Informationen, die dabei unterstützen, sich im Metadatensatz selbst zurechtzufinden, z.B. Seitenzahlen oder der Kolumnentitel."
+					}
+				]
+			},
+			{
+				"type": "figure",
+				"attrs": {
+					"image": "einfuehrung-metadaten-metadata-katzen",
+					"caption": {
+						"type": "doc",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Abbildung 3: Metadaten in einer Bildersuche. Bild: Daniel Schopper, CC-BY-4.0"
+									}
+								]
+							}
+						]
+					},
+					"alignment": "stretch",
+					"disableLightbox": false
+				}
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Aber auch wenn wir einfach eine Suchmaschine verwenden (siehe Abbildung 3), arbeiten wir in aller Regel mit Metadaten, um die Resultatliste nach bestimmten Parametern zu filtern: Im Fall der oben abgebildeten Bildersuche sind das technische Angaben (z.B. Aufnahmedatum, Größe, enthaltene Farben, Bildtypen, Bildformate), aber auch die Art der Lizenz oder die Herkunft der Daten. Im Normalfall werden die einzelnen Filter-Parameter nicht als Freitext eingeben, sondern aus einer Liste von möglichen Werten ausgewählt, sog. "
+					},
+					{
+						"type": "text",
+						"text": "kontrollierten Vokabularien",
+						"marks": [
+							{
+								"type": "italic"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": "."
+					}
+				]
+			},
+			{
+				"type": "figure",
+				"attrs": {
+					"image": "einfuehrung-metadaten-metadata-culturalheritage",
+					"caption": {
+						"type": "doc",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Abbildung 4: Metadaten in einer Detailansicht der \"Cellini-Saliera\" in der Online-Sammlung des Kunsthistorischen Museums. Screenshot: Daniel Schopper, CC-BY-4.0"
+									}
+								]
+							}
+						]
+					},
+					"alignment": "stretch",
+					"disableLightbox": false
+				}
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Natürlich gibt es auch im Sektor des Kulturerbes Metadaten: Beispielsweise die sogenannten "
+					},
+					{
+						"type": "text",
+						"text": "\"Tombstone\"-Informationen",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://www.artic.edu/articles/872/how-to-read-a-label"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " eines Objekts – ein Begriff, der ursprünglich von Beschreibungstexten im Museum kommt und sich in erweiterter Form auch in digitalen Sammlungen fortführt. Wie ein kleines Schildchen unterhalb eines Objektes oder Bildes in einem Museum bieten auch digitale Metadaten grundlegende Angaben wie z.B. Bezeichnung, Datierung oder relevante Personen."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 3
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Zusammenfassung"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Allen Metadaten ist gemein, dass sie die Dinge, die sie beschreiben, aus verschiedenen Dimensionen erschließen. Dazu gehören in aller Regel:"
+					}
+				]
+			},
+			{
+				"type": "bulletList",
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Benennungen (z.B. Kennzeichnung, Beschriftung, Titel, etc.)"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Zeitliche Dimension (Datums- und Zeitangaben)"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Größe / Umfang"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Geographische Dimension"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Verhältnis zu natürlichen Personen oder Institutionen / Körperschaften"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Inhaltliche Dimension (z.B. Verschlagwortung)"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Rechtliche Dimension (Besitzverhältnisse, Lizenzangaben)"
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Sprechen also Metadaten nur über Daten, wie die anfängliche Definition nahelegt? – Nein, bei genauerer Betrachtung greift diese Definition zu kurz. Denn in aller Regel beschreiben Metadaten nicht nur die digitalen Objekte, zu denen sie gehören, sondern auch zahlreiche Aspekte von all jenen realen und abstrakten \"Dingen\", die ein digitales Objekt repräsentiert oder die mit ihm in Verbindung stehen."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Am Beispiel von digitalen Objekten aus dem Bereich des Kulturerbes wird das ganz deutlich: Wer mit der digitalen Repräsentation eines Kunstwerks arbeitet, interessiert sich in vielen Fällen besonders für jene Dimensionen, die gerade "
+					},
+					{
+						"type": "text",
+						"text": "nicht",
+						"marks": [
+							{
+								"type": "italic"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " durch die Fotografie oder den Scanvorgang erfasst werden können: beispielsweise die physischen Eigenschaften des digitalisierten Objekts oder die Ereignisse und Personen, die mit ihm in Verbindung stehen (z.B. Herstellung, Kauf/Verkauf). Dieses Wissen über die \"realen\" Objekte wird den digitalen Objekten beigegeben, um sie in ihrer Gesamtheit und möglichst umfänglich im digtalen Raum erfassen zu können."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Merke:",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " Bei digitalen Objekten kann man grundsätzlich drei Ebenen unterscheiden:"
+					}
+				]
+			},
+			{
+				"type": "bulletList",
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Physische Ebene:",
+										"marks": [
+											{
+												"type": "bold"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " Digitale Objekte bestehen aus Bytes, die auf einem Datenträger \"abgelegt sind\", haben also eine physische Komponente: Das können Dateien auf einem USB-Stick oder einer Festplatte sein, aber genauso Datenströme, die über ein Netzwerk zwischen Geräten ausgetauscht werden. Auf dieser Ebene werden die Eigenschaften der Objekte (und daher die \"Werte\" der Metadaten, die sie beschreiben) über die physische Ablage der Dateien bestimmt."
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Logische Ebene:",
+										"marks": [
+											{
+												"type": "bold"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " Diese Ebene bezieht sich auf den inneren Aufbau der Daten, der es ermöglicht, dass sie von einer Software gelesen, angezeigt und manipuliert werden können. Beispiel: Damit verschiedene Textverarbeitungsprogramme das selbe Dokument öffnen können, muss ein gemeinsames Format definiert sein: ein Regelwerk, das Funktionsbereiche definiert und sie auf entsprechende Datenstrukturen abbildet. Dieses Regelwerk muss allen Programmen \"bekannt\" sein, die dieses Format lesen oder schreiben können sollen."
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "\"Konzeptionelle\" oder \"semantische\" Ebene:",
+										"marks": [
+											{
+												"type": "bold"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " Dies ist die abstrakte Ebene des Dateiinhalts, die zunächst nur von Menschen durch Interpretation und \"Hintergrundwissen\" erschlossen werden kann: Was bildet ein Foto oder Scan ab?"
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Aufbau von Metadaten"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Unabhängig vom technischen System oder Format, in welchem Metadaten gespeichert werden, ist der Aufbau von Metadaten stets derselbe. Um für die Nutzer und Ersteller verständlich und nützlich zu sein, müssen sich beide bei jedem Medatdatum auf folgende Informationen einigen:"
+					}
+				]
+			},
+			{
+				"type": "bulletList",
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Welche "
+									},
+									{
+										"type": "text",
+										"text": "Bedeutung",
+										"marks": [
+											{
+												"type": "bold"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " hat das Metadatum? Welche Dimension (s.o.) bzw. welche Eigenschaft des beschriebenen Objektes deckt es ab? – Wie wir weiter unten sehen werden, kann die semantische Ebene einer Metadatumsdefintion mehr oder weniger eng gefasst sein. Außerdem bedarf es einer klaren Definition, denn \"Feldnamen\" allein können leicht mehrdeutig sein. (z.B.: Beschreibt das Metadatum \"Titel\" den Titel einer Publikation oder den (Adels-/Standes- etc.) Titel einer Person?)"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Hand in Hand mit der Frage der Beschreibungsdimension eines Metadatums geht die Definition, welche "
+									},
+									{
+										"type": "text",
+										"text": "Werte bzw. Wertebereiche",
+										"marks": [
+											{
+												"type": "bold"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " bei der Verwendung dieses Metadatums zulässig sein können, zumal die Semantik eines Metadatums hier Einschränkungen bedingt. So wird beispielsweise ein Metadatum, das sich auf ein Datum bezieht, ein standardisiertes Datumsformat wie "
+									},
+									{
+										"type": "text",
+										"text": "ISO 8601",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "https://en.wikipedia.org/wiki/ISO_8601"
+												}
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " als Wertebereich festlegen."
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Und nicht zuletzt müssen Metadaten in einem Computersystem gespeichert werden, um benützbar zu werden. Hier stellt sich die grundlegende Frage: Auf welche Art und Weise und unter Verwendung welcher "
+									},
+									{
+										"type": "text",
+										"text": "Zeichen",
+										"marks": [
+											{
+												"type": "bold"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " werden die Informationen des Metadatums in einem Computersystem repräsentiert? Sinnvollerweise ist die Definition eines Metadatums von der tatsächlichen Art, der Speicherung – der "
+									},
+									{
+										"type": "text",
+										"text": "syntaktischen Ebene",
+										"marks": [
+											{
+												"type": "bold"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " – unabhängig. Dementsprechend gibt es oftmals mehrere syntaktische Varianten eines und desselben Metadatums, die sich nicht in ihrer Semantik, aber sehr wohl in ihrem Basisdatenmodell (z.B. RDF oder XML, s.u.) und den durch sie bedingten syntaktischen Regeln unterscheiden."
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Um ein digitales Objekt beschreiben zu können, benötigt man mehr als ein einzelnes Metadatum, sondern ein ganzes "
+					},
+					{
+						"type": "text",
+						"text": "Metadaten-Schema",
+						"marks": [
+							{
+								"type": "italic"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " oder "
+					},
+					{
+						"type": "text",
+						"text": "Metadaten-Vokabular.",
+						"marks": [
+							{
+								"type": "italic"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " In diesem bewegen sich die Definitionen von Metadaten-Elementen innerhalb eines gemeinsamen Metadatenschemas immer auch im Rahmen eines gemeinsamen "
+					},
+					{
+						"type": "text",
+						"text": "abstrakten Modells",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ", das die verschiedenen Metadaten-Elemente zu einem homogenen Ganzen verbindet."
+					}
+				]
+			},
+			{
+				"type": "figure",
+				"attrs": {
+					"image": "einfuehrung-metadaten-metadata-structure2",
+					"caption": {
+						"type": "doc",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Abbildung 4: Struktur von Metadaten. Grafik: Daniel Schopper, CC-0"
+									}
+								]
+							}
+						]
+					},
+					"alignment": "stretch",
+					"disableLightbox": false
+				}
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Anhand der sukzessiven Entwicklung des "
+					},
+					{
+						"type": "text",
+						"text": "\"Dublin Core\"-Standards",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://www.dublincore.org/resources/metadata-basics/"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " lassen sich diese drei Ebenen gut illustrieren:"
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 3
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Exkurs: Struktur von Metadaten anhand von Dublin Core ("
+					},
+					{
+						"type": "text",
+						"text": "vgl. Pollin 2021",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "http://gams.uni-graz.at/o:konde.128"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ")"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Als in den frühen 1990er Jahren deutlich wurde, dass dem massiven Zuwachs an Informationen im noch vergleichsweise jungen Internet mit den traditionellen Strategien von Katalogisierung und Informationsgewinnung an Bibliotheken nicht beizukommen war, wurde 1995 nach einem Workshop am "
+					},
+					{
+						"type": "text",
+						"text": "Online Computer Library Center",
+						"marks": [
+							{
+								"type": "italic"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " (OCLC) in Dublin (Ohio) das "
+					},
+					{
+						"type": "text",
+						"text": "Dublin Core Metadata Element Set",
+						"marks": [
+							{
+								"type": "italic"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " (DCMES) präsentiert und in einer Reihe von offiziellen Standards publiziert: Dabei handelte es sich um eine Sammlung der 15 am weitesten verbreiteten Eigenschaften von Ressourcen, die so allgemein gehalten waren, dass sie für die Beschreibung von vielerlei digitalen und analogen Objekten (Webseiten, Büchern, Liedern, Bildern etc.) gleichermaßen nützlich sein würden. Ziel war eine abstrakte Definition der Eigenschaften ohne Vorgabe, wie diese in einem technischen System repräsentiert werden sollten: Die "
+					},
+					{
+						"type": "text",
+						"text": "syntaktische Ebene",
+						"marks": [
+							{
+								"type": "italic"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " wurde bewusst offen gelassen."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Eines der DCMES Elemente war \"Datum\" und wurde definiert als \"Zeitpunkt oder -abschnitt, der in Verbindung mit einem Ereignis im Lebenszyklus einer Ressource steht.\" ("
+					},
+					{
+						"type": "text",
+						"text": "DMCI Usage Board 2020",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://www.dublincore.org/specifications/dublin-core/dcmi-terms/#http://purl.org/dc/elements/1.1/date"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": "; übers. v. Daniel Schopper) Rasch war deutlich, dass diese Definition (und damit die semantische Ebene dieses Metadatums) zu lose definiert war, um in der Praxis nützlich zu sein. Daher wurden im Jahr 2003 mit Qualified Dublin Core die Elemente des DCMES um \"Qualifikatoren\" verfeinert (vgl. "
+					},
+					{
+						"type": "text",
+						"text": "DCMI Qualifiers (2000-07-11)",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://www.dublincore.org/specifications/dublin-core/dcmes-qualifiers/2000-07-11/"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": "), die die möglichen Bedeutungen von \"Datum\" weiter unterteilten. Das Metadatum erhielt dadurch verschiedene Unterbedeutungen (\"Element refinements\") wie z.B. \"Created\" (\"erzeugt am ...\"), \"available\" (\"verfügbar ab ...\") oder \"Issued\" (\"herausgegeben am ...\")."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Parallel dazu wurden "
+					},
+					{
+						"type": "text",
+						"text": "Werte bzw. -Wertebereiche",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " definiert, die für die verschiedene Eigenschaften zulässig waren: Als Standardformat eines Datums wurde beispielsweise die Notation \"YYYY-MM-TT\" gesetzt. In anderen Fällen wurden geschlossene Listen von möglichen Werten (sog. "
+					},
+					{
+						"type": "text",
+						"text": "kontrollierte Vokabularien",
+						"marks": [
+							{
+								"type": "italic"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ") festgelegt (beispielsweise für die Angabe der Sprache oder des Typs einer Ressource), sodass die Austauschfähigkeit von Dublin Core-Daten erhöht wurde."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Über die Jahre hinweg wurde die konkrete "
+					},
+					{
+						"type": "text",
+						"text": "Syntax",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ", in der die Dublin Core Elemente verwendet werden können, offen gelassen: Die DC Elemente wurden und werden direkt in HTML-Seiten integriert, in XML-Schemata (s.u.) oder mithilfe von RDF als Linked Data publiziert. Allen syntaktischen Repräsentationen liegt jedoch das "
+					},
+					{
+						"type": "text",
+						"text": "Dublin Core Abstract Model",
+						"marks": [
+							{
+								"type": "italic"
+							},
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://www.dublincore.org/specifications/dublin-core/abstract-model/"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " zugrunde, das dafür sorgt, dass die verschiedenen syntaktischen Repräsentationen von "
+					},
+					{
+						"type": "text",
+						"text": "Dublin Core",
+						"marks": [
+							{
+								"type": "italic"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " trotz ihrer unterschiedlichen Erscheinungsform miteinander kompatibel sind."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 3
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Vokabularien und Normdaten"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Wenn Metadaten von Suchmaschinen aggregiert oder zwischen Systemen bzw. Benutzern ausgetauscht werden sollen bzw. große Datenmengen anhand bestimmter Kriterien gefiltert werden sollen, sind in aller Regel kontrollierte Vokabularien im Spiel. Als ein augenscheinliches Beispiel kann der Bibliothekskatalog der ÖAW herangezogen werden: In diesem werden verschiedene Bestände (Bibliotheksbestand, Datenbanken, elektronische Ressourcen) in einem gemeinsamen Suchinterface zusammengefasst. Jeder Datenbestand folgt einem eigenen Metadatenschema mit eigenen Wertebereichen (s.o.). Um es zu ermöglichen, dass eine Menge von Suchresultaten anhand des Metadatums \"Format\" gefiltert werden kann, müssen die verschiedene Werte auf eine gemeinsame Liste von möglichen Werten homogenisiert (\"gemappt\") werden, deren Bedeutung in etwa gleich ist."
+					}
+				]
+			},
+			{
+				"type": "figure",
+				"attrs": {
+					"image": "einfuehrung-metadaten-metadaten-oeawacademycat",
+					"caption": {
+						"type": "doc",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Abbildung 5: "
+									},
+									{
+										"type": "text",
+										"text": "Katalog von Bibliothek und Archiv der ÖAW",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "https://www.oeaw.ac.at/resources"
+												}
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": ". Bild: Daniel Schopper, CC-BY-4.0"
+									}
+								]
+							}
+						]
+					},
+					"alignment": "stretch",
+					"disableLightbox": false
+				}
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Zu diesem Zweck wird ein Vokabular erstellt, dessen einzelne Einträge (Terme) klar definiert sind und dessen Einträge untereinander bzw. zu anderen Vokabularien in Verbindung gesetzt werden können."
+					}
+				]
+			},
+			{
+				"type": "figure",
+				"attrs": {
+					"image": "einfuehrung-metadaten-metadata-vokabularien",
+					"caption": {
+						"type": "doc",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Abbildung 7: Screenshot des Konzepts "
+									},
+									{
+										"type": "text",
+										"text": "\"Aussageobjekte\" aus dem DARIAH BBT",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "https://vocabs.dariah.eu/bbt/en/page/?clang=de&uri=https%3A%2F%2Fvocabs.dariah.eu%2Fbbt%2FConcept%2F000022"
+												}
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": ". Bild: Daniel Schopper, CC-BY-4.0"
+									}
+								]
+							}
+						]
+					},
+					"alignment": "stretch",
+					"disableLightbox": false
+				}
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Häufig werden Vokabularien im Bereich der Metadaten mit "
+					},
+					{
+						"type": "text",
+						"text": "SKOS - Simple Knowledge Organization",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://www.w3.org/2004/02/skos/"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " – erstellt, das die wichtigsten semantischen Verbindungen zwischen Termen bereitstellt. So werden ähnliche Terme mit der Relation "
+					},
+					{
+						"type": "text",
+						"text": "skos:closeMatch",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " verbunden; gleiche Terme mit "
+					},
+					{
+						"type": "text",
+						"text": "skos:exactMatch.",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Werden Vokabularien publiziert können andere Personen und Projekte die dort verwendeten Definitionen aufgreifen und so ihre Daten auf einer konzeptionellen Ebene miteinander kompatibel machen. Bekannte Beispiele für häufig genutzte Vokabularien sind beispielsweise der "
+					},
+					{
+						"type": "text",
+						"text": "Getty AAT",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://www.getty.edu/research/tools/vocabularies/aat/"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " (Art & Architecture Thesaurus) oder "
+					},
+					{
+						"type": "text",
+						"text": "DARIAH BBT",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://vocabs.dariah.eu/bbt/en/"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " (Backbone Thesaurus)."
+					}
+				]
+			},
+			{
+				"type": "figure",
+				"attrs": {
+					"image": "einfuehrung-metadaten-dnb-schnitzler",
+					"caption": {
+						"type": "doc",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Abbildung 6: Varianten in der Schreibweise von Arthur Schnitzler in der DNB. Bild: Daniel Schopper, CC-BY-4.0"
+									}
+								]
+							}
+						]
+					},
+					"alignment": "stretch",
+					"disableLightbox": false
+				}
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Ähnlich wie Konzepte können auch die Namen von Personen, Orten und Körperschaften ambig, also mehrdeutig sein. Gerade bei der Aggregation (Sammlung) von Metadaten – wie etwa im oben genannten Bibliothekskatalog – ist die Identifikation von Einzelpersonen oder einzelnen Arbeiten durch eine ein-eindeutige Schreibweise und/oder einen alphanumerischen Identifikator zentral. Auch hier hat das Bibliothekswesen bereits viel \"Vorarbeit\" geleistet. Hervorzuheben sind hier beispielsweise die "
+					},
+					{
+						"type": "text",
+						"text": "Normdaten",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ", auf Englisch \"authority control files\". Beispiele sind hier "
+					},
+					{
+						"type": "text",
+						"text": "Gemeinsame Normdatei (GND)",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://gnd.network/"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ", "
+					},
+					{
+						"type": "text",
+						"text": "Library of Congress Subject Headings (LCSH)",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://www.loc.gov/aba/cataloging/subject/"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ", oder "
+					},
+					{
+						"type": "text",
+						"text": "Virtual International Authority File (VIAF)",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "http://viaf.org/"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ". Diese kommen aus dem Bereich der Bibliothekskataloge, finden aber zunehmend auch im semantischen Web Anwendung. In Bibliothekskatalogen finden sich unterschiedlichste Namensschreibungen, Fehlschreibungen, Pseudonyme, unterschiedliche Sprachen. Um diese Ansetzungsformen alle auf eine einzige Identität zusammenzubringen, wird eine autoritative Form als Normdatum angesetzt. Dies kann in Form einer eindeutigen Namensansetzung sein, in Form einer innerhalb eines Normdatensatzes eindeutigen Nummer, oder – wie es nun im Semantic Web der Fall ist, in Form einer URI-Adresse. Dies gibt es für Personen, aber auch in generalisierter Form für Orte, Themengebiete oder aber generelle Terminologien, die auch aus dem Bibliotheksbereich hinaus gehen. Beispiele für generische Ressourcen sind z.B. "
+					},
+					{
+						"type": "text",
+						"text": "GeoNames",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "http://www.geonames.org/"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " (Ortsnamen) oder auch "
+					},
+					{
+						"type": "text",
+						"text": "Wikidata",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://www.wikidata.org/"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ", welche Identifikatoren für die unterschiedlichsten Dinge, Konzepte, zeitlichen Ereignisse etc. vergibt."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Typen von Metadaten"
+					}
+				]
+			},
+			{
+				"type": "figure",
+				"attrs": {
+					"image": "einfuehrung-metadaten-metadata-metadatatypes",
+					"caption": {
+						"type": "doc",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Abbildung 8: Metadatentypen. Grafik von Daniel Schopper, CC-BY-4.0"
+									}
+								]
+							}
+						]
+					},
+					"alignment": "stretch",
+					"disableLightbox": false
+				}
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Die Literatur unterscheidet zumeist zwischen vier Gruppen von Metadaten:"
+					}
+				]
+			},
+			{
+				"type": "bulletList",
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "deskriptive Metadaten",
+										"marks": [
+											{
+												"type": "bold"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": ", welche die Daten an sich beschreiben."
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "administrative Metadaten",
+										"marks": [
+											{
+												"type": "bold"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": ", die auf das Handling, die unterliegenden Prozesse und organisatorische Aspekte der Daten, ihrer Generierung, Verarbeitung oder Nachnutzung eingehen."
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "strukturelle Metadaten",
+										"marks": [
+											{
+												"type": "bold"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": ", die die interne Struktur der Metadaten beschreiben."
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "technische Metadaten",
+										"marks": [
+											{
+												"type": "bold"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": ", die Aussagen über die technische Repräsentation und Beschaffenheit eines digitalen Objekts treffen."
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Zusätzlich könnte man als fünfte Dimension die Archivmetadaten unterscheiden, die der Autor für diese Übersicht aber unter die vier genannten Hauptgruppen subsumiert."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Diese vier Gruppen wollen wir uns nun genauer ansehen. Welche Fragen über die Daten werden dort beantwortet?"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Deskriptive Metadaten",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " umfassen vereinfacht gesagt das, was wir oft mit bibliographischen Metadaten ausdrücken. Diese sind letztendlich eine Identifikation und Beschreibung dessen, was wir sehen. Sie beschreiben also, um was es sich bei den spezifischen Daten handelt. Dies umfasst beispielsweise:"
+					}
+				]
+			},
+			{
+				"type": "bulletList",
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Wie wird das Objekt / Datum genannt?"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Wer war in dessen Erstellung involviert?"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Wann wurde es publiziert?"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Worum geht es? - Dies umfasst inhaltliche Aspekte wie Themen, Schlagwörter etc."
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Wie ist die Erscheinungsform? - Diese kann abhängig vom Objekt sehr unterschiedlich sein. Beispiele sind Sprache, Farbe, Seitenzahlen (bei Printprodukten), etc."
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Administrative Metadaten",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " beschreiben die Einbettung in prozedurale und organisatorische Aspekte. Letztendlich geht es darum, wie die Daten behandelt werden."
+					}
+				]
+			},
+			{
+				"type": "bulletList",
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Wo sind die Daten auffindbar?"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Wer darf die Daten unter welchen Konditionen verwenden?"
+									}
+								]
+							},
+							{
+								"type": "bulletList",
+								"content": [
+									{
+										"type": "listItem",
+										"content": [
+											{
+												"type": "paragraph",
+												"content": [
+													{
+														"type": "text",
+														"text": "Wer hat z.B. in einem größeren Projekt, in dem jeder nur bestimmte Teilbereiche eines Datenbestands bearbeiten darf und soll, die Bearbeitungsrechte?"
+													}
+												]
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Was ist der Status der Daten innerhalb ihres Lebenszyklus?"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Wie wurden die Daten bisher verarbeitet?"
+									}
+								]
+							},
+							{
+								"type": "bulletList",
+								"content": [
+									{
+										"type": "listItem",
+										"content": [
+											{
+												"type": "paragraph",
+												"content": [
+													{
+														"type": "text",
+														"text": "Was ist die Geschichte des Datenobjekts?"
+													}
+												]
+											}
+										]
+									},
+									{
+										"type": "listItem",
+										"content": [
+											{
+												"type": "paragraph",
+												"content": [
+													{
+														"type": "text",
+														"text": "Wurde es in ein Repositorium aufgenommen?"
+													}
+												]
+											}
+										]
+									},
+									{
+										"type": "listItem",
+										"content": [
+											{
+												"type": "paragraph",
+												"content": [
+													{
+														"type": "text",
+														"text": "Welche Bearbeitungs/Verarbeitungsschritte wurden vor der Aufnahme in ein Archiv vorgenommen (wichtig bei Archivmetadaten)?"
+													}
+												]
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Wo ist die Quelle der Daten (wo kommen sie her)? (Provenienz) - Daten werden wiederverwendet und nachgenutzt. Gerade dafür ist es wichtig die Herkunft der Daten klar zu dokumentieren."
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Strukturelle Metadaten",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " beschreiben wie Daten sich zusammensetzen."
+					}
+				]
+			},
+			{
+				"type": "bulletList",
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Wie sind Objekte intern strukturiert? - Wenn wir das Beispiel eines Buches hernehmen, so könnte man sagen, das Buch besteht aus einer Anzahl von Seiten oder aus Kapiteln. Die interne Struktur ist hier eine physischen Datenstruktur die sich dann beispielsweise in einer Ordnerstruktur abbildet."
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "In welcher Beziehung stehen die Daten oder Objekte zu anderen Daten? - Sind sie beispielsweise Teil einer Kollektion oder eines größeren Zusammenhangs? Gibt es andere Versionen oder Vorversionen dieser Daten oder dieses Objekts an einem anderen Speicherort?"
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Technische Metadaten",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " beschreiben wie ein Objekt aus technischer Sicht beschaffen ist, damit ein Computer dieses lesen kann. Dazu gehören beispielsweise"
+					}
+				]
+			},
+			{
+				"type": "bulletList",
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Dateiformat"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Enkodierung – Also beispielsweise welches Zeichenformat wurde für die Kodierung eines Textes verwendet?"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Aufnahmetechnologie – Ein klassisches technisches Metadatum beispielsweise aus Fotokameras ist die Information wie ein Digitalisat aufgenommen wurde."
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Sampling / Auflösung - Dies beschreibt, wie genau die Übersetzung vom Analogen ins Digitale war. Sample-Raten bei Audio oder die Auflösung bei Bildern sind Beispiele."
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 3
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Metadaten-Syntax"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Im Hinblick auf die Syntax von Metadaten gibt es unterschiedliche Varianten, wie diese kodiert oder abgebildet werden können."
+					}
+				]
+			},
+			{
+				"type": "bulletList",
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "unstrukturierte Metadaten",
+										"marks": [
+											{
+												"type": "bold"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " - z.B. eine README-Datei. Diese ist zwar menschenlesbar und hoffentlich für Menschen verständlich verfasst aber nicht maschinenlesbar. Insofern lässt sie sich nicht ohne zusätzlichen Aufwand von einem Computer auswerten."
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "semi-strukturierte Daten",
+										"marks": [
+											{
+												"type": "bold"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " – z.B. "
+									},
+									{
+										"type": "text",
+										"text": "XML",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "https://www.w3schools.com/xml/xml_whatis.asp"
+												}
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " oder "
+									},
+									{
+										"type": "text",
+										"text": "JSON",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "https://www.json.org/json-en.html"
+												}
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": ". Auf diese Form der Syntax werden wir in diesem Kapitel noch näher eingehen."
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Strukturierte Metadaten",
+										"marks": [
+											{
+												"type": "bold"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " – z.B. tabellarische Informationen sowie "
+									},
+									{
+										"type": "text",
+										"text": "RDF",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "https://www.w3schools.com/xml/xml_rdf.asp"
+												}
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " (XML, Turtle (TTL), JSON-LD). Hier steht die Struktur im Vordergrund."
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Metadaten können entweder in die Daten oder digitalen Objekte, die sie beschreiben, eingebettet oder eigenständig (self-contained) sein, also in einer separaten Datei abgespeichert werden die neben den jeweiligen digitalen Objekten existiert. Beide Varianten haben ihre Vor- und Nachteile. Eingebettete Metadaten können - banal gesagt – nicht verloren gehen. Wenn sie in einer separaten Datei abgespeichert werden, sind sie ggf. leichter bearbeitbar und leichter zugänglich."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Im Folgenden werden kurz die unterschiedlichen syntaktischen Varianten beleuchtet, um Einsteiger*innen in die Materie einen grundlegenden Einblick in das Thema zu geben."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 4
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "XML"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Eines der wichtigsten Datenformate in der (kurzen) Geschichte der Metadaten im informationstechnischen Sinne ist sicherlich "
+					},
+					{
+						"type": "text",
+						"text": "XML",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://www.w3schools.com/xml/xml_whatis.asp"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ". Viele Metadatenschemata bauen auf dieses grundlegende Format auf. XML steht für eXtensible Markup Language – ein Webstandard, der vom World Wide Web Consortium entwickelt und 1998 erstmals als Empfehlung veröffentlicht wurde. Es ist ein Regelwerk wie man Vokabularien oder Schemata beschreiben kann. Es definiert eine Reihe von syntaktischen Regeln anhand derer man reine Textdokumente strukturieren kann, um sie danach menschen- und maschinenlesbar verwenden zu können."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Ein einfaches, fiktives Beispiel:"
+					}
+				]
+			},
+			{
+				"type": "codeBlock",
+				"attrs": {
+					"language": "xml"
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "<absatz>\n  <zeile nummer=\"001\">Dies ist eine <stichwort>Einleitung</stichwort> zu <format>XML</format>.</zeile>\n</absatz>"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Wenn wir einen Absatz in XML kodieren wollen, so können wir dies mit sogenannten Tags machen. Die grundsätzliche Regel ist, dass es immer einen Start- und einen End-Tag gibt, die den Inhalt umschließen. Spitzklammern markieren einen Tag, z.B. "
+					},
+					{
+						"type": "text",
+						"text": "<paragraph>",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " in diesem Fall. Der End-Tag wird mit einem Schrägstrich vor dem Tag-Namen markiert - "
+					},
+					{
+						"type": "text",
+						"text": "</paragraph>",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ". Durch die Start- und End-Tags werden Informationseinheiten klar abgegrenzt und diese sind zudem streng hierarchisch ineinander verschachtelt. XML zeichnet sich gegenüber anderen technischen Datenmodellen dadurch aus, dass es sowohl dokumentenorientiert als auch datenorientiert verwendet werden kann. Ein Dokument hat eine Reihenfolge von oben nach unten, was bei anderen Datenstrukturen nicht der Fall ist. Zudem ist XML eine Markup-Sprache, was es ermöglicht Text um zusätzliche Informationen anzureichern."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 4
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "JSON"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Ein weiteres Datenformat ist "
+					},
+					{
+						"type": "text",
+						"text": "JSON (JavaScript Object Notation)",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://www.json.org/json-en.html"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ". Dieses Format kommt aus der Programmierung, und ist eigentlich ein Subset der Programmiersprache JavaScript. JSON ist genauso hierarchisch aber einfacher aufgebaut als XML. Es ist wie XML ein reines Textformat, das vor allem für datenorientierte Applikationen angewendet wird. Die Syntax besteht aus sogenannten \"key-value pairs\". Das heißt, es gibt jeweils einen Schlüssel bzw. ein Label und einen Wert dazu. Diese Wertepaare können auch ineinander verschachtelt sein. Das Format ist entsprechend für einen Computer einfach zu verarbeiten, aber kennt die Mischung zwischen Freitext und Zusatzinformation nicht."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Hier ein Beispiel der Kodierung der bei XML eingeführten Absatzstruktur in JSON:"
+					}
+				]
+			},
+			{
+				"type": "codeBlock",
+				"attrs": {
+					"language": "json"
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "{\n  \"type\": \"paragraph\",\n  \"number\": 1,\n  \"content\": [\n    {\n      \"type\": \"line\",\n      \"number\": 1,\n      \"content\": \"This is an introduction to JSON.\",\n      \"keywords\": [\"introduction\"]\n    }\n  ]\n}"
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 4
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "RDF"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Der dritte wichtige Standard in dem Zusammenhang ist "
+					},
+					{
+						"type": "text",
+						"text": "RDF (Resource Description Framework, W3C Consortium)",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://www.w3schools.com/xml/xml_rdf.asp"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ". RDF ist die Grundsäule des Semantic Web sowie Linked Open Data und ist von der Datenstruktur her vielleicht sogar die intuitivste Form. Die Datenstruktur basiert auf sogenannten Triples. Diese sind wie Aussagesätze mit einem Subjekt, einem Prädikat und einem Objekt strukturiert. Jede Entität innerhalb dieser Aussagen ist über eine URI (Unified Resource Identifier, also eine Art Webadresse) eindeutig identifiziert, sodass immer klar ist, worüber eine Aussage getroffen wird."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Mittels dieser sehr einfachen Aussagen-Struktur kann man dann immer weitere Kreise an Aussagen ziehen. Letztendlich stellen diese Aussagen gerichtete Graphen dar, die bestimmte Entitäten miteinander in Beziehung setzen."
+					}
+				]
+			},
+			{
+				"type": "figure",
+				"attrs": {
+					"image": "einfuehrung-metadaten-tg7-2-03-metadaten-schopper",
+					"caption": {
+						"type": "doc",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Abbildung 9: Aufbau und Beispiel von RDF in den ARCHE Metadaten. Bild: Daniel Schopper, CC-BY-4.0"
+									}
+								]
+							}
+						]
+					},
+					"alignment": "stretch",
+					"disableLightbox": false
+				}
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Das in Abbildung 9 gezeigte kurze Beispiel aus den "
+					},
+					{
+						"type": "text",
+						"text": "ARCHE",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://arche.acdh.oeaw.ac.at/"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": "-Metadaten zeigt die Struktur sehr schön:"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Wir haben zum einen ein Objekt aus der Arche mit einer bestimmten Nummer (111841) als Subjekt. "
+					},
+					{
+						"type": "text",
+						"text": "arche:",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " ist ein sog. "
+					},
+					{
+						"type": "text",
+						"text": "Präfix",
+						"marks": [
+							{
+								"type": "italic"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ", also ein Platzhalter für einen Identifikator, der durch die Abkürzung besser lesbar wird."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Dieses Objekt hat mehrere Eigenschaften, die in den Prädikaten definiert werden:"
+					}
+				]
+			},
+			{
+				"type": "bulletList",
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Einen Titel ("
+									},
+									{
+										"type": "text",
+										"text": "hasTitle",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": ")"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Einen Typ ("
+									},
+									{
+										"type": "text",
+										"text": "type",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": ")"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Eine bestimmte Anzahl an Objekten ("
+									},
+									{
+										"type": "text",
+										"text": "hasNumberOfItems",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": ")"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Einen bestimmten Identifikator ("
+									},
+									{
+										"type": "text",
+										"text": "hasIdentifier",
+										"marks": [
+											{
+												"type": "code"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": ")"
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Als Objekt wird entweder ein String-Wert – also eine Zeichenfolge – zugewiesen oder ein Verweis auf das nächste Objekt, wodurch Objektverkettungen oder -bezüge hergestellt werden."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Für die Ausformung dieser Aussagen in RDF gibt es unterschiedliche Syntax-Formen: "
+					},
+					{
+						"type": "text",
+						"text": "XML",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://www.w3schools.com/xml/xml_rdf.asp"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ", "
+					},
+					{
+						"type": "text",
+						"text": "JSON-LD",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://json-ld.org/"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " oder "
+					},
+					{
+						"type": "text",
+						"text": "TTL (Turtle)",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://www.w3.org/TR/turtle/"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " - letztere ist jene auch für Menschen gut lesbare konzise Schreibweise, die auch im obigen Beispiel verwendet wurde."
+					}
+				]
+			},
+			{
+				"type": "callout",
+				"attrs": {
+					"kind": "tip",
+					"title": "Tipp - Praktischer Umgang mit RDF Daten",
+					"content": {
+						"type": "doc",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Was kann man mit RDF-Daten in der Praxis \"tun\"?"
+									}
+								]
+							},
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Im Kapitel \"Prosopographic Modeling - Introduction\" gibt es eine "
+									},
+									{
+										"type": "text",
+										"text": "Einführung zu SPARQL",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "https://howto.acdh.oeaw.ac.at/de/resource/posts/prosopographic-modelling-introduction#sparql-basics"
+												}
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " - eine Such-Sprache die auf RDF-Daten operiert."
+									}
+								]
+							}
+						]
+					}
+				}
+			},
+			{
+				"type": "callout",
+				"attrs": {
+					"kind": "tip",
+					"title": "Tipp - Weitere Literatur",
+					"content": {
+						"type": "doc",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Ein Vergleich der drei RDF-Formate findet sich bei "
+									},
+									{
+										"type": "text",
+										"text": "Angus Addlesee 2018.",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "https://medium.com/wallscope/understanding-linked-data-formats-rdf-xml-vs-turtle-vs-n-triples-eb931dbe9827"
+												}
+											}
+										]
+									}
+								]
+							}
+						]
+					}
+				}
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Persistente Identifikatoren"
+					}
+				]
+			},
+			{
+				"type": "figure",
+				"attrs": {
+					"image": "einfuehrung-metadaten-metadata-pid",
+					"caption": {
+						"type": "doc",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Abbildung 10: Schematische Beschreibung eines Persistent Identifiers. Bild: Daniel Schopper, CC-BY-4.0"
+									}
+								]
+							}
+						]
+					},
+					"alignment": "stretch",
+					"disableLightbox": false
+				}
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Im Hinblick auf die technische Infrastruktur ist die Verwendung von Persistenten Identifkatoren zentral für stabile Metadaten und die langfristige Auffindbarkeit von Ressourcen."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "In vielen Fällen sind Adressen im Netz instabil und nicht dauerhaft. Das heißt Adressen können sich ändern oder umziehen, Institutionen können aufgelöst werden etc. Metadaten sollten aber stabil referenziert werden. Um dieser Flüchtigkeit der Adressen entgegenzuwirken, gibt es unterschiedliche Arten von persistenten Identifikatoren, die im Prinzip alle über eine Art von indirekter Adressierung funktionieren. In dem Falle bleibt der persistente Identifikator stabil, aber es wird ein Service zwischengeschaltet, das über eine Adressdatenbank die aktuelle \"flüchtige\" Adressierung des Objekts im Web auflöst (Resolving Service). Ein Beispiel ist "
+					},
+					{
+						"type": "text",
+						"text": "DOI",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://www.doi.org/"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ", das aus dem Bereich des Bibliothekswesens und der Publikationen bekannt sein dürfte. Es gibt aber noch andere Systeme wie "
+					},
+					{
+						"type": "text",
+						"text": "handle.net",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://handle.net/"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ", "
+					},
+					{
+						"type": "text",
+						"text": "URN",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://www.dnb.de/EN/Professionell/Services/URN-Service/urn-service_node.html"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ", "
+					},
+					{
+						"type": "text",
+						"text": "ARK",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://arks.org/"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ", "
+					},
+					{
+						"type": "text",
+						"text": "PURL",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://purl.archive.org/help"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": "."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Zusammenfassung"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Metadaten sind essentielle Informationen, die beschreiben, wie, wann und unter welchen Bedingungen Daten erstellt wurden, und welche Nutzungsmöglichkeiten bestehen. Sie spielen eine wichtige Rolle in der Forschung, indem sie grundlegende Fragen zu Datensätzen beantworten, wie etwa:"
+					}
+				]
+			},
+			{
+				"type": "bulletList",
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Relevanz der Daten: sind die Daten für mein Forschungsprojekt nützlich?"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Nutzungsrechte: unter welchen Bedingungen kann ich die Daten verwenden? Gibt es Einschränkungen oder Lizenzen, die beachtet werden müssen?"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Datenqualität: welche Methoden wurden zur Erstellung der Daten verwendet? Sind sie vollständig und konsistent?"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Datenzugänglichkeit: in welchem Format liegen die Daten vor und wie können sie geöffnet und verarbeitet werden?"
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Metadaten ermöglichen es Forschern, schnell zu überprüfen, ob und wie Daten für ihre Studien geeignet sind, und tragen so zur Effizienz und Qualität der Forschung bei. Sie umfassen Informationen über den Inhalt, die Struktur, die Herkunft und die Nutzungsbedingungen der Daten, was eine effektive und informierte Nutzung der Daten sicherstellt."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Schlussbemerkung"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Dieser Artikel wurde am 8.Juli 2022 vom ACDH-CH erstmals veröffentlicht."
+					}
+				]
+			}
+		]
+	},
+	"translations": [],
+	"dariah-national-consortia": [
+		"at"
+	],
+	"dariah-working-groups": [],
+	"doi": "https://hdl.handle.net/21.11159/019595c5-1622-7338-8810-efc5a39dfc6e"
+}

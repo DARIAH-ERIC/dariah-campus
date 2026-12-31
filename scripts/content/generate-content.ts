@@ -4,6 +4,9 @@ import { createContentProcessor } from "@acdh-oeaw/content-lib";
 import { log } from "@acdh-oeaw/lib";
 import * as v from "valibot";
 
+import { createContentSnapshot } from "#/scripts/content/create-content-snapshot.ts";
+import { publishMediaFiles } from "#/scripts/content/publish-media-files.ts";
+
 const positionalArgsSchema = v.optional(v.picklist(["build", "watch"]), "build");
 
 const formatters = {
@@ -21,7 +24,9 @@ async function generate(): Promise<void> {
 	async function build() {
 		log.info("Processing...");
 		const start = performance.now();
+		await publishMediaFiles();
 		const stats = await processor.build();
+		await createContentSnapshot();
 		const end = performance.now();
 		const duration = formatters.duration.format(end - start);
 		log.success(

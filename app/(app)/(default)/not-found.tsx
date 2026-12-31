@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import { useTranslations } from "next-intl";
 import { getTranslations } from "next-intl/server";
+import { draftMode } from "next/headers";
 import type { ReactNode } from "react";
 
 import { PageTitle } from "#/components/page-title.tsx";
@@ -27,12 +27,14 @@ export async function generateMetadata(): Promise<Metadata> {
 	return metadata;
 }
 
-export default function NotFoundPage(): ReactNode {
-	const t = useTranslations("NotFoundPage");
+export default async function NotFoundPage(): Promise<ReactNode> {
+	const t = await getTranslations("NotFoundPage");
+	const { isEnabled: isPreview } = await draftMode();
 
 	return (
-		<div className="grid place-content-center place-items-center min-block-[calc(100dvh-100px)]">
+		<div className="grid place-content-center place-items-center gap-4 min-block-[calc(100dvh-100px)]">
 			<PageTitle>{t("title")}</PageTitle>
+			{isPreview ? <p className="text-center">{t("preview-hint")}</p> : null}
 		</div>
 	);
 }
