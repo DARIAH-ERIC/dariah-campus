@@ -1,4 +1,5 @@
 import type { EntryTarget } from "@acdh-oeaw/cms";
+import { getSession } from "@acdh-oeaw/cms/next";
 import { assert } from "@acdh-oeaw/lib";
 import { cache } from "react";
 
@@ -7,6 +8,7 @@ import { getTargets } from "#/lib/cms/get-targets.ts";
 import { cms } from "#/lib/cms/server.ts";
 import { type ContentClient, createContentClient } from "#/lib/content/client/create-content-client.ts";
 import { type Documents, publishedDocuments } from "#/lib/content/client/documents.ts";
+import { client } from "#/lib/content/client/index.ts";
 import { type MediaFile, createEntryTransformer } from "#/lib/content/entries/create-entry-transformer.ts";
 import { entryTransforms, singletonTransforms } from "#/lib/content/entries/transform-entry.ts";
 
@@ -19,9 +21,16 @@ function hasKey<T extends object>(object: T, key: PropertyKey): key is keyof T {
  * or were published after the site was built, are read from the repository, everything else is what the site was built
  * with.
  *
+ * Only for users who are signed in, and still have access. Everyone else sees published content only: that draft mode
+ * is enabled does not say anything about the user, and this must not depend on the proxy, which ends it for them.
+ *
  * Must never be cached, except for the current request.
  */
 export const createPreviewClient = cache(async function createPreviewClient(): Promise<ContentClient> {
+	if ((await getSession(cms)) == null) {
+		return client;
+	}
+
 	const [drafts, changes] = await Promise.all([cms.drafts.list(), getChangesSinceBuild()]);
 	const reader = cms.createPreviewReader(drafts);
 
